@@ -47,8 +47,8 @@ export const MOISES_QUESTIONS = bank('exodo', [
   {
     id: 'mo-07', experienceId: 'ex-sarca', type: 'complete', difficulty: 1, category: 'versiculos',
     prompt: 'Complete o versículo.',
-    verse: 'E disse Deus a Moisés: EU SOU O QUE ____.',
-    options: ['SOU', 'VIVE', 'REINA', 'FALA'], answer: 0,
+    verse: 'E disse Deus a Moisés: SEREI O QUE ____.',
+    options: ['SEREI', 'SOU', 'ESTOU', 'FUI'], answer: 0,
     explanation: 'Deus revela seu nome a Moisés quando ele pergunta o que dizer ao povo.',
     reference: 'Êxodo 3:14',
   },
@@ -80,7 +80,7 @@ export const MOISES_QUESTIONS = bank('exodo', [
     prompt: 'Qual foi a primeira praga do Egito?',
     options: ['As águas se tornaram em sangue', 'Rãs', 'Trevas', 'Gafanhotos'], answer: 0,
     explanation: 'Arão estendeu a vara e as águas do rio se tornaram em sangue.',
-    reference: 'Êxodo 7:20',
+    reference: 'Êxodo 7:19–20',
   },
   {
     id: 'mo-12', experienceId: 'ex-pragas', type: 'order', difficulty: 3, category: 'cronologia',
@@ -139,7 +139,7 @@ export const MOISES_QUESTIONS = bank('exodo', [
   {
     id: 'mo-18', experienceId: 'ex-mar-sinai', type: 'complete', difficulty: 2, category: 'versiculos',
     prompt: 'Complete o versículo.',
-    verse: 'O Senhor pelejará por vós, e vós vos ____.',
+    verse: 'O Senhor pelejará por vós, e vos ____.',
     options: ['calareis', 'alegrareis', 'salvareis', 'levantareis'], answer: 0,
     explanation: 'Moisés diz isso ao povo diante do mar, com o exército egípcio se aproximando.',
     reference: 'Êxodo 14:14',

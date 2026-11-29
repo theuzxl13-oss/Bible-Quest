@@ -64,7 +64,7 @@ export const CHARACTERS: BibleCharacter[] = [
   },
   {
     id: 'enoque', name: 'Enoque', role: 'Andou com Deus', image: 'noah-aivazovsky', focus: '50% 20%',
-    summary: 'Pai de Matusalém. Gênesis diz que andou com Deus e não se viu mais, porque Deus para si o tomou. Hebreus o cita como exemplo de fé.',
+    summary: 'Pai de Matusalém. Gênesis diz que andou com Deus e não estava mais, porque Deus para si o tomou. Hebreus o cita como exemplo de fé.',
     references: ['Gênesis 5:18–24', 'Hebreus 11:5', 'Judas 14'],
     events: ['Gera Matusalém', 'Anda com Deus', 'É tomado por Deus'],
     relations: [{ id: 'matusalem', label: 'Filho' }, { id: 'noe', label: 'Bisneto' }],

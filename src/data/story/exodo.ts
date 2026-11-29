@@ -38,7 +38,7 @@ export const EXODO: Experience[] = experiences('exodo', [
     ],
     passages: [
       { reference: 'Êxodo 3:5', text: 'Tira os teus sapatos de teus pés; porque o lugar em que tu estás é terra santa.' },
-      { reference: 'Êxodo 3:14', text: 'E disse Deus a Moisés: EU SOU O QUE SOU.' },
+      { reference: 'Êxodo 3:14', text: 'E disse Deus a Moisés: SEREI O QUE SEREI.' },
     ],
     references: ['Êxodo 3:1–22', 'Êxodo 4:1–31'],
     learning: [
@@ -83,7 +83,7 @@ export const EXODO: Experience[] = experiences('exodo', [
       'Semanas depois, no Sinai, o monte fumega e são dadas as palavras da aliança.',
     ],
     passages: [
-      { reference: 'Êxodo 14:14', text: 'O Senhor pelejará por vós, e vós vos calareis.' },
+      { reference: 'Êxodo 14:14', text: 'O Senhor pelejará por vós, e vos calareis.' },
       { reference: 'Êxodo 20:3', text: 'Não terás outros deuses diante de mim.' },
     ],
     references: ['Êxodo 13:17–22', 'Êxodo 14–17', 'Êxodo 19:1–25', 'Êxodo 20:1–17', 'Deuteronômio 5:6–21'],

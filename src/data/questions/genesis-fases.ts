@@ -72,7 +72,7 @@ export const GENESIS_FASES_QUESTIONS = bank('genesis', [
     clues: ['Fui serva egípcia de Sarai.', 'Fugi para o deserto e fui encontrada junto a uma fonte.', 'Sou mãe de Ismael.'],
     options: ['Agar', 'Rebeca', 'Lia', 'Zípora'], answer: 0,
     explanation: 'Agar deu a Abrão um filho, Ismael.',
-    reference: 'Gênesis 16:1, 7, 15',
+    reference: 'Gênesis 16:1, 6–7, 15',
   },
   // Jacó e Esaú
   {
@@ -133,7 +133,7 @@ export const GENESIS_FASES_QUESTIONS = bank('genesis', [
     id: 'ma-01', experienceId: 'gn-corrupcao', type: 'match', difficulty: 2, category: 'personagens',
     prompt: 'Relacione cada personagem ao que Gênesis diz sobre ele.',
     pairs: [
-      { a: 'Enoque', b: 'Andou com Deus e não se viu mais' },
+      { a: 'Enoque', b: 'Andou com Deus e não estava mais' },
       { a: 'Matusalém', b: 'Viveu 969 anos' },
       { a: 'Lameque', b: 'Pai de Noé' },
       { a: 'Sete', b: 'Filho de Adão nascido depois de Abel' },
