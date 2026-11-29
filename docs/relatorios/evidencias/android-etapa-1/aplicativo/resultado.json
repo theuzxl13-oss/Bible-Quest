@@ -1,6 +1,6 @@
 {
   "api": "36",
-  "falhas": 2,
+  "falhas": 0,
   "resultado": [
     {
       "nome": "emulador com Android API 36",
@@ -54,18 +54,18 @@
     },
     {
       "nome": "voltar na Biblioteca leva de volta à Central (o aplicativo continua aberto)",
-      "ok": false,
-      "detalhe": "#/biblioteca"
+      "ok": true,
+      "detalhe": "#/painel"
     },
     {
       "nome": "voltar na Central sai do aplicativo",
-      "ok": false,
+      "ok": true,
       "detalhe": ""
     },
     {
       "nome": "link externo abre fora do aplicativo (navegador do sistema)",
       "ok": true,
-      "detalhe": "topResumedActivity=ActivityRecord{68293314 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t10}"
+      "detalhe": "topResumedActivity=ActivityRecord{68000638 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t11}"
     },
     {
       "nome": "observação: o voltar do navegador devolveu o jogo",
@@ -95,7 +95,7 @@
     {
       "nome": "observação: avisos de \"o aplicativo não está respondendo\" (ANR)",
       "ok": true,
-      "detalhe": "1 ANR: 11-24 01:22:12.975   553  5743 E ActivityManager: ANR in com.kzanntech.biblequest (com.kzanntech.biblequest/.MainActivity) | 11-24 01:22:12.975   553  5743 E ActivityManager: Reason: Input dispatching timed out (148a4a6 com.kzanntech.biblequest/com.kzanntech.biblequest.MainActivity is not responding. Waited 5002ms for FocusEvent(hasFocus=true))."
+      "detalhe": "1 ANR: 11-29 18:57:40.796   610  4935 E ActivityManager: ANR in com.kzanntech.biblequest (com.kzanntech.biblequest/.MainActivity) | 11-29 18:57:40.796   610  4935 E ActivityManager: Reason: Input dispatching timed out (1241c com.kzanntech.biblequest/com.kzanntech.biblequest.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true))."
     },
     {
       "nome": "nenhum travamento (FATAL EXCEPTION)",

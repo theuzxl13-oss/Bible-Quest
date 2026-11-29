@@ -5,11 +5,11 @@
     "tamanho": 7
   },
   "teclado": "mInputShown=false mIsInputViewShown=false mStatusIcon=0",
-  "eventosVoltar": 0,
+  "eventosVoltar": 1,
   "depois": {
-    "hash": "#/biblioteca",
+    "hash": "#/painel",
     "estado": null,
-    "tamanho": 7
+    "tamanho": 8
   },
   "errosJs": []
 }
