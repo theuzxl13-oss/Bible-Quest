@@ -7,6 +7,7 @@ import { canClaimDaily, dailyQuestions, DAILY_SIZE } from '../services/game/dail
 import { DAILY_BONUS } from '../services/game/scoring'
 import { visibleStreak } from '../services/game/streak'
 import { useGame } from '../state/GameContext'
+import { ANDROID } from '../plataforma'
 import { PaginaAventura } from '../components/map/aventura/PaginaAventura'
 import { QuadroArte } from '../components/map/aventura/QuadroArte'
 import { CENARIO_ESCRIBAS } from '../data/mapas/cenarios'
@@ -81,8 +82,9 @@ export default function Daily() {
           )}
         </section>
         <p className="small muted av-nota">
-          Nesta versão a data vem do seu aparelho, com proteção contra retrocesso do relógio. Na versão online, o dia e a
-          recompensa serão validados pelo servidor.
+          {ANDROID
+            ? 'A data vem do seu aparelho, com proteção contra retrocesso do relógio.'
+            : 'Nesta versão a data vem do seu aparelho, com proteção contra retrocesso do relógio. Na versão online, o dia e a recompensa serão validados pelo servidor.'}
         </p>
       </div>
     </PaginaAventura>

@@ -283,6 +283,9 @@ export class LocalProfileRepository implements ProfileRepository {
   }
   clear() {
     this.store.remove(KEYS.profile)
+    // a cópia do perfil feita na conversão das bases antigas também é dado pessoal (apelido, faixa
+    // etária): apagar o perfil apaga a cópia junto (antes ela ficava no aparelho)
+    this.store.remove(KEYS.backupBases)
   }
 }
 

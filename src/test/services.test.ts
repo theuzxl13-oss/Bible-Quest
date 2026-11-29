@@ -112,3 +112,20 @@ describe('conteúdo local do painel administrativo', () => {
     expect(new LocalContentRepository(store).load().questions).toEqual([])
   })
 })
+
+
+describe('exclusão de dados (preparação da 1.0)', () => {
+  it('apagar o perfil apaga também a cópia de segurança da conversão das bases antigas', async () => {
+    const { MemoryStore } = await import('../services/storage/keyValueStore')
+    const { createLocalServices } = await import('../services')
+    const { BACKUP_BASES_KEY } = await import('../services/storage/repositories')
+    const store = new MemoryStore()
+    const s = createLocalServices(store)
+    s.auth.createLocalProfile({ nickname: 'Teo', avatar: 'lamp', ageRange: '18mais' })
+    store.set(BACKUP_BASES_KEY, '{"nickname":"Teo"}')
+    s.auth.signOut()
+    s.progress.clear()
+    expect(store.get(BACKUP_BASES_KEY)).toBeNull()
+    expect(s.auth.current()).toBeNull()
+  })
+})

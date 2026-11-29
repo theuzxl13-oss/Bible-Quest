@@ -209,3 +209,34 @@ describe('aplicativo Android: configuração do projeto', () => {
     expect(gradle).not.toMatch(/firebase|play-services-ads|analytics/i)
   })
 })
+
+describe('aplicativo Android: dados do jogador (preparação da 1.0)', () => {
+  it('"Exportar meus dados" funciona sem download de arquivo: copia e mostra os dados em texto', async () => {
+    const escrever = vi.fn(async () => {})
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: escrever }, configurable: true })
+    setup('/perfil')
+    const botao = await screen.findByRole('button', { name: /exportar meus dados/i })
+    botao.click()
+    const campo = await screen.findByRole('textbox', { name: /seus dados em texto/i })
+    expect((campo as HTMLTextAreaElement).value).toMatch(/"app": "Bible Quest"/)
+    expect(escrever).toHaveBeenCalledTimes(1)
+    expect(await screen.findByText(/dados copiados/i)).toBeInTheDocument()
+  })
+})
+
+describe('aplicativo Android: textos fiéis ao que existe (preparação da 1.0)', () => {
+  it('a identificação não promete conta online nem cita serviços do site', async () => {
+    render(
+      <MemoryRouter initialEntries={['/entrar']}>
+        <GameProvider services={createLocalServices(new MemoryStore())}>
+          <App />
+        </GameProvider>
+      </MemoryRouter>,
+    )
+    expect(await screen.findByRole('heading', { name: /crie seu perfil local/i })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /conta online/i })).not.toBeInTheDocument()
+    expect(screen.queryByText(/^em breve$/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/supabase|github pages/i)).not.toBeInTheDocument()
+    expect(screen.getByText(/privacidade por padrão/i)).toBeInTheDocument()
+  })
+})

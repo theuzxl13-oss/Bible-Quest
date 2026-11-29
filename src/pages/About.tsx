@@ -73,7 +73,11 @@ export default function About() {
             <li><strong>Somente no dispositivo:</strong> tudo fica no armazenamento local do navegador e nada é enviado a servidores.</li>
           )}
           <li><strong>Controle:</strong> exporte ou apague seus dados a qualquer momento em Perfil (direitos previstos na LGPD).</li>
-          <li><strong>Menores de idade:</strong> recomendamos o acompanhamento de um responsável. Na versão online, menores de 13 anos só poderão jogar em salas privadas, e o cadastro exigirá consentimento do responsável.</li>
+          {ANDROID ? (
+            <li><strong>Menores de idade:</strong> recomendamos o acompanhamento de um responsável. O aplicativo não tem conversa com outras pessoas, contas online, compras nem anúncios.</li>
+          ) : (
+            <li><strong>Menores de idade:</strong> recomendamos o acompanhamento de um responsável. Na versão online, menores de 13 anos só poderão jogar em salas privadas, e o cadastro exigirá consentimento do responsável.</li>
+          )}
           <li><strong>Sem chat aberto:</strong> o multiplayer usará apenas reações predefinidas, sem conversa livre entre desconhecidos.</li>
           {ANDROID ? (
             <li><strong>Versão estática:</strong> o perfil local não é uma autenticação segura.</li>

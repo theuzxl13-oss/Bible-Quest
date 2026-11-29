@@ -32,13 +32,16 @@ import './styles/telas/mapa-trilha.css'
 import './styles/alto-contraste.css'
 import { GameProvider } from './state/GameContext'
 import App from './App'
+import { LimiteDeErro } from './components/LimiteDeErro'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>
-      <GameProvider>
-        <App />
-      </GameProvider>
+      <LimiteDeErro>
+        <GameProvider>
+          <App />
+        </GameProvider>
+      </LimiteDeErro>
     </HashRouter>
   </StrictMode>,
 )

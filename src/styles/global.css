@@ -1826,3 +1826,7 @@ a.panel:hover, a.lib-card:hover { transform: translateY(-2px); filter: brightnes
 .av-pagina .mp-statusbar { border-radius: 12px; color: #fff3d0; background: linear-gradient(180deg, #2c4f8f, #14305e); border: 3px solid #0b1c3a; }
 .av-pagina .mp-statusbar-inner { padding-left: 12px; padding-right: 12px; }
 .av-pagina .quiz-facts { color: #3b2414; }
+.dados-exportados { width: 100%; font-family: ui-monospace, monospace; font-size: 0.75rem; color: #3b2414; background: #fffaf0; border: 2px solid #b98a45; border-radius: 10px; padding: 8px; }
+.limite-erro { display: grid; place-items: center; min-height: 100vh; padding: 16px; background: linear-gradient(180deg, #5fa8e6, #fdf0cf); }
+.limite-erro .panel { max-width: 420px; color: #3b2414; background: linear-gradient(180deg, #fdf3d8, #f0dba8); border: 3px solid #8a5a2a; }
+.limite-erro h1 { color: #5a3511; }
