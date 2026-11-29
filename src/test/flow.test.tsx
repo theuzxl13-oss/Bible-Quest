@@ -509,7 +509,7 @@ describe('fluxos de ponta a ponta', () => {
     expect(document.querySelector('.wardrobe-preview .character')!.getAttribute('data-appearance')).toMatch(/\|sandalias-simples\|cinto-couro\|\|/)
     await user.click(screen.getByRole('button', { name: 'Restaurar aparência original' }))
     // com o corpo feminino escolhido, a aparência original é a da base feminina
-    expect(document.querySelector('.wardrobe-preview .character')!.getAttribute('data-appearance')).toMatch(/^feminino\|2\|suave\|tranca/)
+    expect(document.querySelector('.wardrobe-preview .character')!.getAttribute('data-appearance')).toMatch(/^feminino\|2\|suave\|longo/)
   })
 
   it('editor: cores livres e expressão aparecem no personagem e são salvas', async () => {

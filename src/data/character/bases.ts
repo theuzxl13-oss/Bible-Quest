@@ -6,6 +6,9 @@ import type { CharacterAppearance } from '../../types'
  * dois personagens com a mesma qualidade: masculino e feminino. Cabelo, barba,
  * rosto, expressão, roupas e acessórios são escolhidos no guarda-roupa.
  * Nenhum deles é um personagem bíblico. Todos usam apenas itens iniciais.
+ * Reformulação visual geral: a base feminina começa com o cabelo longo (antes,
+ * trança presa atrás), para ser reconhecível de frente como o masculino. Só vale
+ * para personagens novos; os salvos mantêm o cabelo escolhido.
  */
 export interface CharacterBase {
   id: string
@@ -20,7 +23,7 @@ export const HAIR_COLOR_LABEL = ['Castanho-escuro', 'Castanho', 'Castanho-claro'
 
 export const BASES: CharacterBase[] = [
   { id: 'masculino', label: 'Masculino', description: 'Aventureiro de túnica e cajado.', preset: { body: 'masculino', beard: 'nenhuma', skin: 1, face: 'suave', hairStyle: 'curto', hairColor: 1, equipped: { tunica: 'tunica-terra', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-couro', acessorios: ['cajado'] } } },
-  { id: 'feminino', label: 'Feminino', description: 'Aventureira de túnica e bolsa de couro.', preset: { body: 'feminino', beard: 'nenhuma', skin: 2, face: 'suave', hairStyle: 'tranca', hairColor: 1, equipped: { tunica: 'tunica-azul', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-corda', acessorios: ['bolsa'] } } },
+  { id: 'feminino', label: 'Feminino', description: 'Aventureira de túnica e bolsa de couro.', preset: { body: 'feminino', beard: 'nenhuma', skin: 2, face: 'suave', hairStyle: 'longo', hairColor: 1, equipped: { tunica: 'tunica-azul', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-corda', acessorios: ['bolsa'] } } },
 ]
 
 /**
