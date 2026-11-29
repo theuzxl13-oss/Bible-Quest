@@ -60,6 +60,24 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
 
+      - name: Compilar e verificar o AAB de lançamento (sem assinatura; só confere a compilação)
+        run: |
+          (cd android && ./gradlew --no-daemon bundleRelease)
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          ls -la "$AAB"
+          VERSAO=$(node -p "require('./package.json').version")
+          unzip -l "$AAB" > conteudo-aab.txt
+          grep -q "base/assets/public/index.html" conteudo-aab.txt || { echo "::error::AAB sem o jogo"; exit 1; }
+          if grep -E "\.so$" conteudo-aab.txt; then echo "::warning::bibliotecas nativas no AAB"; else echo "AAB sem bibliotecas nativas (.so)"; fi
+          curl -sSL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          java -jar bundletool.jar dump manifest --bundle "$AAB" > manifesto-aab.xml
+          cat manifesto-aab.xml
+          grep -q 'package="com.kzanntech.biblequest"' manifesto-aab.xml || { echo "::error::applicationId inesperado"; exit 1; }
+          grep -q "android:versionName=\"$VERSAO\"" manifesto-aab.xml || { echo "::error::versionName diferente de $VERSAO"; exit 1; }
+          grep -q 'android:targetSdkVersion="36"' manifesto-aab.xml || { echo "::error::targetSdk diferente de 36"; exit 1; }
+          if grep "uses-permission" manifesto-aab.xml | grep -q 'android.permission\.'; then echo "::error::o AAB declara permissões do sistema"; exit 1; fi
+          echo "AAB de lançamento compila (assinatura: só com a chave de upload, ver android-lancamento.yml)"
+
       - name: Verificar o APK
         run: |
           APK=android/app/build/outputs/apk/debug/app-debug.apk
