@@ -143,6 +143,51 @@ if FEM:
     import feminina  # noqa: E402
     R = feminina.aplicar(corpo, arm, R)
 
+def corrigir_faces_invertidas():
+    """Faces da cabeça com a normal virada para dentro (a orientação da malha da IA, corrigida por
+    paridade em refazer.py, falha nas dobras côncavas das asas do nariz). O material da pele desenha só
+    a frente: essas faces sumiam e mostravam o interior escuro da cabeça como manchas no nariz.
+    Cada face cuja normal contradiz a média das vizinhas é virada; os vértices delas são relaxados
+    de leve (a dobra que causou a inversão some), sem mexer em UVs, pesos ou no resto do rosto."""
+    w_h = pesos_grupos(corpo, ['head'])
+    bm = bmesh.new()
+    bm.from_mesh(corpo.data)
+    bm.faces.ensure_lookup_table()
+    bm.verts.ensure_lookup_table()
+    viradas = set()
+    for _ in range(4):
+        bm.normal_update()
+        trocar = []
+        for f in bm.faces:
+            if min(w_h[v.index] for v in f.verts) < 0.5:
+                continue
+            viz = {g for e in f.edges for g in e.link_faces if g is not f}
+            if len(viz) < 2:
+                continue
+            m = sum((g.normal * g.calc_area() for g in viz), Vector())
+            if m.length > 1e-9 and f.normal.dot(m.normalized()) < -0.3:
+                trocar.append(f)
+        if not trocar:
+            break
+        bmesh.ops.reverse_faces(bm, faces=trocar)
+        viradas.update(f.index for f in trocar)
+    vs = {v for i in viradas for v in bm.faces[i].verts}
+    for _ in range(3):
+        novos = {}
+        for v in vs:
+            nb = [e.other_vert(v).co for e in v.link_edges]
+            if nb:
+                novos[v] = v.co * 0.5 + (sum(nb, Vector()) / len(nb)) * 0.5
+        for v, c in novos.items():
+            v.co = c
+    bm.normal_update()
+    bm.to_mesh(corpo.data)
+    bm.free()
+    print('corpo: faces invertidas na cabeça corrigidas', len(viradas), '(vértices relaxados', len(vs), ')')
+
+
+corrigir_faces_invertidas()
+
 # ---------------------------------------------------------------- medidas
 co = coords(corpo)
 w_cab = pesos_grupos(corpo, ['head'])
@@ -707,6 +752,10 @@ def bolas(lista, nome='vol'):
     return novo_objeto(nome, me)
 
 
+LISO_LAMBDA = float(os.environ.get('LISO_LAMBDA', '0.8'))
+LISO_PASSOS = int(os.environ.get('LISO_PASSOS', '4'))
+
+
 def unir_voxels(obs, nome, voxel=0.0026, tris=3500, suav=3):
     ativar(obs[0])
     for o in obs:
@@ -719,9 +768,14 @@ def unir_voxels(obs, nome, voxel=0.0026, tris=3500, suav=3):
     m.voxel_size = voxel
     bpy.ops.object.modifier_apply(modifier=m.name)
     if suav:
-        sm = ob.modifiers.new('Liso', 'SMOOTH')
-        sm.factor = 0.6
-        sm.iterations = suav
+        # acabamento (29/11/2026): suavização laplaciana com preservação de volume. Tira os degraus
+        # dos voxels e os calombos da fusão das mechas, mas mantém o relevo largo das mechas e o volume
+        # (a suavização simples encolhia o volume e deixava o ruído fino)
+        sm = ob.modifiers.new('Liso', 'LAPLACIANSMOOTH')
+        sm.lambda_factor = LISO_LAMBDA
+        sm.iterations = suav * LISO_PASSOS
+        sm.use_volume_preserve = True
+        sm.use_normalized = True
         bpy.ops.object.modifier_apply(modifier=sm.name)
     me = ob.data
     # partes soltas pequenas (sobras da borda da casca) são removidas
@@ -753,6 +807,14 @@ def unir_voxels(obs, nome, voxel=0.0026, tris=3500, suav=3):
     d = ob.modifiers.new('Reduzir', 'DECIMATE')
     d.ratio = min(1.0, tris / max(1, len(me.loop_triangles)))
     bpy.ops.object.modifier_apply(modifier=d.name)
+    if suav:
+        # a redução deixa facetas e triângulos esticados: um relaxamento leve devolve a superfície contínua
+        sm = ob.modifiers.new('Relaxar', 'LAPLACIANSMOOTH')
+        sm.lambda_factor = 0.5
+        sm.iterations = 2
+        sm.use_volume_preserve = True
+        sm.use_normalized = True
+        bpy.ops.object.modifier_apply(modifier=sm.name)
     for p in me.polygons:
         p.use_smooth = True
     return ob
@@ -1173,7 +1235,8 @@ def cabelo_solto_fem(estilo):
             rs[u] = rb
         rs = np.maximum(rs, r_cab * 0.45)
         # orelhas (saliências estreitas) não alargam a cortina: mínimo numa janela de ~±12°
-        rs = np.minimum.reduce([np.roll(rs, j) for j in range(-3, 4)]) if z > zp + 0.02 else rs
+        # (acabamento: o cabelo ainda cobre a orelha, com folga mínima; antes as pontas atravessavam)
+        rs = np.maximum(np.minimum.reduce([np.roll(rs, j) for j in range(-3, 4)]), rs - 0.006) if z > zp + 0.02 else rs
         # afastamento: rente na cabeça, por fora da túnica abaixo do pescoço
         rs = rs + 0.010 + 0.030 * float(suave(np.array((zp + 0.04 - z) / 0.07)))
         # o cabelo cai: abaixo da parte larga da cabeça desce quase reto (não segue o pescoço para dentro)
@@ -1782,6 +1845,30 @@ def cabelo_fora_da_tunica():
             if empurra[i] > 1e-5 and dirs_[i].any():
                 p[i][0] += dirs_[i][0] * empurra[i]
                 p[i][1] += dirs_[i][1] * empurra[i]
+        # acabamento: a região deslocada é relaxada (o empurrão por vértice deixava ondulações nas
+        # costas) e depois volta a ficar no mínimo 5 mm por fora da túnica
+        movidos = [i for i in range(len(p)) if empurra[i] > 1e-4]
+        for _ in range(6):
+            q = p.copy()
+            for i in movidos:
+                if viz[i]:
+                    q[i] = p[i] * 0.5 + p[viz[i]].mean(0) * 0.5
+            p = q
+        for i in movidos:
+            v = p[i]
+            rel = Vector((v[0] - H.x, v[1] - H.y, 0))
+            rv = rel.length
+            if rv < 1e-4:
+                continue
+            d = rel / rv
+            ok, loc, _, _ = tun.ray_cast(Vector((H.x, H.y, v[2])), d, distance=0.5)
+            dist = 0.0
+            while ok:
+                dist = (Vector((loc.x, loc.y, 0)) - Vector((H.x, H.y, 0))).length
+                ok, loc, _, _ = tun.ray_cast(loc + d * 0.0005, d, distance=0.5)
+            if dist > 0 and rv < dist + 0.005:
+                p[i][0] = H.x + d.x * (dist + 0.005)
+                p[i][1] = H.y + d.y * (dist + 0.005)
         set_coords(o, p)
         print('cabelo por fora da túnica:', o.name, mud, 'vértices')
 

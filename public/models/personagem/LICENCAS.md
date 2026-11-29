@@ -20,6 +20,8 @@ Desde a entrega 1 da reformulação visual (personagens), os dois arquivos são 
 
 | Remodelagem da personagem feminina (`heroi-feminino.glb` e `heroi-feminino-leve.glb`): cabeça proporcional ao corpo (reduzida a 0,86), terço inferior do rosto alongado e crânio mais baixo, maxilar e queixo afinados, nariz menor, pescoço mais fino; pintura do rosto feminina (lábios cheios e rosados, sombra suave nas pálpebras, cílios marcados, blush); cabelos solto longo e médio desenhados por parâmetros (calota com risca lateral e franja varrida, cortina que emoldura o rosto e cai nas costas por fora da túnica); túnica feminina mais justa no corpo e com saia evasê | Feitas por código no Blender 4.0 (`modular/feminina.py`, `modular/pintar.py`, `modular/pecas.py`, `modular/tunica.py`) sobre o mesmo corpo-base feminino, em 29/11/2026. Sem imagem nova, sem gerador de IA e sem recurso de terceiros. O modelo masculino não foi alterado | Mesma licença do projeto |
 
+| Acabamento final dos personagens (feminina e masculino, normal e leve): superfície dos cabelos com suavização laplaciana com preservação de volume e relaxamento depois da redução; faces invertidas da cabeça corrigidas (fendas escuras nas asas do nariz); orelhas cobertas pelo cabelo solto feminino; túnica feminina com ombros e mangas mais naturais e cintura marcada | Feitas por código no Blender 4.0 (`modular/pecas.py`, `modular/tunica.py`), em 29/11/2026, sobre os mesmos corpos-base. Sem recurso novo | Mesma licença do projeto |
+
 Nenhum recurso de terceiros além dos listados acima foi usado. Nenhuma imagem de jogo comercial foi usada como recurso.
 
 ## Corpos base do editor modular (v0.13.1): `tools/personagem/estilizado/corpos-base/`

@@ -383,9 +383,10 @@ def construir(corpo_c, pesos, ossos, J, mat, saias, S=64, nome_cima='Tunica_cima
     # elipse da cintura: túnica e saia viram elipse exata na faixa do cinto
     z_cinto = z_cintura + 0.005
     r_cint = np.max([r_em(z, env) for z in np.linspace(z_cinto - 0.03, z_cinto + 0.03, 7)], axis=0)
-    rx_c, ry_c = elipse_que_cobre(r_cint + 0.009, S)
+    _fc = 0.005 if feminino else 0.009  # feminina: cintura marcada pelo cinto
+    rx_c, ry_c = elipse_que_cobre(r_cint + _fc, S)
     # anel da cintura: segue o corpo (alisado), não uma elipse (a elipse sobrava na barriga)
-    r_elip = _suave_circ((r_cint + 0.009)[None, :], 0, 3.0)[0]
+    r_elip = _suave_circ((r_cint + _fc)[None, :], 0, 3.0)[0]
 
     def mistura_cinto(z, r, largura=0.045):
         """Peso 1 na faixa do cinto (raio vira a elipse); some suavemente acima e abaixo."""
@@ -404,7 +405,8 @@ def construir(corpo_c, pesos, ossos, J, mat, saias, S=64, nome_cima='Tunica_cima
     # ombros e gola: campo de alturas sobre o tronco (acima da axila o tronco inclui ombros e braços).
     # Cada anel vai do anel da axila até a gola (centrada no pescoço); a altura é o topo do corpo
     # naquele ponto + folga, sempre subindo em direção à gola, e suavizada (ombro arredondado).
-    folga_t = lambda z: 0.012 + 0.006 * min(1.0, max(0.0, (z - z_cinto) / 0.2)) + (0.01 * math.exp(-((z - z_cinto - 0.045) / 0.03) ** 2))  # noqa: E731
+    _kf = 0.7 if feminino else 1.0  # feminina: corpo da túnica mais rente (ombros e peito sem caixa)
+    folga_t = lambda z: _kf * (0.012 + 0.006 * min(1.0, max(0.0, (z - z_cinto) / 0.2)) + (0.01 * math.exp(-((z - z_cinto - 0.045) / 0.03) ** 2)))  # noqa: E731
     sup = ~perto_braco & (w_so_cab < 0.5) & (c[:, 2] > z_axila - 0.02) & (c[:, 2] < zp + 0.03)
     P = c[sup]
     a_ = -math.pi + 2 * math.pi * (np.arange(S) + 0.5) / S
@@ -528,9 +530,10 @@ def construir(corpo_c, pesos, ossos, J, mat, saias, S=64, nome_cima='Tunica_cima
         b1 = np.cross(u, ref)
         b1 /= np.linalg.norm(b1)
         b2 = np.cross(u, b1)
-        t_ini = -0.13  # calota: começa acima do ombro e se fecha em cúpula
+        t_ini = -0.13 if not feminino else -0.105  # calota: começa acima do ombro e se fecha em cúpula (feminina: ombro mais baixo e natural)
         t_fim = b['t_cot'] + (0.14 if not feminino else 0.10)
-        ts = np.concatenate([t_ini + 0.13 * (1 - np.cos(np.linspace(0, math.pi / 2, 9)[:-1])), np.linspace(t_ini + 0.13, t_fim, 18)])
+        hc_ = 0.13 if not feminino else 0.105
+        ts = np.concatenate([t_ini + hc_ * (1 - np.cos(np.linspace(0, math.pi / 2, 9)[:-1])), np.linspace(t_ini + hc_, t_fim, 18)])
         SM = 28
         ang_m = 2 * math.pi * (np.arange(SM) + 0.5) / SM
         # raio por direção e altura (envoltória do braço), ajustado e suavizado
@@ -559,9 +562,9 @@ def construir(corpo_c, pesos, ossos, J, mat, saias, S=64, nome_cima='Tunica_cima
         aneis = []
         for k, tt in enumerate(ts):
             s = max(0.0, (tt - b['t_cot'] * 0.35) / (t_fim - b['t_cot'] * 0.35))
-            rr = R[k] + 0.013 + 0.03 * s ** 1.4  # sino
+            rr = R[k] + (0.013 + 0.03 * s ** 1.4 if not feminino else 0.008 + 0.022 * s ** 1.4)  # sino (feminina: manga mais justa)
             # calota do ombro: cúpula (raio cai para zero no topo)
-            hc = 0.13
+            hc = hc_
             if tt < t_ini + hc:
                 q = (t_ini + hc - tt) / hc
                 rr = rr * math.sqrt(max(0.0, 1 - q * q)) + 1e-4
