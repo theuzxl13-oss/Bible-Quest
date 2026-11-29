@@ -14,6 +14,8 @@ export type TipoElemento =
   | 'pilar-betel' | 'piramide' | 'celeiro' | 'casa-pedra' | 'ruina'
   // Quiz
   | 'templo' | 'biblioteca' | 'pergaminho-pedestal' | 'ampulheta' | 'livros' | 'pedra-inscricao' | 'portal' | 'obelisco' | 'braseiro'
+  // Caminho dos Escribas (Modo Quiz)
+  | 'torre-escribas' | 'caverna-jarros' | 'escola-escribas' | 'estandarte-azul' | 'jarros' | 'pergaminhos' | 'mesa-escriba'
   // Êxodo
   | 'juncos' | 'cesto-juncos' | 'sarca' | 'mar-aberto' | 'monte-sinai' | 'tabuas' | 'porta-pascoa' | 'coluna-fogo'
 
@@ -397,6 +399,119 @@ function desenho(tipo: TipoElemento) {
           <path d="M-10 -22 H10 L7 -30 H-7 Z" fill="#8a5a30" {...traco} />
           <path className="av-chama" d="M-6 -30 Q-8 -40 0 -48 Q2 -40 6 -42 Q8 -36 6 -30 Z" fill="#ff9a2e" stroke="#c4501a" strokeWidth="1" />
           <path d="M-2 -30 Q-3 -36 1 -40 Q3 -34 2 -30 Z" fill="#ffe27a" />
+        </g>
+      )
+    case 'torre-escribas':
+      // torre-biblioteca: pedra clara, cúpula azul profunda, janelas com estantes e faixa dourada
+      return (
+        <g>
+          <Sombra rx={34} ry={7} />
+          <path d="M-26 0 L-22 -96 H22 L26 0 Z" fill="#d8cdb6" {...traco} />
+          <path d="M-22 -96 H0 V0 H-26 Z" fill="#e8dfca" opacity=".55" />
+          {[-80, -54, -28].map((y) => <path key={y} d={`M-24 ${y} H24`} stroke="#a9987a" strokeWidth="1.4" />)}
+          {[-70, -44].map((y) => (
+            <g key={y}>
+              <path d={`M-8 ${y + 14} V${y + 2} a8 8 0 0 1 16 0 V${y + 14} Z`} fill="#1c2f55" {...traco} />
+              {[0, 1].map((k) => <rect key={k} x="-6" y={y + 4 + k * 5} width="12" height="3" fill={['#d4ac0d', '#e9dcc0'][k]} />)}
+            </g>
+          ))}
+          <path d="M-8 0 V-16 a8 8 0 0 1 16 0 V0 Z" fill="#4a2c18" {...traco} />
+          <path d="M-30 -96 H30 L26 -104 H-26 Z" fill="#b8a47c" {...traco} />
+          <path d="M-24 -104 Q-24 -134 0 -142 Q24 -134 24 -104 Z" fill="#2c4f8f" {...traco} />
+          <path d="M-16 -108 Q-16 -128 -2 -136" stroke="#7aa2e0" strokeWidth="3" fill="none" strokeLinecap="round" />
+          <path d="M0 -142 V-158" stroke={C.contorno} strokeWidth="1.6" />
+          <path d="M0 -158 L16 -153 L0 -148 Z" fill="#d4ac0d" {...traco} />
+          <rect x="-26" y="-60" width="52" height="5" fill="#c99a32" opacity=".9" />
+        </g>
+      )
+    case 'caverna-jarros':
+      // caverna de pedra com jarros de pergaminhos na entrada
+      return (
+        <g>
+          <Sombra rx={58} ry={9} />
+          <path d="M-60 0 Q-64 -40 -40 -66 Q-14 -90 18 -80 Q50 -72 60 -36 Q64 -12 60 0 Z" fill="#9a8f80" {...traco} />
+          <path d="M-46 -40 Q-36 -70 -6 -80 Q-30 -60 -34 -30 Z" fill="#b9ae9c" />
+          <path d="M34 -60 Q52 -48 54 -20" stroke="#7a6f62" strokeWidth="3" fill="none" strokeLinecap="round" />
+          <path d="M-26 0 Q-28 -34 -4 -44 Q22 -42 24 0 Z" fill="#1d2338" {...traco} />
+          <path d="M-18 0 Q-18 -26 -4 -34 Q12 -30 14 0 Z" fill="#0e1424" />
+          {[[-40, 1], [-28, 0.85], [32, 1], [44, 0.8]].map(([dx, k], i) => (
+            <g key={i} transform={`translate(${dx} 0) scale(${k})`}>
+              <path d="M-7 0 Q-11 -10 -8 -20 H8 Q11 -10 7 0 Z" fill="#c98a52" {...traco} />
+              <rect x="-8" y="-25" width="16" height="5" rx="2" fill="#8a5a30" {...traco} />
+              <path d="M-5 -14 Q0 -12 5 -14" stroke="#f3d9a8" strokeWidth="1.5" fill="none" />
+            </g>
+          ))}
+        </g>
+      )
+    case 'escola-escribas':
+      // escola antiga: pórtico de colunas, frontão com faixa azul e degraus
+      return (
+        <g>
+          <Sombra rx={56} ry={8} />
+          <rect x="-54" y="-6" width="108" height="6" fill="#bfb39a" {...traco} />
+          <rect x="-48" y="-12" width="96" height="6" fill="#d2c7ae" {...traco} />
+          <rect x="-44" y="-58" width="88" height="46" fill="#e6dcc6" {...traco} />
+          {[-36, -18, 0, 18, 36].map((dx) => (
+            <g key={dx}>
+              <rect x={dx - 4} y="-58" width="8" height="46" fill="#f3ecdc" {...traco} />
+              <rect x={dx - 6} y="-60" width="12" height="4" fill="#cfc3a8" {...traco} />
+            </g>
+          ))}
+          <path d="M-52 -60 H52 L0 -84 Z" fill="#d8cdb6" {...traco} />
+          <path d="M-36 -64 H36 L0 -80 Z" fill="#2c4f8f" />
+          <g transform="translate(0 -70)"><rect x="-8" y="-3" width="16" height="6" rx="3" fill="#f3e6c4" stroke="#8a5a2a" strokeWidth="1" /><circle cx="-8" cy="0" r="3" fill="#c99a32" /><circle cx="8" cy="0" r="3" fill="#c99a32" /></g>
+          <path d="M-8 -12 V-34 a8 8 0 0 1 16 0 V-12 Z" fill="#1c2f55" {...traco} />
+        </g>
+      )
+    case 'estandarte-azul':
+      return (
+        <g>
+          <Sombra rx={10} ry={3} />
+          <path d="M0 0 V-70" stroke="#6b4423" strokeWidth="3.2" />
+          <circle cx="0" cy="-72" r="3.4" fill="#d4ac0d" {...traco} />
+          <path d="M1 -66 H24 V-30 L12 -36 L1 -30 Z" fill="#2c4f8f" {...traco} />
+          <path d="M3 -64 H22" stroke="#d4ac0d" strokeWidth="2" />
+          <g transform="translate(12 -50)"><rect x="-6" y="-3" width="12" height="6" rx="3" fill="#f3e6c4" /><circle cx="-6" cy="0" r="2.2" fill="#d4ac0d" /><circle cx="6" cy="0" r="2.2" fill="#d4ac0d" /></g>
+        </g>
+      )
+    case 'jarros':
+      return (
+        <g>
+          <Sombra rx={22} ry={5} />
+          {[[-11, 1], [9, 0.85], [0, 0.7]].map(([dx, k], i) => (
+            <g key={i} transform={`translate(${dx} ${i === 2 ? 2 : 0}) scale(${k})`}>
+              <path d="M-8 0 Q-12 -12 -9 -24 H9 Q12 -12 8 0 Z" fill={i === 1 ? '#b97a44' : '#c98a52'} {...traco} />
+              <rect x="-9" y="-29" width="18" height="6" rx="2" fill="#8a5a30" {...traco} />
+              <path d="M-6 -16 Q0 -13 6 -16" stroke="#f3d9a8" strokeWidth="1.6" fill="none" />
+            </g>
+          ))}
+        </g>
+      )
+    case 'pergaminhos':
+      return (
+        <g>
+          <Sombra rx={20} ry={5} />
+          {[[-8, -5, -10], [8, -5, 8], [0, -14, -4]].map(([dx, dy, rot], i) => (
+            <g key={i} transform={`translate(${dx} ${dy}) rotate(${rot})`}>
+              <rect x="-12" y="-4" width="24" height="8" rx="4" fill="#f3e6c4" {...traco} />
+              <circle cx="-12" cy="0" r="4.5" fill="#c99a32" {...traco} />
+              <circle cx="12" cy="0" r="4.5" fill="#c99a32" {...traco} />
+              <path d="M-4 -4 V4" stroke="#2c4f8f" strokeWidth="2" />
+            </g>
+          ))}
+        </g>
+      )
+    case 'mesa-escriba':
+      return (
+        <g>
+          <Sombra rx={22} ry={5} />
+          <path d="M-18 0 V-14 M18 0 V-14" stroke="#6b4423" strokeWidth="3" />
+          <path d="M-22 -14 H22 L18 -20 H-18 Z" fill="#8a5a30" {...traco} />
+          <path d="M-14 -21 Q0 -25 14 -21 L12 -19 Q0 -22 -12 -19 Z" fill="#f3e6c4" {...traco} />
+          <circle cx="-14" cy="-21" r="3" fill="#c99a32" {...traco} />
+          <circle cx="14" cy="-21" r="3" fill="#c99a32" {...traco} />
+          <rect x="15" y="-27" width="5" height="6" fill="#1c2f55" {...traco} />
+          <path d="M18 -27 L24 -38" stroke="#e9dcc0" strokeWidth="1.6" />
         </g>
       )
     case 'juncos':

@@ -380,9 +380,11 @@ html[data-contrast='alto'] {
   --mapa-pano-fogo-esc: #7e2414;
   --mapa-pano-pedra: #8d8a83;
   --mapa-barra-pedra: #b6b1a6;
-  --mapa-quiz-atual: #1f8f80;
-  --mapa-quiz-atual-esc: #0b4d48;
-  --mapa-quiz-verde: #3f8f55;
+  /* Caminho dos Escribas (Modo Quiz): estandartes em azul profundo; o nome
+     "verde" ficou da identidade anterior e é mantido para não mexer na trilha */
+  --mapa-quiz-atual: #2f6fd0;
+  --mapa-quiz-atual-esc: #14305e;
+  --mapa-quiz-verde: #2c4f8f;
   --mapa-quiz-ouro: #c99a32;
   --mapa-foco: #2a7fd8;
   --mapa-branco: #fff;

@@ -1,23 +1,24 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { GameIcon } from '../../components/GameIcon'
-import { CAMINHO_PEDRA, CenaMapa, caminhoSuave, type Ponto } from '../../components/map/aventura/Cena'
+import { CAMINHO_ESCRIBAS, CenaMapa, caminhoSuave, type Ponto } from '../../components/map/aventura/Cena'
 import { AjudaMapa, CabecalhoMapa, ContadorEstrelas } from '../../components/map/aventura/Interface'
 import { RegiaoTrilha, type Marco } from '../../components/map/trilha/Trilha'
 import { estadoDoMarco, rotuloDoEstado } from '../../services/game/marcos'
 import { JanelaFaseQuiz } from '../../components/map/aventura/JanelaFaseQuiz'
-import { CENARIO_QUIZ, zonasPorNo } from '../../data/mapas/cenarios'
+import { CENARIO_QUIZ, CEU_ESCRIBAS, zonasPorNo } from '../../data/mapas/cenarios'
 import { QUIZ_REGIONS, type QuizNode, type QuizRegion } from '../../data/quiz/regions'
 import { getFreeMode } from '../../services/game/freeModes'
 import { isQuizRegionUnlocked, quizAvatarNode, quizCompletion, quizNodeState } from '../../services/game/quizMap'
 import { useGame } from '../../state/GameContext'
 
 /*
- * MAPA DO MODO QUIZ — trilha própria de desafios (independente do Modo
- * História), com cenário de templos, bibliotecas, pergaminhos e enigmas.
+ * MAPA DO MODO QUIZ — CAMINHO DOS ESCRIBAS: trilha própria de desafios
+ * (independente do Modo História), com escolas antigas, torres de biblioteca,
+ * cavernas com jarros de pergaminhos, estandartes azuis e lajes de pedra.
  * Cada dificuldade é uma região; o seletor troca a região mostrada.
  * Usa o mesmo motor de trilha do Modo História (marcos, estados, acessibilidade);
- * muda só a identidade visual (caminho de pedra, estandartes verdes) e o conteúdo.
+ * muda só a identidade visual (lajes azuladas, estandartes azuis, céu azul profundo) e o conteúdo.
  */
 
 const W = 400
@@ -75,7 +76,7 @@ export default function QuizMap() {
 
   return (
     <div className="av-mapa av-quiz quiz-map">
-      <CabecalhoMapa titulo="Modo Quiz" subtitulo="Teste seu conhecimento" icone="cerebro" onAjuda={() => setAjuda(true)}>
+      <CabecalhoMapa titulo="Modo Quiz" subtitulo="Caminho dos Escribas" icone="cerebro" onAjuda={() => setAjuda(true)}>
         <label className="av-placa av-dificuldade">
           <span className="av-placa-rotulo">Dificuldade</span>
           <select value={regiao.id} onChange={(e) => setRegiaoId(e.target.value)} aria-label="Dificuldade (região do mapa)">
@@ -98,7 +99,7 @@ export default function QuizMap() {
             marcos={marcos}
             avatar={regiao.nodes.some((n) => n.id === avatar.id) ? { id: avatar.id } : null}
             classe="tr-quiz"
-            fundo={<CenaMapa W={W} H={H} pts={pts} d={d} zonas={zonas} passo={PASSO} caminho={CAMINHO_PEDRA} semente={`quiz-${regiao.id}`} horizonte={{ ceu: ['#86bdea', '#f3ead2'], montanhas: '#a49ab8' }} />}
+            fundo={<CenaMapa W={W} H={H} pts={pts} d={d} zonas={zonas} passo={PASSO} caminho={CAMINHO_ESCRIBAS} semente={`quiz-${regiao.id}`} horizonte={{ ceu: [CEU_ESCRIBAS[0], CEU_ESCRIBAS[2]], montanhas: '#4c6596' }} />}
           >
             <h2 id={`${regiao.id}-t`} className="av-fita-regiao"><span>{regiao.title}</span></h2>
             {!open && (

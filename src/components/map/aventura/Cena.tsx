@@ -45,6 +45,8 @@ export interface EstiloCaminho {
 }
 
 export const CAMINHO_TERRA: EstiloCaminho = { borda: 'rgba(70,40,15,.55)', base: '#b88f58', pedras: '#e2c78f', brilho: 'rgba(255,245,215,.55)', tracejado: '12 5' }
+/** Caminho dos Escribas: lajes de pedra azulada com juntas claras. */
+export const CAMINHO_ESCRIBAS: EstiloCaminho = { borda: 'rgba(20,30,55,.6)', base: '#8c93a0', pedras: '#cdd1d6', brilho: 'rgba(255,255,255,.45)', tracejado: '26 3' }
 export const CAMINHO_PEDRA: EstiloCaminho = { borda: 'rgba(50,40,30,.6)', base: '#8f8576', pedras: '#d8cdb8', brilho: 'rgba(255,255,255,.45)', tracejado: '16 4' }
 
 const RAIO: Partial<Record<TipoElemento, number>> = {
@@ -52,6 +54,7 @@ const RAIO: Partial<Record<TipoElemento, number>> = {
   sol: 40, altar: 22, ovelhas: 26, arca: 62, 'arco-iris': 70, pomba: 16, 'torre-babel': 56, tenda: 34, camelo: 30, poco: 26,
   'pilar-betel': 18, piramide: 56, celeiro: 28, 'casa-pedra': 30, ruina: 32, templo: 54, biblioteca: 50, 'pergaminho-pedestal': 20,
   ampulheta: 22, livros: 24, 'pedra-inscricao': 20, portal: 34, obelisco: 16, braseiro: 14,
+  'torre-escribas': 36, 'caverna-jarros': 60, 'escola-escribas': 56, 'estandarte-azul': 14, jarros: 22, pergaminhos: 20, 'mesa-escriba': 22,
 }
 
 function sorteador(semente: string) {

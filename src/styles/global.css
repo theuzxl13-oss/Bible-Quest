@@ -1823,3 +1823,34 @@ a.panel:hover, a.lib-card:hover { transform: translateY(-2px); filter: brightnes
 .av-pagina .option-card.is-on { border-color: #b8620a; background: linear-gradient(180deg, #fff6d8, #f5d77e); }
 .av-pagina .av-nota, .av-pagina .av-pagina-corpo > div > p.small { display: block; padding: 6px 12px; border-radius: 10px; color: #3b2414; background: rgba(253, 243, 216, 0.92); }
 .av-pagina .mode-card { border: 3px solid #8a5a2a; box-shadow: inset 0 0 0 2px rgba(240, 190, 100, 0.35), 0 8px 18px rgba(0, 0, 0, 0.3); }
+
+/* ==========================================================================
+   CAMINHO DOS ESCRIBAS — identidade do Modo Quiz (azul profundo, ouro e pedra)
+   Mesmo universo do acampamento (madeira, pergaminho, fontes), cor de
+   identidade própria. Mapa, telas do quiz e partidas fora do mapa.
+   ========================================================================== */
+.av-quiz { background: #1d3566; }
+.av-quiz .av-topo { background: linear-gradient(180deg, rgba(10, 20, 45, 0.55), rgba(10, 20, 45, 0)); }
+.av-quiz .av-faixa::before, .av-quiz .av-faixa::after { background: #2c4f8f; border-color: #14305e; }
+.av-quiz .av-faixa { border-color: #14305e; box-shadow: inset 0 0 0 2px rgba(255, 250, 230, 0.6), 0 0 0 2px #c99a32, 0 6px 14px rgba(0, 0, 0, 0.35); }
+.av-quiz .av-placa { background: linear-gradient(180deg, #2c4f8f, #14305e); border-color: #0b1c3a; box-shadow: inset 0 0 0 2px rgba(240, 200, 110, 0.6), 0 5px 10px rgba(0, 0, 0, 0.35); }
+.av-quiz .av-dificuldade select { background-color: #0b1c3a; border-color: #c99a32; }
+.av-quiz .is-atual .av-moeda { background: radial-gradient(circle at 50% 30%, #e0ecff, #4f8ae0 52%, #1d3f8a); border-color: #14305e; box-shadow: inset 0 -5px 0 rgba(10, 30, 70, 0.3), inset 0 0 0 3px rgba(230, 240, 255, 0.7), 0 5px 0 #14305e, 0 0 26px 6px rgba(255, 220, 90, 0.75); }
+.av-quiz .av-fita-regiao span { color: #fff3d0; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); background: linear-gradient(180deg, #3a62a8, #1d3f7a); border-color: #c99a32; }
+.av-quiz .av-atalhos { background: linear-gradient(180deg, #24406f, #12264a); border-top-color: #c99a32; }
+.av-quiz .av-atalho { border-color: rgba(240, 200, 110, 0.6); }
+/* telas do quiz fora do mapa (treino, diário, revisão, entrada dos desafios): classe .av-escribas da moldura */
+.av-escribas .av-topo-pagina { background: linear-gradient(180deg, rgba(10, 20, 45, 0.5), rgba(10, 20, 45, 0)); }
+.av-escribas .av-topo-pagina .av-faixa::before, .av-escribas .av-topo-pagina .av-faixa::after { background: #2c4f8f; border-color: #14305e; }
+.av-escribas .av-topo-pagina .av-faixa { border-color: #14305e; box-shadow: inset 0 0 0 2px rgba(255, 250, 230, 0.6), 0 0 0 2px #c99a32, 0 6px 14px rgba(0, 0, 0, 0.35); }
+.av-escribas :is(.journey-meter > div, .free-stat, .stat-grid .panel, .tabs) { background: linear-gradient(180deg, #2c4f8f, #14305e); border-color: #0b1c3a; box-shadow: inset 0 0 0 2px rgba(240, 200, 110, 0.5); }
+.av-escribas .section-title { background: linear-gradient(180deg, #3a62a8, #1d3f7a); }
+.av-escribas .av-quadro-moldura { border-color: #24406f; box-shadow: inset 0 0 0 2px rgba(240, 200, 110, 0.6), 0 0 0 3px #0b1c3a, 0 12px 24px rgba(0, 0, 0, 0.4); }
+.av-pagina .special-card { border: 3px solid #24406f; box-shadow: inset 0 0 0 2px rgba(240, 200, 110, 0.5), 0 8px 18px rgba(0, 0, 0, 0.3); }
+.av-pagina .special-card::after { background: linear-gradient(0deg, rgba(10, 20, 45, 0.94), rgba(10, 20, 45, 0.55) 70%, rgba(10, 20, 45, 0.25)); }
+.av-pagina .special-body h2 { color: #fff3d0; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5); }
+.av-pagina .special-body .eyebrow { color: #ffd27a; }
+.av-pagina .special-body .link { color: #ffe08a; }
+.av-pagina .mp-statusbar { border-radius: 12px; color: #fff3d0; background: linear-gradient(180deg, #2c4f8f, #14305e); border: 3px solid #0b1c3a; }
+.av-pagina .mp-statusbar-inner { padding-left: 12px; padding-right: 12px; }
+.av-pagina .quiz-facts { color: #3b2414; }

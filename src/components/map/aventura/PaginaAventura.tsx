@@ -21,7 +21,7 @@ export function PaginaAventura({ titulo, subtitulo, icone, cenario, voltar, estr
   children: ReactNode
 }) {
   return (
-    <div className="av-pagina">
+    <div className={`av-pagina ${cenario.identidade ? `av-${cenario.identidade}` : ''}`}>
       <CenarioFundo cenario={cenario} noite={noite} />
       <CabecalhoPagina titulo={titulo} subtitulo={subtitulo} icone={icone} voltar={voltar} />
       <div className={`av-pagina-corpo container stack-lg ${estreita ? 'av-estreita' : ''}`}>{children}</div>
