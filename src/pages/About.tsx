@@ -8,10 +8,12 @@ import { STORY_SEQUENCE } from '../data/story'
 import { FREE_MODES } from '../services/game/freeModes'
 import { PRACTICE_DAILY_CAP } from '../services/game/scoring'
 import { QUESTIONS, QUESTION_TYPE_LABEL } from '../data/questions'
+import { PaginaAventura } from '../components/map/aventura/PaginaAventura'
+import { CENARIO_PAGINAS } from '../data/mapas/cenarios'
 
 export default function About() {
   return (
-    <div className="container section stack-lg narrow">
+    <PaginaAventura titulo="Sobre" subtitulo="O jogo e os créditos" icone="scroll" cenario={CENARIO_PAGINAS.sobre} estreita>
       <PageHeader eyebrow="Sobre o jogo" title="Bible Quest">
         Uma jornada pelas Escrituras. Um jogo educativo da Kzann Tech para todas as idades.
       </PageHeader>
@@ -20,7 +22,7 @@ export default function About() {
         <ArtImage art="moses-redsea" className="about-img" sizes="(min-width: 900px) 760px, 100vw" />
       </figure>
 
-      <section className="stack">
+      <section className="panel stack">
         <h2>Como jogar</h2>
         <h3>Modo História</h3>
         <ol className="steps">
@@ -47,7 +49,7 @@ export default function About() {
         </p>
       </section>
 
-      <section className="stack">
+      <section className="panel stack">
         <h2>Conteúdo bíblico</h2>
         <p>
           Os trechos bíblicos são da <strong>Almeida Revista e Corrigida, edição de 1911</strong>, que está em domínio
@@ -61,7 +63,7 @@ export default function About() {
         </p>
       </section>
 
-      <section className="stack" id="privacidade">
+      <section className="panel stack" id="privacidade">
         <h2>Privacidade e segurança</h2>
         <ul className="bullets">
           <li><strong>Dados mínimos:</strong> só apelido, selo e faixa etária. Sem e-mail, telefone, foto ou localização.</li>
@@ -81,7 +83,7 @@ export default function About() {
         </ul>
       </section>
 
-      <section className="stack">
+      <section className="panel stack">
         <h2>Créditos das imagens</h2>
         <p className="muted">
           Pinturas e litografias em domínio público (artistas falecidos há mais de 100 anos), obtidas no Wikimedia
@@ -97,7 +99,7 @@ export default function About() {
         </ul>
       </section>
 
-      <section className="stack">
+      <section className="panel stack">
         <h2>Kzann Tech</h2>
         <p>Bible Quest é desenvolvido pela Kzann Tech. Versão {VERSAO}.</p>
         {!ANDROID && (
@@ -106,6 +108,6 @@ export default function About() {
           </p>
         )}
       </section>
-    </div>
+    </PaginaAventura>
   )
 }

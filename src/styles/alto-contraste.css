@@ -74,6 +74,13 @@ html[data-contrast='alto'] .av-pagina a:not(.btn):not(.lib-card):not(.lib-book):
 /* ...e dentro dos cartões claros, tinta (mesma cadeia de :not, mais o cartão) */
 html[data-contrast='alto'] .av-pagina :is(.page-header, .panel, .medal-card, .ach-card, .lib-card, .lib-book, .history-item, .lib-event, .table-wrap, .notice) a:not(.btn):not(.lib-card):not(.lib-book):not(.av-redondo):not(.tab) { color: var(--ac-claro-texto); }
 html[data-contrast='alto'] .av-pagina :is(.page-header, .panel, .medal-card, .ach-card, .lib-card, .lib-book, .history-item, .lib-event, .table-wrap, .notice) :is(.muted, .small, .page-header-lead) { color: var(--ac-claro-texto); }
+/* reformulação visual: novos cartões claros (quadro da pintura, fases, linha do tempo, personagens, notas) */
+html[data-contrast='alto'] .av-pagina :is(.av-quadro-placa, .chapter-card, .tl-card, .base-card, .option-card, .av-abertura-painel) :is(.muted, .small, .page-header-lead, .art-credit, .eyebrow) { color: var(--ac-claro-texto); }
+html[data-contrast='alto'] .av-pagina :is(.av-quadro-placa, .chapter-card, .tl-card, .base-card, .option-card) { background: var(--ac-claro-fundo); border-color: var(--ac-claro-borda); }
+html[data-contrast='alto'] .av-pagina :is(.av-nota, .av-pagina-corpo > div > p.small) { color: var(--ac-claro-texto); background: var(--ac-claro-fundo); }
+/* ...e as novas placas de madeira (contadores): superfície escura */
+html[data-contrast='alto'] .av-pagina :is(.journey-meter > div, .free-stat) { background: var(--ac-escuro-fundo); border-color: var(--ac-escuro-borda); box-shadow: none; }
+html[data-contrast='alto'] .av-pagina :is(.journey-meter, .free-stat) :is(.small, small, .meter-n, span) { color: var(--ac-escuro-texto); }
 /* botão de perigo sobre pergaminho: vermelho escuro (6,8:1) */
 html[data-contrast='alto'] .av-pagina .btn-danger { color: var(--ac-erro-fundo); border-color: var(--ac-erro-fundo); background: var(--ac-claro-fundo); box-shadow: none; }
 

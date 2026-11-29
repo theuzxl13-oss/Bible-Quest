@@ -11,6 +11,8 @@ import { useGame } from '../../state/GameContext'
 import { StepBar } from './StepBar'
 import { SeletorDeCor } from '../../components/character/editor/SeletorDeCor'
 import { EXPRESSOES, REGIOES_COR, definirCor, definirExpressao, restaurarOriginal } from '../../services/game/aparencia'
+import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
+import { CENARIO_PAGINAS } from '../../data/mapas/cenarios'
 
 /*
  * CRIADOR E GUARDA-ROUPA DO PERSONAGEM
@@ -160,8 +162,14 @@ export default function Wardrobe({ mode }: { mode: 'criar' | 'editar' }) {
   const female = bodyOf(draft) === 'feminino'
 
   return (
-    <section className="onb wardrobe">
-      <div className="container stack-lg">
+    <PaginaAventura
+      titulo={mode === 'criar' ? 'Personalizar' : 'Guarda-roupa'}
+      subtitulo={mode === 'criar' ? 'Último passo antes da jornada' : 'Vestes e acessórios'}
+      icone="tunica"
+      cenario={mode === 'criar' ? CENARIO_PAGINAS.entrada : CENARIO_PAGINAS.guardaRoupa}
+      voltar={mode === 'criar' ? { para: '/personagem', rotulo: 'Voltar à escolha do personagem' } : undefined}
+    >
+      <div className="wardrobe stack-lg">
         {mode === 'criar' && <StepBar current={4} />}
         <header className="page-header">
           <p className="eyebrow">{mode === 'criar' ? 'Personalização' : 'Guarda-roupa'}</p>
@@ -360,6 +368,6 @@ export default function Wardrobe({ mode }: { mode: 'criar' | 'editar' }) {
           )}
         </div>
       </div>
-    </section>
+    </PaginaAventura>
   )
 }

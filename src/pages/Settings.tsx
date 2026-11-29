@@ -5,6 +5,8 @@ import { useGame } from '../state/GameContext'
 import { QUALITY_LABEL, resolveQuality } from '../character3d/quality'
 import type { Settings } from '../types'
 import { ANDROID } from '../plataforma'
+import { PaginaAventura } from '../components/map/aventura/PaginaAventura'
+import { CENARIO_PAGINAS } from '../data/mapas/cenarios'
 
 const GRAPHICS: { id: Settings['graphics']; label: string; help: string }[] = [
   { id: 'auto', label: 'Automática', help: 'Escolhe conforme a capacidade do aparelho.' },
@@ -35,7 +37,7 @@ export default function SettingsPage() {
   const { settings, updateSettings, profile } = useGame()
   const speech = typeof window !== 'undefined' && 'speechSynthesis' in window
   return (
-    <div className="container section stack-lg narrow">
+    <PaginaAventura titulo="Configurações" subtitulo="Ajustes do jogo" icone="settings" cenario={CENARIO_PAGINAS.configuracoes} estreita>
       <PageHeader eyebrow="Configurações" title="Preferências e acessibilidade">
         As preferências ficam salvas neste dispositivo.
       </PageHeader>
@@ -97,6 +99,6 @@ export default function SettingsPage() {
         </Notice>
         <Link to="/sobre" className="link">Leia a política de privacidade resumida em Sobre</Link>
       </section>
-    </div>
+    </PaginaAventura>
   )
 }

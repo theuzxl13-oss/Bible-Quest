@@ -107,9 +107,25 @@ export function cenarioDoDesafio(regiaoId: string, n: number): CenarioPartida {
   return PARA_PARTIDA(zonas.find((z) => n >= z.fases[0] && n <= z.fases[1]) ?? zonas[0])
 }
 
-/** Paisagens das telas do acampamento. */
-export const CENARIO_PAGINAS: Record<'biblioteca' | 'conquistas' | 'perfil', CenarioPartida> = {
+/** Paisagens das telas do jogo (moldura de aventura). */
+export type PaginaComCenario = 'biblioteca' | 'conquistas' | 'perfil' | 'estatisticas' | 'ranking' | 'guardaRoupa' | 'configuracoes' | 'sobre' | 'linhaDoTempo' | 'livros' | 'entrada'
+
+export const CENARIO_PAGINAS: Record<PaginaComCenario, CenarioPartida> = {
   biblioteca: CENARIO_BIBLIOTECA,
   conquistas: { nome: 'Salão das conquistas', chao: ['#e6cf94', '#c9a868'], marcos: [{ tipo: 'templo' }, { tipo: 'obelisco' }, { tipo: 'braseiro' }, { tipo: 'pergaminho-pedestal' }], vegetacao: ['palmeira', 'pedras', 'oliveira'] },
   perfil: { nome: 'Acampamento', chao: ['#cfe08e', '#9cbf5e'], marcos: [{ tipo: 'tenda' }, { tipo: 'tenda' }, { tipo: 'braseiro' }, { tipo: 'ovelhas' }], vegetacao: ['oliveira', 'arbusto', 'flores'] },
+  // tenda do personagem: o mesmo acampamento, visto de outro ângulo
+  estatisticas: { nome: 'Tenda do personagem', chao: ['#d6df86', '#a9bf5a'], marcos: [{ tipo: 'tenda' }, { tipo: 'pedra-inscricao' }, { tipo: 'braseiro' }, { tipo: 'camelo' }], vegetacao: ['oliveira', 'arbusto', 'pedras'] },
+  ranking: { nome: 'Campo dos recordes', chao: ['#e6cf94', '#c9a868'], marcos: [{ tipo: 'obelisco' }, { tipo: 'tenda' }, { tipo: 'braseiro' }, { tipo: 'obelisco' }], vegetacao: ['palmeira', 'pedras', 'arbusto'] },
+  guardaRoupa: { nome: 'Tenda das vestes', chao: ['#cfe08e', '#9cbf5e'], marcos: [{ tipo: 'tenda' }, { tipo: 'camelo' }, { tipo: 'tenda' }, { tipo: 'flores' }], vegetacao: ['oliveira', 'flores', 'arbusto'] },
+  configuracoes: { nome: 'Acampamento ao entardecer', chao: ['#c9d68a', '#93a95c'], marcos: [{ tipo: 'tenda' }, { tipo: 'poco' }, { tipo: 'braseiro' }, { tipo: 'pedras' }], vegetacao: ['oliveira', 'arbusto', 'pedras'] },
+  sobre: { nome: 'Pedra das memórias', chao: ['#d6df86', '#a9bf5a'], marcos: [{ tipo: 'pedra-inscricao' }, { tipo: 'oliveira' }, { tipo: 'tenda' }, { tipo: 'flores' }], vegetacao: ['oliveira', 'flores', 'arbusto'] },
+  linhaDoTempo: { nome: 'Galeria do tempo', chao: ['#e3d4a2', '#c2ab76'], marcos: [{ tipo: 'ampulheta' }, { tipo: 'pedra-inscricao' }, { tipo: 'livros' }, { tipo: 'obelisco' }], vegetacao: ['palmeira', 'pedras', 'oliveira'] },
+  // trilha da jornada (Modo História): tendas, altar e o caminho entre as colinas
+  livros: { nome: 'Trilha da jornada', chao: ['#d3d88e', '#a7b45e'], marcos: [{ tipo: 'tenda' }, { tipo: 'altar' }, { tipo: 'oliveira', escala: 1.2 }, { tipo: 'camelo' }], vegetacao: ['oliveira', 'arbusto', 'pedras', 'palmeira'] },
+  // entrada no jogo: o vale claro diante do acampamento
+  entrada: { nome: 'Vale do acampamento', chao: ['#bfe67a', '#7fc451'], marcos: [{ tipo: 'tenda', escala: 1.1 }, { tipo: 'oliveira', escala: 1.2 }, { tipo: 'ovelhas' }, { tipo: 'flores' }], agua: 'lago', vegetacao: ['arvore', 'flores', 'arbusto'] },
 }
+
+/** Caminho dos Escribas (Modo Quiz): paisagem das telas do quiz (treino, diário, revisão). */
+export const CENARIO_ESCRIBAS: CenarioPartida = PARA_PARTIDA(CENARIO_QUIZ.vale[0])

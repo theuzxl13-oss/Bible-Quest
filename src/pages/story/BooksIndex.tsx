@@ -16,6 +16,9 @@ import {
   testamentCompletion,
 } from '../../services/game/progression'
 import { useGame } from '../../state/GameContext'
+import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
+import { QuadroArte } from '../../components/map/aventura/QuadroArte'
+import { CENARIO_PAGINAS } from '../../data/mapas/cenarios'
 
 const TESTAMENTS: Testament[] = ['AT', 'NT']
 
@@ -26,37 +29,32 @@ export default function BooksIndex() {
   const done = STORY_SEQUENCE.filter((e) => progress.experiences[e.id]?.completed).length
 
   return (
-    <div className="story">
-      <section className="hero hero-mid story-hero">
-        <ArtImage art="place-raheh" className="hero-bg" priority />
-        <div className="hero-shade" />
-        <div className="container hero-content">
-          <Link to="/historia" className="back-link"><Icon name="arrowLeft" size={16} /> Mapa da jornada</Link>
-          <p className="eyebrow">Modo História · Todos os livros</p>
-          <h1 className="display-sm">Os 66 livros da jornada</h1>
-          <p className="hero-lead">
-            Percorra a Bíblia na ordem dos livros, de Gênesis a Apocalipse. Cada experiência traz introdução, narrativa,
-            referências, aprendizado e um desafio. Concluir uma libera a próxima.
-          </p>
-          <div className="journey-meter">
-            <div>
-              <span className="meter-n">{percent(total)}</span>
-              <span className="small">da jornada completa</span>
-            </div>
-            <div>
-              <span className="meter-n">{done}/{STORY_SEQUENCE.length}</span>
-              <span className="small">experiências disponíveis concluídas</span>
-            </div>
+    <PaginaAventura titulo="Os 66 livros" subtitulo="Modo História" icone="book" cenario={CENARIO_PAGINAS.livros} voltar={{ para: '/historia', rotulo: 'Voltar ao mapa da jornada' }}>
+      <QuadroArte art="place-raheh">
+        <p className="eyebrow">Modo História · Todos os livros</p>
+        <h1>Os 66 livros da jornada</h1>
+        <p>
+          Percorra a Bíblia na ordem dos livros, de Gênesis a Apocalipse. Cada experiência traz introdução, narrativa,
+          referências, aprendizado e um desafio. Concluir uma libera a próxima.
+        </p>
+        <div className="journey-meter">
+          <div>
+            <span className="meter-n">{percent(total)}</span>
+            <span className="small">da jornada completa</span>
           </div>
-          {cont && (
-            <Link to={`/historia/${cont.bookId}/${cont.id}`} className="btn btn-gold btn-lg">
-              Continuar: {cont.title} <Icon name="arrowRight" />
-            </Link>
-          )}
+          <div>
+            <span className="meter-n">{done}/{STORY_SEQUENCE.length}</span>
+            <span className="small">experiências disponíveis concluídas</span>
+          </div>
         </div>
-      </section>
+        {cont && (
+          <Link to={`/historia/${cont.bookId}/${cont.id}`} className="btn btn-gold btn-lg">
+            Continuar: {cont.title} <Icon name="arrowRight" />
+          </Link>
+        )}
+      </QuadroArte>
 
-      <div className="container section stack-lg">
+      <div className="stack-lg">
         {TESTAMENTS.map((t) => (
           <section key={t} aria-labelledby={`t-${t}`} className="testament">
             <header className="testament-head">
@@ -117,6 +115,6 @@ export default function BooksIndex() {
           a jornada segue sempre a ordem dos livros.
         </p>
       </div>
-    </div>
+    </PaginaAventura>
   )
 }

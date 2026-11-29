@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { PlayerCharacter } from '../../components/character/PlayerCharacter'
-import { ArtImage, ArtCredit } from '../../components/ArtImage'
+import { ArtImage } from '../../components/ArtImage'
+import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
+import { QuadroArte } from '../../components/map/aventura/QuadroArte'
+import { cenarioDaPartida } from '../../data/mapas/partida'
 import { Icon } from '../../components/Icon'
 import { Stars } from '../../components/ui'
 import { getBook } from '../../data/bible/canon'
@@ -42,25 +45,19 @@ export default function ExperiencePage() {
   const n = phaseNumber(exp.id)
 
   return (
-    <article className="phase">
-      <section className="hero hero-mid phase-hero">
-        <ArtImage art={exp.image} className="hero-bg" priority />
-        <div className="hero-shade" />
-        <div className="container hero-content">
-          <Link to="/historia" className="back-link"><Icon name="arrowLeft" size={16} /> Mapa da jornada</Link>
-          <p className="eyebrow">{world ? `Mundo ${world.number} · ` : ''}{book.name} · Fase {n}</p>
-          <h1 className="display-sm">{exp.title}</h1>
-          <div className="phase-badges">
-            <span className="tag"><Icon name="book" size={14} /> {exp.scope}</span>
-            <span className={`tag tag-diff-${diff.level}`}>{diff.label}</span>
-            <span className="tag">{qs.length} perguntas</span>
-            {ep?.completed && <span className="tag tag-done"><Stars value={ep.bestStars} size={13} /> Concluída</span>}
-          </div>
-          <ArtCredit art={exp.image} />
+    <PaginaAventura titulo={`Fase ${n}`} subtitulo={book.name} icone="map" cenario={cenarioDaPartida({ experienceId: exp.id })} voltar={{ para: '/historia', rotulo: 'Voltar ao mapa da jornada' }}>
+      <QuadroArte art={exp.image}>
+        <p className="eyebrow">{world ? `Mundo ${world.number} · ` : ''}{book.name} · Fase {n}</p>
+        <h1>{exp.title}</h1>
+        <div className="phase-badges">
+          <span className="tag"><Icon name="book" size={14} /> {exp.scope}</span>
+          <span className={`tag tag-diff-${diff.level}`}>{diff.label}</span>
+          <span className="tag">{qs.length} perguntas</span>
+          {ep?.completed && <span className="tag tag-done"><Stars value={ep.bestStars} size={13} /> Concluída</span>}
         </div>
-      </section>
+      </QuadroArte>
 
-      <div className="container section phase-body">
+      <div className="phase-body">
         {news.length > 0 && (
           <p className="notice notice-info library-news" role="status">
             <Icon name="book" /> <span><strong>Nova ficha na Biblioteca:</strong> {news.join(', ')}. <Link to="/biblioteca">Abrir Biblioteca</Link></span>
@@ -119,6 +116,6 @@ export default function ExperiencePage() {
           </aside>
         </div>
       </div>
-    </article>
+    </PaginaAventura>
   )
 }

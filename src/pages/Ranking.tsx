@@ -9,6 +9,8 @@ import { visibleStreak } from '../services/game/streak'
 import { useGame } from '../state/GameContext'
 import { quizCompletion } from '../services/game/quizMap'
 import { ANDROID } from '../plataforma'
+import { PaginaAventura } from '../components/map/aventura/PaginaAventura'
+import { CENARIO_PAGINAS } from '../data/mapas/cenarios'
 
 type Tab = 'geral' | 'historia' | 'livre' | 'diario' | 'multiplayer'
 const TODAS: { id: Tab; label: string }[] = [
@@ -44,7 +46,7 @@ export default function Ranking() {
   }
 
   return (
-    <div className="container section stack-lg narrow">
+    <PaginaAventura titulo="Ranking" subtitulo="Seus recordes" icone="crown" cenario={CENARIO_PAGINAS.ranking} voltar={{ para: '/perfil', rotulo: 'Voltar ao perfil' }} estreita>
       <PageHeader eyebrow="Rankings" title="Seus recordes">
         Classificações por categoria.
       </PageHeader>
@@ -69,6 +71,6 @@ export default function Ranking() {
         </div>
         {tab === 'multiplayer' && <p className="small muted">As partidas multiplayer desta versão são demonstrações contra participantes fictícios e não rendem XP.</p>}
       </section>
-    </div>
+    </PaginaAventura>
   )
 }

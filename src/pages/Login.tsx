@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import type { AgeRange } from '../types'
-import { ArtImage } from '../components/ArtImage'
+import { PaginaAventura } from '../components/map/aventura/PaginaAventura'
+import { CENARIO_PAGINAS } from '../data/mapas/cenarios'
 import { Icon } from '../components/Icon'
 import { Notice } from '../components/ui'
 import { StepBar } from './onboarding/StepBar'
@@ -39,10 +40,8 @@ export default function Login() {
   }
 
   return (
-    <section className="auth">
-      <ArtImage art="place-raheh" className="hero-bg" priority decorative />
-      <div className="hero-shade" />
-      <div className="container auth-grid">
+    <PaginaAventura titulo="Identificação" subtitulo="Crie seu perfil de aventureiro" icone="user" cenario={CENARIO_PAGINAS.entrada} voltar={{ para: '/boas-vindas', rotulo: 'Voltar às boas-vindas' }}>
+      <div className="auth-grid">
         <form className="panel auth-form" onSubmit={submit} noValidate aria-describedby={error ? 'auth-error' : undefined}>
           <StepBar current={2} />
           <p className="eyebrow">Identificação</p>
@@ -107,6 +106,6 @@ export default function Login() {
           </Notice>
         </aside>
       </div>
-    </section>
+    </PaginaAventura>
   )
 }

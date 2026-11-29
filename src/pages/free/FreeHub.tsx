@@ -7,6 +7,8 @@ import { FREE_MODES, freeModePool } from '../../services/game/freeModes'
 import { PRACTICE_DAILY_CAP } from '../../services/game/scoring'
 import { useGame } from '../../state/GameContext'
 import { ANDROID } from '../../plataforma'
+import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
+import { CENARIO_ESCRIBAS } from '../../data/mapas/cenarios'
 
 export default function FreeHub() {
   const { progress, questionPool, dailyContext } = useGame()
@@ -15,28 +17,25 @@ export default function FreeHub() {
   const dailyDone = progress.daily.lastCompletedDay === today
 
   return (
-    <div className="free">
-      <section className="free-hero">
-        <div className="container">
-          <Link to="/quiz" className="back-link"><Icon name="arrowLeft" size={16} /> Mapa do Modo Quiz</Link>
-          <p className="eyebrow">Modo Quiz · Treino livre</p>
-          <h1 className="display-sm">Treino livre</h1>
-          <p className="page-header-lead">
-            Escolha qualquer modalidade, dificuldade e quantidade de perguntas, fora do mapa. O XP de treino vai para o
-            mesmo perfil, com limite diário.
-          </p>
-          <div className="free-stats">
-            <div className="free-stat"><span>{progress.free.matches}</span><small>partidas</small></div>
-            <div className="free-stat"><span>{progress.xp}</span><small>XP total</small></div>
-            <div className="free-stat free-cap">
-              <small>XP de prática hoje: {used}/{PRACTICE_DAILY_CAP}</small>
-              <ProgressBar value={used} max={PRACTICE_DAILY_CAP} label="XP de prática usado hoje" />
-            </div>
+    <PaginaAventura titulo="Treino livre" subtitulo="Caminho dos Escribas" icone="cerebro" cenario={CENARIO_ESCRIBAS} voltar={{ para: '/quiz', rotulo: 'Voltar ao Caminho dos Escribas' }}>
+      <section className="panel free-hero">
+        <p className="eyebrow">Modo Quiz · Treino livre</p>
+        <h1>Treino livre</h1>
+        <p className="page-header-lead">
+          Escolha qualquer modalidade, dificuldade e quantidade de perguntas, fora do mapa. O XP de treino vai para o
+          mesmo perfil, com limite diário.
+        </p>
+        <div className="free-stats">
+          <div className="free-stat"><span>{progress.free.matches}</span><small>partidas</small></div>
+          <div className="free-stat"><span>{progress.xp}</span><small>XP total</small></div>
+          <div className="free-stat free-cap">
+            <small>XP de prática hoje: {used}/{PRACTICE_DAILY_CAP}</small>
+            <ProgressBar value={used} max={PRACTICE_DAILY_CAP} label="XP de prática usado hoje" />
           </div>
         </div>
       </section>
 
-      <div className="container section stack-lg">
+      <div className="stack-lg">
         <div className="free-specials">
           <Link to="/diario" className={`special-card ${dailyDone ? 'is-done' : ''}`}>
             <ArtImage art="place-catherine" className="special-img" sizes="(min-width: 900px) 40vw, 100vw" decorative />
@@ -93,6 +92,6 @@ export default function FreeHub() {
           acumula XP infinito repetindo as mesmas perguntas.
         </p>
       </div>
-    </div>
+    </PaginaAventura>
   )
 }

@@ -5,6 +5,8 @@ import { Icon } from '../../components/Icon'
 import { BASES, newAppearance } from '../../data/character/bases'
 import { useGame } from '../../state/GameContext'
 import { StepBar } from './StepBar'
+import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
+import { CENARIO_PAGINAS } from '../../data/mapas/cenarios'
 
 /** Etapa 3 — escolha do personagem-base. */
 export default function CharacterBase() {
@@ -15,8 +17,8 @@ export default function CharacterBase() {
   const name = profile?.nickname ?? ''
 
   return (
-    <section className="onb onb-bases">
-      <div className="container stack-lg">
+    <PaginaAventura titulo="Seu personagem" subtitulo="Quem vai percorrer a jornada?" icone="user" cenario={CENARIO_PAGINAS.entrada} voltar={{ para: '/boas-vindas', rotulo: 'Voltar às boas-vindas' }}>
+      <div className="onb-bases stack-lg">
         <StepBar current={3} />
         <header className="page-header">
           <p className="eyebrow">Escolha do personagem</p>
@@ -45,6 +47,6 @@ export default function CharacterBase() {
           </button>
         </div>
       </div>
-    </section>
+    </PaginaAventura>
   )
 }

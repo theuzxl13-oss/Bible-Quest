@@ -1718,3 +1718,108 @@ a.panel:hover, a.lib-card:hover { transform: translateY(-2px); filter: brightnes
 .av-pagina .medal-card.is-locked, .av-pagina .lib-card.is-locked, .av-pagina .lib-event.is-locked { filter: grayscale(0.4); opacity: 0.9; }
 .av-pagina .tabs a.tab, .av-pagina .tabs a { color: #ffe08a; }
 .av-pagina .tab.is-on { color: #5a3511; text-shadow: none; }
+
+/* ==========================================================================
+   REFORMULAÇÃO VISUAL GERAL — moldura de aventura em todas as telas do jogo
+   (telas antigas de "site" passam a usar a paisagem, a placa e os painéis de
+   pergaminho e madeira; sem mudar textos, dados ou fluxos)
+   ========================================================================== */
+.av-pagina-corpo.av-estreita { max-width: 760px; }
+
+/* rodapé: placa de créditos em madeira, sem o visual de site */
+.app:has(.av-pagina) .footer { margin-top: 0; border-top: 4px solid #3b2414; color: #fff3d0; background: linear-gradient(180deg, #6e4524, #4a2c14); box-shadow: inset 0 2px 0 rgba(240, 190, 100, 0.35); }
+.app:has(.av-pagina) .footer .muted { color: #f1d9a6; }
+.app:has(.av-pagina) .footer-brand { color: #ffe08a; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4); }
+.app:has(.av-pagina) .footer-links { gap: 8px; }
+.app:has(.av-pagina) .footer-links a { padding: 6px 12px; border-radius: 999px; color: #5a3511; font-weight: 700; font-size: 0.88rem; background: linear-gradient(180deg, #fbe9b8, #e9c47a); border: 2px solid #8a5a2a; }
+.app:has(.av-pagina) .footer-links a:hover { color: #3b2414; background: #fff3d0; }
+
+/* pintura em moldura de madeira, com placa de pergaminho */
+.av-quadro { position: relative; display: grid; }
+.av-quadro-moldura { position: relative; overflow: hidden; aspect-ratio: 16 / 9; max-height: 340px; border-radius: 14px; border: 8px solid #6e4524; background: #3b2414; box-shadow: inset 0 0 0 2px rgba(240, 190, 100, 0.55), 0 0 0 3px #3b2414, 0 12px 24px rgba(0, 0, 0, 0.35); }
+.av-quadro-moldura::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 30px rgba(30, 15, 5, 0.55); }
+.av-quadro-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.av-quadro-placa { position: relative; z-index: 1; display: grid; gap: 8px; margin: -28px 10px 0; padding: 16px 18px 12px; color: #3b2414; border-radius: 14px; background: linear-gradient(180deg, #fdf3d8, #f0dba8); border: 3px solid #8a5a2a; box-shadow: inset 0 0 0 2px rgba(255, 250, 230, 0.7), 0 10px 22px rgba(0, 0, 0, 0.3); }
+.av-quadro-placa h1 { margin: 0; color: #5a3511; font-size: clamp(1.5rem, 6.4vw, 2.2rem); line-height: 1.1; }
+.av-quadro-placa p { margin: 0; }
+.av-quadro-placa .eyebrow { color: #8a5a2a; }
+.av-quadro-placa .art-credit { margin-top: 2px; color: #7a5a3a; font-size: 0.74rem; }
+.av-quadro-placa .btn { justify-self: start; }
+.av-pagina .journey-meter { gap: 10px; margin: 4px 0; }
+.av-pagina .journey-meter > div { min-width: 120px; padding: 8px 12px; border-radius: 12px; color: #fff3d0; background: linear-gradient(180deg, #8a5a30, #5e3a1c); border: 3px solid #3b2414; box-shadow: inset 0 0 0 2px rgba(240, 190, 100, 0.45); }
+.av-pagina .meter-n { color: #ffe08a; font-size: 1.6rem; }
+.av-pagina .hero-meter .small { color: #5a3511; }
+.av-pagina .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* fases de um livro: trilha de marcos em pergaminho */
+.av-pagina .exp-path { position: relative; }
+.av-pagina .exp-path::before { content: ''; position: absolute; left: 17px; top: 20px; bottom: 20px; border-left: 6px dotted rgba(90, 53, 17, 0.55); }
+.av-pagina .exp-marker { width: 40px; height: 40px; left: -2px; color: #fff; font-size: 1.05rem; text-shadow: 0 1px 0 rgba(90, 40, 0, 0.6); background: radial-gradient(circle at 50% 30%, #ffd27a, #f29a1e 62%, #b8620a); border: 3px solid #fff3d6; box-shadow: 0 3px 0 #8a4706; }
+.av-pagina .exp-step.is-done .exp-marker { color: #fff; background: radial-gradient(circle at 50% 30%, #9ee08a, #4f9e3c 62%, #2f6a24); border-color: #fff3d6; box-shadow: 0 3px 0 #2f5a1c; }
+.av-pagina .exp-step.is-locked .exp-marker { color: #fff3d0; background: radial-gradient(circle at 50% 30%, #b9a58a, #7a6a55); border-color: #e8dcc4; box-shadow: 0 3px 0 #4a3e30; }
+.av-pagina .chapter-card { color: #3b2414; background: linear-gradient(180deg, #fdf3d8, #f0dba8); border: 3px solid #8a5a2a; box-shadow: inset 0 0 0 2px rgba(255, 250, 230, 0.7), 0 6px 14px rgba(0, 0, 0, 0.25); }
+.av-pagina .chapter-card h3 { color: #5a3511; }
+.av-pagina .chapter-img { border-radius: 10px; border: 3px solid #6e4524; }
+.av-pagina .locked-label { color: #6b4a2b; }
+.av-pagina .next-book { display: inline-block; padding: 6px 12px; border-radius: 10px; color: #3b2414; background: rgba(253, 243, 216, 0.92); }
+
+/* fichas, linha do tempo, treino, configurações e sobre */
+.av-pagina .sheet h2, .av-pagina .sheet h3 { color: #5a3511; }
+.av-pagina .sheet .lead, .av-pagina .sheet-head .lead { color: #8a5a2a; }
+.av-pagina .sheet .chip, .av-pagina .refs-inline li { color: #5a3511; background: #fbefcf; border-color: #b98a45; }
+.av-pagina .timeline::before { border-left: 4px dotted rgba(90, 53, 17, 0.6); }
+.av-pagina .tl-dot { background: radial-gradient(circle at 50% 30%, #ffd27a, #f29a1e 62%, #b8620a); border-color: #fff3d6; }
+.av-pagina .tl-card { color: #3b2414; background: linear-gradient(180deg, #fdf3d8, #f0dba8); border: 3px solid #8a5a2a; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.22); }
+.av-pagina .tl-card h3 { color: #5a3511; }
+.av-pagina .free-hero { padding: 18px 20px; }
+.av-pagina .free-stat { color: #fff3d0; background: linear-gradient(180deg, #8a5a30, #5e3a1c); border: 3px solid #3b2414; }
+.av-pagina .free-stat span { color: #ffe08a; }
+.av-pagina .free-stat small { color: #f1d9a6; }
+.av-pagina .toggle-row { border-top-color: rgba(138, 90, 42, 0.3); }
+.av-pagina .toggle-label { color: #3b2414; }
+.av-pagina .about-figure { border: 8px solid #6e4524; border-radius: 14px; box-shadow: 0 0 0 3px #3b2414, 0 10px 22px rgba(0, 0, 0, 0.3); }
+.av-pagina .about-figure figcaption, .av-pagina .about-figure .art-credit { padding: 6px 10px; color: #3b2414; background: #fdf3d8; }
+.av-pagina .cast-item { color: #3b2414; }
+.av-pagina .cast-item:hover { background: rgba(138, 90, 42, 0.12); }
+.av-pagina .lead { color: #3b2414; }
+.av-pagina .library-news { background: #fff6d0; }
+
+/* abertura do jogo (boas-vindas) */
+.av-abertura { display: grid; min-height: 100vh; min-height: 100dvh; }
+.av-abertura-corpo { position: relative; z-index: 1; display: grid; align-content: start; justify-items: center; gap: 18px; padding-top: max(28px, env(safe-area-inset-top)); padding-bottom: 32px; max-width: 520px; text-align: center; }
+.av-brasao { position: relative; display: grid; gap: 4px; justify-items: center; width: min(100%, 420px); margin-top: 8px; padding: 22px 26px 18px; border-radius: 20px; background: linear-gradient(180deg, #fbe9b8, #e9c47a 70%, #d8a85a); border: 4px solid #8a5a2a; box-shadow: inset 0 0 0 3px rgba(255, 250, 230, 0.6), 0 0 0 4px #5e3a1c, 0 16px 30px rgba(20, 30, 50, 0.35); }
+.av-brasao::before, .av-brasao::after { content: ''; position: absolute; top: 34px; width: 34px; height: 60px; z-index: -1; background: #c99248; border: 3px solid #8a5a2a; }
+.av-brasao::before { left: -26px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 40% 50%); }
+.av-brasao::after { right: -26px; clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%); }
+.av-brasao-selo { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8a5a2a; }
+.av-brasao-titulo { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 12vw, 3.6rem); line-height: 1; color: #5a3511; text-shadow: 0 2px 0 rgba(255, 255, 255, 0.7), 0 4px 0 rgba(138, 90, 42, 0.35); }
+.av-brasao-lema { margin: 0; font-family: var(--font-serif, Georgia, serif); font-style: italic; font-size: 1.1rem; color: #6b4423; }
+.av-abertura-painel { width: 100%; text-align: center; }
+.av-abertura-painel p { margin: 0; }
+.av-abertura .welcome-char { filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.3)); }
+.av-abertura .step-bar, .av-pagina .step-bar { justify-self: center; }
+
+/* entrada: identificação e escolha do personagem */
+.av-pagina .auth-grid { padding-top: 0; padding-bottom: 0; }
+.av-pagina .auth-form h1, .av-pagina .auth-aside h2 { color: #5a3511; }
+.av-pagina .chip { color: #5a3511; background: #fbefcf; border-color: #b98a45; }
+.av-pagina .chip.is-on { color: #3b2414; background: linear-gradient(180deg, #ffe08a, #f2b84a); border-color: #8a4706; }
+.av-pagina .form-error { color: #9a1f12; }
+.av-pagina .onb-bases .page-header { text-align: center; }
+.av-pagina .base-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 640px; margin: 0 auto; }
+.av-pagina .base-card { min-width: 0; padding: 12px 8px 14px; color: #3b2414; background: linear-gradient(180deg, #fdf3d8, #f0dba8); border: 3px solid #8a5a2a; box-shadow: inset 0 0 0 2px rgba(255, 250, 230, 0.7), 0 8px 18px rgba(0, 0, 0, 0.25); }
+.av-pagina .base-card strong { font-family: var(--font-display); font-size: 1.15rem; color: #5a3511; }
+.av-pagina .base-card .muted { color: #6b4a2b; }
+.av-pagina .base-card.is-on { border-color: #b8620a; background: radial-gradient(circle at 50% 30%, rgba(255, 224, 138, 0.9), transparent 65%), linear-gradient(180deg, #fff6d8, #f5d77e); box-shadow: 0 0 0 4px #f29a1e, 0 10px 22px rgba(0, 0, 0, 0.3); }
+.av-pagina .base-stage { display: grid; place-items: center; width: 100%; overflow: hidden; }
+.av-pagina .base-stage > * { max-width: 100%; }
+.av-pagina .onb-bases .row-actions { justify-content: center; }
+
+/* guarda-roupa */
+.av-pagina .wardrobe-preview { background: radial-gradient(circle at 50% 35%, rgba(255, 240, 200, 0.95), rgba(240, 219, 168, 0.95) 60%), #f0dba8; }
+.av-pagina .creator-name { color: #5a3511; }
+.av-pagina .equipped-list { color: #6b4a2b; }
+.av-pagina .option-card { color: #3b2414; background: #fbefcf; border-color: #b98a45; }
+.av-pagina .option-card.is-on { border-color: #b8620a; background: linear-gradient(180deg, #fff6d8, #f5d77e); }
+.av-pagina .av-nota, .av-pagina .av-pagina-corpo > div > p.small { display: block; padding: 6px 12px; border-radius: 10px; color: #3b2414; background: rgba(253, 243, 216, 0.92); }
+.av-pagina .mode-card { border: 3px solid #8a5a2a; box-shadow: inset 0 0 0 2px rgba(240, 190, 100, 0.35), 0 8px 18px rgba(0, 0, 0, 0.3); }

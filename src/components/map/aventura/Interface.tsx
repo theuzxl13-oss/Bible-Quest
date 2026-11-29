@@ -114,11 +114,19 @@ export function AjudaMapa({ onFechar, itens }: { onFechar: () => void; itens: { 
 }
 
 /** Cabeçalho das telas do acampamento (Biblioteca, Conquistas, Perfil): placa em pergaminho e botão de voltar. */
-export function CabecalhoPagina({ titulo, subtitulo, icone }: { titulo: string; subtitulo: string; icone: IconName }) {
+/** Destino do botão de voltar das telas em moldura de aventura. */
+export interface Voltar {
+  para: string
+  rotulo: string
+}
+
+const ACAMPAMENTO: Voltar = { para: '/painel', rotulo: 'Voltar ao acampamento' }
+
+export function CabecalhoPagina({ titulo, subtitulo, icone, voltar = ACAMPAMENTO }: { titulo: string; subtitulo: string; icone: IconName; voltar?: Voltar }) {
   return (
     <header className="av-topo av-topo-pagina">
       <div className="av-topo-linha">
-        <Link to="/painel" className="av-redondo" aria-label="Voltar ao acampamento"><Icon name="arrowLeft" size={24} /></Link>
+        <Link to={voltar.para} className="av-redondo" aria-label={voltar.rotulo}><Icon name="arrowLeft" size={24} /></Link>
         <div className="av-faixa">
           <span className="av-faixa-icone" aria-hidden="true"><GameIcon name={icone} size={44} /></span>
           <span className="av-faixa-texto">
