@@ -101,6 +101,10 @@ O que ainda impede a publicação **não é código**. São ações do propriet�
 | AAB de lançamento, sem assinatura (mesma execução) | **Aprovado.** Compila com `bundleRelease`; o manifesto lido pelo bundletool confere applicationId, versão 1.0.0, targetSdk 36 e ausência de permissões do sistema; sem `.so` |
 | Emulador Android 16 (API 36), mesma execução | **Aprovado.** Todas as verificações passaram: o jogo vem dos arquivos do app, boas-vindas sem perfil, Central com perfil e cena 3D carregada, painel administrativo e multiplayer inacessíveis, voltar (Biblioteca → Central → sai do app), link externo no navegador do sistema, nenhuma requisição para a internet, progresso salvo sem internet, nenhum `FATAL EXCEPTION`. **Aviso:** 1 ANR no emulador (3D desenhado por software, já visto antes): **PENDENTE** de confirmação no aparelho físico |
 
+| Verificações complementares (Android 16, imagem de sistema "user" com Play Store; execução 46297765551, commit `655df55`) | **Aprovado, 0 falhas.** Build de lançamento de teste não depurável, sem permissão INTERNET, versão 1.0.0. O botão voltar, que falhava nessa imagem na avaliação anterior (2 falhas registradas), agora passa. Evidências em `docs/relatorios/evidencias/android-etapa-1/` |
+
+Incidente corrigido nesta etapa: o fluxo `android-verificacoes.yml` procurava o bloco `release` antigo do Gradle. Com a assinatura de upload, a busca falhou, e a gravação das evidências apagou a pasta inteira mesmo com falha (commit automático `0758c35`). As evidências foram restauradas (`655df55` e `728fa22`). O fluxo agora troca a linha nova e só grava evidências quando tudo passa. O marcador de falha antigo foi removido (`5ef6d46`).
+
 Primeira execução (`906f884`): uma verificação do script do emulador falhou porque procurava a classe `h1.welcome-title`, que saiu na reformulação visual. A rota estava certa; o script passou a usar o título acessível (`c317796`).
 
 Compilação Android local: este contêiner não tem o SDK do Android; a compilação roda no GitHub Actions.
@@ -196,7 +200,9 @@ Complementa os roteiros já aprovados (`ANDROID_TESTE_APARELHOS_FISICOS.md` e `P
 | `906f884` | O CI de cada envio compila e verifica o AAB de lançamento |
 | `5a623f2` | Relatório (primeira versão) |
 | `c317796` | Verificação no emulador: boas-vindas pelo título acessível |
-| *(esta atualização)* | Relatório com o resultado do CI |
+| `3feecdc` | Relatório com o resultado do CI |
+| `655df55`, `728fa22`, `5ef6d46` | Fluxo de verificações complementares corrigido; evidências da etapa 1 restauradas e atualizadas |
+| *(esta atualização)* | Relatório final |
 
 Sem merge, sem envio à Google Play, sem AAB de produção assinado, sem mudança no site oficial (`deploy.yml` só publica a partir do `main`; foi conferido).
 
