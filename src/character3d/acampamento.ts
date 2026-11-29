@@ -1152,12 +1152,21 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
   let estreita = 0
   const alvoCamera = new THREE.Vector3()
   const posCamera = new THREE.Vector3()
+  const tamanho = { w: 0, h: 0, d: 0 }
   const resize = () => {
     if (!container) return
     const w = Math.max(1, container.clientWidth)
     const h = Math.max(1, container.clientHeight)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, quality === 'alta' ? 1.75 : 1))
-    renderer.setSize(w, h, false)
+    const densidade = Math.min(window.devicePixelRatio || 1, quality === 'alta' ? 1.75 : 1)
+    // só realoca o buffer de desenho quando o tamanho muda de fato: na volta à Central (retomar),
+    // o mesmo tamanho não pode recriar o buffer a cada visita
+    if (w !== tamanho.w || h !== tamanho.h || densidade !== tamanho.d) {
+      tamanho.w = w
+      tamanho.h = h
+      tamanho.d = densidade
+      renderer.setPixelRatio(densidade)
+      renderer.setSize(w, h, false)
+    }
     const aspect = w / h
     camera.aspect = aspect
     estreita = THREE.MathUtils.clamp((1.25 - aspect) / 0.7, 0, 1)
