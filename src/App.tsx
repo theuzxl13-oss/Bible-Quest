@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { Layout } from './components/layout/Layout'
+import { VigiaCentral } from './components/camp/VigiaCentral'
 import { useGame } from './state/GameContext'
 import Welcome from './pages/onboarding/Welcome'
 import CharacterBase from './pages/onboarding/CharacterBase'
@@ -79,6 +80,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <VigiaCentral />
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Welcome />} />

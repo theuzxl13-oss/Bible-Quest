@@ -340,11 +340,53 @@ export interface HeroRig extends Rig {
   ready: Promise<void>
 }
 
+/*
+ * RECURSOS PRÓPRIOS DE CADA PERSONAGEM (auditoria CENA3D_MENU_AUDITORIA.md, § 3.1)
+ * O GLB fica em cache e é compartilhado (Central, Guarda-roupa, fotos do HUD). Quando um
+ * renderizador envia uma geometria ou textura à GPU, o three.js põe nela um ouvinte de "dispose"
+ * que aponta para ele; se a geometria é a do cache, nunca descartada, o renderizador antigo fica
+ * preso a ela para sempre. Por isso cada personagem montado recebe as SUAS geometrias e texturas:
+ * - geometria própria: um BufferGeometry novo que aponta para os MESMOS atributos (mesmos vértices,
+ *   sem duplicar memória do processador);
+ * - textura própria: clone que aponta para a MESMA imagem (Source), sem duplicar memória.
+ * Ao descartar o personagem, só os ouvintes dele saem; nenhum outro renderizador é afetado.
+ */
+export function geometriaPropria(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  const n = new THREE.BufferGeometry()
+  n.name = g.name
+  n.setIndex(g.index)
+  for (const [k, at] of Object.entries(g.attributes)) n.setAttribute(k, at)
+  Object.assign(n.morphAttributes, g.morphAttributes)
+  n.morphTargetsRelative = g.morphTargetsRelative
+  for (const gr of g.groups) n.addGroup(gr.start, gr.count, gr.materialIndex)
+  n.drawRange.start = g.drawRange.start
+  n.drawRange.count = g.drawRange.count
+  n.boundingBox = g.boundingBox?.clone() ?? null
+  n.boundingSphere = g.boundingSphere?.clone() ?? null
+  n.userData = g.userData
+  return n
+}
+
+/** Troca, num material, cada textura pelo clone próprio do personagem (mesma imagem). */
+function texturasProprias(m: THREE.Material, proprias: Map<THREE.Texture, THREE.Texture>) {
+  const reg = m as unknown as Record<string, unknown>
+  for (const [k, v] of Object.entries(reg)) {
+    if (!(v instanceof THREE.Texture)) continue
+    let c = proprias.get(v)
+    if (!c) {
+      c = v.clone()
+      proprias.set(v, c)
+    }
+    reg[k] = c
+  }
+}
+
 /** Monta um personagem a partir do GLB carregado e da aparência salva. */
 export function buildHero(gltf: GLTF, a: CharacterAppearance, quality: Quality3D): Rig {
   const look = resolveLook(a)
   const root = cloneSkinned(gltf.scene) as THREE.Group
   root.name = 'personagem'
+  const proprias = new Map<THREE.Texture, THREE.Texture>()
   const meshes = new Map<string, THREE.Mesh[]>()
   root.traverse((o) => {
     const m = o as THREE.Mesh
@@ -356,6 +398,9 @@ export function buildHero(gltf: GLTF, a: CharacterAppearance, quality: Quality3D
       m.frustumCulled = false
       // cada personagem tem seus próprios materiais (cores independentes)
       m.material = Array.isArray(m.material) ? m.material.map(paraStandard) : paraStandard(m.material as THREE.Material)
+      // e as suas próprias geometria e texturas (mesmos dados; ver geometriaPropria)
+      m.geometry = geometriaPropria(m.geometry)
+      for (const mt of Array.isArray(m.material) ? m.material : [m.material]) texturasProprias(mt, proprias)
     }
   })
   const mostrar = (nome: string, v: boolean) => meshes.get(nome)?.forEach((m) => (m.visible = v))
@@ -481,10 +526,13 @@ export function buildHero(gltf: GLTF, a: CharacterAppearance, quality: Quality3D
     if (mesh.isMesh && !estilizado && (mesh.material as THREE.Material).name.startsWith('Pele')) peleMats.push(mesh.material as THREE.MeshStandardMaterial)
   })
   if (!estilizado && !modular) peleMats.forEach((m) => m.color.set(ajuste))
+  let descartado = false
   const ready = estilizado || modular || arquivo.endsWith('clara')
     ? Promise.resolve()
     : pele(arquivo).then((t) => peleMats.forEach((m) => {
+        if (descartado) return
         m.map = t
+        texturasProprias(m, proprias)
         m.needsUpdate = true
       })).catch(() => undefined)
 
@@ -585,14 +633,22 @@ export function buildHero(gltf: GLTF, a: CharacterAppearance, quality: Quality3D
       root,
       update,
       dispose() {
+        // libera só o que é deste personagem: materiais, geometrias e texturas próprias e o
+        // esqueleto (textura dos ossos); o GLB em cache continua intacto para os outros
+        descartado = true
         mixer.stopAllAction()
+        mixer.uncacheRoot(root)
         root.traverse((o) => {
           const m = o as THREE.Mesh
           if (m.isMesh) {
             const mats = Array.isArray(m.material) ? m.material : [m.material]
             mats.forEach((x) => x.dispose())
+            m.geometry.dispose()
+            ;(m as THREE.SkinnedMesh).skeleton?.dispose()
           }
         })
+        for (const t of proprias.values()) t.dispose()
+        proprias.clear()
       },
     },
     { ready, recolorir },

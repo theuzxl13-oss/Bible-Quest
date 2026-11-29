@@ -25,6 +25,10 @@ export function createRenderer(quality: Quality3D, canvas?: HTMLCanvasElement, p
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 0.92
   renderer.setClearColor(0x000000, 0)
+  // Conferência de erros de shader: no desenvolvimento, sim (diagnóstico); em produção, não.
+  // Ela chama getProgramInfoLog no primeiro uso de cada programa, o que espera a compilação
+  // terminar e trava a página (760–840 ms por entrada na Central, CENA3D_MENU_AUDITORIA.md § 3.2).
+  renderer.debug.checkShaderErrors = import.meta.env.DEV
   if (quality === 'alta') {
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFShadowMap
@@ -33,6 +37,23 @@ export function createRenderer(quality: Quality3D, canvas?: HTMLCanvasElement, p
 }
 
 const ambientes = new WeakMap<THREE.WebGLRenderer, THREE.Texture>()
+
+/**
+ * Libera geometrias, materiais e texturas de uma cena (as do palco são próprias: a sombra de
+ * contato é um clone da textura em cache). Usado quando o renderizador dela vai embora, para
+ * nenhum recurso que sobrevive prender o renderizador antigo (CENA3D_MENU_AUDITORIA.md § 3.1).
+ */
+export function liberarCena(scene: THREE.Object3D) {
+  scene.traverse((o) => {
+    const mesh = o as THREE.Mesh
+    if (mesh.geometry) mesh.geometry.dispose()
+    const mats = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : []
+    for (const mt of mats) {
+      for (const val of Object.values(mt)) if (val instanceof THREE.Texture) val.dispose()
+      mt.dispose()
+    }
+  })
+}
 
 export function createScene(renderer: THREE.WebGLRenderer, quality: Quality3D) {
   const scene = new THREE.Scene()
@@ -67,7 +88,7 @@ export function createScene(renderer: THREE.WebGLRenderer, quality: Quality3D) {
   const fill = new THREE.HemisphereLight('#fff6e8', '#4a3524', 0.8)
   scene.add(key, key.target, rim, fill)
 
-  const contact = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8), new THREE.MeshBasicMaterial({ map: contactShadow(), transparent: true, depthWrite: false }))
+  const contact = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8), new THREE.MeshBasicMaterial({ map: contactShadow().clone(), transparent: true, depthWrite: false }))
   contact.rotation.x = -Math.PI / 2
   contact.position.y = 0.002
   scene.add(contact)

@@ -5,7 +5,7 @@ import { appearanceKey } from '../data/character/look'
 import { buildCharacter, type Pose3D, type Quality3D, type Rig } from './rig'
 import { arquivoLeve, buildHero, loadHero, modeloDe, soCores } from './heroi'
 import { bodyOf } from '../data/character/look'
-import { createRenderer, createScene, enquadrar, fitDistance, FRAMES, type Framing } from './stage'
+import { createRenderer, createScene, enquadrar, fitDistance, FRAMES, liberarCena, type Framing } from './stage'
 
 /*
  * PONTO DE ENTRADA 3D (carregado sob demanda, fora do pacote inicial)
@@ -223,10 +223,17 @@ export function createViewer(container: HTMLElement, appearance: CharacterAppear
       ro.disconnect()
       io.disconnect()
       controls.dispose()
-      rig?.dispose()
+      if (rig) {
+        scene.remove(rig.root)
+        // personagem com geometrias e texturas próprias (heroi.ts): liberar não afeta a Central nem as fotos
+        rig.dispose()
+      }
+      liberarCena(scene)
       scene.environment?.dispose()
       renderer.dispose()
-      renderer.forceContextLoss()
+      // sem forceContextLoss(): ele bloqueia a página até a GPU terminar (1–10 s medidos na saída da
+      // Central). Sem nada mais prendendo o renderizador, o contexto some quando o coletor de lixo o
+      // recolher (CENA3D_MENU_AUDITORIA.md § 3.3 e § 7).
       canvas.remove()
     },
   }
@@ -270,7 +277,17 @@ export function snapshot(a: CharacterAppearance, o: SnapshotOptions): Promise<st
           const again = images.get(k)
           if (again) return resolve(again)
           if (!shared || shared.quality !== o.quality) {
-            shared?.renderer.dispose()
+            if (shared) {
+              // outra qualidade: o renderizador das fotos é trocado; solta os personagens e o palco dele
+              for (const r of rigs.values()) {
+                shared.scene.remove(r.root)
+                r.dispose()
+              }
+              rigs.clear()
+              liberarCena(shared.scene)
+              shared.scene.environment?.dispose()
+              shared.renderer.dispose()
+            }
             const renderer = createRenderer(o.quality, undefined, true)
             shared = { renderer, scene: createScene(renderer, o.quality), camera: new THREE.PerspectiveCamera(26, 1, 0.05, 30), quality: o.quality }
           }
