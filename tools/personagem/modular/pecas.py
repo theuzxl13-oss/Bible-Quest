@@ -137,6 +137,12 @@ def fechar_buracos(max_lados=60):
 
 fechar_buracos()
 
+if FEM:
+    # remodelagem da personagem feminina (29/11/2026): cabeça proporcional ao corpo, rosto jovem-adulto
+    # (maxilar e queixo finos, nariz menor, pescoço fino); as medidas do rosto acompanham (feminina.py)
+    import feminina  # noqa: E402
+    R = feminina.aplicar(corpo, arm, R)
+
 # ---------------------------------------------------------------- medidas
 co = coords(corpo)
 w_cab = pesos_grupos(corpo, ['head'])
@@ -1037,7 +1043,203 @@ def manta_de_tras(estilo, caminhos, z_fim):
     return ob
 
 
+def cabelo_solto_fem(estilo):
+    """Feminina (remodelagem de 29/11/2026): cabelo solto DESENHADO, não mechas aleatórias.
+    - calota: acompanha o crânio, risca lateral marcada, franja diagonal varrida até a têmpora
+      (testa à mostra do lado da risca), bordas afinando (sem degrau de "capacete");
+    - cortina: desce dos lados emoldurando o rosto até o queixo, recua por trás dos ombros (sem
+      prateleira sobre eles) e cai nas costas; mechas em relevo que crescem para baixo e pontas
+      irregulares em V. 'longo' vai até o meio das costas; 'ondulado' (médio), até a altura dos
+      ombros, com ondas.
+    As partes são fundidas por voxels com a casca do couro cabeludo."""
+    nome = {'longo': 'Cabelo_longo', 'ondulado': 'Cabelo_ondulado'}[estilo]
+    longo = estilo == 'longo'
+    frente_z = z_sob + 0.030
+    casca = casca_couro(0.006, frente_z, ez + 0.004, zp + 0.035, orelha_livre=False)
+    RIS = -24.0  # azimute da risca (lado -x); a franja varre para +x
+
+    def raio_cabeca(az, el):
+        a, e = math.radians(az), math.radians(el)
+        d = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
+        ok, loc, nor, _ = corpo.ray_cast(H + d * 0.35, -d, distance=0.4)
+        return ((loc - H).length if ok else r_cab), d
+
+    def el_min(az):
+        a = abs(az)
+        el_linha = math.degrees(math.asin(max(-1, min(1, (frente_z - H.z) / r_cab))))
+        if a <= 60:
+            base = el_linha + (-6 - el_linha) * float(suave(np.array(a / 60)))
+        elif a <= 120:
+            base = -6 - 4 * float(suave(np.array((a - 60) / 60)))
+        else:
+            base = -10 - 6 * float(suave(np.array((a - 120) / 60)))
+        franja = 15.0 * math.exp(-((az - 40) / 17) ** 2)  # franja varrida até a têmpora (lado +x)
+        return base - franja
+
+    # ---------------- calota (grade az x v), espessura por vértice
+    NA, NV = 90, 26
+    verts, faces, peso_esp, fluxos = [], [], [], {}
+    grid_r = np.zeros((NA, NV))
+    dirs = {}
+    for i in range(NA):
+        az = -180 + 360 * i / NA
+        e0 = el_min(az)
+        for j in range(NV):
+            v = j / (NV - 1)
+            el = e0 + (89.0 - e0) * v
+            r, d = raio_cabeca(az, el)
+            grid_r[i, j] = r
+            dirs[(i, j)] = (az, el, d, v)
+    # suaviza o raio (orelhas e saliências não viram calombos) sem encolher abaixo da pele
+    gr = grid_r.copy()
+    for _ in range(6):
+        gr = 0.5 * gr + 0.125 * (np.roll(gr, 1, 0) + np.roll(gr, -1, 0) + np.roll(gr, 1, 1) + np.roll(gr, -1, 1))
+    gr = np.maximum(gr, grid_r * 0.98)
+    for i in range(NA):
+        for j in range(NV):
+            az, el, d, v = dirs[(i, j)]
+            esp = 0.0085 if abs(az) > 60 else 0.007
+            esp += 0.006 * math.exp(-((az - 40) / 20) ** 2) * (1 - v)  # volume da franja varrida
+            esp *= 0.35 + 0.65 * float(suave(np.array(v / 0.22)))  # borda afinando
+            if el > 15:
+                esp *= 1 - 0.55 * math.exp(-((az - RIS) / 4.5) ** 2) * float(suave(np.array((el - 15) / 25)))  # sulco da risca
+            verts.append(tuple(H + d * (gr[i, j] + esp)))
+            peso_esp.append(esp)
+    for i in range(NA):
+        for j in range(NV - 1):
+            a_ = i * NV + j
+            b_ = ((i + 1) % NA) * NV + j
+            faces.append((a_, b_, b_ + 1, a_ + 1))
+    me = bpy.data.meshes.new('calota')
+    me.from_pydata(verts, [], faces)
+    calota = novo_objeto('calota', me)
+    ativar(calota)
+    m = calota.modifiers.new('Esp', 'SOLIDIFY')
+    m.thickness = 0.012
+    m.offset = -1
+    m.use_rim = True
+    bpy.ops.object.modifier_apply(modifier=m.name)
+
+    # ---------------- cortina (lados e costas)
+    z_top = ez + 0.035
+    z_fim = (zp - 0.25) if longo else (zp - 0.035)
+    NZ, NU = 46, 96
+
+    def az_min(z):
+        # borda da frente da cortina (azimute; 0 = frente): à frente da orelha no alto, recua atrás
+        # dos ombros abaixo do pescoço
+        pts_ = [(z_top, 58.0), (mz, 66.0), (zp + 0.015, 86.0), (zp - 0.035, 112.0), (zp - 0.4, 118.0)]
+        for (za, aa), (zb, ab) in zip(pts_, pts_[1:]):
+            if z >= zb:
+                t = float(suave(np.array((za - z) / max(za - zb, 1e-6))))
+                return aa + (ab - aa) * t
+        return pts_[-1][1]
+
+    rng_c = np.random.default_rng(13 if longo else 17)
+    fase_c = rng_c.uniform(0, 6.28, 4)
+    zs_ = np.linspace(z_top, z_fim - 0.06, NZ)
+    cv, cf = [], []
+    r_ant = None
+    linhas = []
+    for k, z in enumerate(zs_):
+        a0 = az_min(z)
+        linha = []
+        rs = np.zeros(NU)
+        azs = np.zeros(NU)
+        for u in range(NU):
+            f = u / (NU - 1)
+            az = a0 + (360 - 2 * a0) * f  # de +a0 passando por 180 (costas) até 360 - a0
+            azs[u] = az
+            a = math.radians(az)
+            dd = Vector((math.sin(a), -math.cos(a), 0))
+            ok, loc, nor, _ = corpo.ray_cast(Vector((H.x, H.y, z)) + dd * 0.6, -dd, distance=0.6)
+            rb = (Vector((loc.x, loc.y, 0)) - Vector((H.x, H.y, 0))).length if ok else r_cab
+            rs[u] = rb
+        rs = np.maximum(rs, r_cab * 0.6)
+        # abaixo do pescoço, por fora da túnica
+        rs = rs + 0.010 + 0.016 * float(suave(np.array((zp + 0.03 - z) / 0.08)))
+        # o cabelo cai: não entra rápido demais em direção ao pescoço (cai reto da parte larga da cabeça)
+        if r_ant is not None:
+            rs = np.maximum(rs, r_ant - 0.10 * (zs_[k - 1] - z))
+        for _ in range(4):
+            rs = 0.5 * rs + 0.25 * (np.roll(rs, 1) + np.roll(rs, -1))
+        r_ant = rs.copy()
+        baixo = float(suave(np.array((ez - z) / 0.12)))
+        for u in range(NU):
+            az = azs[u]
+            a = math.radians(az)
+            onda = 0.0
+            if not longo:
+                onda = 0.006 * math.sin((z - z_top) * 55 + fase_c[0] + a * 2) * baixo
+            mechas_ = (0.0032 * math.sin(a * 15 + fase_c[1]) + 0.0018 * math.sin(a * 27 + fase_c[2])) * baixo
+            r = rs[u] + mechas_ + onda
+            linha.append((H.x + math.sin(a) * r, H.y - math.cos(a) * r, z, az, a0))
+        linhas.append(linha)
+    # pontas: cada coluna termina numa altura própria (mais longo atrás, pontas em V)
+    for k, linha in enumerate(linhas):
+        for u, (x_, y_, z, az, a0) in enumerate(linha):
+            lado = abs(az - 180) / max(180 - a0, 1)
+            zf = z_fim + 0.05 * lado ** 2 - (0.03 if longo else 0.018) * (0.5 + 0.5 * math.cos(math.radians(az) * 11 + fase_c[3])) ** 3
+            z2 = max(z, zf)
+            # afina para dentro perto da ponta
+            cv.append((x_, y_, z2))
+    for k in range(NZ - 1):
+        for u in range(NU - 1):
+            a_ = k * NU + u
+            cf.append((a_, a_ + 1, a_ + NU + 1, a_ + NU))
+    me = bpy.data.meshes.new('cortina')
+    me.from_pydata(cv, [], cf)
+    cortina = novo_objeto('cortina', me)
+    # tira faces achatadas na ponta (linhas que bateram no limite)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-5)
+    bm.to_mesh(me)
+    bm.free()
+    ativar(cortina)
+    m = cortina.modifiers.new('Esp', 'SOLIDIFY')
+    m.thickness = 0.012 if longo else 0.013
+    m.offset = 0
+    m.use_rim = True
+    bpy.ops.object.modifier_apply(modifier=m.name)
+
+    ob = unir_voxels([casca, calota, cortina], nome, voxel=0.0021, tris=11000, suav=3)
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=12)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bm.to_mesh(ob.data)
+    bm.free()
+    # linhas de fluxo para os sulcos da textura: da risca para os lados e para baixo
+    caminhos_ = []
+    for i in range(0, NA, 2):
+        az = -180 + 360 * i / NA
+        cam = []
+        for j in range(NV - 1, -1, -1):
+            az_, el, d, v = dirs[(i, j)]
+            az_f = az_ + (12 * math.exp(-((az_ - 40) / 25) ** 2) if az_ > RIS else 0)
+            cam.append(H + d * (gr[i, j] + 0.008))
+        for linha in linhas:
+            achado = [q for q in linha if abs(((q[3] - az + 180) % 360) - 180) < 4]
+            if achado:
+                cam.append(Vector(achado[0][:3]))
+        if len(cam) > 2:
+            caminhos_.append(cam)
+    img = textura_procedural(ob, 512, textura_por_fluxo(caminhos_, estilo), nome + '_tex')
+    ob.data.materials.clear()
+    ob.data.materials.append(material_cinza('Cabelo', img, rug=0.5, duplo=False))
+    z_ligacao = zp + 0.02
+
+    def misto(c):
+        return float(suave(np.array((c.z - (z_ligacao - 0.07)) / 0.08)).item())
+    ligar_cabeca(ob, misto)
+    print('cabelo', nome, '(feminina, desenhado)', len(ob.data.polygons), 'faces')
+    return ob
+
+
 def cabelo(estilo):
+    if FEM and estilo in ('longo', 'ondulado'):
+        return cabelo_solto_fem(estilo)
     nome = {'curto': 'Cabelo_curto', 'raspado': 'Cabelo_raspado', 'ondulado': 'Cabelo_ondulado', 'longo': 'Cabelo_longo',
             'cacheado': 'Cabelo_cacheado', 'coque': 'Cabelo_coque', 'tranca': 'Cabelo_tranca'}[estilo]
     frente_z = z_sob + (0.030 if FEM else 0.034)
@@ -1045,11 +1247,13 @@ def cabelo(estilo):
     nuca_z = zp + 0.035
     orelha = estilo in ('raspado', 'curto', 'coque', 'tranca', 'cacheado')
     massa = {'raspado': 0.0035, 'curto': 0.0105, 'ondulado': 0.014, 'longo': 0.014, 'cacheado': 0.013, 'coque': 0.0075, 'tranca': 0.008}[estilo]
+    if FEM and estilo in ('longo', 'ondulado'):
+        massa = 0.0095  # feminina: cabelo assentado, sem volume de capacete
     casca = casca_couro(massa, frente_z + (0.004 if estilo == 'raspado' else 0.0), lado_z, nuca_z, orelha_livre=orelha)
     coroa = H + Vector((0, r_cab * 0.35, r_cab * 0.92))
     rng = random.Random(sum(map(ord, estilo)))
     G = Vector((0, 0, -1))
-    risca_lado = not FEM
+    risca_lado = not FEM or estilo in ('longo', 'ondulado')  # feminina de cabelo solto: risca lateral, franja varrida
 
     def tangente(v, nor):
         return (v - nor * v.dot(nor))
@@ -1059,8 +1263,8 @@ def cabelo(estilo):
         cfg = {
             'curto': dict(esp=0.013, comp=(0.06, 0.09), r=0.0085, alto=0.0085, grav=0.45),
             # médio e longo: mechas mais grossas e mais juntas (volume contínuo, sem vãos entre elas)
-            'ondulado': dict(esp=0.010, comp=(0.13, 0.18), r=0.0175, alto=0.008, grav=0.75),
-            'longo': dict(esp=0.010, comp=(0.40, 0.50), r=0.0175, alto=0.009, grav=0.85),
+            'ondulado': dict(esp=0.010, comp=(0.13, 0.18), r=0.0175, alto=0.008 if not FEM else 0.006, grav=0.75),
+            'longo': dict(esp=0.010, comp=(0.40, 0.50), r=0.0175 if not FEM else 0.015, alto=0.009 if not FEM else 0.0065, grav=0.85),
             'cacheado': dict(esp=0.017, comp=(0.045, 0.065), r=0.0115, alto=0.010, grav=0.2),
             'coque': dict(esp=0.02, comp=(0, 0), r=0.0085, alto=0.0035, grav=0.0),
             'tranca': dict(esp=0.02, comp=(0, 0), r=0.009, alto=0.004, grav=0.0),
@@ -1088,13 +1292,20 @@ def cabelo(estilo):
                 pts = mecha(r0, fluxo(r0, Vector((0, 1, 0)), 0), comp, 0, cfg['alto'], fluxo, segs=8)
             else:
                 comp = rng.uniform(*cfg['comp'])
+                franja_fem = FEM and frente and estilo in ('longo', 'ondulado')
+                if franja_fem:
+                    comp = rng.uniform(0.09, 0.14)  # franja varrida: curta, atravessa a testa e desce na têmpora
                 radial = tangente(r0 - coroa, nor)
                 d0 = radial.normalized() if radial.length > 1e-6 else Vector((0, -1, 0))
                 if frente:
-                    d0 = (d0 + (Vector((0.9, -0.2, -0.25)) if risca_lado else Vector((math.copysign(0.9, rel.x), 0, -0.3)))).normalized()
+                    if FEM and estilo in ('longo', 'ondulado'):
+                        # franja varrida para o lado a partir da risca (testa à mostra do lado oposto)
+                        d0 = (d0 * 0.3 + Vector((0.95, -0.05, -0.06))).normalized()
+                    else:
+                        d0 = (d0 + (Vector((0.9, -0.2, -0.25)) if risca_lado else Vector((math.copysign(0.9, rel.x), 0, -0.3)))).normalized()
                 fase = rng.uniform(0, 6.28)
 
-                def fluxo(p, d, t, grav=cfg['grav'], fase=fase):
+                def fluxo(p, d, t, grav=(0.3 if franja_fem else cfg['grav']), fase=fase):
                     lc, nr = perto_corpo(p)
                     g = G.copy()
                     if estilo == 'longo' and p.z < ez:
@@ -1199,7 +1410,7 @@ def cabelo(estilo):
         bm.to_mesh(ob.data)
         bm.free()
     # franja acima das sobrancelhas (elas ficam à vista, também nas miniaturas, vistas um pouco de cima)
-    limpar_rosto(ob, z_sob + (0.028 if estilo in ('curto', 'cacheado', 'coque', 'tranca') else 0.019))
+    limpar_rosto(ob, z_sob + (0.028 if estilo in ('curto', 'cacheado', 'coque', 'tranca') else (0.012 if FEM else 0.019)))
     # furinhos deixados pelos cortes (franja, orelhas): fechados, normais para fora (o furo escuro na franja)
     bm = bmesh.new()
     bm.from_mesh(ob.data)
@@ -1224,6 +1435,8 @@ def cabelo(estilo):
 
 
 ESTILOS = ['curto'] if (PROTO or SO_ROUPAS) else ['curto', 'raspado', 'ondulado', 'longo', 'cacheado', 'coque', 'tranca']
+if os.environ.get('ESTILOS'):
+    ESTILOS = os.environ['ESTILOS'].split(',')  # iteração: só os cabelos pedidos
 for e in ESTILOS:
     pecas.append(cabelo(e))
 

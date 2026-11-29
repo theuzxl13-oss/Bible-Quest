@@ -72,24 +72,40 @@ if br > 0:
         apagar = np.maximum(apagar, 0.85 * (1 - suave((elipse(R['centro_x'] + s * bx * 0.72, bzc, br * 1.2, br) - 0.6) / 0.5)))
 # pele lisa no lugar, com um leve sombreado pela forma (a frente mais clara)
 luz = 0.93 + 0.09 * np.clip(-N[:, 1], 0, 1) - 0.04 * np.clip(N[:, 2] * -1, 0, 1)
+if fem:
+    # feminina (29/11/2026): a pele que cobre os traços antigos usa o tom real do rosto ao redor
+    # (mediana da pele de frente, longe dos traços); o tom fixo deixava halos claros nos olhos
+    ez_ = (R['olho_R'][1] + R['olho_L'][1]) / 2
+    ref = (apagar < 0.02) & (frente > 0.7) & (np.abs(x - R['centro_x']) < 0.075) & (z > R['boca'][1] - 0.02) & (z < ez_ + 0.03)
+    lum_ = cor.sum(1)
+    if ref.sum() > 200:
+        ref &= lum_ > np.percentile(lum_[ref], 25)
+        pele = np.median(cor[ref], axis=0)
+        print('pele de referência', np.round(pele, 3), int(ref.sum()), 'pixels')
+        luz = 0.95 + 0.04 * np.clip(-N[:, 1], 0, 1)
 cor = misturar(cor, pele[None, :] * luz[:, None], apagar * nao_costas)
 
 # ---------------------------------------------------------------- 2. bochechas e lábios
 for s in (-1, 1):
     cx = R[('olho_L' if s > 0 else 'olho_R')][0] + s * 0.006
     cz = R['olho_L'][1] - (0.045 if fem else 0.05)
-    w = (1 - suave(elipse(cx, cz, 0.024, 0.016))) * (0.30 if fem else 0.12) * frente
-    cor = misturar(cor, cor * np.array([1.06, 0.84, 0.84]), w)
+    w = (1 - suave(elipse(cx + s * (0.004 if fem else 0.0), cz, 0.026 if fem else 0.024, 0.017 if fem else 0.016))) * (0.40 if fem else 0.12) * frente
+    cor = misturar(cor, cor * (np.array([1.05, 0.80, 0.82]) if fem else np.array([1.06, 0.84, 0.84])), w)
 mx, mz, mw = R['boca']
 u = (x - mx) / mw
 lab = np.clip(1 - u ** 2, 0, 1)
-top = mz + 0.0072 * lab ** 0.7 + 0.0016 * np.exp(-((u * 3.2) ** 2))  # arco do cupido suave
-bot = mz - 0.0085 * lab ** 0.55
+# feminina (remodelagem de 29/11/2026): lábios mais cheios, arco do cupido marcado
+top = mz + (0.0088 if fem else 0.0072) * lab ** 0.7 + (0.0022 if fem else 0.0016) * np.exp(-((u * 3.2) ** 2)) - (0.0012 * np.exp(-((u * 9) ** 2)) if fem else 0)
+bot = mz - (0.0108 if fem else 0.0085) * lab ** 0.55
 dentro = (z < top) & (z > bot) & (np.abs(u) < 1)
 borda = np.minimum(np.abs(z - top), np.abs(z - bot))
-w_lab = np.where(dentro, suave(borda / 0.0016), 0) * suave((1 - np.abs(u)) / 0.18) * frente
-tom = np.array([0.93, 0.66, 0.62]) if fem else np.array([0.84, 0.56, 0.5])
-cor = misturar(cor, tom * (pele / pele.max()) * 1.02, w_lab * (0.75 if fem else 0.5))
+w_lab = np.where(dentro, suave(borda / (0.0026 if fem else 0.0016)), 0) * suave((1 - np.abs(u)) / 0.18) * frente
+tom = np.array([0.86, 0.47, 0.47]) if fem else np.array([0.84, 0.56, 0.5])
+cor = misturar(cor, tom * (pele / pele.max()) * 1.02, w_lab * (0.82 if fem else 0.5))
+if fem:
+    # lábio de cima um pouco mais escuro (volume) e contorno suave
+    w_top = np.where(dentro & (z > mz), 1.0, 0.0) * w_lab
+    cor = misturar(cor, cor * 0.86, w_top * 0.5)
 # linha entre os lábios, mais escura nos cantos (sorriso leve)
 linha = mz - 0.0006 + 0.0012 * (u ** 2)
 w_l = (1 - suave(np.abs(z - linha) / 0.0011)) * suave((1.05 - np.abs(u)) / 0.15) * frente
@@ -105,6 +121,8 @@ IRIS = np.array([0.30, 0.20, 0.13])
 IRIS_CLARA = np.array([0.52, 0.36, 0.20])
 CILIOS = np.array([0.10, 0.065, 0.05])
 rx, rz = R['olho_raio']
+if fem:
+    rx, rz = rx * 1.10, rz * 1.12  # olhos um pouco maiores (estilo de animação feminino)
 for o, lado in (('olho_R', -1), ('olho_L', 1)):
     ex, ez = R[o]
     # u cresce para fora do rosto nos dois olhos (canto externo um pouco mais alto)
@@ -136,7 +154,7 @@ for o, lado in (('olho_R', -1), ('olho_L', 1)):
         dh = np.sqrt((x - (ex + lado * hx * ri)) ** 2 + (z - (ez - rz * 0.06 + hz * ri)) ** 2) / (hr * ri)
         cor = misturar(cor, np.array([1.0, 1.0, 0.98]), (1 - suave((dh - 0.8) / 0.25)) * w_esc)
     # linha dos cílios (pálpebra de cima), mais grossa no canto externo e com um leve "rabo"
-    esp = (0.0011 + 0.0011 * suave((uu + 0.2) / 1.2)) * (1.25 if fem else 1.0)
+    esp = (0.0011 + 0.0011 * suave((uu + 0.2) / 1.2)) * (1.75 if fem else 1.0)
     dz = (z - (ez + sup * rz))
     w_c = (1 - suave((np.abs(dz - esp * 0.35) - esp * 0.5) / 0.0005)) * (np.abs(u) < 1.02)
     # rabo do canto externo
@@ -154,15 +172,21 @@ for o, lado in (('olho_R', -1), ('olho_L', 1)):
     w_d = (1 - suave((np.abs(dzd) - 0.0003) / 0.0009)) * suave((0.85 - np.abs(u)) / 0.5) * 0.35
     cor = misturar(cor, pele * 0.72, w_d * frente)
     if fem:
+        # sombra suave na pálpebra (tom quente), mais forte no canto externo
+        acima = (v > sup) & (v < sup + 0.75)
+        w_s = np.where(acima, (1 - suave((v - sup) / 0.75)), 0) * suave((1.05 - np.abs(u)) / 0.3) * (0.30 + 0.25 * suave((uu + 0.2) / 1.2))
+        cor = misturar(cor, cor * np.array([0.80, 0.66, 0.64]), w_s * lado_ok)
+    if fem:
         # três cílios no canto externo
-        for k, (cu, ang) in enumerate(((0.55, 0.9), (0.78, 0.65), (0.95, 0.35))):
+        for k, (cu, ang) in enumerate(((0.35, 1.05), (0.55, 0.9), (0.70, 0.75), (0.84, 0.58), (0.97, 0.35))):
             bx0 = ex + lado * cu * rx
             bz0 = ez + (0.95 * (1 - cu ** 2) ** 0.55 + 0.12 * cu) * rz
-            tt = np.clip(((x - bx0) * lado * np.cos(ang) + (z - bz0) * np.sin(ang)) / 0.0035, 0, 1)
-            px_ = bx0 + lado * np.cos(ang) * tt * 0.0035
-            pz_ = bz0 + np.sin(ang) * tt * 0.0035 + 0.0008 * tt ** 2
+            L_ = 0.0046
+            tt = np.clip(((x - bx0) * lado * np.cos(ang) + (z - bz0) * np.sin(ang)) / L_, 0, 1)
+            px_ = bx0 + lado * np.cos(ang) * tt * L_
+            pz_ = bz0 + np.sin(ang) * tt * L_ + 0.0010 * tt ** 2
             dd = np.sqrt((x - px_) ** 2 + (z - pz_) ** 2)
-            cor = misturar(cor, CILIOS, (1 - suave((dd - 0.0005 * (1 - tt)) / 0.00035)) * (tt < 0.999) * frente)
+            cor = misturar(cor, CILIOS, (1 - suave((dd - 0.0006 * (1 - tt)) / 0.00035)) * (tt < 0.999) * lado_ok)
 
 px[iy, ix, :3] = np.clip(cor, 0, 1)
 # margem das ilhas de UV: a textura da IA não tem margem preenchida entre as ilhas (58 % da imagem
