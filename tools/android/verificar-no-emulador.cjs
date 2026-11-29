@@ -83,10 +83,11 @@ async function emPrimeiroPlano(device) {
   const origem = await page.evaluate(() => window.location.origin)
   confere('a página vem dos arquivos do aplicativo', origem === 'https://localhost', origem)
   // sem perfil, o jogo abre na rota inicial (endereço sem #, ou #/boas-vindas) com o título do jogo
+  // (pelo título acessível: a classe antiga .welcome-title saiu na reformulação visual)
   const hashInicial = await page.evaluate(() => window.location.hash)
   confere(
     'a primeira tela é a de boas-vindas (sem perfil)',
-    ['', '#', '#/', '#/boas-vindas', '#/entrar'].includes(hashInicial) && (await page.locator('h1.welcome-title').isVisible()),
+    ['', '#', '#/', '#/boas-vindas', '#/entrar'].includes(hashInicial) && (await page.getByRole('heading', { name: 'Bible Quest', level: 1 }).isVisible()),
     hashInicial || '(rota inicial)',
   )
 
