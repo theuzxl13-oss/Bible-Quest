@@ -76,9 +76,11 @@ jobs:
           # 2) build de lançamento, assinado SÓ PARA ESTE TESTE com a chave de depuração do executor
           python3 - <<'PY'
           p = 'app/build.gradle'; s = open(p).read()
-          a = "release {\n            minifyEnabled false"
-          assert a in s, 'bloco release não encontrado'
-          open(p, 'w').write(s.replace(a, "release {\n            signingConfig signingConfigs.debug\n            minifyEnabled false"))
+          # desde a 1.0 o bloco release assina com a chave de upload quando ela existe; aqui, só para o
+          # teste, a assinatura passa a ser a chave de depuração do executor
+          a = "if (temAssinatura) signingConfig signingConfigs.upload"
+          assert a in s, 'linha de assinatura do bloco release não encontrada'
+          open(p, 'w').write(s.replace(a, "signingConfig signingConfigs.debug"))
           PY
           ./gradlew --no-daemon assembleRelease
           cp app/build/outputs/apk/release/app-release.apk ../teste/app-lancamento-teste.apk
@@ -125,7 +127,8 @@ jobs:
           path: evidencias/emulador-${{ inputs.execucao || '45281055916' }}
 
       - name: Gravar as evidências na branch (só documentação)
-        if: always()
+        # só quando tudo deu certo: uma execução com falha não apaga as evidências aprovadas anteriores
+        if: success()
         run: |
           DEST=docs/relatorios/evidencias/android-etapa-1
           rm -rf "$DEST" && mkdir -p "$DEST"
