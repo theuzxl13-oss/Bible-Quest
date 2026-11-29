@@ -97,7 +97,11 @@ O que ainda impede a publicação **não é código**. São ações do propriet�
 |---|---|
 | Site (`npm run build`) | Concluído |
 | Aplicativo (`vite build --mode android`) | Concluído; sem painel administrativo nem instrumentação de diagnóstico |
-| APK de depuração, AAB de lançamento e emulador Android 16 (CI `android.yml`, commit `906f884`) | Ver a atualização ao final deste relatório |
+| APK de depuração (CI `android.yml`, execução 46296803642, commit `c317796`) | **Aprovado.** `versionName` 1.0.0, `versionCode` 1, min 24, target e compile 36, nenhuma permissão do sistema (só a interna `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` do AndroidX), nenhuma biblioteca nativa, sem painel administrativo nem diagnóstico; 20 MB |
+| AAB de lançamento, sem assinatura (mesma execução) | **Aprovado.** Compila com `bundleRelease`; o manifesto lido pelo bundletool confere applicationId, versão 1.0.0, targetSdk 36 e ausência de permissões do sistema; sem `.so` |
+| Emulador Android 16 (API 36), mesma execução | **Aprovado.** Todas as verificações passaram: o jogo vem dos arquivos do app, boas-vindas sem perfil, Central com perfil e cena 3D carregada, painel administrativo e multiplayer inacessíveis, voltar (Biblioteca → Central → sai do app), link externo no navegador do sistema, nenhuma requisição para a internet, progresso salvo sem internet, nenhum `FATAL EXCEPTION`. **Aviso:** 1 ANR no emulador (3D desenhado por software, já visto antes): **PENDENTE** de confirmação no aparelho físico |
+
+Primeira execução (`906f884`): uma verificação do script do emulador falhou porque procurava a classe `h1.welcome-title`, que saiu na reformulação visual. A rota estava certa; o script passou a usar o título acessível (`c317796`).
 
 Compilação Android local: este contêiner não tem o SDK do Android; a compilação roda no GitHub Actions.
 
@@ -190,7 +194,9 @@ Complementa os roteiros já aprovados (`ANDROID_TESTE_APARELHOS_FISICOS.md` e `P
 | `5088e1a` | Exportação no Android, exclusão completa, limite de erro, textos fiéis, testes |
 | `b9e884b` | Versão 1.0.0, assinatura por segredos, `android-lancamento.yml`, teste físico, documentos da Play Console |
 | `906f884` | O CI de cada envio compila e verifica o AAB de lançamento |
-| *(este relatório)* | Relatório |
+| `5a623f2` | Relatório (primeira versão) |
+| `c317796` | Verificação no emulador: boas-vindas pelo título acessível |
+| *(esta atualização)* | Relatório com o resultado do CI |
 
 Sem merge, sem envio à Google Play, sem AAB de produção assinado, sem mudança no site oficial (`deploy.yml` só publica a partir do `main`; foi conferido).
 
