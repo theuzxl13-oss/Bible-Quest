@@ -1,0 +1,1031 @@
+{
+ "url": "http://localhost:5500/dist-novo2/",
+ "qualidade": "alta",
+ "destino": "historia",
+ "visitas": [
+  {
+   "visita": 1,
+   "entrada": {
+    "ms": 2140,
+    "quadros": 25,
+    "quadros_acima_50ms": 16,
+    "pior_quadro_ms": 1267,
+    "tarefas_longas": [
+     [
+      42,
+      795
+     ],
+     [
+      858,
+      720
+     ],
+     [
+      1579,
+      572
+     ]
+    ]
+   },
+   "saida": {
+    "ms": 72,
+    "quadros": 4,
+    "quadros_acima_50ms": 4,
+    "pior_quadro_ms": 333,
+    "tarefas_longas": []
+   }
+  },
+  {
+   "visita": 2,
+   "entrada": {
+    "ms": 32,
+    "quadros": 15,
+    "quadros_acima_50ms": 9,
+    "pior_quadro_ms": 800,
+    "tarefas_longas": []
+   },
+   "saida": {
+    "ms": 59,
+    "quadros": 6,
+    "quadros_acima_50ms": 3,
+    "pior_quadro_ms": 367,
+    "tarefas_longas": []
+   }
+  },
+  {
+   "visita": 3,
+   "entrada": {
+    "ms": 39,
+    "quadros": 22,
+    "quadros_acima_50ms": 10,
+    "pior_quadro_ms": 633,
+    "tarefas_longas": []
+   },
+   "saida": {
+    "ms": 128,
+    "quadros": 6,
+    "quadros_acima_50ms": 3,
+    "pior_quadro_ms": 617,
+    "tarefas_longas": []
+   }
+  },
+  {
+   "visita": 4,
+   "entrada": {
+    "ms": 26,
+    "quadros": 12,
+    "quadros_acima_50ms": 8,
+    "pior_quadro_ms": 667,
+    "tarefas_longas": []
+   },
+   "saida": {
+    "ms": 260,
+    "quadros": 6,
+    "quadros_acima_50ms": 3,
+    "pior_quadro_ms": 600,
+    "tarefas_longas": []
+   }
+  },
+  {
+   "visita": 5,
+   "entrada": {
+    "ms": 32,
+    "quadros": 12,
+    "quadros_acima_50ms": 8,
+    "pior_quadro_ms": 667,
+    "tarefas_longas": []
+   },
+   "saida": {
+    "ms": 274,
+    "quadros": 9,
+    "quadros_acima_50ms": 2,
+    "pior_quadro_ms": 633,
+    "tarefas_longas": []
+   }
+  },
+  {
+   "visita": 6,
+   "entrada": {
+    "ms": 29,
+    "quadros": 13,
+    "quadros_acima_50ms": 6,
+    "pior_quadro_ms": 683,
+    "tarefas_longas": []
+   },
+   "saida": {
+    "ms": 426,
+    "quadros": 3,
+    "quadros_acima_50ms": 3,
+    "pior_quadro_ms": 667,
+    "tarefas_longas": []
+   }
+  },
+  {
+   "visita": 7,
+   "entrada": {
+    "ms": 23,
+    "quadros": 14,
+    "quadros_acima_50ms": 9,
+    "pior_quadro_ms": 400,
+    "tarefas_longas": []
+   },
+   "saida": {
+    "ms": 296,
+    "quadros": 3,
+    "quadros_acima_50ms": 3,
+    "pior_quadro_ms": 733,
+    "tarefas_longas": []
+   }
+  },
+  {
+   "visita": 8,
+   "entrada": {
+    "ms": 22,
+    "quadros": 10,
+    "quadros_acima_50ms": 5,
+    "pior_quadro_ms": 733,
+    "tarefas_longas": []
+   },
+   "saida": {
+    "ms": 405,
+    "quadros": 7,
+    "quadros_acima_50ms": 4,
+    "pior_quadro_ms": 650,
+    "tarefas_longas": []
+   }
+  },
+  {
+   "visita": 9,
+   "entrada": {
+    "ms": 36,
+    "quadros": 13,
+    "quadros_acima_50ms": 8,
+    "pior_quadro_ms": 650,
+    "tarefas_longas": []
+   },
+   "saida": {
+    "ms": 239,
+    "quadros": 29,
+    "quadros_acima_50ms": 4,
+    "pior_quadro_ms": 200,
+    "tarefas_longas": []
+   }
+  },
+  {
+   "visita": 10,
+   "entrada": {
+    "ms": 25,
+    "quadros": 12,
+    "quadros_acima_50ms": 8,
+    "pior_quadro_ms": 633,
+    "tarefas_longas": []
+   },
+   "saida": {
+    "ms": 348,
+    "quadros": 19,
+    "quadros_acima_50ms": 3,
+    "pior_quadro_ms": 367,
+    "tarefas_longas": []
+   }
+  }
+ ],
+ "marcas": [
+  {
+   "visita": 0,
+   "onde": "fora-da-cena",
+   "pegada": {
+    "total": 307.2,
+    "renderer": 93.4,
+    "gpu": 174.5,
+    "browser": 14.8
+   },
+   "renderer": {
+    "v8": 11.5,
+    "blink_gc": 2.1,
+    "partition_alloc": 17.1,
+    "malloc": 56.1,
+    "gpu_cliente": 20.2,
+    "canvas": 0.2,
+    "cc_imagens": 3.5
+   },
+   "gpu": {
+    "shared_images": 0.1,
+    "gl": 0,
+    "skia": 2.1,
+    "malloc": 250.1,
+    "transfer": 4.7,
+    "outros_gpu": 6.2
+   },
+   "heap_js": 9,
+   "dom": {
+    "nos": 2864,
+    "documentos": 1,
+    "ouvintes": 223
+   },
+   "gl": {
+    "contextos_criados": 2,
+    "contextos_perdidos": 1,
+    "contextos_ainda_na_memoria_js": 1,
+    "contextos_coletados": 1,
+    "contextos_ativos": 1,
+    "objetos_gl_nos_ativos": {
+     "Texture": 29,
+     "Buffer": 75,
+     "Framebuffer": 40,
+     "Renderbuffer": 0,
+     "Program": 16,
+     "Shader": 0,
+     "VertexArray": 33
+    },
+    "compilacoes_de_shader": 44,
+    "criados_total": {
+     "Texture": 30,
+     "Framebuffer": 46,
+     "Renderbuffer": 6,
+     "Buffer": 82,
+     "Program": 22,
+     "Shader": 44,
+     "VertexArray": 39
+    },
+    "apagados_total": {
+     "Shader": 44,
+     "Framebuffer": 6,
+     "Renderbuffer": 6,
+     "Texture": 1,
+     "VertexArray": 6,
+     "Program": 6,
+     "Buffer": 7
+    },
+    "por_contexto": [
+     {
+      "id": 0,
+      "perdido": true,
+      "texturas": 0,
+      "buffers": 0,
+      "programas": 0,
+      "mpix": 0
+     },
+     {
+      "id": 1,
+      "perdido": false,
+      "texturas": 29,
+      "buffers": 75,
+      "programas": 16,
+      "mpix": 8.05
+     }
+    ]
+   }
+  },
+  {
+   "visita": 1,
+   "onde": "na-cena",
+   "pegada": {
+    "total": 464.4,
+    "renderer": 98.1,
+    "gpu": 324.1,
+    "browser": 17
+   },
+   "renderer": {
+    "v8": 13.5,
+    "blink_gc": 2,
+    "partition_alloc": 20.6,
+    "malloc": 58.8,
+    "gpu_cliente": 38.1,
+    "canvas": 0.8,
+    "cc_imagens": 3.5
+   },
+   "gpu": {
+    "shared_images": 1.7,
+    "gl": 0,
+    "skia": 4.2,
+    "malloc": 414.6,
+    "transfer": 4.7,
+    "outros_gpu": 8.2
+   },
+   "heap_js": 11.2,
+   "dom": {
+    "nos": 514,
+    "documentos": 1,
+    "ouvintes": 210
+   },
+   "gl": {
+    "contextos_criados": 3,
+    "contextos_perdidos": 1,
+    "contextos_ainda_na_memoria_js": 2,
+    "contextos_coletados": 1,
+    "contextos_ativos": 2,
+    "objetos_gl_nos_ativos": {
+     "Texture": 64,
+     "Buffer": 605,
+     "Framebuffer": 44,
+     "Renderbuffer": 0,
+     "Program": 44,
+     "Shader": 0,
+     "VertexArray": 306
+    },
+    "compilacoes_de_shader": 100,
+    "criados_total": {
+     "Texture": 65,
+     "Framebuffer": 50,
+     "Renderbuffer": 6,
+     "Buffer": 612,
+     "Program": 50,
+     "Shader": 100,
+     "VertexArray": 312
+    },
+    "apagados_total": {
+     "Shader": 100,
+     "Framebuffer": 6,
+     "Renderbuffer": 6,
+     "Texture": 1,
+     "VertexArray": 6,
+     "Program": 6,
+     "Buffer": 7
+    },
+    "por_contexto": [
+     {
+      "id": 0,
+      "perdido": true,
+      "texturas": 0,
+      "buffers": 0,
+      "programas": 0,
+      "mpix": 0
+     },
+     {
+      "id": 1,
+      "perdido": false,
+      "texturas": 29,
+      "buffers": 75,
+      "programas": 16,
+      "mpix": 8.05
+     },
+     {
+      "id": 2,
+      "perdido": false,
+      "texturas": 35,
+      "buffers": 530,
+      "programas": 28,
+      "mpix": 7.28
+     }
+    ]
+   }
+  },
+  {
+   "visita": 1,
+   "onde": "fora-da-cena",
+   "pegada": {
+    "total": 497.2,
+    "renderer": 105.5,
+    "gpu": 348.7,
+    "browser": 17.6
+   },
+   "renderer": {
+    "v8": 14.8,
+    "blink_gc": 2.4,
+    "partition_alloc": 21.1,
+    "malloc": 60.2,
+    "gpu_cliente": 38.1,
+    "canvas": 0.8,
+    "cc_imagens": 3.5
+   },
+   "gpu": {
+    "shared_images": 12.4,
+    "gl": 0,
+    "skia": 1.5,
+    "malloc": 429.2,
+    "transfer": 4.7,
+    "outros_gpu": 18.9
+   },
+   "heap_js": 12.4,
+   "dom": {
+    "nos": 2877,
+    "documentos": 1,
+    "ouvintes": 232
+   },
+   "gl": {
+    "contextos_criados": 3,
+    "contextos_perdidos": 1,
+    "contextos_ainda_na_memoria_js": 2,
+    "contextos_coletados": 1,
+    "contextos_ativos": 2,
+    "objetos_gl_nos_ativos": {
+     "Texture": 64,
+     "Buffer": 605,
+     "Framebuffer": 44,
+     "Renderbuffer": 0,
+     "Program": 44,
+     "Shader": 0,
+     "VertexArray": 306
+    },
+    "compilacoes_de_shader": 100,
+    "criados_total": {
+     "Texture": 65,
+     "Framebuffer": 50,
+     "Renderbuffer": 6,
+     "Buffer": 612,
+     "Program": 50,
+     "Shader": 100,
+     "VertexArray": 312
+    },
+    "apagados_total": {
+     "Shader": 100,
+     "Framebuffer": 6,
+     "Renderbuffer": 6,
+     "Texture": 1,
+     "VertexArray": 6,
+     "Program": 6,
+     "Buffer": 7
+    },
+    "por_contexto": [
+     {
+      "id": 0,
+      "perdido": true,
+      "texturas": 0,
+      "buffers": 0,
+      "programas": 0,
+      "mpix": 0
+     },
+     {
+      "id": 1,
+      "perdido": false,
+      "texturas": 29,
+      "buffers": 75,
+      "programas": 16,
+      "mpix": 8.05
+     },
+     {
+      "id": 2,
+      "perdido": false,
+      "texturas": 35,
+      "buffers": 530,
+      "programas": 28,
+      "mpix": 7.28
+     }
+    ]
+   }
+  },
+  {
+   "visita": 2,
+   "onde": "na-cena",
+   "pegada": {
+    "total": 498.2,
+    "renderer": 100.9,
+    "gpu": 353.7,
+    "browser": 17.7
+   },
+   "renderer": {
+    "v8": 13.8,
+    "blink_gc": 2.7,
+    "partition_alloc": 20.7,
+    "malloc": 59.8,
+    "gpu_cliente": 38.1,
+    "canvas": 0.8,
+    "cc_imagens": 3.5
+   },
+   "gpu": {
+    "shared_images": 10.8,
+    "gl": 0,
+    "skia": 4.3,
+    "malloc": 436.5,
+    "transfer": 4.7,
+    "outros_gpu": 17.3
+   },
+   "heap_js": 11.4,
+   "dom": {
+    "nos": 514,
+    "documentos": 1,
+    "ouvintes": 210
+   },
+   "gl": {
+    "contextos_criados": 3,
+    "contextos_perdidos": 1,
+    "contextos_ainda_na_memoria_js": 2,
+    "contextos_coletados": 1,
+    "contextos_ativos": 2,
+    "objetos_gl_nos_ativos": {
+     "Texture": 64,
+     "Buffer": 609,
+     "Framebuffer": 44,
+     "Renderbuffer": 0,
+     "Program": 44,
+     "Shader": 0,
+     "VertexArray": 308
+    },
+    "compilacoes_de_shader": 100,
+    "criados_total": {
+     "Texture": 65,
+     "Framebuffer": 50,
+     "Renderbuffer": 6,
+     "Buffer": 616,
+     "Program": 50,
+     "Shader": 100,
+     "VertexArray": 314
+    },
+    "apagados_total": {
+     "Shader": 100,
+     "Framebuffer": 6,
+     "Renderbuffer": 6,
+     "Texture": 1,
+     "VertexArray": 6,
+     "Program": 6,
+     "Buffer": 7
+    },
+    "por_contexto": [
+     {
+      "id": 0,
+      "perdido": true,
+      "texturas": 0,
+      "buffers": 0,
+      "programas": 0,
+      "mpix": 0
+     },
+     {
+      "id": 1,
+      "perdido": false,
+      "texturas": 29,
+      "buffers": 75,
+      "programas": 16,
+      "mpix": 8.05
+     },
+     {
+      "id": 2,
+      "perdido": false,
+      "texturas": 35,
+      "buffers": 534,
+      "programas": 28,
+      "mpix": 7.28
+     }
+    ]
+   }
+  },
+  {
+   "visita": 2,
+   "onde": "fora-da-cena",
+   "pegada": {
+    "total": 512.4,
+    "renderer": 107.1,
+    "gpu": 361,
+    "browser": 17.7
+   },
+   "renderer": {
+    "v8": 15.3,
+    "blink_gc": 2.7,
+    "partition_alloc": 21.1,
+    "malloc": 60.5,
+    "gpu_cliente": 38.1,
+    "canvas": 0.8,
+    "cc_imagens": 3.5
+   },
+   "gpu": {
+    "shared_images": 8.3,
+    "gl": 0,
+    "skia": 0.9,
+    "malloc": 437.2,
+    "transfer": 4.7,
+    "outros_gpu": 14.8
+   },
+   "heap_js": 12.8,
+   "dom": {
+    "nos": 2879,
+    "documentos": 1,
+    "ouvintes": 232
+   },
+   "gl": {
+    "contextos_criados": 3,
+    "contextos_perdidos": 1,
+    "contextos_ainda_na_memoria_js": 2,
+    "contextos_coletados": 1,
+    "contextos_ativos": 2,
+    "objetos_gl_nos_ativos": {
+     "Texture": 64,
+     "Buffer": 609,
+     "Framebuffer": 44,
+     "Renderbuffer": 0,
+     "Program": 44,
+     "Shader": 0,
+     "VertexArray": 308
+    },
+    "compilacoes_de_shader": 100,
+    "criados_total": {
+     "Texture": 65,
+     "Framebuffer": 50,
+     "Renderbuffer": 6,
+     "Buffer": 616,
+     "Program": 50,
+     "Shader": 100,
+     "VertexArray": 314
+    },
+    "apagados_total": {
+     "Shader": 100,
+     "Framebuffer": 6,
+     "Renderbuffer": 6,
+     "Texture": 1,
+     "VertexArray": 6,
+     "Program": 6,
+     "Buffer": 7
+    },
+    "por_contexto": [
+     {
+      "id": 0,
+      "perdido": true,
+      "texturas": 0,
+      "buffers": 0,
+      "programas": 0,
+      "mpix": 0
+     },
+     {
+      "id": 1,
+      "perdido": false,
+      "texturas": 29,
+      "buffers": 75,
+      "programas": 16,
+      "mpix": 8.05
+     },
+     {
+      "id": 2,
+      "perdido": false,
+      "texturas": 35,
+      "buffers": 534,
+      "programas": 28,
+      "mpix": 7.28
+     }
+    ]
+   }
+  },
+  {
+   "visita": 5,
+   "onde": "na-cena",
+   "pegada": {
+    "total": 505.5,
+    "renderer": 103.1,
+    "gpu": 358.1,
+    "browser": 17.6
+   },
+   "renderer": {
+    "v8": 14.6,
+    "blink_gc": 3.1,
+    "partition_alloc": 20.7,
+    "malloc": 60.6,
+    "gpu_cliente": 38.1,
+    "canvas": 0.8,
+    "cc_imagens": 3.5
+   },
+   "gpu": {
+    "shared_images": 7.4,
+    "gl": 0,
+    "skia": 6.4,
+    "malloc": 434.8,
+    "transfer": 4.7,
+    "outros_gpu": 13.9
+   },
+   "heap_js": 12.3,
+   "dom": {
+    "nos": 514,
+    "documentos": 1,
+    "ouvintes": 210
+   },
+   "gl": {
+    "contextos_criados": 3,
+    "contextos_perdidos": 1,
+    "contextos_ainda_na_memoria_js": 2,
+    "contextos_coletados": 1,
+    "contextos_ativos": 2,
+    "objetos_gl_nos_ativos": {
+     "Texture": 64,
+     "Buffer": 609,
+     "Framebuffer": 44,
+     "Renderbuffer": 0,
+     "Program": 44,
+     "Shader": 0,
+     "VertexArray": 308
+    },
+    "compilacoes_de_shader": 100,
+    "criados_total": {
+     "Texture": 65,
+     "Framebuffer": 50,
+     "Renderbuffer": 6,
+     "Buffer": 616,
+     "Program": 50,
+     "Shader": 100,
+     "VertexArray": 314
+    },
+    "apagados_total": {
+     "Shader": 100,
+     "Framebuffer": 6,
+     "Renderbuffer": 6,
+     "Texture": 1,
+     "VertexArray": 6,
+     "Program": 6,
+     "Buffer": 7
+    },
+    "por_contexto": [
+     {
+      "id": 0,
+      "perdido": true,
+      "texturas": 0,
+      "buffers": 0,
+      "programas": 0,
+      "mpix": 0
+     },
+     {
+      "id": 1,
+      "perdido": false,
+      "texturas": 29,
+      "buffers": 75,
+      "programas": 16,
+      "mpix": 8.05
+     },
+     {
+      "id": 2,
+      "perdido": false,
+      "texturas": 35,
+      "buffers": 534,
+      "programas": 28,
+      "mpix": 7.28
+     }
+    ]
+   }
+  },
+  {
+   "visita": 5,
+   "onde": "fora-da-cena",
+   "pegada": {
+    "total": 515,
+    "renderer": 104.4,
+    "gpu": 367.8,
+    "browser": 16
+   },
+   "renderer": {
+    "v8": 15.7,
+    "blink_gc": 3.4,
+    "partition_alloc": 20.6,
+    "malloc": 53.3,
+    "gpu_cliente": 38.1,
+    "canvas": 0.8,
+    "cc_imagens": 3.5
+   },
+   "gpu": {
+    "shared_images": 8.3,
+    "gl": 0,
+    "skia": 0.9,
+    "malloc": 438.3,
+    "transfer": 4.7,
+    "outros_gpu": 14.8
+   },
+   "heap_js": 13.2,
+   "dom": {
+    "nos": 2875,
+    "documentos": 1,
+    "ouvintes": 232
+   },
+   "gl": {
+    "contextos_criados": 3,
+    "contextos_perdidos": 1,
+    "contextos_ainda_na_memoria_js": 2,
+    "contextos_coletados": 1,
+    "contextos_ativos": 2,
+    "objetos_gl_nos_ativos": {
+     "Texture": 64,
+     "Buffer": 609,
+     "Framebuffer": 44,
+     "Renderbuffer": 0,
+     "Program": 44,
+     "Shader": 0,
+     "VertexArray": 308
+    },
+    "compilacoes_de_shader": 100,
+    "criados_total": {
+     "Texture": 65,
+     "Framebuffer": 50,
+     "Renderbuffer": 6,
+     "Buffer": 616,
+     "Program": 50,
+     "Shader": 100,
+     "VertexArray": 314
+    },
+    "apagados_total": {
+     "Shader": 100,
+     "Framebuffer": 6,
+     "Renderbuffer": 6,
+     "Texture": 1,
+     "VertexArray": 6,
+     "Program": 6,
+     "Buffer": 7
+    },
+    "por_contexto": [
+     {
+      "id": 0,
+      "perdido": true,
+      "texturas": 0,
+      "buffers": 0,
+      "programas": 0,
+      "mpix": 0
+     },
+     {
+      "id": 1,
+      "perdido": false,
+      "texturas": 29,
+      "buffers": 75,
+      "programas": 16,
+      "mpix": 8.05
+     },
+     {
+      "id": 2,
+      "perdido": false,
+      "texturas": 35,
+      "buffers": 534,
+      "programas": 28,
+      "mpix": 7.28
+     }
+    ]
+   }
+  },
+  {
+   "visita": 10,
+   "onde": "na-cena",
+   "pegada": {
+    "total": 504.8,
+    "renderer": 98.8,
+    "gpu": 363.7,
+    "browser": 16
+   },
+   "renderer": {
+    "v8": 14.9,
+    "blink_gc": 4.2,
+    "partition_alloc": 20.1,
+    "malloc": 51.5,
+    "gpu_cliente": 38.1,
+    "canvas": 0.8,
+    "cc_imagens": 3.5
+   },
+   "gpu": {
+    "shared_images": 7.3,
+    "gl": 0,
+    "skia": 6.4,
+    "malloc": 430.8,
+    "transfer": 4.7,
+    "outros_gpu": 13.8
+   },
+   "heap_js": 12.6,
+   "dom": {
+    "nos": 514,
+    "documentos": 1,
+    "ouvintes": 210
+   },
+   "gl": {
+    "contextos_criados": 3,
+    "contextos_perdidos": 1,
+    "contextos_ainda_na_memoria_js": 2,
+    "contextos_coletados": 1,
+    "contextos_ativos": 2,
+    "objetos_gl_nos_ativos": {
+     "Texture": 64,
+     "Buffer": 609,
+     "Framebuffer": 44,
+     "Renderbuffer": 0,
+     "Program": 44,
+     "Shader": 0,
+     "VertexArray": 308
+    },
+    "compilacoes_de_shader": 100,
+    "criados_total": {
+     "Texture": 65,
+     "Framebuffer": 50,
+     "Renderbuffer": 6,
+     "Buffer": 616,
+     "Program": 50,
+     "Shader": 100,
+     "VertexArray": 314
+    },
+    "apagados_total": {
+     "Shader": 100,
+     "Framebuffer": 6,
+     "Renderbuffer": 6,
+     "Texture": 1,
+     "VertexArray": 6,
+     "Program": 6,
+     "Buffer": 7
+    },
+    "por_contexto": [
+     {
+      "id": 0,
+      "perdido": true,
+      "texturas": 0,
+      "buffers": 0,
+      "programas": 0,
+      "mpix": 0
+     },
+     {
+      "id": 1,
+      "perdido": false,
+      "texturas": 29,
+      "buffers": 75,
+      "programas": 16,
+      "mpix": 8.05
+     },
+     {
+      "id": 2,
+      "perdido": false,
+      "texturas": 35,
+      "buffers": 534,
+      "programas": 28,
+      "mpix": 7.28
+     }
+    ]
+   }
+  },
+  {
+   "visita": 10,
+   "onde": "fora-da-cena",
+   "pegada": {
+    "total": 521.6,
+    "renderer": 104.5,
+    "gpu": 374.2,
+    "browser": 16.9
+   },
+   "renderer": {
+    "v8": 16.2,
+    "blink_gc": 4,
+    "partition_alloc": 20.7,
+    "malloc": 52.4,
+    "gpu_cliente": 38.1,
+    "canvas": 0.8,
+    "cc_imagens": 3.5
+   },
+   "gpu": {
+    "shared_images": 8.3,
+    "gl": 0,
+    "skia": 0.9,
+    "malloc": 439,
+    "transfer": 4.7,
+    "outros_gpu": 14.8
+   },
+   "heap_js": 13.6,
+   "dom": {
+    "nos": 2880,
+    "documentos": 1,
+    "ouvintes": 232
+   },
+   "gl": {
+    "contextos_criados": 3,
+    "contextos_perdidos": 1,
+    "contextos_ainda_na_memoria_js": 2,
+    "contextos_coletados": 1,
+    "contextos_ativos": 2,
+    "objetos_gl_nos_ativos": {
+     "Texture": 64,
+     "Buffer": 609,
+     "Framebuffer": 44,
+     "Renderbuffer": 0,
+     "Program": 44,
+     "Shader": 0,
+     "VertexArray": 308
+    },
+    "compilacoes_de_shader": 100,
+    "criados_total": {
+     "Texture": 65,
+     "Framebuffer": 50,
+     "Renderbuffer": 6,
+     "Buffer": 616,
+     "Program": 50,
+     "Shader": 100,
+     "VertexArray": 314
+    },
+    "apagados_total": {
+     "Shader": 100,
+     "Framebuffer": 6,
+     "Renderbuffer": 6,
+     "Texture": 1,
+     "VertexArray": 6,
+     "Program": 6,
+     "Buffer": 7
+    },
+    "por_contexto": [
+     {
+      "id": 0,
+      "perdido": true,
+      "texturas": 0,
+      "buffers": 0,
+      "programas": 0,
+      "mpix": 0
+     },
+     {
+      "id": 1,
+      "perdido": false,
+      "texturas": 29,
+      "buffers": 75,
+      "programas": 16,
+      "mpix": 8.05
+     },
+     {
+      "id": 2,
+      "perdido": false,
+      "texturas": 35,
+      "buffers": 534,
+      "programas": 28,
+      "mpix": 7.28
+     }
+    ]
+   }
+  }
+ ],
+ "erros_console": []
+}

@@ -1,0 +1,576 @@
+{
+ "entrada": {
+  "total_ms": 2724,
+  "proprio": [
+   [
+    "(idle) :0",
+    2311
+   ],
+   [
+    "(program) :0",
+    184
+   ],
+   [
+    "WebGLRenderer.setSize runtime-DV2zSG7K.js:40626",
+    55
+   ],
+   [
+    "(garbage collector) :0",
+    23
+   ],
+   [
+    "posicionarRotulos acampamento-BhxVLb0h.js:1660",
+    15
+   ],
+   [
+    "drawElements :0",
+    13
+   ],
+   [
+    "activeTexture :0",
+    8
+   ],
+   [
+    "bindVertexArray :0",
+    6
+   ],
+   [
+    "uniformMatrix4fv :0",
+    4
+   ],
+   [
+    "texSubImage2D :0",
+    4
+   ],
+   [
+    "WebGLRenderer.renderBufferDirect runtime-DV2zSG7K.js:40958",
+    4
+   ],
+   [
+    "tick acampamento-BhxVLb0h.js:1735",
+    3
+   ],
+   [
+    "setValueV3f runtime-DV2zSG7K.js:34122",
+    3
+   ],
+   [
+    "setup runtime-DV2zSG7K.js:32228",
+    3
+   ],
+   [
+    "renderObject runtime-DV2zSG7K.js:41384",
+    3
+   ],
+   [
+    "getProgram runtime-DV2zSG7K.js:41406",
+    3
+   ],
+   [
+    "update runtime-DV2zSG7K.js:33766",
+    3
+   ],
+   [
+    "bindTexture :0",
+    2
+   ],
+   [
+    "getParameters runtime-DV2zSG7K.js:35254",
+    2
+   ],
+   [
+    "drawArrays :0",
+    2
+   ],
+   [
+    "renderObject runtime-DV2zSG7K.js:36553",
+    2
+   ],
+   [
+    "onAnimationFrame runtime-DV2zSG7K.js:31346",
+    2
+   ],
+   [
+    "getDepthMaterial runtime-DV2zSG7K.js:36510",
+    2
+   ],
+   [
+    "setProgram runtime-DV2zSG7K.js:41513",
+    2
+   ],
+   [
+    "intersectsObject runtime-DV2zSG7K.js:17314",
+    2
+   ]
+  ],
+  "inclusivo": [
+   [
+    "(root) :0",
+    2724
+   ],
+   [
+    "(idle) :0",
+    2311
+   ],
+   [
+    "(program) :0",
+    184
+   ],
+   [
+    "onAnimationFrame runtime-DV2zSG7K.js:31346",
+    124
+   ],
+   [
+    "tick acampamento-BhxVLb0h.js:1735",
+    122
+   ],
+   [
+    "onAnimationFrame runtime-DV2zSG7K.js:41128",
+    122
+   ],
+   [
+    "WebGLRenderer.render runtime-DV2zSG7K.js:41168",
+    108
+   ],
+   [
+    "WebGLRenderer.renderBufferDirect runtime-DV2zSG7K.js:40958",
+    82
+   ],
+   [
+    "performWorkUntilDeadline index-CZ_Up5mQ.js:533",
+    76
+   ],
+   [
+    "flushPassiveEffects index-CZ_Up5mQ.js:8415",
+    63
+   ],
+   [
+    "(anônima) index-CZ_Up5mQ.js:8255",
+    63
+   ],
+   [
+    "retomar acampamento-BhxVLb0h.js:1803",
+    62
+   ],
+   [
+    "(anônima) index-CZ_Up5mQ.js:26554",
+    62
+   ],
+   [
+    "commitHookEffectListMount index-CZ_Up5mQ.js:6168",
+    62
+   ],
+   [
+    "commitPassiveMountOnFiber index-CZ_Up5mQ.js:7477",
+    62
+   ],
+   [
+    "recursivelyTraversePassiveMountEffects index-CZ_Up5mQ.js:7472",
+    62
+   ],
+   [
+    "WebGLShadowMap.render runtime-DV2zSG7K.js:36338",
+    59
+   ],
+   [
+    "renderObject runtime-DV2zSG7K.js:36553",
+    57
+   ],
+   [
+    "WebGLRenderer.setSize runtime-DV2zSG7K.js:40626",
+    55
+   ],
+   [
+    "resize acampamento-BhxVLb0h.js:1614",
+    55
+   ],
+   [
+    "setProgram runtime-DV2zSG7K.js:41513",
+    48
+   ],
+   [
+    "renderObjects runtime-DV2zSG7K.js:41374",
+    38
+   ],
+   [
+    "renderScene runtime-DV2zSG7K.js:41299",
+    38
+   ],
+   [
+    "renderObject runtime-DV2zSG7K.js:41384",
+    37
+   ],
+   [
+    "(garbage collector) :0",
+    23
+   ],
+   [
+    "setValue runtime-DV2zSG7K.js:34602",
+    22
+   ],
+   [
+    "setTexture2D runtime-DV2zSG7K.js:37603",
+    16
+   ],
+   [
+    "setValueT1 runtime-DV2zSG7K.js:34311",
+    16
+   ],
+   [
+    "posicionarRotulos acampamento-BhxVLb0h.js:1660",
+    16
+   ],
+   [
+    "upload runtime-DV2zSG7K.js:34610",
+    14
+   ],
+   [
+    "performWorkOnRoot index-CZ_Up5mQ.js:7792",
+    13
+   ],
+   [
+    "performWorkOnRootViaSchedulerTask index-CZ_Up5mQ.js:8610",
+    13
+   ],
+   [
+    "render runtime-DV2zSG7K.js:33607",
+    13
+   ],
+   [
+    "drawElements :0",
+    13
+   ],
+   [
+    "setup runtime-DV2zSG7K.js:32228",
+    11
+   ],
+   [
+    "bindTexture runtime-DV2zSG7K.js:37069",
+    10
+   ],
+   [
+    "renderRootConcurrent index-CZ_Up5mQ.js:8045",
+    10
+   ],
+   [
+    "workLoopConcurrentByScheduler index-CZ_Up5mQ.js:8135",
+    9
+   ],
+   [
+    "activeTexture :0",
+    8
+   ],
+   [
+    "projectObject runtime-DV2zSG7K.js:41253",
+    7
+   ],
+   [
+    "setValueM4 runtime-DV2zSG7K.js:34188",
+    7
+   ],
+   [
+    "uploadTexture runtime-DV2zSG7K.js:37765",
+    7
+   ],
+   [
+    "bindVertexArray :0",
+    6
+   ],
+   [
+    "bindVertexArrayObject runtime-DV2zSG7K.js:32247",
+    6
+   ],
+   [
+    "beginWork index-CZ_Up5mQ.js:5641",
+    6
+   ]
+  ]
+ },
+ "saida": {
+  "total_ms": 12166,
+  "proprio": [
+   [
+    "(idle) :0",
+    12058
+   ],
+   [
+    "(program) :0",
+    62
+   ],
+   [
+    "(garbage collector) :0",
+    34
+   ],
+   [
+    "(anônima) index-CZ_Up5mQ.js:12198",
+    3
+   ],
+   [
+    "useRoutesImpl index-CZ_Up5mQ.js:12167",
+    2
+   ],
+   [
+    "renderWithHooks index-CZ_Up5mQ.js:3820",
+    1
+   ],
+   [
+    "removeChild :0",
+    1
+   ],
+   [
+    "performWorkOnRoot index-CZ_Up5mQ.js:7792",
+    1
+   ],
+   [
+    "getListener index-CZ_Up5mQ.js:2009",
+    1
+   ],
+   [
+    "createBrowserURLImpl index-CZ_Up5mQ.js:11658",
+    1
+   ],
+   [
+    "commitReconciliationEffects index-CZ_Up5mQ.js:7202",
+    0
+   ],
+   [
+    "recursivelyTraverseMutationEffects index-CZ_Up5mQ.js:6971",
+    0
+   ],
+   [
+    "recursivelyTraversePassiveMountEffects index-CZ_Up5mQ.js:7472",
+    0
+   ],
+   [
+    "completeWork index-CZ_Up5mQ.js:5830",
+    0
+   ],
+   [
+    "LinkWithRef index-CZ_Up5mQ.js:13117",
+    0
+   ],
+   [
+    "createElement :0",
+    0
+   ],
+   [
+    "RenderedRoute index-CZ_Up5mQ.js:12307",
+    0
+   ],
+   [
+    "listenToNonDelegatedEvent index-CZ_Up5mQ.js:8744",
+    0
+   ],
+   [
+    "querySelector :0",
+    0
+   ],
+   [
+    "commitHostUpdate index-CZ_Up5mQ.js:6321",
+    0
+   ],
+   [
+    "setTextContent index-CZ_Up5mQ.js:1837",
+    0
+   ],
+   [
+    "matchMedia :0",
+    0
+   ],
+   [
+    "exports.useContext index-CZ_Up5mQ.js:392",
+    0
+   ],
+   [
+    "detachFiberAfterEffects index-CZ_Up5mQ.js:6828",
+    0
+   ],
+   [
+    "commitMutationEffectsOnFiber index-CZ_Up5mQ.js:7007",
+    0
+   ]
+  ],
+  "inclusivo": [
+   [
+    "(root) :0",
+    12166
+   ],
+   [
+    "(idle) :0",
+    12058
+   ],
+   [
+    "(program) :0",
+    62
+   ],
+   [
+    "(garbage collector) :0",
+    34
+   ],
+   [
+    "performWorkUntilDeadline index-CZ_Up5mQ.js:533",
+    13
+   ],
+   [
+    "performWorkOnRoot index-CZ_Up5mQ.js:7792",
+    12
+   ],
+   [
+    "performWorkOnRootViaSchedulerTask index-CZ_Up5mQ.js:8610",
+    12
+   ],
+   [
+    "workLoopConcurrentByScheduler index-CZ_Up5mQ.js:8135",
+    9
+   ],
+   [
+    "renderRootConcurrent index-CZ_Up5mQ.js:8045",
+    9
+   ],
+   [
+    "renderWithHooks index-CZ_Up5mQ.js:3820",
+    8
+   ],
+   [
+    "beginWork index-CZ_Up5mQ.js:5641",
+    8
+   ],
+   [
+    "updateFunctionComponent index-CZ_Up5mQ.js:5219",
+    6
+   ],
+   [
+    "useRoutesImpl index-CZ_Up5mQ.js:12167",
+    5
+   ],
+   [
+    "useRoutes index-CZ_Up5mQ.js:12164",
+    5
+   ],
+   [
+    "Routes index-CZ_Up5mQ.js:12565",
+    5
+   ],
+   [
+    "(anônima) index-CZ_Up5mQ.js:12198",
+    3
+   ],
+   [
+    "updateForwardRef index-CZ_Up5mQ.js:5043",
+    2
+   ],
+   [
+    "commitMutationEffectsOnFiber index-CZ_Up5mQ.js:7007",
+    2
+   ],
+   [
+    "recursivelyTraverseMutationEffects index-CZ_Up5mQ.js:6971",
+    2
+   ],
+   [
+    "flushMutationEffects index-CZ_Up5mQ.js:8286",
+    2
+   ],
+   [
+    "commitRoot index-CZ_Up5mQ.js:8248",
+    2
+   ],
+   [
+    "completeRoot index-CZ_Up5mQ.js:8231",
+    2
+   ],
+   [
+    "completeRootWhenReady index-CZ_Up5mQ.js:7871",
+    2
+   ],
+   [
+    "completeWork index-CZ_Up5mQ.js:5830",
+    1
+   ],
+   [
+    "completeUnitOfWork index-CZ_Up5mQ.js:8190",
+    1
+   ],
+   [
+    "removeChild :0",
+    1
+   ],
+   [
+    "commitDeletionEffectsOnFiber index-CZ_Up5mQ.js:6849",
+    1
+   ],
+   [
+    "LinkWithRef index-CZ_Up5mQ.js:13117",
+    1
+   ],
+   [
+    "getListener index-CZ_Up5mQ.js:2009",
+    1
+   ],
+   [
+    "(anônima) index-CZ_Up5mQ.js:8810",
+    1
+   ],
+   [
+    "batchedUpdates$1 index-CZ_Up5mQ.js:1998",
+    1
+   ],
+   [
+    "dispatchEventForPluginEventSystem index-CZ_Up5mQ.js:8784",
+    1
+   ],
+   [
+    "dispatchEvent index-CZ_Up5mQ.js:11014",
+    1
+   ],
+   [
+    "flushPassiveEffects index-CZ_Up5mQ.js:8415",
+    1
+   ],
+   [
+    "(anônima) index-CZ_Up5mQ.js:8255",
+    1
+   ],
+   [
+    "setInitialProperties index-CZ_Up5mQ.js:9289",
+    1
+   ],
+   [
+    "createBrowserURLImpl index-CZ_Up5mQ.js:11658",
+    1
+   ],
+   [
+    "createURL index-CZ_Up5mQ.js:11619",
+    1
+   ],
+   [
+    "encodeLocation index-CZ_Up5mQ.js:11642",
+    1
+   ],
+   [
+    "NavLinkWithRef index-CZ_Up5mQ.js:13159",
+    1
+   ],
+   [
+    "commitReconciliationEffects index-CZ_Up5mQ.js:7202",
+    0
+   ],
+   [
+    "recursivelyTraversePassiveMountEffects index-CZ_Up5mQ.js:7472",
+    0
+   ],
+   [
+    "commitPassiveMountOnFiber index-CZ_Up5mQ.js:7477",
+    0
+   ],
+   [
+    "createElement :0",
+    0
+   ],
+   [
+    "RenderedRoute index-CZ_Up5mQ.js:12307",
+    0
+   ]
+  ]
+ }
+}
