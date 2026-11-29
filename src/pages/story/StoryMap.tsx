@@ -1,12 +1,10 @@
 import { use, useEffect, useMemo, useRef, useState } from 'react'
 import { AjudaMapa, CabecalhoMapa, ContadorEstrelas, PlacaRegiao } from '../../components/map/aventura/Interface'
 import { JanelaFaseHistoria } from '../../components/map/aventura/JanelaFaseHistoria'
-import { ArtImage } from '../../components/ArtImage'
 import { Icon } from '../../components/Icon'
 import { JourneyMap, dividirTrecho } from '../../components/map/JourneyMap'
 import { aguardarAbertura } from '../../components/map/trilha/pinturas'
 import { ChestIcon } from '../../components/map/Scenery'
-import { getCharacter } from '../../data/library/characters'
 import { STORY_SEQUENCE } from '../../data/story'
 import { WORLDS } from '../../data/worlds'
 import { avatarPhaseId, allChests, chestState, phaseState, worldSections, type PhaseNode } from '../../services/game/journeyMap'
@@ -26,15 +24,12 @@ export default function StoryMap() {
   const [justUnlocked, setJustUnlocked] = useState<string | null>(null)
   const [toast, setToast] = useState('')
   const [chest, setChest] = useState<{ id: string; xp: number; opened: boolean; newItems: string[] } | null>(null)
-  const [worldIntro, setWorldIntro] = useState<string | null>(null)
   const [fase, setFase] = useState<PhaseNode | null>(null)
   const [ajuda, setAjuda] = useState(false)
   const [mundoVisivel, setMundoVisivel] = useState<string | null>(null)
   const timers = useRef<number[]>([])
   const caixaBau = useRef<HTMLDivElement>(null)
-  const caixaMundo = useRef<HTMLDivElement>(null)
   usePrenderFoco(caixaBau, Boolean(chest))
-  usePrenderFoco(caixaMundo, Boolean(worldIntro))
   const reduceMotion = settings.reduceMotion || (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
   const contentWorlds = new Set(sections.map((s) => s.world.id))
   const leve = resolveQuality(settings.graphics) !== 'alta' // imagens do mapa mais leves em aparelhos modestos
@@ -93,12 +88,13 @@ export default function StoryMap() {
     return () => t.forEach((x) => window.clearTimeout(x))
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Abertura de um novo mundo (uma vez por mundo)
+  // Mundo aberto pela primeira vez: só registra que foi visto (a antiga tela de
+  // abertura do mundo foi removida na reformulação visual; o dado salvo continua igual)
   useEffect(() => {
     if (walking) return
     const w = sections.find((s) => phaseState(s.phases[0].id, progress) !== 'bloqueada' && !progress.worldsSeen.includes(s.world.id))
-    if (w) setWorldIntro(w.world.id)
-  }, [walking, progress, sections])
+    if (w) markWorldSeen(w.world.id)
+  }, [walking, progress, sections, markWorldSeen])
 
   // placa da região: mundo que está no meio da tela
   useEffect(() => {
@@ -118,10 +114,6 @@ export default function StoryMap() {
   }, [toast])
 
   const openChest = (id: string) => setChest({ id, xp: allChests().find((c) => c.id === id)?.xp ?? 0, opened: false, newItems: [] })
-  const intro = WORLDS.find((w) => w.id === worldIntro)
-  const introChars = intro
-    ? [...new Set(sections.find((s) => s.world.id === intro.id)?.phases.flatMap((p) => p.experience.characters) ?? [])].slice(0, 6)
-    : []
   const proximo = WORLDS.find((w) => !contentWorlds.has(w.id))
   const totalFases = STORY_SEQUENCE.length
   const estrelas = STORY_SEQUENCE.reduce((t, e) => t + (progress.experiences[e.id]?.bestStars ?? 0), 0)
@@ -208,39 +200,6 @@ export default function StoryMap() {
         </div>
       )}
 
-      {intro && (
-        <div className="modal-backdrop world-intro" role="dialog" aria-modal="true" aria-labelledby="wi-t" ref={caixaMundo}>
-          <ArtImage art={intro.art} className="hero-bg" decorative />
-          <div className="hero-shade" />
-          <div className="world-intro-body">
-            <p className="eyebrow">Mundo {intro.number}</p>
-            <h2 id="wi-t" className="display-sm">{intro.title}</h2>
-            <p className="lead">{intro.subtitle}</p>
-            {introChars.length > 0 && (
-              <>
-                <p className="small muted">Personagens que você vai conhecer:</p>
-                <ul className="intro-chars">
-                  {introChars.map((id) => {
-                    const c = getCharacter(id)
-                    return c ? <li key={id}><span className="portrait"><ArtImage art={c.image} className="portrait-img" sizes="56px" decorative /></span><span className="small">{c.name}</span></li> : null
-                  })}
-                </ul>
-              </>
-            )}
-            <button
-              type="button"
-              className="btn btn-gold btn-lg"
-              autoFocus
-              onClick={() => {
-                markWorldSeen(intro.id)
-                setWorldIntro(null)
-              }}
-            >
-              Entrar no mundo <Icon name="arrowRight" />
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   )
 }

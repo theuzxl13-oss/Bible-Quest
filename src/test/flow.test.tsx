@@ -147,9 +147,9 @@ describe('fluxos de ponta a ponta', () => {
     expect(await screen.findByRole('heading', { name: 'Rute Viajante', level: 1 })).toBeInTheDocument()
     await user.click((await screen.findAllByRole('link', { name: /modo história/i }))[0])
 
-    // mapa: abertura do mundo, fase 1 atual, fase 2 bloqueada
-    await user.click(await screen.findByRole('button', { name: /entrar no mundo/i }))
-    expect(screen.getByRole('heading', { name: 'Mundo 1: Gênesis', level: 2 })).toBeInTheDocument()
+    // mapa: sem a antiga tela de abertura do mundo (removida na reformulação visual); fase 1 atual, fase 2 bloqueada
+    expect(await screen.findByRole('heading', { name: 'Mundo 1: Gênesis', level: 2 })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /entrar no mundo/i })).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Modo História', level: 1 })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /fase 1: a criação do mundo\. fase atual/i })).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /fase 2: .*bloqueada/i }))

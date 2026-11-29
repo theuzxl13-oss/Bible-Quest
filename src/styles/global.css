@@ -826,14 +826,6 @@ ul.form-error { padding-left: 1.2em; }
 .chest-modal.is-opened h2 { color: var(--gold-strong); font-size: 2rem; animation: unlock-pop 0.6s ease-out; }
 .chest-burst span { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: #ffd97a; animation: burst 0.9s ease-out forwards; transform: rotate(calc(var(--i) * 30deg)) translateY(0); }
 @keyframes burst { to { transform: rotate(calc(var(--i) * 30deg)) translateY(-80px); opacity: 0; } }
-.world-intro { isolation: isolate; overflow: hidden; }
-.world-intro .hero-bg { z-index: -2; }
-.world-intro-body { max-width: 560px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.world-intro-body h2 { margin: 0; }
-.intro-chars { list-style: none; padding: 0; margin: 4px 0 12px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-.intro-chars li { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 68px; animation: fade 400ms ease both; }
-/* 0.17.4: texto claro sobre o fundo escuro da introdução (antes herdava o marrom do mapa) */
-.world-intro-body, .world-intro-body .lead, .world-intro-body .muted { color: var(--text); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); }
 
 /* ---------- Retratos ---------- */
 .portrait { display: inline-block; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 2px solid var(--gold-dim); flex-shrink: 0; background: var(--navy-800); }
@@ -987,15 +979,6 @@ a.lib-card:hover { border-color: var(--gold); }
 .stepbar li.is-on span { background: var(--gold); color: #1b1407; }
 @media (max-width: 560px) { .stepbar li:not(.is-on) em { display: none; } }
 
-.welcome { position: relative; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); display: flex; align-items: center; isolation: isolate; overflow: hidden; }
-.welcome-bg { animation: kenburns 40s ease-in-out infinite alternate; }
-.welcome-rays { position: absolute; inset: -20% -20% auto auto; width: 70vw; height: 70vw; z-index: -1; background: radial-gradient(circle, rgba(255, 220, 140, 0.25), transparent 60%); animation: glow-pulse 6s ease-in-out infinite; pointer-events: none; }
-.welcome-body { max-width: 720px; padding-top: 32px; padding-bottom: 40px; text-align: left; }
-.welcome-title { animation: title-in 1.2s ease both; }
-@keyframes title-in { from { opacity: 0; letter-spacing: 0.2em; } to { opacity: 1; } }
-.welcome-msg { font-family: var(--font-serif); font-size: clamp(1.2rem, 3vw, 1.5rem); color: var(--ivory); max-width: 560px; animation: fade 1.6s 0.4s ease both; }
-.welcome-cta { margin: 10px 0 14px; text-transform: uppercase; letter-spacing: 0.06em; animation: fade 1.6s 0.8s ease both; }
-.welcome-note { max-width: 520px; }
 
 .onb { padding: 28px 0 48px; min-height: calc(100vh - 64px); }
 .base-grid-wrap { border: 0; padding: 0; margin: 0; }
@@ -1029,17 +1012,6 @@ a.lib-card:hover { border-color: var(--gold); }
 .none-chip { margin-bottom: 4px; }
 .wardrobe-actions { justify-content: flex-end; }
 
-.arrival { position: relative; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); overflow: hidden; isolation: isolate; display: flex; align-items: flex-end; }
-.arrival-bg { animation: kenburns 30s ease-in-out infinite alternate; }
-.arrival-sky { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(26, 16, 10, 0.25), rgba(26, 16, 10, 0.2) 50%, rgba(26, 16, 10, 0.9)); }
-.arrival-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: -1; }
-.arrival-body { display: grid; gap: 12px; padding-bottom: 40px; padding-top: 24px; align-items: end; }
-@media (min-width: 860px) { .arrival-body { grid-template-columns: auto 1fr; } .arrival-body .stepbar { grid-column: 1 / -1; } }
-.arrival-walker { display: grid; place-items: center; }
-.arrival-walk { animation: walk-in 2.4s ease-out both; }
-@keyframes walk-in { from { transform: translateX(-60vw); } to { transform: none; } }
-.arrival-text { animation: fade 1s 2.2s ease both; max-width: 620px; }
-.arrival-text h1 { margin: 4px 0; }
 
 /* ===== v0.4 · Home em cena ===== */
 .home-scene { position: relative; overflow: hidden; isolation: isolate; padding: 28px 0 32px; }
@@ -1797,7 +1769,7 @@ a.panel:hover, a.lib-card:hover { transform: translateY(-2px); filter: brightnes
 .av-abertura-painel { width: 100%; text-align: center; }
 .av-abertura-painel p { margin: 0; }
 .av-abertura .welcome-char { filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.3)); }
-.av-abertura .step-bar, .av-pagina .step-bar { justify-self: center; }
+.av-abertura .stepbar, .av-pagina .stepbar { justify-self: center; }
 
 /* entrada: identificação e escolha do personagem */
 .av-pagina .auth-grid { padding-top: 0; padding-bottom: 0; }
