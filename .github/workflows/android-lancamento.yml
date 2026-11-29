@@ -1,0 +1,114 @@
+name: Aplicativo Android (AAB de lançamento)
+
+# Gera o Android App Bundle (AAB) de LANÇAMENTO do Bible Quest. Só roda quando
+# alguém aciona manualmente (Actions → este fluxo → Run workflow).
+#
+# NUNCA envia nada para a Google Play: o AAB fica como artefato do GitHub
+# (7 dias) para o dono do projeto baixar e enviar pela Play Console.
+#
+# Assinatura (chave de UPLOAD da Play App Signing), pelos segredos do repositório:
+#   BQ_UPLOAD_KEYSTORE_BASE64     arquivo .jks em base64
+#   BQ_UPLOAD_KEYSTORE_PASSWORD   senha do arquivo
+#   BQ_UPLOAD_KEY_ALIAS           apelido da chave
+#   BQ_UPLOAD_KEY_PASSWORD        senha da chave
+# Sem os segredos, o AAB sai SEM assinatura (só para conferir a compilação;
+# a Play Console recusa AAB sem assinatura). A chave nunca vai para o repositório
+# e o arquivo temporário é apagado no fim.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    name: Testes, build e AAB de lançamento
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: SDK do Android (plataforma 36 e build-tools 36)
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Dependências, typecheck e testes
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+
+      - name: Build do aplicativo e sincronização do Capacitor
+        run: |
+          npm run build:android
+          npx cap sync android
+
+      - name: Chave de upload (se os segredos existirem)
+        env:
+          KEYSTORE_B64: ${{ secrets.BQ_UPLOAD_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "BQ_UPLOAD_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+            echo "Chave de upload encontrada: o AAB será assinado."
+          else
+            echo "::warning::Segredos de assinatura ausentes: o AAB sairá SEM assinatura (não serve para a Play Console)."
+          fi
+
+      - name: Compilar o AAB (bundleRelease)
+        working-directory: android
+        env:
+          BQ_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.BQ_UPLOAD_KEYSTORE_PASSWORD }}
+          BQ_UPLOAD_KEY_ALIAS: ${{ secrets.BQ_UPLOAD_KEY_ALIAS }}
+          BQ_UPLOAD_KEY_PASSWORD: ${{ secrets.BQ_UPLOAD_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon bundleRelease
+
+      - name: Verificar o AAB
+        run: |
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          ls -la "$AAB"
+          VERSAO=$(node -p "require('./package.json').version")
+          unzip -l "$AAB" > conteudo.txt
+          exige() { grep -q "$1" "$2" || { echo "::error::não encontrado em $2: $1"; exit 1; }; }
+          exige "base/manifest/AndroidManifest.xml" conteudo.txt
+          exige "base/assets/public/index.html" conteudo.txt
+          exige "base/assets/public/models/personagem/heroi-feminino.glb" conteudo.txt
+          if grep -q "AdminApp" conteudo.txt; then echo "::error::o painel administrativo está no AAB"; exit 1; fi
+          if grep -E "\.so$" conteudo.txt; then echo "::warning::bibliotecas nativas no AAB: conferir 64 bits e 16 KB"; else echo "Sem bibliotecas nativas (.so)"; fi
+          # manifesto (formato protobuf do AAB) lido pelo bundletool
+          curl -sSL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          java -jar bundletool.jar dump manifest --bundle "$AAB" > manifesto.xml
+          cat manifesto.xml
+          grep -q 'package="com.kzanntech.biblequest"' manifesto.xml || { echo "::error::applicationId inesperado"; exit 1; }
+          grep -q "android:versionName=\"$VERSAO\"" manifesto.xml || { echo "::error::versionName diferente de $VERSAO"; exit 1; }
+          # permissões do sistema (android.permission.*): nenhuma. A permissão interna que o AndroidX cria
+          # (<pacote>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, nível de assinatura) não é pedida ao jogador.
+          grep "uses-permission" manifesto.xml || true
+          if grep "uses-permission" manifesto.xml | grep -q 'android.permission\.'; then echo "::error::o AAB declara permissões do sistema"; exit 1; fi
+          grep -q 'android:targetSdkVersion="36"' manifesto.xml || { echo "::error::targetSdk diferente de 36"; exit 1; }
+          if jarsigner -verify "$AAB" > assinatura.txt 2>&1; then grep -q "jar verified" assinatura.txt && echo "AAB assinado com a chave de upload"; else echo "::warning::AAB sem assinatura"; fi
+          cat assinatura.txt | tail -3
+
+      - name: Apagar a chave temporária
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+
+      - name: Publicar o AAB como artefato (não envia à Google Play)
+        uses: actions/upload-artifact@v4
+        with:
+          name: bible-quest-aab-lancamento
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 7
+          if-no-files-found: error

@@ -78,7 +78,11 @@ export default function About() {
           ) : (
             <li><strong>Menores de idade:</strong> recomendamos o acompanhamento de um responsável. Na versão online, menores de 13 anos só poderão jogar em salas privadas, e o cadastro exigirá consentimento do responsável.</li>
           )}
-          <li><strong>Sem chat aberto:</strong> o multiplayer usará apenas reações predefinidas, sem conversa livre entre desconhecidos.</li>
+          {ANDROID ? (
+            <li><strong>Sem conversa:</strong> não há chat nem contato com outros jogadores no aplicativo.</li>
+          ) : (
+            <li><strong>Sem chat aberto:</strong> o multiplayer usará apenas reações predefinidas, sem conversa livre entre desconhecidos.</li>
+          )}
           {ANDROID ? (
             <li><strong>Versão estática:</strong> o perfil local não é uma autenticação segura.</li>
           ) : (

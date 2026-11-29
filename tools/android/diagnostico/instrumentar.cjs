@@ -12,7 +12,7 @@
  *   src/components/camp/CenaAcampamento.tsx registra os valores em cada renderização,
  *                                           execução e limpeza do efeito, e a cena pronta
  *   android/.../MainActivity.java           vigia que mede bloqueios da thread principal (logcat BQDiag)
- *   android/app/build.gradle                versionName "0.17.9-diagnostico"
+ *   android/app/build.gradle                versionName "<versão do jogo>-diagnostico"
  *
  * Uso: node tools/android/diagnostico/instrumentar.cjs
  */
@@ -131,6 +131,6 @@ trocar(ATIVIDADE, '        ajustarOrientacao(getResources().getConfiguration());
 `)
 
 // 4. identificação do build
-trocar('android/app/build.gradle', 'versionName "0.17.9"', 'versionName "0.17.9-diagnostico"')
+trocar('android/app/build.gradle', 'versionName versaoDoJogo', 'versionName versaoDoJogo + "-diagnostico"')
 
 console.log('build de diagnóstico pronto para compilar (NÃO é o APK oficial)')
