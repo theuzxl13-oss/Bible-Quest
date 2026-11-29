@@ -399,7 +399,7 @@ def construir(corpo_c, pesos, ossos, J, mat, saias, S=64, nome_cima='Tunica_cima
     z_tr0 = z_cinto - 0.05
     zt = np.linspace(z_axila, z_tr0, 30)
     r_tr = np.array([r_em(z, env) for z in zt])
-    r_tr = cair(r_tr, list(zt), 0.32 if feminino else 0.45)
+    r_tr = cair(r_tr, list(zt), 0.16 if feminino else 0.45)  # feminina: corpo da túnica mais justo (cintura marcada)
     r_tr = _suave_circ(r_tr, 2.5, 1.5)
     # ombros e gola: campo de alturas sobre o tronco (acima da axila o tronco inclui ombros e braços).
     # Cada anel vai do anel da axila até a gola (centrada no pescoço); a altura é o topo do corpo
@@ -611,7 +611,7 @@ def construir(corpo_c, pesos, ossos, J, mat, saias, S=64, nome_cima='Tunica_cima
         aneis = []
         for k, z in enumerate(zz):
             prof = (z_top - z)
-            folga = 0.016 + 0.07 * max(0.0, prof - 0.12) * (1.0 if not feminino else 1.15)
+            folga = 0.016 + 0.07 * max(0.0, prof - 0.12) * (1.0 if not feminino else 1.75)  # feminina: saia evasê
             rr = r_s[k] + folga
             rr = mistura_cinto(z, rr, 0.035)
             rr = np.maximum(rr, r_elip + 0.0015) if z > z_cinto - 0.04 else rr

@@ -1070,9 +1070,9 @@ def cabelo_solto_fem(estilo):
         if a <= 60:
             base = el_linha + (-6 - el_linha) * float(suave(np.array(a / 60)))
         elif a <= 120:
-            base = -6 - 4 * float(suave(np.array((a - 60) / 60)))
+            base = -6 - 9 * float(suave(np.array((a - 60) / 60)))
         else:
-            base = -10 - 6 * float(suave(np.array((a - 120) / 60)))
+            base = -15 - 10 * float(suave(np.array((a - 120) / 60)))
         franja = 15.0 * math.exp(-((az - 40) / 17) ** 2)  # franja varrida até a têmpora (lado +x)
         return base - franja
 
@@ -1086,7 +1086,7 @@ def cabelo_solto_fem(estilo):
         e0 = el_min(az)
         for j in range(NV):
             v = j / (NV - 1)
-            el = e0 + (89.0 - e0) * v
+            el = e0 + (86.0 - e0) * v
             r, d = raio_cabeca(az, el)
             grid_r[i, j] = r
             dirs[(i, j)] = (az, el, d, v)
@@ -1095,14 +1095,19 @@ def cabelo_solto_fem(estilo):
     for _ in range(6):
         gr = 0.5 * gr + 0.125 * (np.roll(gr, 1, 0) + np.roll(gr, -1, 0) + np.roll(gr, 1, 1) + np.roll(gr, -1, 1))
     gr = np.maximum(gr, grid_r * 0.98)
+    # alto da cabeça: sem o calombo que sobrou do coque modelado no corpo-base
+    els = np.array([[dirs[(i, j)][1] for j in range(NV)] for i in range(NA)])
+    r_topo = float(np.median(gr[els > 45]))
+    gr = np.where(els > 40, np.minimum(gr, r_topo * (1.0 + 0.02 * (1 - (els - 40) / 50))), gr)
     for i in range(NA):
         for j in range(NV):
             az, el, d, v = dirs[(i, j)]
             esp = 0.0085 if abs(az) > 60 else 0.007
             esp += 0.006 * math.exp(-((az - 40) / 20) ** 2) * (1 - v)  # volume da franja varrida
-            esp *= 0.35 + 0.65 * float(suave(np.array(v / 0.22)))  # borda afinando
+            esp *= (0.35 if abs(az) < 60 else 0.0) + (0.65 if abs(az) < 60 else 1.0) * float(suave(np.array(v / 0.22)))  # borda afinando (a zero nos lados e atrás, onde a cortina continua)
             if el > 15:
                 esp *= 1 - 0.55 * math.exp(-((az - RIS) / 4.5) ** 2) * float(suave(np.array((el - 15) / 25)))  # sulco da risca
+            esp += 0.0014 * math.sin(math.radians(az) * 17 + el * 0.06) * (0.4 + 0.6 * float(suave(np.array(v / 0.3))))  # relevo das mechas
             verts.append(tuple(H + d * (gr[i, j] + esp)))
             peso_esp.append(esp)
     for i in range(NA):
@@ -1110,6 +1115,12 @@ def cabelo_solto_fem(estilo):
             a_ = i * NV + j
             b_ = ((i + 1) % NA) * NV + j
             faces.append((a_, b_, b_ + 1, a_ + 1))
+    # polo fechado (leque de triângulos): sem bico nem furo no alto da cabeça
+    ultimo = np.array([verts[i * NV + NV - 1] for i in range(NA)])
+    verts.append(tuple(ultimo.mean(0) + np.array([0, 0, 0.002])))
+    ip = len(verts) - 1
+    for i in range(NA):
+        faces.append((i * NV + NV - 1, ((i + 1) % NA) * NV + NV - 1, ip))
     me = bpy.data.meshes.new('calota')
     me.from_pydata(verts, [], faces)
     calota = novo_objeto('calota', me)
@@ -1121,14 +1132,14 @@ def cabelo_solto_fem(estilo):
     bpy.ops.object.modifier_apply(modifier=m.name)
 
     # ---------------- cortina (lados e costas)
-    z_top = ez + 0.035
+    z_top = ez + 0.022
     z_fim = (zp - 0.25) if longo else (zp - 0.035)
     NZ, NU = 46, 96
 
     def az_min(z):
         # borda da frente da cortina (azimute; 0 = frente): à frente da orelha no alto, recua atrás
         # dos ombros abaixo do pescoço
-        pts_ = [(z_top, 58.0), (mz, 66.0), (zp + 0.015, 86.0), (zp - 0.035, 112.0), (zp - 0.4, 118.0)]
+        pts_ = [(z_top, 52.0), (ez - 0.01, 60.0), (mz, 70.0), (zp + 0.04, 100.0), (zp, 132.0), (zp - 0.14, 136.0), (zp - 0.4, 146.0)]
         for (za, aa), (zb, ab) in zip(pts_, pts_[1:]):
             if z >= zb:
                 t = float(suave(np.array((za - z) / max(za - zb, 1e-6))))
@@ -1141,6 +1152,7 @@ def cabelo_solto_fem(estilo):
     cv, cf = [], []
     r_ant = None
     linhas = []
+    todas_rs = []
     for k, z in enumerate(zs_):
         a0 = az_min(z)
         linha = []
@@ -1148,22 +1160,31 @@ def cabelo_solto_fem(estilo):
         azs = np.zeros(NU)
         for u in range(NU):
             f = u / (NU - 1)
-            az = a0 + (360 - 2 * a0) * f  # de +a0 passando por 180 (costas) até 360 - a0
+            # azimute fixo por coluna (a restrição vertical compara a mesma direção em todas as
+            # linhas); onde a borda da frente recua, a coluna fica presa à borda
+            az = 50 + 260 * f  # azimute fixo; a coluna termina onde a borda da frente passa por ela
             azs[u] = az
             a = math.radians(az)
             dd = Vector((math.sin(a), -math.cos(a), 0))
-            ok, loc, nor, _ = corpo.ray_cast(Vector((H.x, H.y, z)) + dd * 0.6, -dd, distance=0.6)
-            rb = (Vector((loc.x, loc.y, 0)) - Vector((H.x, H.y, 0))).length if ok else r_cab
+            # de dentro para fora, a partir do eixo da cabeça: o primeiro tecido (crânio, pescoço,
+            # costas); de fora para dentro o raio batia nos braços e abria uma capa sobre os ombros
+            ok, loc, nor, _ = corpo.ray_cast(Vector((H.x, H.y, z)) + dd * 0.002, dd, distance=0.5)
+            rb = (Vector((loc.x, loc.y, 0)) - Vector((H.x, H.y, 0))).length if ok else (r_ant[u] if r_ant is not None else r_cab)
             rs[u] = rb
-        rs = np.maximum(rs, r_cab * 0.6)
-        # abaixo do pescoço, por fora da túnica
-        rs = rs + 0.010 + 0.016 * float(suave(np.array((zp + 0.03 - z) / 0.08)))
-        # o cabelo cai: não entra rápido demais em direção ao pescoço (cai reto da parte larga da cabeça)
+        rs = np.maximum(rs, r_cab * 0.45)
+        # orelhas (saliências estreitas) não alargam a cortina: mínimo numa janela de ~±12°
+        rs = np.minimum.reduce([np.roll(rs, j) for j in range(-3, 4)]) if z > zp + 0.02 else rs
+        # afastamento: rente na cabeça, por fora da túnica abaixo do pescoço
+        rs = rs + 0.010 + 0.030 * float(suave(np.array((zp + 0.04 - z) / 0.07)))
+        # o cabelo cai: abaixo da parte larga da cabeça desce quase reto (não segue o pescoço para dentro)
         if r_ant is not None:
-            rs = np.maximum(rs, r_ant - 0.10 * (zs_[k - 1] - z))
+            rs = np.maximum(rs, r_ant - 0.22 * (zs_[k - 1] - z))
         for _ in range(4):
             rs = 0.5 * rs + 0.25 * (np.roll(rs, 1) + np.roll(rs, -1))
         r_ant = rs.copy()
+        todas_rs.append(rs.copy())
+        # o alto da cortina entra por baixo da calota (a borda de cima não aparece)
+        rs = rs - 0.006 * (1 - float(suave(np.array((z_top - z) / 0.035))))
         baixo = float(suave(np.array((ez - z) / 0.12)))
         for u in range(NU):
             az = azs[u]
@@ -1175,14 +1196,47 @@ def cabelo_solto_fem(estilo):
             r = rs[u] + mechas_ + onda
             linha.append((H.x + math.sin(a) * r, H.y - math.cos(a) * r, z, az, a0))
         linhas.append(linha)
-    # pontas: cada coluna termina numa altura própria (mais longo atrás, pontas em V)
+    # de baixo para cima: acima dos ombros o cabelo se aproxima das costas por fora (sobre a gola da
+    # túnica), não entra no pescoço; refaz os pontos com os raios ajustados
+    RS = np.array(todas_rs)
+    # só no setor das costas (lados ficam rentes e caem retos, sem abrir como véu sobre os ombros)
+    az_col = np.array([50 + 260 * u / (NU - 1) for u in range(NU)])
+    costas = np.clip(1 - np.abs(az_col - 180) / 55, 0, 1) ** 0.7
+    for k in range(len(RS) - 2, -1, -1):
+        alvo = np.maximum(RS[k], RS[k + 1] - 0.55 * (zs_[k] - zs_[k + 1]))
+        RS[k] = RS[k] + (alvo - RS[k]) * costas
     for k, linha in enumerate(linhas):
+        nova = []
         for u, (x_, y_, z, az, a0) in enumerate(linha):
-            lado = abs(az - 180) / max(180 - a0, 1)
-            zf = z_fim + 0.05 * lado ** 2 - (0.03 if longo else 0.018) * (0.5 + 0.5 * math.cos(math.radians(az) * 11 + fase_c[3])) ** 3
-            z2 = max(z, zf)
-            # afina para dentro perto da ponta
-            cv.append((x_, y_, z2))
+            r_ant_ = math.hypot(x_ - H.x, y_ - H.y)
+            extra = RS[k][u] - todas_rs[k][u]
+            a = math.radians(az)
+            r = r_ant_ + max(0.0, extra)
+            nova.append((H.x + math.sin(a) * r, H.y - math.cos(a) * r, z, az, a0))
+        linhas[k] = nova
+    # pontas: cada coluna termina numa altura própria (mais longo atrás, pontas em V; na frente,
+    # onde a borda passa pela coluna). Abaixo da ponta os pontos colapsam sobre o último ponto válido
+    # da coluna (nada de pontos de linhas de baixo levados para cima, que abriam abas).
+    a_fim = az_min(z_fim)
+    grade_ = [[None] * NU for _ in range(NZ)]
+    for u in range(NU):
+        az = linhas[0][u][3]
+        az_c = az if az <= 180 else 360 - az
+        lado = min(1.0, abs(az - 180) / max(180 - a_fim, 1))
+        z_corte = next((float(zs_[kk - 1]) for kk in range(1, len(zs_)) if az_min(zs_[kk]) > az_c), -9.0)
+        zf = z_fim + 0.07 * lado ** 2 - (0.045 if longo else 0.022) * (0.5 + 0.5 * math.cos(math.radians(az) * 9 + fase_c[3])) ** 2
+        zf = max(zf, z_corte)
+        ultimo_ = None
+        for k in range(NZ):
+            x_, y_, z, _, _ = linhas[k][u]
+            if z >= zf or ultimo_ is None:
+                ultimo_ = (x_, y_, max(z, zf))
+                grade_[k][u] = ultimo_
+            else:
+                grade_[k][u] = (ultimo_[0], ultimo_[1], zf)
+    for k in range(NZ):
+        for u in range(NU):
+            cv.append(grade_[k][u])
     for k in range(NZ - 1):
         for u in range(NU - 1):
             a_ = k * NU + u
@@ -1678,6 +1732,60 @@ if not PROTO:
     pecas.extend(roupas())
 
 
+def cabelo_fora_da_tunica():
+    """Feminina: o cabelo solto que cai nas costas fica por fora da túnica (a túnica é feita depois do
+    cabelo; perto dos ombros ela atravessava as mechas)."""
+    tun = bpy.data.objects.get('Tunica_cima')
+    if tun is None:
+        return
+    for o in pecas:
+        if not o.name.startswith(('Cabelo_longo', 'Cabelo_ondulado')):
+            continue
+        p = coords(o)
+        empurra = np.zeros(len(p))
+        dirs_ = np.zeros((len(p), 2))
+        for i, v in enumerate(p):
+            if v[2] > zp + 0.08:
+                continue
+            rel = Vector((v[0] - H.x, v[1] - H.y, 0))
+            rv = rel.length
+            if rv < 1e-4:
+                continue
+            d = rel / rv
+            dirs_[i] = (d.x, d.y)
+            ok, loc, _, _ = tun.ray_cast(Vector((H.x, H.y, v[2])), d, distance=0.5)
+            dist = 0.0
+            while ok:
+                dist = (Vector((loc.x, loc.y, 0)) - Vector((H.x, H.y, 0))).length
+                ok, loc, _, _ = tun.ray_cast(loc + d * 0.0005, d, distance=0.5)
+            if dist > 0:
+                empurra[i] = max(0.0, dist + 0.006 - rv)
+        # o deslocamento se espalha pela malha (sobe para a nuca e para os lados): o cabelo passa por
+        # cima da gola numa curva lisa, sem degrau nem bordas serrilhadas
+        viz = [[] for _ in range(len(p))]
+        for e in o.data.edges:
+            a_, b_ = e.vertices
+            viz[a_].append(b_)
+            viz[b_].append(a_)
+        for _ in range(14):
+            novo_e = empurra.copy()
+            for i in range(len(p)):
+                if viz[i]:
+                    m_ = max(empurra[k] for k in viz[i]) * 0.93
+                    if m_ > novo_e[i] and p[i][2] < zp + 0.08:
+                        novo_e[i] = m_
+            empurra = novo_e
+        for _ in range(9):
+            empurra = np.array([0.5 * empurra[i] + 0.5 * (np.mean([empurra[k] for k in viz[i]]) if viz[i] else empurra[i]) for i in range(len(p))])
+        mud = int((empurra > 1e-4).sum())
+        for i in range(len(p)):
+            if empurra[i] > 1e-5 and dirs_[i].any():
+                p[i][0] += dirs_[i][0] * empurra[i]
+                p[i][1] += dirs_[i][1] * empurra[i]
+        set_coords(o, p)
+        print('cabelo por fora da túnica:', o.name, mud, 'vértices')
+
+
 def esconder_sob_roupa():
     """Remove do corpo as faces sempre cobertas pela túnica (toda roupa tem a parte de cima e,
     no mínimo, a saia curta): a camiseta e a bermuda pintadas da IA nunca atravessam o tecido."""
@@ -1714,6 +1822,8 @@ def esconder_sob_roupa():
     print('corpo: faces sob a túnica removidas', len(faces))
 
 
+if FEM:
+    cabelo_fora_da_tunica()
 if not PROTO:
     esconder_sob_roupa()
 
