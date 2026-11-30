@@ -1,0 +1,181 @@
+name: Prévia em /previa/ (GitHub Pages deste repositório)
+
+# PRÉVIA do Bible Quest em https://theuzxl13-oss.github.io/Bible-Quest/previa/
+# Plano completo: docs/relatorios/PREVIA_EM_SUBPASTA.md
+#
+# O GitHub Pages publica SEMPRE o site inteiro de uma vez. Por isso este fluxo nunca envia só
+# a prévia: monta um pacote COMPLETO com
+#   /          = o site oficial, gerado do `main` exatamente como o deploy.yml faz;
+#   /previa/   = a prévia, gerada da branch claude/bible-quest-android (npm run build:previa).
+#
+# Proteções do site oficial:
+# 1. A raiz do pacote é conferida BYTE A BYTE contra o site que está no ar
+#    (tools/pages/conferir-oficial.cjs). Qualquer diferença ou falta = nada é publicado.
+#    E a última publicação oficial (deploy.yml) saiu, com sucesso, do mesmo commit do `main`
+#    usado na montagem (garante que não falta nem sobra arquivo do site oficial).
+# 2. Antes de publicar, confere de novo: o `main` não mudou desde a montagem, não há publicação
+#    oficial (deploy.yml) em andamento ou na fila, e o site no ar continua igual à raiz do pacote.
+# 3. Depois de publicar, confere o site oficial outra vez e a prévia em /previa/.
+# 4. Só publica com a variável de repositório PREVIA_PAGES_ATIVA = sim (definida pelo
+#    proprietário). Sem ela, só verifica e monta o pacote, sem publicar.
+# O deploy.yml (site oficial) não foi alterado e continua publicando só a partir do main.
+
+on:
+  push:
+    branches: ['claude/bible-quest-android']
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-previa
+  cancel-in-progress: true
+
+env:
+  SITE_OFICIAL: https://theuzxl13-oss.github.io/Bible-Quest/
+
+jobs:
+  montar:
+    name: Montar o pacote (oficial do main + prévia em /previa/)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      main_sha: ${{ steps.main.outputs.sha }}
+    steps:
+      - name: Código da prévia (esta branch)
+        uses: actions/checkout@v4
+        with:
+          path: previa-src
+      - name: Código do site oficial (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: oficial-src
+      - id: main
+        name: Commit do main usado
+        run: echo "sha=$(git -C oficial-src rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Prévia — instalar, verificar e gerar
+        working-directory: previa-src
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build:previa
+      - name: Prévia — conferir o pacote
+        working-directory: previa-src
+        run: |
+          set -e
+          test -f dist/index.html && test -f dist/previa.json
+          grep -q '<title>Bible Quest — Prévia de desenvolvimento</title>' dist/index.html
+          grep -q 'name="robots" content="noindex, nofollow"' dist/index.html
+          grep -q "name=\"bq-previa\" content=\"${GITHUB_SHA}\"" dist/index.html
+          grep -q 'src="./assets/' dist/index.html
+          ls dist/models/personagem/*.glb dist/mapas/genesis/*.webp > /dev/null
+          grep -q 'bible-quest-previa:v1:' dist/assets/*.js
+          if grep -q 'bible-quest:v1:' dist/assets/*.js; then echo "::error::a prévia usaria o mesmo armazenamento do site oficial"; exit 1; fi
+
+      - name: Site oficial — gerar do main, como o deploy.yml
+        working-directory: oficial-src
+        run: |
+          npm ci
+          npm run build
+          test -f dist/index.html
+          grep -q 'src="./assets/' dist/index.html
+          if [ -e dist/previa ]; then echo "::error::o site oficial já tem uma pasta previa/; a prévia a substituiria"; exit 1; fi
+
+      - name: Montar o pacote completo
+        run: |
+          set -e
+          mkdir site
+          cp -a oficial-src/dist/. site/
+          mkdir site/previa
+          cp -a previa-src/dist/. site/previa/
+          echo "Arquivos do site oficial: $(cd oficial-src/dist && find . -type f | wc -l)"
+          echo "Arquivos da prévia: $(cd previa-src/dist && find . -type f | wc -l)"
+          echo "Arquivos no pacote: $(find site -type f | wc -l)"
+
+      - name: Conferir que o site no ar veio deste commit do main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash previa-src/tools/pages/conferir-publicacao-oficial.sh "${{ steps.main.outputs.sha }}"
+      - name: Conferir a raiz contra o site oficial no ar (byte a byte)
+        run: node previa-src/tools/pages/conferir-oficial.cjs site "$SITE_OFICIAL" previa
+
+      - name: Pacote para conferência na publicação
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-site-completo
+          path: site
+          retention-days: 3
+      - name: Pacote do GitHub Pages
+        if: vars.PREVIA_PAGES_ATIVA == 'sim'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publicação desativada
+        if: vars.PREVIA_PAGES_ATIVA != 'sim'
+        run: echo "::notice::Pacote montado e conferido, mas não publicado. Para publicar, o proprietário define a variável PREVIA_PAGES_ATIVA = sim (ver docs/relatorios/PREVIA_EM_SUBPASTA.md)."
+
+  publicar:
+    name: Publicar (raiz oficial intacta + /previa/)
+    needs: montar
+    if: vars.PREVIA_PAGES_ATIVA == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages-previa-publicacao
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ env.SITE_OFICIAL }}previa/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/pages
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-site-completo
+          path: site
+      - name: Travas antes de publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAIN_MONTADO: ${{ needs.montar.outputs.main_sha }}
+        run: |
+          set -e
+          atual=$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1)
+          if [ "$atual" != "$MAIN_MONTADO" ]; then
+            echo "::error::o main mudou ($MAIN_MONTADO → $atual) desde a montagem; nada publicado. Um novo push nesta branch monta de novo."
+            exit 1
+          fi
+          bash tools/pages/conferir-publicacao-oficial.sh "$MAIN_MONTADO"
+          node tools/pages/conferir-oficial.cjs site "$SITE_OFICIAL" previa
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Conferir depois de publicar
+        run: |
+          set -e
+          sleep 20
+          node tools/pages/conferir-oficial.cjs site "$SITE_OFICIAL" previa
+          for i in 1 2 3 4 5 6; do
+            c=$(curl -sf "${SITE_OFICIAL}previa/previa.json?t=$(date +%s)" | grep -o "\"commit\": \"[0-9a-f]*\"" | cut -d'"' -f4 || true)
+            [ "$c" = "$GITHUB_SHA" ] && break
+            sleep 15
+          done
+          if [ "$c" != "$GITHUB_SHA" ]; then echo "::error::a prévia em /previa/ não mostra o commit ${GITHUB_SHA::7}"; exit 1; fi
+          echo "::notice::Prévia publicada: ${SITE_OFICIAL}previa/ (commit ${GITHUB_SHA::7}); site oficial conferido e intacto."
