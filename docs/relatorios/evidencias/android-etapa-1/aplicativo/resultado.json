@@ -65,7 +65,7 @@
     {
       "nome": "link externo abre fora do aplicativo (navegador do sistema)",
       "ok": true,
-      "detalhe": "topResumedActivity=ActivityRecord{68000638 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t11}"
+      "detalhe": "topResumedActivity=ActivityRecord{191239817 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t11}"
     },
     {
       "nome": "observação: o voltar do navegador devolveu o jogo",
@@ -74,6 +74,26 @@
     },
     {
       "nome": "depois do navegador, o jogo continua na mesma tela",
+      "ok": true,
+      "detalhe": "#/sobre"
+    },
+    {
+      "nome": "a tela Sobre mostra o link da Política de Privacidade",
+      "ok": true,
+      "detalhe": "https://theuzxl13-oss.github.io/Bible-Quest/privacidade/"
+    },
+    {
+      "nome": "o link da Política de Privacidade abre no navegador do sistema",
+      "ok": true,
+      "detalhe": "topResumedActivity=ActivityRecord{8143526 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t11}"
+    },
+    {
+      "nome": "o navegador recebeu o endereço da Política de Privacidade",
+      "ok": true,
+      "detalhe": "dat=https://theuzxl13-oss.github.io/Bible-Quest/privacidade/"
+    },
+    {
+      "nome": "depois da Política de Privacidade, o jogo continua na tela Sobre",
       "ok": true,
       "detalhe": "#/sobre"
     },
@@ -95,7 +115,7 @@
     {
       "nome": "observação: avisos de \"o aplicativo não está respondendo\" (ANR)",
       "ok": true,
-      "detalhe": "1 ANR: 11-29 18:57:40.796   610  4935 E ActivityManager: ANR in com.kzanntech.biblequest (com.kzanntech.biblequest/.MainActivity) | 11-29 18:57:40.796   610  4935 E ActivityManager: Reason: Input dispatching timed out (1241c com.kzanntech.biblequest/com.kzanntech.biblequest.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true))."
+      "detalhe": "2 ANR: 12-01 14:55:43.927   584  3616 E ActivityManager: ANR in com.kzanntech.biblequest (com.kzanntech.biblequest/.MainActivity) | 12-01 14:55:43.927   584  3616 E ActivityManager: Reason: Input dispatching timed out (f2a4a70 com.kzanntech.biblequest/com.kzanntech.biblequest.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true))."
     },
     {
       "nome": "nenhum travamento (FATAL EXCEPTION)",
