@@ -22,7 +22,7 @@ O proprietário revisa e preenche na Play Console. Nada aqui foi enviado.
 
 | Seção | Resposta sugerida |
 |---|---|
-| Política de privacidade | URL pública com o texto de `POLITICA_DE_PRIVACIDADE.md` (**pendente: hospedar**) |
+| Política de privacidade | `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/` (fonte: `public/privacidade/index.html`; versão em texto: `POLITICA_DE_PRIVACIDADE.md`). Publicada pelo fluxo `pages-previa.yml`; uma publicação do site oficial pelo `main` a retira até o próximo push na branch, até que a página chegue ao `main` |
 | Anúncios | **Não contém anúncios** |
 | Acesso ao app | Todo o conteúdo está disponível sem login ou credenciais |
 | Público-alvo | O jogo tem a faixa "até 12 anos" no cadastro, então o público inclui crianças. Sugestão: **6–8, 9–12, 13–15, 16–17 e 18+** (a idade mínima é decisão do proprietário). Com crianças no público, valem as **Políticas para Famílias**: sem anúncios ✔, sem coleta de identificadores ✔, política de privacidade obrigatória, conteúdo adequado. https://support.google.com/googleplay/android-developer/answer/9893335 |

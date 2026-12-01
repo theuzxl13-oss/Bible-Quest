@@ -6,7 +6,8 @@ name: Prévia em /previa/ (GitHub Pages deste repositório)
 # O GitHub Pages publica SEMPRE o site inteiro de uma vez. Por isso este fluxo nunca envia só
 # a prévia: monta um pacote COMPLETO com
 #   /          = o site oficial, gerado do `main` exatamente como o deploy.yml faz;
-#   /previa/   = a prévia, gerada da branch claude/bible-quest-android (npm run build:previa).
+#   /previa/   = a prévia, gerada da branch claude/bible-quest-android (npm run build:previa);
+#   /privacidade/ = a Política de Privacidade do aplicativo Android (public/privacidade/index.html).
 #
 # Proteções do site oficial:
 # 1. A raiz do pacote é conferida BYTE A BYTE contra o site que está no ar
@@ -100,6 +101,15 @@ jobs:
           cp -a oficial-src/dist/. site/
           mkdir site/previa
           cp -a previa-src/dist/. site/previa/
+          # Política de Privacidade do aplicativo Android em /privacidade/ (página estática, fora do jogo).
+          # Se um dia o site oficial (main) já trouxer a página, vale a do site oficial.
+          if [ -e oficial-src/dist/privacidade ]; then
+            echo "O site oficial já tem /privacidade/: mantida a versão do main."
+          else
+            mkdir site/privacidade
+            cp -a previa-src/public/privacidade/. site/privacidade/
+            test -f site/privacidade/index.html
+          fi
           echo "Arquivos do site oficial: $(cd oficial-src/dist && find . -type f | wc -l)"
           echo "Arquivos da prévia: $(cd previa-src/dist && find . -type f | wc -l)"
           echo "Arquivos no pacote: $(find site -type f | wc -l)"
@@ -109,7 +119,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash previa-src/tools/pages/conferir-publicacao-oficial.sh "${{ steps.main.outputs.sha }}"
       - name: Conferir a raiz contra o site oficial no ar (byte a byte)
-        run: node previa-src/tools/pages/conferir-oficial.cjs site "$SITE_OFICIAL" previa
+        run: node previa-src/tools/pages/conferir-oficial.cjs site "$SITE_OFICIAL" previa,privacidade
 
       - name: Pacote para conferência na publicação
         uses: actions/upload-artifact@v4
@@ -163,7 +173,7 @@ jobs:
             exit 1
           fi
           bash tools/pages/conferir-publicacao-oficial.sh "$MAIN_MONTADO"
-          node tools/pages/conferir-oficial.cjs site "$SITE_OFICIAL" previa
+          node tools/pages/conferir-oficial.cjs site "$SITE_OFICIAL" previa,privacidade
       - uses: actions/configure-pages@v5
       - id: deployment
         uses: actions/deploy-pages@v4
@@ -171,11 +181,17 @@ jobs:
         run: |
           set -e
           sleep 20
-          node tools/pages/conferir-oficial.cjs site "$SITE_OFICIAL" previa
+          node tools/pages/conferir-oficial.cjs site "$SITE_OFICIAL" previa,privacidade
           for i in 1 2 3 4 5 6; do
             c=$(curl -sf "${SITE_OFICIAL}previa/previa.json?t=$(date +%s)" | grep -o "\"commit\": \"[0-9a-f]*\"" | cut -d'"' -f4 || true)
             [ "$c" = "$GITHUB_SHA" ] && break
             sleep 15
           done
           if [ "$c" != "$GITHUB_SHA" ]; then echo "::error::a prévia em /previa/ não mostra o commit ${GITHUB_SHA::7}"; exit 1; fi
-          echo "::notice::Prévia publicada: ${SITE_OFICIAL}previa/ (commit ${GITHUB_SHA::7}); site oficial conferido e intacto."
+          # a Política de Privacidade publicada é a do pacote (comparada byte a byte)
+          for i in 1 2 3 4 5 6; do
+            curl -sf "${SITE_OFICIAL}privacidade/?t=$(date +%s)" -o publicada.html && cmp -s publicada.html site/privacidade/index.html && break
+            sleep 15
+          done
+          cmp -s publicada.html site/privacidade/index.html || { echo "::error::a Política de Privacidade em /privacidade/ não confere com o pacote"; exit 1; }
+          echo "::notice::Prévia publicada: ${SITE_OFICIAL}previa/ e Política de Privacidade: ${SITE_OFICIAL}privacidade/ (commit ${GITHUB_SHA::7}); site oficial conferido e intacto."

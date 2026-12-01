@@ -2,6 +2,17 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
+## Política de Privacidade do aplicativo Android — 01/12/2026 (versão 1.0.0, sem mudança de versão)
+
+- Nova página pública `public/privacidade/index.html`, publicada em `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/`:
+  - escrita a partir do código: o manifesto não declara permissões; as dependências são só React, Three.js, Capacitor e fontes; o pacote Android não tem Supabase nem chamadas de rede; o único link externo leva ao Wikimedia Commons; a exportação usa a área de transferência; e o Android faz cópia de segurança (`allowBackup`);
+  - traz os dados guardados no aparelho, o que não é coletado, crianças e LGPD, direitos (com os nomes reais dos botões), segurança e retenção, recursos futuros (separados do que existe na 1.0.0) e contato pelo e-mail de suporte da página da Google Play (nenhum e-mail ou endereço inventado);
+  - página estática, responsiva, com tema claro e escuro, sem scripts nem recursos externos; axe-core (WCAG 2 A/AA e boas práticas) sem violações no celular e no computador.
+- `pages-previa.yml` passa a publicar também `/privacidade/`, sem tocar nos arquivos do site oficial (conferidos byte a byte, com `/previa/` e `/privacidade/` fora da comparação); depois de publicar, confere a página no ar.
+- `src/test/privacidade.test.ts` (14 testes): a política confere com o manifesto, as dependências, o Capacitor, os dados guardados e os botões do Perfil.
+- `docs/lancamento/POLITICA_DE_PRIVACIDADE.md` passa a ser a versão em texto da página.
+- O jogo não mudou.
+
 ## Assinatura Android do AAB de lançamento — 01/12/2026 (versão 1.0.0, sem mudança de versão)
 
 - `android-lancamento.yml` com as correções C1–C7 de `docs/relatorios/AUDITORIA_ASSINATURA_ANDROID_1_0_0.md`:

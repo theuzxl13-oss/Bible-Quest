@@ -330,7 +330,7 @@ O Supabase será ativado com valores públicos no build: `VITE_SUPABASE_URL` e `
 
 O histórico completo, com todas as versões desde a 0.1, está em [`CHANGELOG.md`](CHANGELOG.md). As mais recentes:
 
+- **Política de Privacidade** (01/12/2026): página pública em `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/` (fonte `public/privacidade/index.html`), escrita a partir do que o app Android faz de fato. É publicada pelo fluxo da prévia, sem tocar nos arquivos do site oficial. Jogo inalterado.
 - **Assinatura Android** (01/12/2026): o fluxo do AAB de lançamento para sem os 4 segredos, recusa AAB sem assinatura, com chave de depuração ou com outra chave, roda pela etiqueta `android-v<versão>-<versionCode>` no ambiente protegido `assinatura-android` e guarda o AAB assinado por 1 dia. Passo a passo em `docs/lancamento/ASSINATURA_ANDROID_PASSO_A_PASSO.md`. Jogo e versão 1.0.0 inalterados.
 - **Revisão bíblica ARC 1911 concluída** (01/12/2026): 22 correções editoriais aplicadas e os 9 trechos pendentes conferidos nas páginas impressas da edição de Lisboa, 1911; aviso "Em revisão contra a fonte" removido. Textos bíblicos, perguntas e respostas sem mudança nesta etapa; versão 1.0.0 mantida.
 - **Documentação** (24/11/2026): auditoria de prontidão para a 1.0 Android. Bloqueios: personagem feminino, ANR e compatibilidade (teste físico), requisitos da Google Play e branches a consolidar; plano de entregas. Sem nova versão do jogo.
-- **Android, teste em aparelhos físicos** (24/11/2026): build de diagnóstico com registro pelo `adb logcat`, analisador e roteiro com dez cenários e tabela comparativa; jogo, APK oficial e site sem mudanças. Em avaliação.

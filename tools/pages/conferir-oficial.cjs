@@ -4,16 +4,18 @@
 // de publicar a prévia em /previa/: se qualquer arquivo do site oficial for diferente do que
 // está no ar (ou faltar), o fluxo NÃO publica.
 //
-// Uso: node conferir-oficial.cjs <pasta-do-pacote> <url-do-site-oficial> [pasta-ignorada]
-//   ex.: node conferir-oficial.cjs site https://theuzxl13-oss.github.io/Bible-Quest/ previa
+// Uso: node conferir-oficial.cjs <pasta-do-pacote> <url-do-site-oficial> [pastas-ignoradas]
+//   ex.: node conferir-oficial.cjs site https://theuzxl13-oss.github.io/Bible-Quest/ previa,privacidade
+//   (pastas da raiz, separadas por vírgula, que não são do site oficial: a prévia e a política de privacidade)
 // Saída: código 0 se tudo for idêntico; 1 se houver diferença, falta ou erro de rede.
 const fs = require('fs')
 const path = require('path')
 const crypto = require('crypto')
 
-const [PASTA, URL_BASE, IGNORAR = 'previa'] = process.argv.slice(2)
+const [PASTA, URL_BASE, IGNORAR_ARG = 'previa'] = process.argv.slice(2)
+const IGNORAR = IGNORAR_ARG.split(',').map((s) => s.trim()).filter(Boolean)
 if (!PASTA || !URL_BASE) {
-  console.error('uso: node conferir-oficial.cjs <pasta> <url-base> [pasta-ignorada]')
+  console.error('uso: node conferir-oficial.cjs <pasta> <url-base> [pastas-ignoradas]')
   process.exit(2)
 }
 const base = URL_BASE.endsWith('/') ? URL_BASE : URL_BASE + '/'
@@ -22,7 +24,7 @@ function listar(dir, rel = '') {
   const out = []
   for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) {
     const r = rel ? `${rel}/${e.name}` : e.name
-    if (!rel && e.name === IGNORAR) continue
+    if (!rel && IGNORAR.includes(e.name)) continue
     if (e.isDirectory()) out.push(...listar(dir, r))
     else out.push(r)
   }

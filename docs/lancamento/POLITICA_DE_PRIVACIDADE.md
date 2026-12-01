@@ -1,58 +1,109 @@
-# Política de privacidade — Bible Quest (aplicativo Android)
+> **Texto oficial publicado em:** https://theuzxl13-oss.github.io/Bible-Quest/privacidade/
+> Fonte da página: `public/privacidade/index.html`. Esta é a versão em texto, com o mesmo conteúdo. Ao mudar a política, altere os dois.
 
-**Versão:** 1.0 · **Vigência:** a partir da publicação do aplicativo na Google Play
-**Responsável:** Kzann Tech · **Contato:** [E-MAIL DE SUPORTE — preencher antes de publicar]
+# Política de Privacidade do Bible Quest para Android
 
-> Rascunho preparado a partir do comportamento verificado do aplicativo (versão 1.0.0). Antes de publicar, o responsável deve revisar, preencher o e-mail de contato e hospedar este texto num endereço público (página web acessível sem login), que será informado na Play Console.
+Versão do aplicativo: **1.0.0** · Vigente desde **1º de dezembro de 2026**
 
-## 1. Resumo
+## Resumo
 
-O Bible Quest é um jogo educativo que funciona **sem internet**.
+- O Bible Quest funciona **sem internet**. O aplicativo para Android **não pede nenhuma permissão** do aparelho, nem a de acesso à internet.
+- Seu perfil, o personagem, o progresso e as preferências ficam **somente no seu aparelho**. Nada disso é enviado à Kzann Tech nem a outras empresas.
+- **Não há** anúncios, compras, conta online, conversa com outras pessoas, análise de uso, rastreamento ou identificador de publicidade.
+- Você pode **ver, exportar e apagar** seus dados a qualquer momento, pelo próprio jogo.
 
-- **Não** coletamos, **não** enviamos e **não** compartilhamos dados pessoais.
-- Não há anúncios, compras, contas online, conversa com outras pessoas, rastreamento nem análise de comportamento.
+## 1. Quem é o responsável
 
-## 2. Informações que ficam no aparelho
+O Bible Quest é um jogo educativo desenvolvido e publicado pela **Kzann Tech**. Nesta política, “nós” se refere à Kzann Tech, e “você” se refere a quem usa o aplicativo, ou ao responsável legal, no caso de crianças e adolescentes.
 
-Para funcionar, o jogo guarda **somente no armazenamento interno do próprio aplicativo, no seu aparelho**:
+## 2. A que esta política se aplica
 
-- **Perfil local:**
-  - apelido escolhido por você (não use seu nome completo);
-  - um selo ilustrativo;
-  - a faixa etária (até 12 anos, 13 a 17 ou 18 ou mais).
-- **Personagem:** aparência escolhida (corpo, cabelo, cores, roupas e acessórios).
-- **Progresso:** fases concluídas, estrelas, XP, conquistas, histórico de partidas, respostas para a revisão e sequência de dias.
-- **Preferências:** tamanho do texto, alto contraste, animações, qualidade gráfica e leitura em voz alta.
+Esta política vale para o **aplicativo Bible Quest para Android, versão 1.0.0**, distribuído pela Google Play. Ela descreve o que o aplicativo faz de fato nesta versão. Recursos que ainda não existem estão separados na seção 10.
 
-Essas informações **não saem do aparelho** e não são enviadas à Kzann Tech nem a terceiros. O aplicativo não pede nenhuma permissão do Android, nem mesmo acesso à internet.
+## 3. Dados guardados no aparelho
 
-**Não pedimos e não coletamos:** nome completo, e-mail, telefone, data de nascimento, fotos, localização, contatos, identificadores de publicidade ou qualquer outro dado do aparelho.
+Para o jogo funcionar e lembrar onde você parou, o aplicativo guarda as informações abaixo no **armazenamento interno do próprio aplicativo**, no seu aparelho. Elas **não são enviadas** para nós nem para terceiros.
 
-## 3. Cópia de segurança do Android
+| Informação | De onde vem | Para que serve |
+|---|---|---|
+| **Apelido** (2 a 20 caracteres) | Você digita no cadastro e pode alterar no Perfil | Mostrar seu nome dentro do jogo. Não pedimos nome completo e recomendamos não usar o nome real |
+| **Faixa etária** (até 12 anos, 13 a 17 ou 18 ou mais) | Você escolhe no cadastro | Fica registrada no perfil, no aparelho. Nesta versão, não é usada para outra finalidade nem enviada a ninguém. Não pedimos data de nascimento |
+| **Identificador do perfil** | Gerado ao acaso pelo aplicativo, no aparelho | Organizar os dados do perfil dentro do aparelho. Não identifica você, o aparelho nem a conta Google |
+| **Data de criação do perfil** | Registrada pelo aplicativo | Controle interno do perfil |
+| **Personagem** (aparência, roupas e acessórios escolhidos) | Você monta no jogo | Mostrar seu personagem em todas as telas. É uma figura ilustrada, não uma foto |
+| **Progresso** (XP, nível, fases e estrelas, conquistas, itens, sequência de dias, baús, fichas da Biblioteca e histórico das partidas com data, modo e acertos) | Gerado enquanto você joga | Continuar a jornada, liberar fases e mostrar estatísticas |
+| **Perguntas para revisar** | Gerado a partir das suas respostas | A “revisão inteligente” das perguntas que você errou |
+| **Preferências** (tamanho do texto, alto contraste, animações reduzidas, cronômetro e qualidade gráfica) | Você escolhe nas Configurações | Adaptar o jogo para você |
 
-Se a cópia de segurança automática do Android estiver ativada na conta Google do aparelho, o próprio sistema pode incluir os dados do jogo nela, para restaurá-los num aparelho novo. Essa cópia é feita e protegida pelo Android, segundo as configurações da sua conta Google. A Kzann Tech não tem acesso a ela. Você pode desativá-la nas configurações do aparelho.
+Não usamos esses dados para publicidade, criação de perfil de comportamento ou decisões automatizadas sobre você. Eles só servem para o jogo funcionar no seu aparelho.
 
-## 4. Seus direitos (LGPD)
+## 4. O que não coletamos
 
-No jogo, em **Perfil → Seus dados**, você pode:
+O aplicativo **não pede e não coleta**:
 
-- **Exportar** seus dados: o jogo copia todas as informações guardadas e as mostra em texto, para você guardar.
-- **Apagar** o perfil e todo o progresso do aparelho, de forma definitiva.
+- nome completo, e-mail, telefone, endereço, CPF ou data de nascimento;
+- fotos, vídeos, áudio, câmera ou microfone;
+- localização;
+- contatos, agenda ou arquivos do aparelho;
+- identificador de publicidade ou outros identificadores do aparelho;
+- informações de pagamento, porque o jogo é gratuito e não tem compras.
 
-Desinstalar o aplicativo também apaga todos os dados dele no aparelho.
+Também **não há**: anúncios, ferramentas de análise de uso (analytics), relatórios automáticos de falhas, rastreamento entre aplicativos, conta online, conversa ou contato com outros jogadores, nem compartilhamento ou venda de dados.
 
-## 5. Crianças e adolescentes
+## 5. Internet, permissões e serviços de terceiros
 
-O jogo pode ser usado por crianças, e recomendamos o acompanhamento de um responsável. Nenhum dado de crianças é coletado ou enviado: as poucas informações do perfil ficam só no aparelho. O aplicativo não tem anúncios, compras, conversa com outras pessoas nem links para redes sociais.
+- **Sem permissões:** o aplicativo não declara nenhuma permissão do Android, nem a de acesso à internet. Todo o conteúdo (textos, pinturas, modelos 3D e fontes) já vem dentro do aplicativo, e o jogo não se comunica com servidores.
+- **Componentes usados:** o aplicativo é feito com bibliotecas de código aberto (React, Three.js e Capacitor), que rodam só no aparelho e não enviam dados. Não incluímos nenhum SDK de anúncios, de análise ou de rastreamento.
+- **Links externos:** na tela Sobre, os créditos das pinturas têm links (“Fonte no Commons”) para a página de cada obra no Wikimedia Commons. Ao tocar num desses links, a página abre no **navegador do seu aparelho**, fora do aplicativo. A partir daí, valem as políticas do navegador e do site visitado.
+- **Sistema e loja:** o Android, o componente que exibe as páginas do jogo (Android System WebView) e a Google Play são fornecidos pela Google, que trata dados conforme as próprias políticas e as configurações da sua conta. O Bible Quest não acrescenta coleta própria a eles.
 
-## 6. Links externos
+## 6. Cópia de segurança do Android
 
-Os créditos das obras de arte (pinturas em domínio público) podem ter links para páginas externas, como o Wikimedia Commons. Esses links só abrem no navegador do aparelho quando você toca neles. As páginas externas têm políticas próprias.
+Se a cópia de segurança automática estiver ativada na sua conta Google, o próprio Android pode incluir os dados do jogo nela, para restaurá-los quando você trocar de aparelho. Essa cópia é feita e protegida pela Google, conforme as configurações da sua conta. **Nós não temos acesso a ela.** Você pode desativar a cópia de segurança nas configurações do aparelho.
 
-## 7. Alterações
+## 7. Crianças e adolescentes
 
-Se o aplicativo passar a ter recursos online no futuro, esta política será atualizada **antes** disso. Quando necessário, pediremos o consentimento do responsável.
+O Bible Quest pode ser usado por crianças e adolescentes. Por isso, o jogo foi feito para não exigir dados pessoais:
 
-## 8. Contato
+- pede só um apelido e uma faixa etária, que ficam no aparelho;
+- não tem anúncios, compras, conversa com outras pessoas nem envio de dados;
+- não pede fotos, localização ou contatos.
 
-Dúvidas sobre privacidade: [E-MAIL DE SUPORTE].
+Recomendamos que pais e responsáveis acompanhem o uso, orientem a criança a não usar o nome real como apelido e saibam que podem apagar todos os dados a qualquer momento (seção 8). O tratamento observa o melhor interesse da criança e do adolescente, conforme o art. 14 da Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).
+
+## 8. Seus direitos e como exercê-los
+
+A LGPD garante a você direitos como confirmação, acesso, correção, portabilidade e eliminação dos dados. Como os dados ficam somente no seu aparelho, você mesmo exerce esses direitos, sem depender de nós:
+
+- **Ver:** o Perfil mostra seus dados e estatísticas.
+- **Corrigir:** altere o apelido no Perfil e o personagem no guarda-roupa ou no editor de personagem.
+- **Exportar (portabilidade):** em *Perfil → Exportar meus dados*, o aplicativo mostra os dados em texto (formato JSON) e os copia para a área de transferência, para você colar onde quiser. Lembre-se de que outros aplicativos podem ler o que está na área de transferência.
+- **Apagar:** em *Perfil → Apagar perfil e progresso → Apagar definitivamente*, o perfil, o personagem e todo o progresso são apagados do aparelho. As preferências de exibição (tamanho do texto, contraste etc.) continuam, porque não identificam você. Para apagar **tudo**, inclusive as preferências, desinstale o aplicativo ou use *Configurações do Android → Apps → Bible Quest → Armazenamento → Limpar dados*.
+
+Como não recebemos seus dados, **não conseguimos** consultá-los, recuperá-los ou apagá-los por você. Se apagar o perfil ou desinstalar o aplicativo sem uma cópia de segurança, o progresso não pode ser recuperado.
+
+## 9. Segurança e retenção
+
+- Os dados ficam no armazenamento interno do aplicativo, que o Android protege contra o acesso de outros aplicativos.
+- Os dados ficam guardados enquanto o aplicativo estiver instalado e você não os apagar. A desinstalação remove tudo do aparelho. A cópia de segurança da conta Google, se existir, segue as regras da Google.
+- Como não há envio de dados, não há transferência internacional feita por nós.
+
+## 10. Recursos futuros (não disponíveis na versão 1.0.0)
+
+Algumas ideias estão nos planos do projeto, mas **não existem no aplicativo atual**. Por exemplo:
+
+- conta online e sincronização do progresso entre aparelhos;
+- partidas multijogador, salas com amigos e ranking online;
+- leitura em voz alta dos textos.
+
+Se algum recurso passar a tratar dados de outra forma, por exemplo enviando informações a um servidor, **atualizaremos esta política antes** de liberá-lo, dizendo quais dados, para quê, com quem e por quanto tempo. Quando a lei exigir, pediremos o seu consentimento ou o do responsável.
+
+## 11. Mudanças nesta política
+
+Esta política pode ser atualizada quando o aplicativo mudar. A versão vigente fica sempre neste endereço, com a data no topo. Mudanças importantes também serão avisadas nas notas de versão do aplicativo na Google Play.
+
+## 12. Contato
+
+Para dúvidas, pedidos ou reclamações sobre privacidade, use o **e-mail de suporte informado na página do Bible Quest na Google Play**, na seção “Suporte do app”. Você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).
+
+Bible Quest · Kzann Tech · Política de Privacidade do aplicativo para Android, versão 1.0.0 · Vigente desde 01/12/2026.
