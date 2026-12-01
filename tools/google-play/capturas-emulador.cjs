@@ -79,6 +79,20 @@ async function esperarPronta(page, hash, extra) {
     .catch(() => false)
 }
 
+/** Barra de status limpa (modo de demonstração do Android: relógio fixo, bateria cheia, sem notificações).
+ * Reaplicado antes de cada captura: logo depois da partida a interface do sistema ainda ignora os comandos. */
+async function barraDeStatusLimpa(device) {
+  for (const c of [
+    'am broadcast -a com.android.systemui.demo -e command enter',
+    'am broadcast -a com.android.systemui.demo -e command clock -e hhmm 0900',
+    'am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false',
+    'am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4',
+    'am broadcast -a com.android.systemui.demo -e command network -e mobile show -e level 4 -e datatype none',
+    'am broadcast -a com.android.systemui.demo -e command notifications -e visible false',
+  ]) await device.shell(c).catch(() => null)
+  await espera(1500)
+}
+
 async function capturar(device, page, nome, hash, descricao, opcoes = {}) {
   if (hash) {
     await page.evaluate((r) => { window.location.hash = r }, hash)
@@ -96,8 +110,10 @@ async function capturar(device, page, nome, hash, descricao, opcoes = {}) {
     await page.waitForFunction((sel) => { const c = document.querySelector(sel); return c && !c.classList.contains('is-loading') }, opcoes.cena3d, { timeout: 120000, polling: 1000 }).catch(() => null)
   }
   await page.evaluate(() => document.fonts.ready).catch(() => null)
-  await page.evaluate(() => window.scrollTo(0, 0)).catch(() => null)
+  // os mapas abrem rolados até a fase atual (o próprio jogo posiciona); as outras telas, no topo
+  if (!opcoes.manterRolagem) await page.evaluate(() => window.scrollTo(0, 0)).catch(() => null)
   await espera(opcoes.assentar || 4000)
+  await barraDeStatusLimpa(device)
   await fecharAvisoDoSistema(device)
   const foco = await jogoEmFoco(device)
   if (!pronta || !foco.ok) {
@@ -121,16 +137,8 @@ async function capturar(device, page, nome, hash, descricao, opcoes = {}) {
   relatorio.app = { versionName: (pacote.match(/versionName=(\S+)/) || [])[1], versionCode: (pacote.match(/versionCode=(\d+)/) || [])[1] }
   console.log('Aparelho:', JSON.stringify(relatorio.aparelho), 'App:', JSON.stringify(relatorio.app))
 
-  // barra de status limpa (modo de demonstração do Android: relógio fixo, bateria cheia, sem notificações)
-  for (const c of [
-    'settings put global sysui_demo_allowed 1',
-    'am broadcast -a com.android.systemui.demo -e command enter',
-    'am broadcast -a com.android.systemui.demo -e command clock -e hhmm 0900',
-    'am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false',
-    'am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4',
-    'am broadcast -a com.android.systemui.demo -e command network -e mobile show -e level 4 -e datatype none',
-    'am broadcast -a com.android.systemui.demo -e command notifications -e visible false',
-  ]) await device.shell(c).catch(() => null)
+  await device.shell('settings put global sysui_demo_allowed 1').catch(() => null)
+  await barraDeStatusLimpa(device)
 
   let page = await abrir(device)
   await fecharAvisoDoSistema(device)
@@ -155,12 +163,12 @@ async function capturar(device, page, nome, hash, descricao, opcoes = {}) {
 
   // 2. capturas (com o perfil novo; o progresso é só o que o jogo registra ao navegar)
   await capturar(device, page, '01-central', null, 'Central do Jogador (acampamento) com a personagem criada', { cena3d: '.camp-scene', assentar: 6000 })
-  await capturar(device, page, '02-historia-mapa', '#/historia', 'Modo História: mapa de Gênesis com a primeira fase liberada', { seletor: 'img.tr-arte', assentar: 5000 })
+  await capturar(device, page, '02-historia-mapa', '#/historia', 'Modo História: mapa de Gênesis com a primeira fase liberada', { seletor: 'img.tr-arte', assentar: 6000, manterRolagem: true })
   await capturar(device, page, '03-fase', '#/historia/genesis/gn-criacao', 'Fase 1, A criação: introdução, trecho bíblico e pintura', { assentar: 4000 })
   await capturar(device, page, '04-quiz', '#/historia/genesis/gn-criacao/desafio', 'Desafio da fase 1: primeira pergunta', { assentar: 4000 })
   await capturar(device, page, '05-personagem', '#/guarda-roupa', 'Guarda-roupa: personalização da personagem', { assentar: 8000 })
   await capturar(device, page, '06-biblioteca', '#/biblioteca', 'Biblioteca bíblica: fichas liberadas pela fase 1', { assentar: 4000 })
-  await capturar(device, page, '07-quiz-mapa', '#/quiz', 'Caminho dos Escribas: mapa do Modo Quiz', { assentar: 5000 })
+  await capturar(device, page, '07-quiz-mapa', '#/quiz', 'Caminho dos Escribas: mapa do Modo Quiz', { assentar: 6000, manterRolagem: true })
 
   await device.shell('am broadcast -a com.android.systemui.demo -e command exit').catch(() => null)
   fs.writeFileSync(path.join(SAIDA, 'capturas.json'), JSON.stringify(relatorio, null, 2))
