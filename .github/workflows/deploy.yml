@@ -43,6 +43,9 @@ jobs:
           ls dist/assets/*.js > /dev/null
           ls dist/models/personagem/*.glb > /dev/null
           grep -q 'src="./assets/' dist/index.html
+          # Política de Privacidade do aplicativo Android (public/privacidade/index.html): publicada em /privacidade/
+          test -f dist/privacidade/index.html
+          grep -q 'Política de Privacidade do Bible Quest para Android' dist/privacidade/index.html
       - name: Preparar o pacote do Pages (só no main)
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3

@@ -11,6 +11,7 @@ import { join } from 'node:path'
 const raiz = join(__dirname, '..', '..')
 const ler = (p: string) => readFileSync(join(raiz, p), 'utf8')
 const pagina = ler('public/privacidade/index.html')
+const EMAIL_SUPORTE = 'rmejssjemr@gmail.com'
 const texto = pagina.replace(/<style[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
 describe('página da Política de Privacidade', () => {
@@ -32,14 +33,18 @@ describe('página da Política de Privacidade', () => {
     expect(pagina).not.toMatch(/@import|url\(/)
   })
 
-  it('identifica o aplicativo, a versão, a vigência e o responsável, sem inventar e-mail ou endereço', () => {
+  it('identifica o aplicativo, a versão, a vigência, o responsável e o único e-mail oficial de suporte', () => {
     expect(texto).toContain('Bible Quest para Android')
     expect(texto).toContain('1.0.0')
     expect(texto).toContain('1º de dezembro de 2026')
     expect(texto).toContain('Kzann Tech')
-    expect(pagina).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/)
-    expect(pagina).not.toMatch(/mailto:/)
-    expect(texto).toContain('e-mail de suporte informado na página do Bible Quest na Google Play')
+    // só o e-mail de suporte informado pelo proprietário (01/12/2026); nenhum outro e nenhum endereço postal
+    const emails = new Set(pagina.match(/[\w.+-]+@[\w-]+\.[\w.]+/g))
+    expect([...emails]).toEqual([EMAIL_SUPORTE])
+    expect(pagina).toContain(`<a href="mailto:${EMAIL_SUPORTE}">`)
+    expect(texto).toContain('mesmo e-mail informado na página do Bible Quest na Google Play')
+    expect(ler('docs/lancamento/POLITICA_DE_PRIVACIDADE.md')).toContain(EMAIL_SUPORTE)
+    expect(ler('docs/lancamento/PAGINA_DA_LOJA.md')).toContain(`**E-mail de suporte:** ${EMAIL_SUPORTE}`)
   })
 
   it('diferencia o que existe na 1.0.0 dos recursos futuros', () => {
@@ -95,6 +100,19 @@ describe('a política confere com o aplicativo Android', () => {
   it('a cópia de segurança do Android, ativa no manifesto, está explicada', () => {
     expect(ler('android/app/src/main/AndroidManifest.xml')).toContain('android:allowBackup="true"')
     expect(texto).toContain('Cópia de segurança do Android')
+  })
+})
+
+describe('link da política dentro do jogo e publicação oficial', () => {
+  it('a tela Sobre aponta para o endereço publicado da política', () => {
+    expect(ler('src/pages/About.tsx')).toContain("export const URL_POLITICA_PRIVACIDADE = 'https://theuzxl13-oss.github.io/Bible-Quest/privacidade/'")
+  })
+
+  it('a página fica em public/, então todo build do site (inclusive o do main) a publica em /privacidade/', () => {
+    expect(ler('vite.config.ts')).not.toMatch(/publicDir:/)
+    const deploy = ler('.github/workflows/deploy.yml')
+    expect(deploy).toContain('test -f dist/privacidade/index.html')
+    expect(deploy).toContain("grep -q 'Política de Privacidade do Bible Quest para Android' dist/privacidade/index.html")
   })
 })
 

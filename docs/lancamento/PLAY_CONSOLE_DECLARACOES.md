@@ -22,7 +22,7 @@ O proprietário revisa e preenche na Play Console. Nada aqui foi enviado.
 
 | Seção | Resposta sugerida |
 |---|---|
-| Política de privacidade | `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/` (fonte: `public/privacidade/index.html`; versão em texto: `POLITICA_DE_PRIVACIDADE.md`). Publicada pelo fluxo `pages-previa.yml`; uma publicação do site oficial pelo `main` a retira até o próximo push na branch, até que a página chegue ao `main` |
+| Política de privacidade | `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/` (fonte: `public/privacidade/index.html`; versão em texto: `POLITICA_DE_PRIVACIDADE.md`). Publicada hoje pelo fluxo `pages-previa.yml`; fica permanente quando chegar ao `main` (o `deploy.yml` já exige a página). Link visível na tela Sobre do app |
 | Anúncios | **Não contém anúncios** |
 | Acesso ao app | Todo o conteúdo está disponível sem login ou credenciais |
 | Público-alvo | O jogo tem a faixa "até 12 anos" no cadastro, então o público inclui crianças. Sugestão: **6–8, 9–12, 13–15, 16–17 e 18+** (a idade mínima é decisão do proprietário). Com crianças no público, valem as **Políticas para Famílias**: sem anúncios ✔, sem coleta de identificadores ✔, política de privacidade obrigatória, conteúdo adequado. https://support.google.com/googleplay/android-developer/answer/9893335 |
@@ -49,7 +49,7 @@ O proprietário revisa e preenche na Play Console. Nada aqui foi enviado.
 ## 4. Informações que o proprietário precisa fornecer
 
 1. **Conta de desenvolvedor:** tipo (pessoal ou organização), data de criação e verificação de identidade concluída.
-2. **E-mail de suporte** público (aparece na loja e na política de privacidade).
+2. ~~**E-mail de suporte** público~~: **rmejssjemr@gmail.com** (definido em 01/12/2026; está na loja e na política de privacidade).
 3. **URL pública da política de privacidade.**
 4. **Chave de upload:** criar e guardar (fora do repositório) e cadastrar os segredos `BQ_UPLOAD_KEYSTORE_BASE64`, `BQ_UPLOAD_KEYSTORE_PASSWORD`, `BQ_UPLOAD_KEY_ALIAS` e `BQ_UPLOAD_KEY_PASSWORD` no GitHub.
 5. **Público-alvo** final (faixas de idade).

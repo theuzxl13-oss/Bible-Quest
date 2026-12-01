@@ -25,6 +25,7 @@ const SAIDA = path.resolve(process.argv[2] || 'verificacao-android')
 const PERFIL = require('./perfil-teste.json')
 fs.mkdirSync(SAIDA, { recursive: true })
 
+const URL_POLITICA = 'https://theuzxl13-oss.github.io/Bible-Quest/privacidade/'
 const resultado = []
 let falhas = 0
 function confere(nome, ok, detalhe = '') {
@@ -184,6 +185,39 @@ async function emPrimeiroPlano(device) {
     await espera(3000)
   }
   confere('depois do navegador, o jogo continua na mesma tela', (await emPrimeiroPlano(device)) && (await page.evaluate(() => location.hash)) === '#/sobre', await page.evaluate(() => location.hash))
+
+  // 8b. link da Política de Privacidade (tela Sobre): visível e abre o endereço publicado no navegador do sistema
+  await irPara(page, '#/sobre')
+  const politica = page.getByRole('link', { name: 'Política de Privacidade completa' })
+  await politica.scrollIntoViewIfNeeded().catch(() => {})
+  const hrefPolitica = await politica.getAttribute('href').catch(() => '')
+  confere('a tela Sobre mostra o link da Política de Privacidade', (await politica.isVisible().catch(() => false)) && hrefPolitica === URL_POLITICA, hrefPolitica)
+  await fs.promises.writeFile(path.join(SAIDA, '08-sobre-politica.png'), await device.screenshot())
+  await politica.click().catch(() => {})
+  let foraPolitica = ''
+  let atividadesPolitica = ''
+  for (let i = 0; i < 15 && !foraPolitica; i++) {
+    await espera(1000)
+    const atividades = (await device.shell('dumpsys activity activities')).toString()
+    const linha = atividades.split('\n').find((l) => /topResumedActivity|mResumedActivity/.test(l)) || ''
+    if (linha && !linha.includes(PACOTE)) { foraPolitica = linha.trim(); atividadesPolitica = atividades }
+  }
+  await fs.promises.writeFile(path.join(SAIDA, '09-politica-no-navegador.png'), await device.screenshot())
+  confere('o link da Política de Privacidade abre no navegador do sistema', /chrome|browser/i.test(foraPolitica), foraPolitica)
+  confere('o navegador recebeu o endereço da Política de Privacidade', atividadesPolitica.includes('theuzxl13-oss.github.io'), (atividadesPolitica.match(/dat=\S*theuzxl13[^\s}]*/) || [''])[0])
+  let devoltaPolitica = false
+  for (let k = 0; k < 2 && !devoltaPolitica; k++) {
+    await device.shell('input keyevent 4')
+    for (let i = 0; i < 5 && !devoltaPolitica; i++) {
+      await espera(1000)
+      devoltaPolitica = await emPrimeiroPlano(device)
+    }
+  }
+  if (!devoltaPolitica) {
+    await device.shell(`am start -n ${PACOTE}/.MainActivity`)
+    await espera(3000)
+  }
+  confere('depois da Política de Privacidade, o jogo continua na tela Sobre', (await emPrimeiroPlano(device)) && (await page.evaluate(() => location.hash)) === '#/sobre', await page.evaluate(() => location.hash))
 
   confere('nenhuma requisição para a internet', externas.length === 0, externas.slice(0, 3).join(' '))
 

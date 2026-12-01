@@ -90,6 +90,15 @@ describe('aplicativo Android: recursos desativados nesta primeira versão', () =
     expect(screen.queryByText(/salas multiplayer em demonstração/i)).not.toBeInTheDocument()
   })
 
+  it('a página Sobre tem o link visível da Política de Privacidade publicada', async () => {
+    setup('/sobre')
+    const link = await screen.findByRole('link', { name: 'Política de Privacidade completa' })
+    expect(link).toBeVisible()
+    expect(link).toHaveAttribute('href', 'https://theuzxl13-oss.github.io/Bible-Quest/privacidade/')
+    expect(link.closest('section')).toHaveAttribute('id', 'privacidade')
+    expect(screen.getByText(/abre no navegador do aparelho/)).toBeInTheDocument()
+  })
+
   it('exportar e apagar os dados continuam disponíveis no Perfil', async () => {
     setup('/perfil')
     expect(await screen.findByRole('button', { name: /exportar meus dados/i })).toBeInTheDocument()
@@ -144,6 +153,15 @@ describe('aplicativo Android: integração nativa', () => {
     externo.remove()
     interno.remove()
     await waitFor(() => expect(capacitor.hide).toHaveBeenCalled())
+  })
+
+  it('o link da Política de Privacidade, na tela Sobre, abre o endereço publicado no navegador do sistema', async () => {
+    // o ouvinte de cliques foi instalado por iniciarAplicativo() no teste anterior e continua no documento
+    setup('/sobre')
+    const link = await screen.findByRole('link', { name: 'Política de Privacidade completa' })
+    link.click()
+    expect(capacitor.open).toHaveBeenCalledTimes(1)
+    expect(capacitor.open).toHaveBeenCalledWith({ url: 'https://theuzxl13-oss.github.io/Bible-Quest/privacidade/' })
   })
 })
 

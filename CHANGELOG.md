@@ -2,6 +2,16 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
+## Link da Política de Privacidade no jogo, e-mail de suporte e publicação oficial preparada — 01/12/2026 (versão 1.0.0, sem mudança de versão)
+
+- **Tela Sobre** (seção "Privacidade e segurança"): link visível "Política de Privacidade completa" para `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/`. No Android, abre no navegador do aparelho, como os demais links externos. É a única mudança no jogo.
+- **E-mail de suporte** `rmejssjemr@gmail.com`, informado pelo proprietário, incluído na política (seção Contato e rodapé), na versão em texto e na página da loja (`PAGINA_DA_LOJA.md`).
+- **Publicação oficial preparada:** a página já fica em `public/privacidade/`, então todo build do site a inclui. O `deploy.yml` passa a exigir `dist/privacidade/index.html` antes de publicar. Simulação de um `main` com só a página: os 106 arquivos atuais ficaram idênticos ao site no ar, mais `privacidade/index.html`. O merge aguarda a decisão do proprietário.
+- **Testes:**
+  - `android.test.tsx`: o link aparece na tela Sobre e abre o endereço pelo navegador do sistema;
+  - `privacidade.test.ts`: e-mail oficial único, link no jogo e exigência no `deploy.yml`;
+  - verificação no emulador (`verificar-no-emulador.cjs`): toca no link e confere o navegador e o endereço.
+
 ## Política de Privacidade do aplicativo Android — 01/12/2026 (versão 1.0.0, sem mudança de versão)
 
 - Nova página pública `public/privacidade/index.html`, publicada em `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/`:

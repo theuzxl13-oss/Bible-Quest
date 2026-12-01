@@ -11,6 +11,9 @@ import { QUESTIONS, QUESTION_TYPE_LABEL } from '../data/questions'
 import { PaginaAventura } from '../components/map/aventura/PaginaAventura'
 import { CENARIO_PAGINAS } from '../data/mapas/cenarios'
 
+/** Política de Privacidade publicada (public/privacidade/index.html, no GitHub Pages). */
+export const URL_POLITICA_PRIVACIDADE = 'https://theuzxl13-oss.github.io/Bible-Quest/privacidade/'
+
 export default function About() {
   return (
     <PaginaAventura titulo="Sobre" subtitulo="O jogo e os créditos" icone="scroll" cenario={CENARIO_PAGINAS.sobre} estreita>
@@ -89,6 +92,12 @@ export default function About() {
             <li><strong>Versão estática:</strong> o perfil local não é uma autenticação segura, e o módulo administrativo é apenas um protótipo.</li>
           )}
         </ul>
+        <p>
+          <a href={URL_POLITICA_PRIVACIDADE} target="_blank" rel="noopener noreferrer" className="link">
+            Política de Privacidade completa
+          </a>
+          {ANDROID ? ' (abre no navegador do aparelho)' : ' (abre em outra aba)'}
+        </p>
       </section>
 
       <section className="panel stack">

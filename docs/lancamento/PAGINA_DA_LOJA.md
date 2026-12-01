@@ -65,6 +65,6 @@ Especificações: https://support.google.com/googleplay/android-developer/answer
 
 ## Contato
 
-- **E-mail de suporte:** [preencher; obrigatório]
+- **E-mail de suporte:** rmejssjemr@gmail.com
 - **Site:** opcional (o site oficial, se o proprietário quiser)
 - **Política de privacidade:** `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/` (texto em `POLITICA_DE_PRIVACIDADE.md`)

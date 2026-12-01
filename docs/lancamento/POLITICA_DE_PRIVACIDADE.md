@@ -104,6 +104,6 @@ Esta política pode ser atualizada quando o aplicativo mudar. A versão vigente 
 
 ## 12. Contato
 
-Para dúvidas, pedidos ou reclamações sobre privacidade, use o **e-mail de suporte informado na página do Bible Quest na Google Play**, na seção “Suporte do app”. Você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).
+Para dúvidas, pedidos ou reclamações sobre privacidade, escreva para o e-mail de suporte do Bible Quest: **rmejssjemr@gmail.com**. É o mesmo e-mail informado na página do Bible Quest na Google Play, na seção “Suporte do app”. Você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).
 
-Bible Quest · Kzann Tech · Política de Privacidade do aplicativo para Android, versão 1.0.0 · Vigente desde 01/12/2026.
+Bible Quest · Kzann Tech · Contato: rmejssjemr@gmail.com · Política de Privacidade do aplicativo para Android, versão 1.0.0 · Vigente desde 01/12/2026.
