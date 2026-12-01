@@ -2,93 +2,180 @@
 
 **Data:** 01/12/2026
 **Branch:** `claude/bible-quest-android`
-**Base:** `docs/relatorios/CORRECOES_EDITORIAIS_ARC1911.md`, seção 7 (9 trechos pendentes de conferência no fac-símile)
+**Base:** `docs/relatorios/CORRECOES_EDITORIAIS_ARC1911.md`, seção 7 (9 trechos pendentes de conferência no impresso)
 **Natureza:** conferência documental. Nenhum código, pergunta, resposta ou referência foi alterado.
+
+> Este relatório substitui a versão anterior (commit `51b0445`). Aquela versão interrompeu a conferência porque o PDF recebido (Nostrum Editora, 2014) não era a edição de 1911; aquele PDF continua **descartado** como fonte. Esta versão usa as imagens originais da edição de 1911, indicadas pelo proprietário.
 
 ## 1. Conclusão
 
-**A validação foi interrompida no passo 1. O PDF recebido não é a edição de 1911 da Almeida Revista e Corrigida e não serve como fonte primária.**
+**Os 9 trechos estão APROVADOS** contra as imagens das páginas impressas da *Biblia Sagrada*, Edição Revista e Corrigida, Lisboa, 1911.
 
-- Os 9 trechos ficam **NÃO VERIFICÁVEIS**.
-- A marcação "Em revisão contra a fonte" continua.
-- **A etapa 1 do checklist de lançamento não pode ser considerada concluída.**
+- Em todos os trechos, o texto atual do jogo corresponde ao impresso. As diferenças são só as permitidas pela regra do projeto: ortografia atualizada (Enoch → Enoque, elle → ele, d'elle → dele, far-lhe-hei → far-lhe-ei, Pharaó → Faraó, Moysés → Moisés) e pontuação.
+- Nenhuma palavra foi trocada, omitida ou acrescentada.
+- As perguntas ligadas aos trechos têm respostas que correspondem ao impresso.
 
-## 2. Identificação do PDF recebido
+**A revisão bíblica da etapa 1 pode ser considerada concluída**, com as ressalvas da seção 6.
 
-| Item | O que consta no PDF | Evidência |
-|---|---|---|
-| Arquivo | `biblia.pdf`, 3.047 páginas, 7,9 MB, tamanho carta | Propriedades do arquivo |
-| Título interno | "A Bíblia Sagrada - PDFDrive.com" | Metadados do PDF |
-| Origem do arquivo | Livro digital (e-book) convertido para PDF pelo programa **calibre 3.42.0** em 29/07/2019. Não é digitalização de livro impresso | Metadados (Creator e Producer) |
-| Tradução | "João Ferreira de Almeida - tradução" | Ficha técnica, **pág. 3043** |
-| Edição e revisão | "Edição: Gustavo Rocha · Revisão: Gustavo Rocha" | Ficha técnica, pág. 3043 |
-| Editora e ano | **Nostrum Editora, 2014**, Salvador (BA) | Ficha técnica, pág. 3043 |
-| Base declarada | "Esta edição foi feita a partir de arquivos que se encontram em Domínio Público", citando o Portal Domínio Público e o Wikisource | Ficha técnica, pág. 3043 |
-| Menção a "Revista e Corrigida" ou a 1911 | **Nenhuma** em todo o texto. Busca por "Revista e Corrigida", "Corrigida", "1911", "Sociedade Bíblica" e "edição" | Texto completo extraído |
-| Legibilidade | Boa. O texto é digital, não digitalizado, e as páginas conferidas renderizam com nitidez (ex.: pág. 156) | Páginas renderizadas |
-| Completude | 66 livros, com índice de Gênesis a Apocalipse | Índices, págs. 2–3 e final |
+## 2. Fonte
 
-### Por que o PDF não é a ARC 1911
+| Item | Evidência |
+|---|---|
+| Acervo | FaithofGod, `https://faithofgod.net/pt/Portuguese/1911/` (páginas `intro.html` e `contents.html`) |
+| Folha de rosto | Imagem `https://faithofgod.net/pt/Portuguese/1911/Titulo%20(1).jpg` (recorte em `imagens/validacao-arc1911/00-folha-de-rosto-1911.jpg`) |
+| Texto da folha de rosto | "A BIBLIA SAGRADA contendo O VELHO E O NOVO TESTAMENTO traduzida em portuguez por JOÃO FERREIRA D'ALMEIDA, com referencias e algumas alternativas, **EDIÇÃO REVISTA E CORRIGIDA** — Deposito das Escripturas Sagradas, 32 Janellas Verdes 32 — **LISBOA 1911**" |
+| Formato das páginas | Digitalizações TIFF (preto e branco, Grupo 4), cerca de 2.500 × 1.950 pixels. Cada imagem mostra duas páginas impressas lado a lado, com o número da página no rodapé |
+| Legibilidade | Boa em todos os trechos conferidos: o texto, os números de versículo e as notas de rodapé estão nítidos |
+| Transcrição de apoio | Projeto Gutenberg nº 62383, transcrição dessas mesmas imagens. Em 01/12/2026, o site gutenberg.org respondia "Temporarily Down for Maintenance" (HTTP 503). Por isso o apoio foi a cópia derivada do eBook 62383 já usada na auditoria (`palavravivabr/palavraviva` @ `1faa98b`). **A decisão de cada trecho foi tomada pela imagem, não pela transcrição.** |
+| Acesso | `faithofgod.net` e `www.gutenberg.org` foram adicionados aos endereços permitidos do ambiente desta sessão, em 01/12/2026, para esta conferência |
 
-1. **Não identifica a edição.** Diz apenas "João Ferreira de Almeida - tradução". Não indica a revisão (Revista e Corrigida, Atualizada, Corrigida Fiel etc.) nem o ano da tradução. O ano de 2014 é da editora do e-book.
-2. **Ortografia moderna**, enquanto a edição de 1911 usa a ortografia da época. Exemplos:
-   - Gn 1:1: "NO princípio **criou** Deus", onde a 1911 tem "creou";
-   - Êx 3:14: "Moisés", onde a 1911 tem "Moysés".
-3. **O texto diverge da redação de 1911** nos próprios trechos a conferir, inclusive com palavras diferentes das duas cópias independentes da transcrição da 1911 (Projeto Gutenberg nº 62383) usadas na auditoria. Exemplos:
-   - Gn 2:18: "ajudadora **idônea para ele**";
-   - Gn 5:24: "e não **apareceu** mais";
-   - Gn 50:20: "para fazer **como se vê** neste dia, para conservar **muita gente com vida**".
+### Imagens consultadas
 
-   O conjunto dessas redações é compatível com uma revisão moderna da Almeida, provavelmente da família da Almeida Corrigida (como a "Corrigida Fiel"). **Não é possível confirmar qual**, porque o PDF não declara.
+| Trecho | Imagem do acervo (`https://faithofgod.net/pt/Portuguese/1911/…`) | Faixa indicada no acervo | Página impressa |
+|---|---|---|---|
+| Gn 2:18 | `Genesis/A1911VT%20(2).tif` | 1:25 – 4:3 | **2** |
+| Gn 5:24 | `Genesis/A1911VT%20(3).tif` | 4:4 – 6:16 | **5** |
+| Gn 13:8 | `Genesis/A1911VT%20(6).tif` | 11:28 – 14:16 | **11** |
+| Gn 15:6 | `Genesis/A1911VT%20(7).tif` | 14:17 – 17:15 | **12** |
+| Gn 28:12 | `Genesis/A1911VT%20(14).tif` | 27:46 – 29:35 | **26** |
+| Gn 41:16 | `Genesis/A1911VT%20(21).tif` | 41:5 – 42:10 | **40** |
+| Gn 50:20 | `Genesis/A1911VT%20(26).tif` | 49:24 – 50:26 | **51** |
+| Êx 3:14 | `Exodo/A1911VT%20(27).tif` | 1:16 – 3:22 | **53** |
+| Êx 14:14 | `Exodo/A1911VT%20(33).tif` | 13:15 – 15:14 | **64** |
 
-Pelo critério definido para esta etapa ("se não for possível confirmar a edição de 1911, interrompa a validação e informe a divergência"), a conferência foi **interrompida**.
+Os recortes de cada versículo, tirados dessas imagens, estão em `docs/relatorios/imagens/validacao-arc1911/`.
 
 ## 3. Os 9 trechos
 
-O texto do PDF é registrado abaixo **apenas como evidência da divergência de edição**. Ele **não** foi usado para aprovar nem para corrigir o jogo. As páginas são as do arquivo PDF.
+No impresso, as palavras em *itálico* são as que o tradutor acrescentou para dar sentido em português. Os números sobrescritos são chamadas de referências e notas de rodapé. O jogo não reproduz itálicos nem chamadas, o que não muda o texto.
 
-| # | Referência | Texto atual do jogo (ARC 1911, ortografia atualizada) | Texto no PDF recebido | Página do PDF | Resultado |
-|---|---|---|---|---|---|
-| 1 | Gênesis 2:18 | Não é bom que o homem esteja só; far-lhe-ei uma ajudadora que esteja como diante dele. | E disse o SENHOR Deus: Não é bom que o homem esteja só; far-lhe-ei uma ajudadora idônea para ele. | 10 | **NÃO VERIFICÁVEL** |
-| 2 | Gênesis 5:24 | E andou Enoque com Deus; e não estava mais, porquanto Deus para si o tomou. | E andou Enoque com Deus; e não apareceu mais, porquanto Deus para si o tomou. | 18 | **NÃO VERIFICÁVEL** |
-| 3 | Gênesis 13:8 | Ora, não haja contenda entre mim e ti e entre os meus pastores e os teus pastores, porque irmãos varões somos. | E disse Abrão a Ló: Ora, não haja contenda entre mim e ti, e entre os meus pastores e os teus pastores, porque somos irmãos. | 34 | **NÃO VERIFICÁVEL** |
-| 4 | Gênesis 15:6 | E creu ele no Senhor, e imputou-lhe isto por justiça. | E creu ele no SENHOR, e imputou-lhe isto por justiça. | 38 | **NÃO VERIFICÁVEL** (coincide no texto, mas a fonte não é 1911) |
-| 5 | Gênesis 28:12 | E sonhou: e eis uma escada era posta na terra, cujo topo tocava nos céus; e eis que os anjos de Deus subiam e desciam por ela. | E sonhou: e eis uma escada posta na terra, cujo topo tocava nos céus; e eis que os anjos de Deus subiam e desciam por ela; | 79 | **NÃO VERIFICÁVEL** |
-| 6 | Gênesis 41:16 | Sem mim é isso; Deus responderá paz a Faraó. | E respondeu José a Faraó, dizendo: Isso não está em mim; Deus dará resposta de paz a Faraó. | 118 | **NÃO VERIFICÁVEL** |
-| 7 | Gênesis 50:20 | Vós bem intentastes mal contra mim, porém Deus o intentou para bem. | Vós bem intentastes mal contra mim; porém Deus o intentou para bem, para fazer como se vê neste dia, para conservar muita gente com vida. | 148 | **NÃO VERIFICÁVEL** (o trecho usado no jogo coincide, mas a fonte não é 1911) |
-| 8 | Êxodo 3:14 | E disse Deus a Moisés: SEREI O QUE SEREI. | E disse Deus a Moisés: EU SOU O QUE SOU. Disse mais: Assim dirás aos filhos de Israel: EU SOU me enviou a vós. | 156 | **NÃO VERIFICÁVEL** |
-| 9 | Êxodo 14:14 | O Senhor pelejará por vós, e vos calareis. | O SENHOR pelejará por vós, e vós vos calareis. | 188 | **NÃO VERIFICÁVEL** |
+### 3.1 Gênesis 2:18 — pág. 2 · **APROVADO**
+![Gn 2:18](imagens/validacao-arc1911/01-gn2-18.png)
 
-**Perguntas ligadas aos trechos:** `hm-01`, `co-05`, `je-04`, `ab-08`, `jo-12`, `jo-19`, `mo-07`, `mo-18` e `ma-01`. Elas também ficam **NÃO VERIFICÁVEIS**, porque dependem da mesma conferência. A coerência interna entre pergunta, resposta e referência já foi verificada e testada (`src/test/arc1911.test.ts`). O que falta é só a conferência contra o impresso de 1911.
-
-### Observação importante
-
-Em 6 dos 9 trechos (itens 2, 3, 5, 6, 8 e 9), o PDF traz exatamente a redação que o jogo tinha **antes** da auditoria. Por exemplo:
-- "EU SOU O QUE SOU";
-- "Isso não está em mim; Deus dará resposta de paz";
-- "e vós vos calareis".
-
-Isso reforça o diagnóstico da auditoria: o texto antigo do jogo vinha de uma revisão moderna da Almeida, e não da edição de 1911. **Pelas regras desta etapa, o jogo não deve voltar a essa redação.** O PDF não foi adaptado ao jogo, nem o jogo ao PDF.
-
-**Direitos:** o PDF diz que foi feito "a partir de arquivos em Domínio Público", mas não identifica a revisão. Revisões modernas da Almeida costumam ter direitos protegidos. Por isso, este PDF **não** deve ser usado como fonte de texto do jogo.
-
-## 4. Situação final
-
-| Item | Situação |
+| | Texto |
 |---|---|
-| Fonte recebida é ARC 1911? | **Não comprovado.** É uma Almeida em revisão moderna não identificada (Nostrum Editora, 2014) |
-| Trechos aprovados | 0 de 9 |
-| Trechos divergentes contra a ARC 1911 | Não avaliado: a fonte não é 1911 |
-| Trechos não verificáveis | **9 de 9** |
-| Marcação "Em revisão contra a fonte" | **Mantida** (`src/data/story/index.ts:36`, `src/pages/About.tsx:57`, `src/data/questions/geral.ts:6`) |
-| Etapa 1 do checklist | **Não concluída** |
-| Alterações no jogo | Nenhuma |
+| Impresso de 1911 | 18 E disse o Senhor Deus: Não é bom que o homem esteja só: ¹¹ far-lhe-hei uma ajudadora *que* ᵐ *esteja* como diante d'elle. |
+| Jogo (`src/data/story/genesis.ts:56`) | Não é bom que o homem esteja só; far-lhe-ei uma ajudadora que esteja como diante dele. |
+| Diferenças | Só ortografia (far-lhe-hei → far-lhe-ei, d'elle → dele) e pontuação (: → ;). O jogo começa em "Não é bom", sem a introdução "E disse o Senhor Deus:". |
+| Pergunta `hm-01` | "…esteja ____" → **só**. Confere. |
 
-## 5. Fonte necessária para concluir
+### 3.2 Gênesis 5:24 — pág. 5 · **APROVADO**
+![Gn 5:24](imagens/validacao-arc1911/02-gn5-24.png)
 
-Uma das opções abaixo, que mostre a página impressa da edição de 1911:
-- **Fac-símile digitalizado da edição de 1911** da "Biblia Sagrada… traduzida por João Ferreira d'Almeida, edição revista e corrigida", em imagens das páginas, com folha de rosto e ano visíveis. Exemplos de acervos: Internet Archive, Google Livros, Biblioteca Nacional e bibliotecas de seminários.
-- **As imagens do original usadas pelo Projeto Gutenberg nº 62383**, que os créditos da transcrição atribuem ao site faithofgod.net.
-- **Fotos da edição impressa de 1911**: a folha de rosto e as páginas de Gn 2, 5, 13, 15, 28, 41, 50 e Êx 3, 14.
+| | Texto |
+|---|---|
+| Impresso de 1911 | 24 E andou Enoch com Deus; e não estava *mais*; ⁶ porquanto Deus *para si* o tomou. |
+| Jogo (`genesis.ts:155`) | E andou Enoque com Deus; e não estava mais, porquanto Deus para si o tomou. |
+| Diferenças | Ortografia do nome (Enoch → Enoque) e pontuação (; → ,). |
+| Perguntas | `co-05` ("andou Enoque com ____" → **Deus**) confere. `ma-01` ("Andou com Deus e não estava mais") e a pista de `co-01` ("Já não estava mais") também conferem. |
 
-Com qualquer uma delas, a conferência dos 9 trechos é imediata. A identificação da edição sairia da folha de rosto, e cada trecho seria registrado com a página do fac-símile.
+### 3.3 Gênesis 13:8 — pág. 11 · **APROVADO**
+![Gn 13:8](imagens/validacao-arc1911/03-gn13-8.png)
+
+| | Texto |
+|---|---|
+| Impresso de 1911 | 8 E disse Abrão a Lot: ² Ora não haja contenda entre mim e ti, e entre os meus pastores e os teus pastores, porque irmãos varões *somos*. |
+| Jogo (`genesis.ts:320`) | Ora, não haja contenda entre mim e ti e entre os meus pastores e os teus pastores, porque irmãos varões somos. |
+| Diferenças | Só pontuação (vírgulas). O jogo começa em "Ora", sem a introdução. "irmãos varões somos" confere. |
+
+### 3.4 Gênesis 15:6 — pág. 12 · **APROVADO**
+![Gn 15:6](imagens/validacao-arc1911/04-gn15-6.png)
+
+| | Texto |
+|---|---|
+| Impresso de 1911 | 6 E creu elle no Senhor, e ⁱ imputou-lhe ⁶ isto *por* justiça. (nota de rodapé ⁱ: "contou-lha") |
+| Jogo (`genesis.ts:344`) | E creu ele no Senhor, e imputou-lhe isto por justiça. |
+| Diferenças | Só ortografia (elle → ele). |
+| Pergunta `ab-08` | "…imputou-lhe isto por ____" → **justiça**. Confere. |
+
+### 3.5 Gênesis 28:12 — pág. 26 · **APROVADO**
+![Gn 28:12](imagens/validacao-arc1911/05-gn28-12.png)
+
+| | Texto |
+|---|---|
+| Impresso de 1911 | 12 E sonhou: e eis uma escada *era* posta na terra, cujo topo tocava nos céus: e eis que os ⁸ anjos de Deus subiam e desciam por ella; |
+| Jogo (`genesis.ts:393`) | E sonhou: e eis uma escada era posta na terra, cujo topo tocava nos céus; e eis que os anjos de Deus subiam e desciam por ela. |
+| Diferenças | Ortografia (ella → ela) e pontuação (: → ;, ; → .). "era posta" confere. |
+| Pergunta `je-04` | "…eis uma ____ era posta…" → **escada**. Confere. |
+
+### 3.6 Gênesis 41:16 — pág. 40 · **APROVADO**
+![Gn 41:16](imagens/validacao-arc1911/06-gn41-16.png)
+
+| | Texto |
+|---|---|
+| Impresso de 1911 | 16 E respondeu José a Pharaó, dizendo: Sem mim *é isso*: Deus responderá paz a Pharaó. |
+| Jogo (`genesis.ts:463`) | Sem mim é isso; Deus responderá paz a Faraó. |
+| Diferenças | Ortografia (Pharaó → Faraó) e pontuação (: → ;). O jogo começa em "Sem mim", sem a introdução. |
+| Pergunta `jo-12` | "Sem mim é isso; Deus responderá ____ a Faraó" → **paz**. Confere. |
+
+### 3.7 Gênesis 50:20 — pág. 51 · **APROVADO** (trecho parcial)
+![Gn 50:20](imagens/validacao-arc1911/07-gn50-20.png)
+
+| | Texto |
+|---|---|
+| Impresso de 1911 | 20 Vós bem intentastes mal contra mim, *porém* Deus o intentou para bem, para fazer como *está* n'este dia, ⁶ para conservar em vida a um povo grande: |
+| Jogo (`genesis.ts:485`) | Vós bem intentastes mal contra mim, porém Deus o intentou para bem. |
+| Diferenças | O jogo usa só a primeira parte do versículo, palavra por palavra, e fecha com ponto. |
+| Pergunta `jo-19` | "…Deus o intentou para ____" → **bem**. Confere. |
+
+### 3.8 Êxodo 3:14 — pág. 53 · **APROVADO**
+![Êx 3:14](imagens/validacao-arc1911/08-ex3-14.png)
+![Nota de rodapé de Êx 3:14](imagens/validacao-arc1911/10-ex3-14-nota.png)
+
+| | Texto |
+|---|---|
+| Impresso de 1911 | 14 E disse Deus a Moysés: ᶠ SEREI O QUE SEREI. Disse mais: Assim dirás aos filhos d'Israel: ⁹ SEREI ᵍ me enviou a vós. |
+| Notas de rodapé da mesma página | "ᶠ Eu Sou o que Eu Sou." · "ᵍ Eu Sou." |
+| Jogo (`src/data/story/exodo.ts:41`) | E disse Deus a Moisés: SEREI O QUE SEREI. |
+| Diferenças | Só ortografia (Moysés → Moisés). O jogo usa a primeira frase do versículo. |
+| Pergunta `mo-07` | "E disse Deus a Moisés: SEREI O QUE ____." → **SEREI**. Confere com o texto principal. As alternativas erradas são SOU, ESTOU e FUI. |
+| Observação | A própria edição de 1911 traz "Eu Sou o que Eu Sou" como **leitura alternativa na nota de rodapé**, conforme o "com algumas alternativas" da folha de rosto. Isso não muda o resultado: o texto principal é "SEREI O QUE SEREI", e a pergunta pede o versículo. Se quiser, a explicação de `mo-07` pode mencionar essa nota, para quem conhece a forma "EU SOU". É só uma sugestão; nada foi alterado. |
+
+### 3.9 Êxodo 14:14 — pág. 64 · **APROVADO**
+![Êx 14:14](imagens/validacao-arc1911/09-ex14-14.png)
+
+| | Texto |
+|---|---|
+| Impresso de 1911 | 14 O Senhor pelejará ⁸ por vós, e vos calareis. |
+| Jogo (`exodo.ts:86`) | O Senhor pelejará por vós, e vos calareis. |
+| Diferenças | Nenhuma no texto. |
+| Pergunta `mo-18` | "…e vos ____" → **calareis**. Confere. |
+
+## 4. Resumo
+
+| # | Referência | Página impressa | Imagem | Resultado |
+|---|---|---|---|---|
+| 1 | Gênesis 2:18 | 2 | `Genesis/A1911VT (2).tif` | **APROVADO** |
+| 2 | Gênesis 5:24 | 5 | `Genesis/A1911VT (3).tif` | **APROVADO** |
+| 3 | Gênesis 13:8 | 11 | `Genesis/A1911VT (6).tif` | **APROVADO** |
+| 4 | Gênesis 15:6 | 12 | `Genesis/A1911VT (7).tif` | **APROVADO** |
+| 5 | Gênesis 28:12 | 26 | `Genesis/A1911VT (14).tif` | **APROVADO** |
+| 6 | Gênesis 41:16 | 40 | `Genesis/A1911VT (21).tif` | **APROVADO** |
+| 7 | Gênesis 50:20 | 51 | `Genesis/A1911VT (26).tif` | **APROVADO** |
+| 8 | Êxodo 3:14 | 53 | `Exodo/A1911VT (27).tif` | **APROVADO** |
+| 9 | Êxodo 14:14 | 64 | `Exodo/A1911VT (33).tif` | **APROVADO** |
+
+Resultado: 9 aprovados, nenhum divergente, nenhum não verificável.
+
+## 5. Perguntas ligadas aos trechos
+
+`hm-01`, `co-05`, `co-01` (pista), `ma-01`, `je-04`, `ab-08`, `jo-12`, `jo-19`, `mo-07` e `mo-18`:
+- todas correspondem ao impresso de 1911;
+- cada uma tem uma única resposta correta, igual à palavra do impresso;
+- as referências estão corretas.
+
+A estrutura dessas perguntas continua protegida pelos testes de `src/test/arc1911.test.ts`.
+
+## 6. Situação da etapa 1 e próximos passos
+
+- **Revisão bíblica:** os 9 trechos que dependiam do impresso estão confirmados. Pelo critério definido na autorização de 29/11/2026, a marcação "Em revisão contra a fonte" **já pode ser retirada**. A retirada **não foi feita**, porque esta etapa proibia mudanças no código. Os locais da marcação são:
+  - `src/data/story/index.ts:36`;
+  - `src/pages/About.tsx:57`;
+  - `src/data/questions/geral.ts:6`;
+  - e o teste que exige a marcação, em `src/test/arc1911.test.ts`.
+
+  A retirada depende de autorização do proprietário.
+- **Ressalvas:**
+  1. Esta conferência no impresso cobriu os **9 trechos pendentes**. Os demais trechos (28 passagens e as citações das perguntas) foram conferidos na auditoria de 29/11 contra duas transcrições do Gutenberg 62383, que foram feitas a partir dessas mesmas imagens, e aprovados. Eles não foram reconferidos um a um nas imagens.
+  2. O site gutenberg.org estava em manutenção. A transcrição de apoio foi a cópia derivada do eBook 62383 já usada na auditoria.
+- **O PDF da Nostrum Editora (2014)** continua descartado como fonte: é uma revisão moderna da Almeida, não identificada.
