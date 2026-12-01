@@ -93,12 +93,12 @@ async function esperarPronta(page, hash, extra) {
  * Reaplicado antes de cada captura: logo depois da partida a interface do sistema ainda ignora os comandos. */
 async function barraDeStatusLimpa(device) {
   for (const c of [
-    'am broadcast -a com.android.systemui.demo -e command enter',
-    'am broadcast -a com.android.systemui.demo -e command clock -e hhmm 0900',
-    'am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false',
-    'am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4',
-    'am broadcast -a com.android.systemui.demo -e command network -e mobile show -e level 4 -e datatype none',
-    'am broadcast -a com.android.systemui.demo -e command notifications -e visible false',
+    'am broadcast --user 0 -a com.android.systemui.demo -e command enter',
+    'am broadcast --user 0 -a com.android.systemui.demo -e command clock -e hhmm 0900',
+    'am broadcast --user 0 -a com.android.systemui.demo -e command battery -e level 100 -e plugged false',
+    'am broadcast --user 0 -a com.android.systemui.demo -e command network -e wifi show -e level 4',
+    'am broadcast --user 0 -a com.android.systemui.demo -e command network -e mobile show -e level 4 -e datatype none',
+    'am broadcast --user 0 -a com.android.systemui.demo -e command notifications -e visible false',
   ]) await device.shell(c).catch(() => null)
   await espera(1500)
 }
@@ -122,6 +122,9 @@ async function capturar(device, page, nome, hash, descricao, opcoes = {}) {
   await page.evaluate(() => document.fonts.ready).catch(() => null)
   // os mapas abrem rolados até a fase atual (o próprio jogo posiciona); as outras telas, no topo
   if (!opcoes.manterRolagem) await page.evaluate(() => window.scrollTo(0, 0)).catch(() => null)
+  // tira o "ponteiro" do último toque de cima dos botões (o realce de :hover não é uma escolha do jogador)
+  await page.mouse.move(2, 2).catch(() => null)
+  await page.evaluate(() => { if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur() }).catch(() => null)
   await espera(opcoes.assentar || 4000)
   await barraDeStatusLimpa(device)
   await fecharAvisoDoSistema(device)
@@ -148,6 +151,7 @@ async function capturar(device, page, nome, hash, descricao, opcoes = {}) {
   console.log('Aparelho:', JSON.stringify(relatorio.aparelho), 'App:', JSON.stringify(relatorio.app))
 
   await device.shell('settings put global sysui_demo_allowed 1').catch(() => null)
+  await device.shell('settings put global sysui_tuner_demo_on 1').catch(() => null)
   await barraDeStatusLimpa(device)
 
   let page = await abrir(device)
@@ -180,7 +184,7 @@ async function capturar(device, page, nome, hash, descricao, opcoes = {}) {
   await capturar(device, page, '06-biblioteca', '#/biblioteca', 'Biblioteca bíblica: fichas liberadas pela fase 1', { assentar: 4000 })
   await capturar(device, page, '07-quiz-mapa', '#/quiz', 'Caminho dos Escribas: mapa do Modo Quiz', { assentar: 6000, manterRolagem: true })
 
-  await device.shell('am broadcast -a com.android.systemui.demo -e command exit').catch(() => null)
+  await device.shell('am broadcast --user 0 -a com.android.systemui.demo -e command exit').catch(() => null)
   fs.writeFileSync(path.join(SAIDA, 'capturas.json'), JSON.stringify(relatorio, null, 2))
   console.log(`${relatorio.capturas.length} capturas; ${relatorio.problemas.length} não capturadas`)
   await device.close()
