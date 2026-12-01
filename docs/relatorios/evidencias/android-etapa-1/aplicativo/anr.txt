@@ -1,2 +1,2 @@
-11-29 18:57:40.796   610  4935 E ActivityManager: ANR in com.kzanntech.biblequest (com.kzanntech.biblequest/.MainActivity)
-11-29 18:57:40.796   610  4935 E ActivityManager: Reason: Input dispatching timed out (1241c com.kzanntech.biblequest/com.kzanntech.biblequest.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).
+12-01 14:36:24.997   604  3751 E ActivityManager: ANR in com.kzanntech.biblequest (com.kzanntech.biblequest/.MainActivity)
+12-01 14:36:24.997   604  3751 E ActivityManager: Reason: Input dispatching timed out (f09f414 com.kzanntech.biblequest/com.kzanntech.biblequest.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).
