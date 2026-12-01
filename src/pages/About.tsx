@@ -53,8 +53,8 @@ export default function About() {
         <h2>Conteúdo bíblico</h2>
         <p>
           Os trechos bíblicos são da <strong>Almeida Revista e Corrigida, edição de 1911</strong>, que está em domínio
-          público, com ortografia atualizada. Usamos apenas trechos curtos, sempre com referência, e o conteúdo está em
-          revisão contra a fonte. Traduções protegidas por direitos autorais não são reproduzidas.
+          público, com ortografia atualizada. Usamos apenas trechos curtos, sempre com referência. Traduções protegidas
+          por direitos autorais não são reproduzidas.
         </p>
         <p>
           As introduções marcadas como <span className="tag tag-narrative">Narrativa dramatizada</span> são textos de

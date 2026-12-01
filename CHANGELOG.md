@@ -2,6 +2,22 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
+## Revisão bíblica ARC 1911 concluída — 01/12/2026 (versão 1.0.0, sem mudança de versão)
+
+- **Aviso "Em revisão contra a fonte" removido**, com autorização do responsável, depois da conferência dos 9 trechos pendentes nas imagens das páginas impressas da *Biblia Sagrada*, Edição Revista e Corrigida, Lisboa, 1911 (acervo FaithofGod). Evidências em `docs/relatorios/VALIDACAO_FINAL_ARC1911.md`.
+- Ocorrências removidas (3):
+  - nota da fonte exibida nas fases do Modo História (`src/data/story/index.ts`): agora diz só "Texto bíblico: Almeida Revista e Corrigida, edição de 1911 (domínio público), com ortografia atualizada.";
+  - página Sobre (`src/pages/About.tsx`);
+  - comentário das perguntas gerais (`src/data/questions/geral.ts`).
+- Teste `arc1911.test.ts` atualizado: em vez de exigir o aviso, confere que ele não aparece mais e que a fonte continua identificada.
+- Nenhum texto bíblico, pergunta, resposta, explicação ou referência foi alterado.
+- `ROADMAP.md`: revisão textual de Gênesis e Êxodo marcada como concluída.
+
+## Correções editoriais ARC 1911 — 29/11/2026 a 01/12/2026 (versão 1.0.0)
+
+- Auditoria editorial (`docs/relatorios/AUDITORIA_EDITORIAL_ARC1911.md`) e 22 correções aplicadas (`CORRECOES_EDITORIAIS_ARC1911.md`): 9 passagens, 13 perguntas, ficha de Enoque e 8 referências completadas; Êxodo 3:14 passou a "SEREI O QUE SEREI".
+- Validação dos 9 trechos nas páginas impressas de 1911 (`VALIDACAO_FINAL_ARC1911.md`): todos aprovados.
+
 ## Documentação — 24/11/2026 — auditoria de prontidão para a versão 1.0 (sem mudança no jogo)
 
 - `docs/relatorios/AUDITORIA_PRONTIDAO_1_0.md` e `.pdf`: 23 áreas avaliadas, cada uma com evidência no código, situação, risco, prioridade, esforço e critério de aceitação.

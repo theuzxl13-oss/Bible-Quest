@@ -3,7 +3,7 @@ import type { QuestionInput } from './helpers'
 
 /*
  * Perguntas de toda a Bíblia usadas SOMENTE no Modo Livre (sem experienceId).
- * Citações: Almeida Revista e Corrigida 1911 (domínio público), em revisão.
+ * Citações: Almeida Revista e Corrigida 1911 (domínio público).
  * Onde a redação exata não foi conferida, o enunciado descreve o
  * acontecimento em vez de citar o texto.
  */

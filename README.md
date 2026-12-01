@@ -319,7 +319,8 @@ O Supabase será ativado com valores públicos no build: `VITE_SUPABASE_URL` e `
 
 - **Texto bíblico:**
   - só trechos curtos da Almeida Revista e Corrigida de 1911 (domínio público), sempre com referência;
-  - antes de uma publicação oficial, revise cada trecho contra a fonte (`src/data/story/` e perguntas "Complete o versículo").
+  - os trechos de Gênesis e Êxodo foram conferidos contra a edição de 1911 (auditoria e correções de 29/11/2026; trechos pendentes conferidos nas páginas impressas em 01/12/2026, ver `docs/relatorios/VALIDACAO_FINAL_ARC1911.md`);
+  - cada trecho novo (`src/data/story/` e perguntas "Complete o versículo") passa pela mesma conferência antes de uma publicação oficial.
 - **Narrativa:** a narrativa dramatizada é identificada como tal e não atribui falas a Deus, a Jesus ou a personagens bíblicos.
 - **Imagens:** 29 obras em domínio público do Wikimedia Commons, com créditos em `src/data/images.ts` e na tela Sobre.
 - **Modelos 3D:** origem, ferramenta, data e licença de cada arquivo em `public/models/personagem/LICENCAS.md`.
@@ -328,7 +329,7 @@ O Supabase será ativado com valores públicos no build: `VITE_SUPABASE_URL` e `
 
 O histórico completo, com todas as versões desde a 0.1, está em [`CHANGELOG.md`](CHANGELOG.md). As mais recentes:
 
+- **Revisão bíblica ARC 1911 concluída** (01/12/2026): 22 correções editoriais aplicadas e os 9 trechos pendentes conferidos nas páginas impressas da edição de Lisboa, 1911; aviso "Em revisão contra a fonte" removido. Textos bíblicos, perguntas e respostas sem mudança nesta etapa; versão 1.0.0 mantida.
 - **Documentação** (24/11/2026): auditoria de prontidão para a 1.0 Android. Bloqueios: personagem feminino, ANR e compatibilidade (teste físico), requisitos da Google Play e branches a consolidar; plano de entregas. Sem nova versão do jogo.
 - **Android, teste em aparelhos físicos** (24/11/2026): build de diagnóstico com registro pelo `adb logcat`, analisador e roteiro com dez cenários e tabela comparativa; jogo, APK oficial e site sem mudanças. Em avaliação.
 - **Android, diagnóstico da Central 3D** (24/11/2026): build temporário e separado que registra por que a cena 3D é refeita depois de pronta e mede os bloqueios (ANR); APK oficial, jogo e site sem mudanças. Em avaliação.
-- **Android, etapa 1, fechamento** (24/11/2026): sem a permissão INTERNET, ícone com o medalhão reduzido (tela de abertura mantida) e diagnóstico da Central 3D ao reabrir sem internet; jogo e site sem mudanças. Em avaliação.

@@ -53,7 +53,8 @@
 
 **Painel administrativo:** o JSON exportado pelo painel (perguntas e rascunhos de experiências) serve como formato de entrada para a revisão.
 
-- Revisão teológica e textual completa dos trechos da Almeida 1911 contra a fonte.
+- ~~Revisão textual dos trechos de Gênesis e Êxodo contra a Almeida 1911~~: **concluída em 01/12/2026** (auditoria editorial, 22 correções e conferência dos 9 trechos pendentes nas páginas impressas da edição de Lisboa, 1911; ver `docs/relatorios/VALIDACAO_FINAL_ARC1911.md`). Cada novo livro passa pela mesma conferência antes de ser publicado.
+- Revisão teológica dos textos do jogo (introduções, explicações e perguntas).
 - Revisão das perguntas por especialistas (campo `reviewed_by`).
 - Novas jornadas:
   - Jacó;

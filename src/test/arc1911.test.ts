@@ -78,8 +78,11 @@ describe('não restam as redações divergentes da auditoria', () => {
     expect(todoConteudo).not.toContain(trecho)
   })
 
-  it('mantém a marcação de revisão até a conferência no fac-símile', () => {
-    expect(BIBLE_SOURCE_NOTE).toContain('Em revisão contra a fonte')
+  it('revisão concluída: a nota da fonte não traz mais o aviso "Em revisão contra a fonte"', () => {
+    // os 9 trechos pendentes foram conferidos nas páginas impressas da edição de 1911
+    // (docs/relatorios/VALIDACAO_FINAL_ARC1911.md); a identificação da fonte continua
+    expect(BIBLE_SOURCE_NOTE).toBe('Texto bíblico: Almeida Revista e Corrigida, edição de 1911 (domínio público), com ortografia atualizada.')
+    expect(BIBLE_SOURCE_NOTE).not.toMatch(/revis[ãa]o contra a fonte/i)
   })
 })
 
