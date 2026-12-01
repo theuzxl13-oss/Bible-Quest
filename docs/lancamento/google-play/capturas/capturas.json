@@ -1,0 +1,67 @@
+{
+  "capturas": [
+    {
+      "arquivo": "01-central.png",
+      "hash": "#/painel",
+      "descricao": "Central do Jogador (acampamento) com a personagem criada"
+    },
+    {
+      "arquivo": "02-historia-mapa.png",
+      "hash": "#/historia",
+      "descricao": "Modo História: mapa de Gênesis com a primeira fase liberada"
+    },
+    {
+      "arquivo": "03-fase.png",
+      "hash": "#/historia/genesis/gn-criacao",
+      "descricao": "Fase 1, A criação: introdução, trecho bíblico e pintura"
+    },
+    {
+      "arquivo": "04-quiz.png",
+      "hash": "#/historia/genesis/gn-criacao/desafio",
+      "descricao": "Desafio da fase 1: primeira pergunta"
+    },
+    {
+      "arquivo": "05-personagem.png",
+      "hash": "#/guarda-roupa",
+      "descricao": "Guarda-roupa: personalização da personagem"
+    },
+    {
+      "arquivo": "06-biblioteca.png",
+      "hash": "#/biblioteca",
+      "descricao": "Biblioteca bíblica: fichas liberadas pela fase 1"
+    },
+    {
+      "arquivo": "07-quiz-mapa.png",
+      "hash": "#/quiz",
+      "descricao": "Caminho dos Escribas: mapa do Modo Quiz"
+    }
+  ],
+  "problemas": [],
+  "aparelho": {
+    "modelo": "sdk_gphone64_x86_64",
+    "api": "36",
+    "tela": "Physical size: 1080x1920",
+    "densidade": "Physical density: 420"
+  },
+  "app": {
+    "versionName": "1.0.0",
+    "versionCode": "1"
+  },
+  "perfil": {
+    "apelido": "Lia",
+    "faixa": "18mais",
+    "personagem": {
+      "nome": "Lia",
+      "base": "feminino",
+      "equipado": {
+        "tunica": "tunica-azul",
+        "manto": null,
+        "calcado": "sandalias-simples",
+        "cinto": "cinto-corda",
+        "acessorios": [
+          "bolsa"
+        ]
+      }
+    }
+  }
+}
