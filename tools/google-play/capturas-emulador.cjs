@@ -43,6 +43,16 @@ async function abrir(device) {
   throw new Error('o WebView do aplicativo não abriu')
 }
 
+/** Clica como o jogador; no WebView o Playwright às vezes fica esperando uma navegação que não
+ * existe (rotas por #), então o clique não espera navegação e, se falhar, aciona o mesmo botão. */
+async function clicar(device, locator) {
+  await fecharAvisoDoSistema(device)
+  await locator.waitFor({ state: 'visible', timeout: 60000 })
+  const ok = await locator.click({ timeout: 20000, noWaitAfter: true }).then(() => true).catch(() => false)
+  if (!ok) await locator.evaluate((el) => el.click())
+  await espera(1500)
+}
+
 /** Fecha o aviso "não está respondendo" do sistema (emulador lento), escolhendo "Aguardar". */
 async function fecharAvisoDoSistema(device) {
   const janelas = (await device.shell('dumpsys window windows')).toString()
@@ -147,14 +157,14 @@ async function capturar(device, page, nome, hash, descricao, opcoes = {}) {
   await page.evaluate(() => { window.location.hash = '#/entrar' })
   await espera(3000)
   await page.getByLabel('Nome ou apelido').fill('Lia')
-  await page.getByLabel('18 anos ou mais').check({ force: true }).catch(() => page.getByLabel('18 anos ou mais').click({ force: true }))
-  await page.getByRole('button', { name: /continuar/i }).click()
-  await page.getByRole('heading', { name: /quem vai percorrer a jornada/i }).waitFor({ timeout: 60000 })
-  await page.getByLabel(/^Feminino/).check({ force: true }).catch(() => page.getByLabel(/^Feminino/).click({ force: true }))
-  await page.getByRole('button', { name: /personalizar/i }).click()
-  await page.getByRole('heading', { name: /personalize seu aventureiro/i }).waitFor({ timeout: 60000 })
-  await page.getByRole('button', { name: /finalizar personagem/i }).click()
-  await page.waitForFunction(() => location.hash === '#/painel', null, { timeout: 60000 })
+  await clicar(device, page.getByLabel('18 anos ou mais'))
+  await clicar(device, page.getByRole('button', { name: /continuar/i }))
+  await page.getByRole('heading', { name: /quem vai percorrer a jornada/i }).waitFor({ timeout: 90000 })
+  await clicar(device, page.getByLabel(/^Feminino/))
+  await clicar(device, page.getByRole('button', { name: /personalizar/i }))
+  await page.getByRole('heading', { name: /personalize seu aventureiro/i }).waitFor({ timeout: 90000 })
+  await clicar(device, page.getByRole('button', { name: /finalizar personagem/i }))
+  await page.waitForFunction(() => location.hash === '#/painel', null, { timeout: 90000 })
   relatorio.perfil = await page.evaluate(() => {
     const p = JSON.parse(localStorage.getItem('bible-quest:v1:profile') || 'null')
     return p && { apelido: p.nickname, faixa: p.ageRange, personagem: p.character && { nome: p.character.name, base: p.character.base, equipado: p.character.equipped } }
