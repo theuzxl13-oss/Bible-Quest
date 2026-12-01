@@ -9,34 +9,7 @@
         "foco": true,
         "online": true,
         "reduzirMovimento": false,
-        "cena": "camp-scene is-3d  ",
-        "canvas": {
-          "largura": 412,
-          "altura": 778,
-          "naTela": [
-            0,
-            0,
-            412,
-            778
-          ]
-        },
-        "contexto": "ativo",
-        "quadrosPorSegundo": 1,
-        "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 52139,
-        "eventosCena": [
-          "reduzir-movimento=false (ao observar) @25598ms",
-          "classe=\"camp-scene is-3d\" @49289ms"
-        ]
-      },
-      {
-        "segundos": 15,
-        "hash": "#/painel",
-        "visibilidade": "visible",
-        "foco": true,
-        "online": true,
-        "reduzirMovimento": false,
-        "cena": "camp-scene is-3d  ",
+        "cena": "camp-scene is-3d is-loading ",
         "canvas": {
           "largura": 412,
           "altura": 778,
@@ -50,105 +23,13 @@
         "contexto": "ativo",
         "quadrosPorSegundo": 3,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 72935,
+        "tempoDesdeAbertura": 45452,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @25598ms",
-          "classe=\"camp-scene is-3d\" @49289ms",
-          "-canvas @52458ms",
-          "classe=\"camp-scene is-3d is-loading\" @52690ms",
-          "+canvas @64233ms",
-          "classe=\"camp-scene is-3d\" @71515ms"
-        ]
-      },
-      {
-        "segundos": 30,
-        "hash": "#/painel",
-        "visibilidade": "visible",
-        "foco": true,
-        "online": true,
-        "reduzirMovimento": false,
-        "cena": "camp-scene is-3d  ",
-        "canvas": {
-          "largura": 412,
-          "altura": 778,
-          "naTela": [
-            0,
-            0,
-            412,
-            778
-          ]
-        },
-        "contexto": "ativo",
-        "quadrosPorSegundo": 9,
-        "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 92724,
-        "eventosCena": [
-          "reduzir-movimento=false (ao observar) @25598ms",
-          "classe=\"camp-scene is-3d\" @49289ms",
-          "-canvas @52458ms",
-          "classe=\"camp-scene is-3d is-loading\" @52690ms",
-          "+canvas @64233ms",
-          "classe=\"camp-scene is-3d\" @71515ms"
-        ]
-      },
-      {
-        "segundos": 60,
-        "hash": "#/painel",
-        "visibilidade": "visible",
-        "foco": true,
-        "online": true,
-        "reduzirMovimento": false,
-        "cena": "camp-scene is-3d  ",
-        "canvas": {
-          "largura": 412,
-          "altura": 778,
-          "naTela": [
-            0,
-            0,
-            412,
-            778
-          ]
-        },
-        "contexto": "ativo",
-        "quadrosPorSegundo": 7,
-        "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 128584,
-        "eventosCena": [
-          "reduzir-movimento=false (ao observar) @25598ms",
-          "classe=\"camp-scene is-3d\" @49289ms",
-          "-canvas @52458ms",
-          "classe=\"camp-scene is-3d is-loading\" @52690ms",
-          "+canvas @64233ms",
-          "classe=\"camp-scene is-3d\" @71515ms"
-        ]
-      }
-    ],
-    "B-modo-aviao-reaberto": [
-      {
-        "segundos": 5,
-        "hash": "#/painel",
-        "visibilidade": "visible",
-        "foco": true,
-        "online": true,
-        "reduzirMovimento": false,
-        "cena": "camp-scene is-3d  ",
-        "canvas": {
-          "largura": 412,
-          "altura": 778,
-          "naTela": [
-            0,
-            0,
-            412,
-            778
-          ]
-        },
-        "contexto": "ativo",
-        "quadrosPorSegundo": 2,
-        "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 35189,
-        "eventosCena": [
-          "reduzir-movimento=false (ao observar) @14222ms",
-          "classe=\"camp-scene is-3d\" @33463ms"
+          "reduzir-movimento=false (ao observar) @22261ms",
+          "classe=\"camp-scene is-3d\" @36159ms",
+          "-canvas @37104ms",
+          "classe=\"camp-scene is-3d is-loading\" @37119ms",
+          "+canvas @44715ms"
         ]
       },
       {
@@ -170,16 +51,16 @@
           ]
         },
         "contexto": "ativo",
-        "quadrosPorSegundo": 5,
+        "quadrosPorSegundo": 17,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 52687,
+        "tempoDesdeAbertura": 59730,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @14222ms",
-          "classe=\"camp-scene is-3d\" @33463ms",
-          "-canvas @35262ms",
-          "classe=\"camp-scene is-3d is-loading\" @35265ms",
-          "+canvas @44377ms",
-          "classe=\"camp-scene is-3d\" @51391ms"
+          "reduzir-movimento=false (ao observar) @22261ms",
+          "classe=\"camp-scene is-3d\" @36159ms",
+          "-canvas @37104ms",
+          "classe=\"camp-scene is-3d is-loading\" @37119ms",
+          "+canvas @44715ms",
+          "classe=\"camp-scene is-3d\" @51131ms"
         ]
       },
       {
@@ -203,14 +84,14 @@
         "contexto": "ativo",
         "quadrosPorSegundo": 8,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 71537,
+        "tempoDesdeAbertura": 78483,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @14222ms",
-          "classe=\"camp-scene is-3d\" @33463ms",
-          "-canvas @35262ms",
-          "classe=\"camp-scene is-3d is-loading\" @35265ms",
-          "+canvas @44377ms",
-          "classe=\"camp-scene is-3d\" @51391ms"
+          "reduzir-movimento=false (ao observar) @22261ms",
+          "classe=\"camp-scene is-3d\" @36159ms",
+          "-canvas @37104ms",
+          "classe=\"camp-scene is-3d is-loading\" @37119ms",
+          "+canvas @44715ms",
+          "classe=\"camp-scene is-3d\" @51131ms"
         ]
       },
       {
@@ -232,16 +113,139 @@
           ]
         },
         "contexto": "ativo",
-        "quadrosPorSegundo": 7,
+        "quadrosPorSegundo": 8,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 105721,
+        "tempoDesdeAbertura": 111778,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @14222ms",
-          "classe=\"camp-scene is-3d\" @33463ms",
-          "-canvas @35262ms",
-          "classe=\"camp-scene is-3d is-loading\" @35265ms",
-          "+canvas @44377ms",
-          "classe=\"camp-scene is-3d\" @51391ms"
+          "reduzir-movimento=false (ao observar) @22261ms",
+          "classe=\"camp-scene is-3d\" @36159ms",
+          "-canvas @37104ms",
+          "classe=\"camp-scene is-3d is-loading\" @37119ms",
+          "+canvas @44715ms",
+          "classe=\"camp-scene is-3d\" @51131ms"
+        ]
+      }
+    ],
+    "B-modo-aviao-reaberto": [
+      {
+        "segundos": 5,
+        "hash": "#/painel",
+        "visibilidade": "visible",
+        "foco": true,
+        "online": true,
+        "reduzirMovimento": false,
+        "cena": "camp-scene is-3d  ",
+        "canvas": {
+          "largura": 412,
+          "altura": 778,
+          "naTela": [
+            0,
+            0,
+            412,
+            778
+          ]
+        },
+        "contexto": "ativo",
+        "quadrosPorSegundo": 3,
+        "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+        "tempoDesdeAbertura": 28096,
+        "eventosCena": [
+          "reduzir-movimento=false (ao observar) @11988ms",
+          "classe=\"camp-scene is-3d\" @26710ms",
+          "-canvas @27741ms"
+        ]
+      },
+      {
+        "segundos": 15,
+        "hash": "#/painel",
+        "visibilidade": "visible",
+        "foco": true,
+        "online": true,
+        "reduzirMovimento": false,
+        "cena": "camp-scene is-3d  ",
+        "canvas": {
+          "largura": 412,
+          "altura": 778,
+          "naTela": [
+            0,
+            0,
+            412,
+            778
+          ]
+        },
+        "contexto": "ativo",
+        "quadrosPorSegundo": 14,
+        "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+        "tempoDesdeAbertura": 43662,
+        "eventosCena": [
+          "reduzir-movimento=false (ao observar) @11988ms",
+          "classe=\"camp-scene is-3d\" @26710ms",
+          "-canvas @27741ms",
+          "classe=\"camp-scene is-3d is-loading\" @28105ms",
+          "+canvas @36158ms",
+          "classe=\"camp-scene is-3d\" @41292ms"
+        ]
+      },
+      {
+        "segundos": 30,
+        "hash": "#/painel",
+        "visibilidade": "visible",
+        "foco": true,
+        "online": true,
+        "reduzirMovimento": false,
+        "cena": "camp-scene is-3d  ",
+        "canvas": {
+          "largura": 412,
+          "altura": 778,
+          "naTela": [
+            0,
+            0,
+            412,
+            778
+          ]
+        },
+        "contexto": "ativo",
+        "quadrosPorSegundo": 10,
+        "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+        "tempoDesdeAbertura": 62023,
+        "eventosCena": [
+          "reduzir-movimento=false (ao observar) @11988ms",
+          "classe=\"camp-scene is-3d\" @26710ms",
+          "-canvas @27741ms",
+          "classe=\"camp-scene is-3d is-loading\" @28105ms",
+          "+canvas @36158ms",
+          "classe=\"camp-scene is-3d\" @41292ms"
+        ]
+      },
+      {
+        "segundos": 60,
+        "hash": "#/painel",
+        "visibilidade": "visible",
+        "foco": true,
+        "online": true,
+        "reduzirMovimento": false,
+        "cena": "camp-scene is-3d  ",
+        "canvas": {
+          "largura": 412,
+          "altura": 778,
+          "naTela": [
+            0,
+            0,
+            412,
+            778
+          ]
+        },
+        "contexto": "ativo",
+        "quadrosPorSegundo": 9,
+        "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+        "tempoDesdeAbertura": 95248,
+        "eventosCena": [
+          "reduzir-movimento=false (ao observar) @11988ms",
+          "classe=\"camp-scene is-3d\" @26710ms",
+          "-canvas @27741ms",
+          "classe=\"camp-scene is-3d is-loading\" @28105ms",
+          "+canvas @36158ms",
+          "classe=\"camp-scene is-3d\" @41292ms"
         ]
       }
     ],
@@ -265,11 +269,12 @@
           ]
         },
         "contexto": "ativo",
-        "quadrosPorSegundo": 4,
+        "quadrosPorSegundo": 2,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 33243,
+        "tempoDesdeAbertura": 11288,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @9762ms"
+          "reduzir-movimento=false (ao observar) @1274ms",
+          "+canvas @9491ms"
         ]
       },
       {
@@ -291,12 +296,13 @@
           ]
         },
         "contexto": "ativo",
-        "quadrosPorSegundo": 7,
+        "quadrosPorSegundo": 3,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 47584,
+        "tempoDesdeAbertura": 33177,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @9762ms",
-          "classe=\"camp-scene is-3d\" @33260ms"
+          "reduzir-movimento=false (ao observar) @1274ms",
+          "+canvas @9491ms",
+          "classe=\"camp-scene is-3d\" @31501ms"
         ]
       },
       {
@@ -318,12 +324,13 @@
           ]
         },
         "contexto": "ativo",
-        "quadrosPorSegundo": 6,
+        "quadrosPorSegundo": 8,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 66809,
+        "tempoDesdeAbertura": 51347,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @9762ms",
-          "classe=\"camp-scene is-3d\" @33260ms"
+          "reduzir-movimento=false (ao observar) @1274ms",
+          "+canvas @9491ms",
+          "classe=\"camp-scene is-3d\" @31501ms"
         ]
       },
       {
@@ -345,12 +352,13 @@
           ]
         },
         "contexto": "ativo",
-        "quadrosPorSegundo": 7,
+        "quadrosPorSegundo": 8,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 101308,
+        "tempoDesdeAbertura": 84661,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @9762ms",
-          "classe=\"camp-scene is-3d\" @33260ms"
+          "reduzir-movimento=false (ao observar) @1274ms",
+          "+canvas @9491ms",
+          "classe=\"camp-scene is-3d\" @31501ms"
         ]
       }
     ],
@@ -374,12 +382,12 @@
           ]
         },
         "contexto": "ativo",
-        "quadrosPorSegundo": 1,
+        "quadrosPorSegundo": 2,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 34445,
+        "tempoDesdeAbertura": 28283,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @13582ms",
-          "classe=\"camp-scene is-3d\" @32932ms"
+          "reduzir-movimento=false (ao observar) @10965ms",
+          "classe=\"camp-scene is-3d\" @26680ms"
         ]
       },
       {
@@ -401,16 +409,16 @@
           ]
         },
         "contexto": "ativo",
-        "quadrosPorSegundo": 6,
+        "quadrosPorSegundo": 11,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 62243,
+        "tempoDesdeAbertura": 55297,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @13582ms",
-          "classe=\"camp-scene is-3d\" @32932ms",
-          "-canvas @34479ms",
-          "classe=\"camp-scene is-3d is-loading\" @34485ms",
-          "+canvas @43647ms",
-          "classe=\"camp-scene is-3d\" @50802ms"
+          "reduzir-movimento=false (ao observar) @10965ms",
+          "classe=\"camp-scene is-3d\" @26680ms",
+          "-canvas @28297ms",
+          "classe=\"camp-scene is-3d is-loading\" @28310ms",
+          "+canvas @36084ms",
+          "classe=\"camp-scene is-3d\" @41427ms"
         ]
       }
     ],
@@ -436,14 +444,14 @@
         "contexto": "ativo",
         "quadrosPorSegundo": 8,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 75760,
+        "tempoDesdeAbertura": 67229,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @13582ms",
-          "classe=\"camp-scene is-3d\" @32932ms",
-          "-canvas @34479ms",
-          "classe=\"camp-scene is-3d is-loading\" @34485ms",
-          "+canvas @43647ms",
-          "classe=\"camp-scene is-3d\" @50802ms"
+          "reduzir-movimento=false (ao observar) @10965ms",
+          "classe=\"camp-scene is-3d\" @26680ms",
+          "-canvas @28297ms",
+          "classe=\"camp-scene is-3d is-loading\" @28310ms",
+          "+canvas @36084ms",
+          "classe=\"camp-scene is-3d\" @41427ms"
         ]
       },
       {
@@ -465,16 +473,16 @@
           ]
         },
         "contexto": "ativo",
-        "quadrosPorSegundo": 7,
+        "quadrosPorSegundo": 9,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 89625,
+        "tempoDesdeAbertura": 80633,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @13582ms",
-          "classe=\"camp-scene is-3d\" @32932ms",
-          "-canvas @34479ms",
-          "classe=\"camp-scene is-3d is-loading\" @34485ms",
-          "+canvas @43647ms",
-          "classe=\"camp-scene is-3d\" @50802ms"
+          "reduzir-movimento=false (ao observar) @10965ms",
+          "classe=\"camp-scene is-3d\" @26680ms",
+          "-canvas @28297ms",
+          "classe=\"camp-scene is-3d is-loading\" @28310ms",
+          "+canvas @36084ms",
+          "classe=\"camp-scene is-3d\" @41427ms"
         ]
       }
     ],
@@ -498,12 +506,12 @@
           ]
         },
         "contexto": "ativo",
-        "quadrosPorSegundo": 2,
+        "quadrosPorSegundo": 3,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 46343,
+        "tempoDesdeAbertura": 43069,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @24580ms",
-          "classe=\"camp-scene is-3d\" @44155ms"
+          "reduzir-movimento=false (ao observar) @26368ms",
+          "classe=\"camp-scene is-3d\" @41896ms"
         ]
       },
       {
@@ -525,12 +533,12 @@
           ]
         },
         "contexto": "ativo",
-        "quadrosPorSegundo": 8,
+        "quadrosPorSegundo": 13,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 60224,
+        "tempoDesdeAbertura": 57196,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @24580ms",
-          "classe=\"camp-scene is-3d\" @44155ms"
+          "reduzir-movimento=false (ao observar) @26368ms",
+          "classe=\"camp-scene is-3d\" @41896ms"
         ]
       },
       {
@@ -552,12 +560,12 @@
           ]
         },
         "contexto": "ativo",
-        "quadrosPorSegundo": 6,
+        "quadrosPorSegundo": 9,
         "renderizador": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
-        "tempoDesdeAbertura": 78926,
+        "tempoDesdeAbertura": 75130,
         "eventosCena": [
-          "reduzir-movimento=false (ao observar) @24580ms",
-          "classe=\"camp-scene is-3d\" @44155ms"
+          "reduzir-movimento=false (ao observar) @26368ms",
+          "classe=\"camp-scene is-3d\" @41896ms"
         ]
       }
     ]
