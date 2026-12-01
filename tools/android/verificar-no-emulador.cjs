@@ -204,7 +204,11 @@ async function emPrimeiroPlano(device) {
   }
   await fs.promises.writeFile(path.join(SAIDA, '09-politica-no-navegador.png'), await device.screenshot())
   confere('o link da Política de Privacidade abre no navegador do sistema', /chrome|browser/i.test(foraPolitica), foraPolitica)
-  confere('o navegador recebeu o endereço da Política de Privacidade', atividadesPolitica.includes('theuzxl13-oss.github.io'), (atividadesPolitica.match(/dat=\S*theuzxl13[^\s}]*/) || [''])[0])
+  // o endereço pedido ao navegador fica no registro de abertura de atividades do Android (START ... dat=...);
+  // a lista de atividades não serve: no emulador o Chrome abre na tela de primeiro uso, sem o endereço
+  const inicios = (await device.shell('logcat -d -s ActivityTaskManager:I')).toString().split('\n').filter((l) => /START u\d/.test(l) && l.includes('theuzxl13-oss.github.io'))
+  const destinoPolitica = (atividadesPolitica.match(/dat=\S*theuzxl13[^\s}]*/) || inicios.map((l) => (l.match(/dat=\S+/) || [''])[0]))[0] || ''
+  confere('o navegador recebeu o endereço da Política de Privacidade', inicios.length > 0 || atividadesPolitica.includes('theuzxl13-oss.github.io'), destinoPolitica)
   let devoltaPolitica = false
   for (let k = 0; k < 2 && !devoltaPolitica; k++) {
     await device.shell('input keyevent 4')
