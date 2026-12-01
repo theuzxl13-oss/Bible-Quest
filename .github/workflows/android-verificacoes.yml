@@ -130,6 +130,12 @@ jobs:
         # só quando tudo deu certo: uma execução com falha não apaga as evidências aprovadas anteriores
         if: success()
         run: |
+          # as falhas das verificações ficam em marcadores FALHA-* (a etapa "Resultado" falha depois):
+          # com qualquer marcador, as evidências aprovadas anteriores são mantidas
+          if ls evidencias/FALHA-* > /dev/null 2>&1; then
+            echo "::warning::verificação com falha ($(ls evidencias | grep FALHA- | tr '\n' ' ')): evidências anteriores mantidas"
+            exit 0
+          fi
           DEST=docs/relatorios/evidencias/android-etapa-1
           rm -rf "$DEST" && mkdir -p "$DEST"
           cp -r evidencias/. "$DEST/"
