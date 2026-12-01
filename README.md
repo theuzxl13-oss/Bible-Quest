@@ -294,6 +294,7 @@ Primeira etapa (branch `claude/bible-quest-android`, ainda não integrada ao `ma
   - links externos no navegador do sistema.
 - **Verificações complementares** (`.github/workflows/android-verificacoes.yml`, iniciado à mão): tela de abertura, ícone, depuração do WebView só no APK de depuração e teste sem a permissão INTERNET; evidências em `docs/relatorios/evidencias/android-etapa-1/`.
 - **Build no GitHub Actions** (`.github/workflows/android.yml`): typecheck, testes, build do site (conferido contra a 0.17.9), build do aplicativo, `cap sync`, APK de depuração, verificação do APK e teste num emulador Android 16. O APK fica disponível como artefato do fluxo. Não há chave de assinatura nem segredos no repositório.
+- **AAB de lançamento assinado** (`.github/workflows/android-lancamento.yml`): roda pela etiqueta `android-v<versão>-<versionCode>`, no ambiente protegido `assinatura-android`, com os 4 segredos `BQ_UPLOAD_*`; para sem os segredos e recusa AAB sem assinatura, com chave de depuração ou com outra chave; nunca envia à Google Play. Passo a passo em `docs/lancamento/ASSINATURA_ANDROID_PASSO_A_PASSO.md`.
 - **Pastas:**
   - `android/`: projeto Android;
   - `capacitor.config.ts`: configuração do Capacitor;
@@ -329,7 +330,7 @@ O Supabase será ativado com valores públicos no build: `VITE_SUPABASE_URL` e `
 
 O histórico completo, com todas as versões desde a 0.1, está em [`CHANGELOG.md`](CHANGELOG.md). As mais recentes:
 
+- **Assinatura Android** (01/12/2026): o fluxo do AAB de lançamento para sem os 4 segredos, recusa AAB sem assinatura, com chave de depuração ou com outra chave, roda pela etiqueta `android-v<versão>-<versionCode>` no ambiente protegido `assinatura-android` e guarda o AAB assinado por 1 dia. Passo a passo em `docs/lancamento/ASSINATURA_ANDROID_PASSO_A_PASSO.md`. Jogo e versão 1.0.0 inalterados.
 - **Revisão bíblica ARC 1911 concluída** (01/12/2026): 22 correções editoriais aplicadas e os 9 trechos pendentes conferidos nas páginas impressas da edição de Lisboa, 1911; aviso "Em revisão contra a fonte" removido. Textos bíblicos, perguntas e respostas sem mudança nesta etapa; versão 1.0.0 mantida.
 - **Documentação** (24/11/2026): auditoria de prontidão para a 1.0 Android. Bloqueios: personagem feminino, ANR e compatibilidade (teste físico), requisitos da Google Play e branches a consolidar; plano de entregas. Sem nova versão do jogo.
 - **Android, teste em aparelhos físicos** (24/11/2026): build de diagnóstico com registro pelo `adb logcat`, analisador e roteiro com dez cenários e tabela comparativa; jogo, APK oficial e site sem mudanças. Em avaliação.
-- **Android, diagnóstico da Central 3D** (24/11/2026): build temporário e separado que registra por que a cena 3D é refeita depois de pronta e mede os bloqueios (ANR); APK oficial, jogo e site sem mudanças. Em avaliação.

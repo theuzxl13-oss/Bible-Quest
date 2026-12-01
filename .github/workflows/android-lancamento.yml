@@ -1,32 +1,84 @@
 name: Aplicativo Android (AAB de lançamento)
 
-# Gera o Android App Bundle (AAB) de LANÇAMENTO do Bible Quest. Só roda quando
-# alguém aciona manualmente (Actions → este fluxo → Run workflow).
+# Gera o Android App Bundle (AAB) de LANÇAMENTO do Bible Quest, ASSINADO com a chave de upload
+# da Play App Signing. Relatório: docs/relatorios/AUDITORIA_ASSINATURA_ANDROID_1_0_0.md
 #
-# NUNCA envia nada para a Google Play: o AAB fica como artefato do GitHub
-# (7 dias) para o dono do projeto baixar e enviar pela Play Console.
+# Como disparar:
+#   - por ETIQUETA android-v<versão>-<versionCode> (ex.: android-v1.0.0-1). No push de uma
+#     etiqueta o GitHub usa o fluxo do commit marcado, então funciona sem levar nada ao main.
+#     A etiqueta precisa bater com a versão do package.json e com o versionCode do build.gradle;
+#   - pelo botão "Run workflow" (só aparece quando este fluxo estiver no main).
 #
-# Assinatura (chave de UPLOAD da Play App Signing), pelos segredos do repositório:
+# NUNCA envia nada para a Google Play: o AAB fica como artefato do GitHub por 1 dia, para o
+# dono do projeto baixar e enviar pela Play Console.
+#
+# Segredos (no ambiente protegido "assinatura-android"; os 4 são obrigatórios):
 #   BQ_UPLOAD_KEYSTORE_BASE64     arquivo .jks em base64
 #   BQ_UPLOAD_KEYSTORE_PASSWORD   senha do arquivo
 #   BQ_UPLOAD_KEY_ALIAS           apelido da chave
-#   BQ_UPLOAD_KEY_PASSWORD        senha da chave
-# Sem os segredos, o AAB sai SEM assinatura (só para conferir a compilação;
-# a Play Console recusa AAB sem assinatura). A chave nunca vai para o repositório
-# e o arquivo temporário é apagado no fim.
+#   BQ_UPLOAD_KEY_PASSWORD        senha da chave (no formato PKCS12, igual à do arquivo)
+# Proteções:
+#   - falta qualquer segredo → o fluxo para antes de compilar (o AAB sem assinatura, só para
+#     conferir a compilação, continua sendo gerado pelo android.yml);
+#   - o AAB só é aceito assinado, com a MESMA chave de upload dos segredos e nunca com a
+#     chave de depuração;
+#   - a chave decodificada fica só na pasta temporária do executor e é apagada no fim;
+#   - nenhum valor dos segredos é impresso (o GitHub também os mascara nos registros).
 
 on:
+  push:
+    tags: ['android-v*']
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: android-lancamento
+  cancel-in-progress: false
+
 jobs:
   aab:
-    name: Testes, build e AAB de lançamento
+    name: Testes, build e AAB de lançamento assinado
     runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: assinatura-android
     steps:
       - uses: actions/checkout@v4
+
+      - name: Conferir os segredos de assinatura
+        env:
+          BQ_UPLOAD_KEYSTORE_BASE64: ${{ secrets.BQ_UPLOAD_KEYSTORE_BASE64 }}
+          BQ_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.BQ_UPLOAD_KEYSTORE_PASSWORD }}
+          BQ_UPLOAD_KEY_ALIAS: ${{ secrets.BQ_UPLOAD_KEY_ALIAS }}
+          BQ_UPLOAD_KEY_PASSWORD: ${{ secrets.BQ_UPLOAD_KEY_PASSWORD }}
+        run: |
+          faltam=""
+          for nome in BQ_UPLOAD_KEYSTORE_BASE64 BQ_UPLOAD_KEYSTORE_PASSWORD BQ_UPLOAD_KEY_ALIAS BQ_UPLOAD_KEY_PASSWORD; do
+            if [ -z "${!nome}" ]; then faltam="$faltam $nome"; fi
+          done
+          if [ -n "$faltam" ]; then
+            echo "::error::Segredos de assinatura ausentes:$faltam. Cadastre os 4 no ambiente 'assinatura-android' (Settings → Environments). Nada foi compilado."
+            exit 1
+          fi
+          echo "Os 4 segredos de assinatura estão cadastrados (valores não exibidos)."
+
+      - name: Conferir a etiqueta (versão e versionCode)
+        run: |
+          VERSAO=$(node -p "require('./package.json').version")
+          CODIGO=$(sed -n 's/^def codigoDaVersao = \([0-9][0-9]*\).*/\1/p' android/app/build.gradle)
+          if [ -z "$CODIGO" ]; then echo "::error::versionCode não encontrado em android/app/build.gradle"; exit 1; fi
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            ESPERADA="android-v${VERSAO}-${CODIGO}"
+            if [ "$GITHUB_REF_NAME" != "$ESPERADA" ]; then
+              echo "::error::A etiqueta '$GITHUB_REF_NAME' não confere com a versão do commit: esperado '$ESPERADA' (versão $VERSAO, versionCode $CODIGO)."
+              exit 1
+            fi
+          fi
+          echo "VERSAO=$VERSAO" >> "$GITHUB_ENV"
+          echo "CODIGO=$CODIGO" >> "$GITHUB_ENV"
+          echo "Versão $VERSAO, versionCode $CODIGO."
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -53,17 +105,31 @@ jobs:
           npm run build:android
           npx cap sync android
 
-      - name: Chave de upload (se os segredos existirem)
+      - name: Preparar a chave de upload
         env:
           KEYSTORE_B64: ${{ secrets.BQ_UPLOAD_KEYSTORE_BASE64 }}
+          BQ_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.BQ_UPLOAD_KEYSTORE_PASSWORD }}
+          BQ_UPLOAD_KEY_ALIAS: ${{ secrets.BQ_UPLOAD_KEY_ALIAS }}
         run: |
-          if [ -n "$KEYSTORE_B64" ]; then
-            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
-            echo "BQ_UPLOAD_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
-            echo "Chave de upload encontrada: o AAB será assinado."
-          else
-            echo "::warning::Segredos de assinatura ausentes: o AAB sairá SEM assinatura (não serve para a Play Console)."
+          CHAVE="$RUNNER_TEMP/upload.jks"
+          # aceita o base64 com quebras de linha do Windows ou com as linhas -----BEGIN/END----- do certutil
+          if ! printf '%s' "$KEYSTORE_B64" | grep -v -- '-----' | tr -d '\r\n\t ' | base64 -d > "$CHAVE" 2>/dev/null; then
+            echo "::error::BQ_UPLOAD_KEYSTORE_BASE64 não é um base64 válido. Gere de novo (Windows: [Convert]::ToBase64String no PowerShell; não use certutil)."
+            exit 1
           fi
+          if ! keytool -list -keystore "$CHAVE" -storepass:env BQ_UPLOAD_KEYSTORE_PASSWORD > /dev/null 2>&1; then
+            echo "::error::O arquivo da chave não abre: o base64 não é de um keystore (.jks) ou a senha BQ_UPLOAD_KEYSTORE_PASSWORD está errada."
+            exit 1
+          fi
+          if ! keytool -list -v -keystore "$CHAVE" -storepass:env BQ_UPLOAD_KEYSTORE_PASSWORD -alias "$BQ_UPLOAD_KEY_ALIAS" > "$RUNNER_TEMP/chave.txt" 2>&1; then
+            echo "::error::O apelido BQ_UPLOAD_KEY_ALIAS não existe nesse keystore."
+            exit 1
+          fi
+          # só a impressão digital (pública) do certificado de upload é guardada para a conferência final
+          grep -m1 'SHA256:' "$RUNNER_TEMP/chave.txt" | sed 's/.*SHA256: *//' > "$RUNNER_TEMP/chave-sha256.txt"
+          rm -f "$RUNNER_TEMP/chave.txt"
+          echo "BQ_UPLOAD_KEYSTORE=$CHAVE" >> "$GITHUB_ENV"
+          echo "Chave de upload preparada (certificado SHA-256: $(cat "$RUNNER_TEMP/chave-sha256.txt"))."
 
       - name: Compilar o AAB (bundleRelease)
         working-directory: android
@@ -75,11 +141,14 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon bundleRelease
 
-      - name: Verificar o AAB
+      - name: Apagar a chave temporária
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+
+      - name: Verificar o conteúdo do AAB
         run: |
           AAB=android/app/build/outputs/bundle/release/app-release.aab
           ls -la "$AAB"
-          VERSAO=$(node -p "require('./package.json').version")
           unzip -l "$AAB" > conteudo.txt
           exige() { grep -q "$1" "$2" || { echo "::error::não encontrado em $2: $1"; exit 1; }; }
           exige "base/manifest/AndroidManifest.xml" conteudo.txt
@@ -93,22 +162,63 @@ jobs:
           cat manifesto.xml
           grep -q 'package="com.kzanntech.biblequest"' manifesto.xml || { echo "::error::applicationId inesperado"; exit 1; }
           grep -q "android:versionName=\"$VERSAO\"" manifesto.xml || { echo "::error::versionName diferente de $VERSAO"; exit 1; }
+          grep -q "android:versionCode=\"$CODIGO\"" manifesto.xml || { echo "::error::versionCode diferente de $CODIGO"; exit 1; }
           # permissões do sistema (android.permission.*): nenhuma. A permissão interna que o AndroidX cria
           # (<pacote>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, nível de assinatura) não é pedida ao jogador.
           grep "uses-permission" manifesto.xml || true
           if grep "uses-permission" manifesto.xml | grep -q 'android.permission\.'; then echo "::error::o AAB declara permissões do sistema"; exit 1; fi
           grep -q 'android:targetSdkVersion="36"' manifesto.xml || { echo "::error::targetSdk diferente de 36"; exit 1; }
-          if jarsigner -verify "$AAB" > assinatura.txt 2>&1; then grep -q "jar verified" assinatura.txt && echo "AAB assinado com a chave de upload"; else echo "::warning::AAB sem assinatura"; fi
-          cat assinatura.txt | tail -3
 
-      - name: Apagar a chave temporária
-        if: always()
-        run: rm -f "$RUNNER_TEMP/upload.jks"
+      - name: Ler a assinatura do AAB
+        run: |
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          jarsigner -verify -verbose -certs "$AAB" > assinatura.txt 2>&1 || true
+          keytool -printcert -jarfile "$AAB" > certificado.txt 2>&1 || true
+          cp "$RUNNER_TEMP/chave-sha256.txt" chave-sha256.txt
+
+      - name: Conferir a assinatura do AAB
+        run: |
+          # O jarsigner devolve código 0 até para arquivo SEM assinatura ("jar is unsigned."):
+          # por isso a decisão é tomada pelo texto, nunca pelo código de saída.
+          if grep -q "jar is unsigned" assinatura.txt || ! grep -q "jar verified" assinatura.txt; then
+            echo "::error::AAB SEM assinatura válida. Ele não pode ir para a Play Console."
+            tail -5 assinatura.txt
+            exit 1
+          fi
+          if grep -qi "CN=Android Debug" certificado.txt; then
+            echo "::error::AAB assinado com a chave de DEPURAÇÃO. Use a chave de upload."
+            exit 1
+          fi
+          AAB_SHA=$(grep -m1 'SHA256:' certificado.txt | sed 's/.*SHA256: *//')
+          CHAVE_SHA=$(cat chave-sha256.txt)
+          if [ -z "$AAB_SHA" ] || [ -z "$CHAVE_SHA" ] || [ "$AAB_SHA" != "$CHAVE_SHA" ]; then
+            echo "::error::O certificado do AAB não é o da chave de upload dos segredos."
+            exit 1
+          fi
+          DONO=$(grep -m1 -E '^(Owner|Proprietário):' certificado.txt | sed 's/^[^:]*: *//')
+          echo "AAB assinado com a chave de upload."
+          echo "Certificado: $DONO"
+          echo "SHA-256: $AAB_SHA"
+          {
+            echo "### AAB assinado com a chave de upload"
+            echo ""
+            echo "- Versão: $VERSAO (versionCode $CODIGO)"
+            echo "- Certificado: $DONO"
+            echo "- SHA-256 do certificado de upload: \`$AAB_SHA\`"
+            echo ""
+            echo "Confira na Play Console (Integridade do app → Assinatura do app) que o certificado da chave de upload tem esta mesma impressão digital."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Nomear o AAB assinado
+        run: |
+          mkdir -p saida
+          cp android/app/build/outputs/bundle/release/app-release.aab "saida/bible-quest-${VERSAO}-versionCode-${CODIGO}-assinado.aab"
+          ls -la saida
 
       - name: Publicar o AAB como artefato (não envia à Google Play)
         uses: actions/upload-artifact@v4
         with:
-          name: bible-quest-aab-lancamento
-          path: android/app/build/outputs/bundle/release/app-release.aab
-          retention-days: 7
+          name: bible-quest-${{ env.VERSAO }}-versionCode-${{ env.CODIGO }}-assinado
+          path: saida/*.aab
+          retention-days: 1
           if-no-files-found: error

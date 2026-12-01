@@ -2,6 +2,19 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
+## Assinatura Android do AAB de lançamento — 01/12/2026 (versão 1.0.0, sem mudança de versão)
+
+- `android-lancamento.yml` com as correções C1–C7 de `docs/relatorios/AUDITORIA_ASSINATURA_ANDROID_1_0_0.md`:
+  - C1: para logo no início se faltar qualquer um dos 4 segredos `BQ_UPLOAD_*`, dizendo quais (sem exibir valores);
+  - C2: a assinatura é conferida pelo texto do `jarsigner` (que devolve código 0 até para arquivo sem assinatura). Recusa AAB sem assinatura, com a chave de depuração ou com uma chave diferente da cadastrada; o SHA-256 do certificado vai para o resumo da execução;
+  - C3: base64 com quebras de linha do Windows ou do `certutil` é limpo; keystore, senha e apelido são conferidos com mensagens claras;
+  - C4: disparo pela etiqueta `android-v<versão>-<versionCode>`, que precisa bater com o commit (funciona sem levar o fluxo ao `main`);
+  - C5: ambiente protegido `assinatura-android` (segredos do ambiente, regra de etiqueta e aprovação opcional);
+  - C6: artefato `bible-quest-<versão>-versionCode-<n>-assinado`, guardado por 1 dia;
+  - C7: `src/test/assinatura.test.ts` (26 testes, que rodam os trechos de shell do fluxo com textos simulados, sem nenhuma chave ou senha).
+- Passo a passo do proprietário: `docs/lancamento/ASSINATURA_ANDROID_PASSO_A_PASSO.md`.
+- Jogo, conteúdo, versão 1.0.0 e identificador do pacote inalterados. Nada foi enviado à Google Play.
+
 ## Revisão bíblica ARC 1911 concluída — 01/12/2026 (versão 1.0.0, sem mudança de versão)
 
 - **Aviso "Em revisão contra a fonte" removido**, com autorização do responsável, depois da conferência dos 9 trechos pendentes nas imagens das páginas impressas da *Biblia Sagrada*, Edição Revista e Corrigida, Lisboa, 1911 (acervo FaithofGod). Evidências em `docs/relatorios/VALIDACAO_FINAL_ARC1911.md`.
