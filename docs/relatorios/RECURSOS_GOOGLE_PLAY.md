@@ -3,7 +3,20 @@
 **Data:** 01/12/2026
 **Branch:** `claude/google-play-recursos`, criada a partir de `claude/bible-quest-android` (`2049403`). Não toca na `main`.
 **Arquivos:** `docs/lancamento/google-play/` (pastas `icone/`, `destaque/` e `capturas/`, mais `previa/` para revisão).
-**Código do jogo:** nenhuma alteração. Diferença em relação à branch de lançamento: 17 arquivos, todos em `docs/`, `tools/google-play/` e `.github/workflows/capturas-google-play.yml`.
+**Código do jogo:** nenhuma alteração. Nada muda em `src/`, `public/` ou `android/`.
+
+**Diferença em relação a `claude/bible-quest-android`:** 31 arquivos (`git diff --name-status claude/bible-quest-android...claude/google-play-recursos`). São 29 novos e 2 alterados:
+
+| Grupo | Arquivos | Tipo |
+|---|---|---|
+| `README.md` (linha no "Histórico de atualizações") e `CHANGELOG.md` (entrada desta entrega) | 2 | alterados |
+| `.github/workflows/capturas-google-play.yml` | 1 | novo |
+| `tools/google-play/`: `LEIAME.md`, `icone.cjs`, `personagem.cjs`, `destaque.cjs` e `capturas-emulador.cjs` | 5 | novos |
+| `docs/lancamento/google-play/icone/` | 1 | novo |
+| `docs/lancamento/google-play/destaque/` | 1 | novo |
+| `docs/lancamento/google-play/capturas/`: 7 PNG, `capturas.json` e `apk-badging.txt` | 9 | novos |
+| `docs/lancamento/google-play/previa/`: 7 miniaturas, a prancha, a prévia do ícone e a do destaque | 10 | novos |
+| `docs/relatorios/RECURSOS_GOOGLE_PLAY.md` e `.pdf` | 2 | novos |
 
 ## 1. Resumo
 
@@ -118,4 +131,6 @@ docs/lancamento/google-play/
 └── previa/                       (miniaturas e pranchas só para revisão; não enviar à Play)
 tools/google-play/                (ferramentas de geração; fora do jogo)
 .github/workflows/capturas-google-play.yml
+docs/relatorios/RECURSOS_GOOGLE_PLAY.md e .pdf
+README.md e CHANGELOG.md           (só documentação: resumo desta entrega)
 ```

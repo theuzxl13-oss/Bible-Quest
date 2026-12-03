@@ -7,6 +7,7 @@ Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudan
 - `docs/lancamento/google-play/`: ícone 512 × 512 (RGBA, do SVG oficial), imagem de destaque 1024 × 500 (mapa do Éden, personagem feminina do modelo 3D final, título em Cinzel) e 7 capturas reais do APK 1.0.0 num emulador Android 16 de 1080 × 1920, com a jogadora criada pela interface do jogo.
 - Fluxo `.github/workflows/capturas-google-play.yml` e ferramentas em `tools/google-play/` (fora do jogo).
 - Relatório: `docs/relatorios/RECURSOS_GOOGLE_PLAY.md` e `.pdf`. Nenhum código do jogo foi alterado.
+- 03/12/2026: o relatório passa a informar a diferença real da branch, de 31 arquivos (antes dizia 17), incluindo `README.md` e `CHANGELOG.md`.
 
 ## Link da Política de Privacidade no jogo, e-mail de suporte e publicação oficial preparada — 01/12/2026 (versão 1.0.0, sem mudança de versão)
 
