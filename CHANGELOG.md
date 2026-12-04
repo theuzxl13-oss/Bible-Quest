@@ -2,6 +2,14 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
+## Arrumação para o lançamento — 04/12/2026 (versão 1.0.0, sem mudança de versão; branch claude/arrumacao)
+
+- Novo roteiro em linguagem simples: `docs/lancamento/COMO_LANCAR.md`, da conta de desenvolvedor até a loja, com quem faz cada passo.
+- `docs/README.md`: o lançamento na Google Play aparece primeiro; os planos, auditorias e relatórios antigos ficam em "Histórico técnico".
+- `docs/lancamento/PAGINA_DA_LOJA.md`: os materiais gráficos apontam para os arquivos prontos em `google-play/`.
+- `README.md`: cabeçalho e seção do aplicativo Android atualizados para a 1.0.0.
+- Inclui os recursos visuais da Google Play (PR #3) e a política de privacidade (PR #2), para levar tudo ao `main` num único PR. Nenhum código do jogo foi alterado.
+
 ## Recursos visuais da Google Play — 01/12/2026 (versão 1.0.0, sem mudança de versão; branch claude/google-play-recursos)
 
 - `docs/lancamento/google-play/`: ícone 512 × 512 (RGBA, do SVG oficial), imagem de destaque 1024 × 500 (mapa do Éden, personagem feminina do modelo 3D final, título em Cinzel) e 7 capturas reais do APK 1.0.0 num emulador Android 16 de 1080 × 1920, com a jogadora criada pela interface do jogo.

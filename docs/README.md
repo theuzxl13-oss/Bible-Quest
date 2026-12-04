@@ -1,4 +1,21 @@
-# Documentação técnica
+# Documentação
+
+## Lançamento na Google Play (comece aqui)
+
+| Arquivo | Para que serve |
+| --- | --- |
+| [`lancamento/COMO_LANCAR.md`](lancamento/COMO_LANCAR.md) | **Roteiro principal**, em linguagem simples: da conta de desenvolvedor até a loja |
+| [`lancamento/ASSINATURA_ANDROID_PASSO_A_PASSO.md`](lancamento/ASSINATURA_ANDROID_PASSO_A_PASSO.md) | Chave de upload, segredos no GitHub e geração do AAB assinado |
+| [`lancamento/PAGINA_DA_LOJA.md`](lancamento/PAGINA_DA_LOJA.md) | Textos da página da loja, prontos para copiar |
+| [`lancamento/PLAY_CONSOLE_DECLARACOES.md`](lancamento/PLAY_CONSOLE_DECLARACOES.md) | Respostas dos formulários da Play Console |
+| [`lancamento/POLITICA_DE_PRIVACIDADE.md`](lancamento/POLITICA_DE_PRIVACIDADE.md) | Política de privacidade em texto (publicada em `/privacidade/`) |
+| [`lancamento/google-play/`](lancamento/google-play/) | Ícone, imagem de destaque e capturas da loja ([relatório](relatorios/RECURSOS_GOOGLE_PLAY.md)) |
+| [`relatorios/AUDITORIA_FINAL_LANCAMENTO_1_0_0.md`](relatorios/AUDITORIA_FINAL_LANCAMENTO_1_0_0.md) | Auditoria final da versão 1.0.0 |
+| [`relatorios/AUDITORIA_ASSINATURA_ANDROID_1_0_0.md`](relatorios/AUDITORIA_ASSINATURA_ANDROID_1_0_0.md) | Auditoria da assinatura do AAB |
+
+## Histórico técnico
+
+Planos, auditorias e relatórios das etapas anteriores. A pasta `relatorios/` guarda todos os relatórios (`.md` e `.pdf`); os principais estão abaixo.
 
 | Pasta ou arquivo | Conteúdo |
 | --- | --- |

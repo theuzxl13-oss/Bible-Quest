@@ -10,8 +10,8 @@ O jogador cria o **próprio personagem** (que não representa ninguém da Bíbli
 | | |
 | --- | --- |
 | **Jogar agora** | https://theuzxl13-oss.github.io/Bible-Quest/ |
-| **Aplicativo Android** | Em preparação (branch `claude/bible-quest-android`): APK de depuração gerado pelo GitHub Actions; ver [Aplicativo Android](#aplicativo-android) |
-| **Versão** | 0.17.9 em avaliação (Conquistas e Biblioteca nas paletas da Sala dos Troféus e da Sala de Estudos); publicada: 0.17.7 (Central do Jogador, Fase 0 da identidade nas demais telas e, da Fase 1, base visual comum, acessibilidade base, identificação dos ambientes e alto contraste unificado) |
+| **Aplicativo Android** | Versão 1.0.0 pronta para a Google Play. **Como lançar:** [`docs/lancamento/COMO_LANCAR.md`](docs/lancamento/COMO_LANCAR.md) |
+| **Versão** | 1.0.0 (site e aplicativo Android). O site oficial passa a mostrar a 1.0.0 quando a versão chegar ao `main`; até lá, mostra a 0.17.7 |
 | **Histórico** | [`CHANGELOG.md`](CHANGELOG.md) |
 | **Próximos passos** | [`ROADMAP.md`](ROADMAP.md) |
 | **Documentação técnica** | [`docs/`](docs/README.md) |
@@ -273,7 +273,7 @@ O build usa `base: './'` e `HashRouter`, então funciona em qualquer subpasta.
 
 ## Aplicativo Android
 
-Primeira etapa (branch `claude/bible-quest-android`, ainda não integrada ao `main` nem publicada na Google Play). Relatório: [`docs/relatorios/ANDROID_ETAPA_1.md`](docs/relatorios/ANDROID_ETAPA_1.md).
+Versão 1.0.0, pronta para a Google Play e ainda não publicada. **Roteiro do lançamento:** [`docs/lancamento/COMO_LANCAR.md`](docs/lancamento/COMO_LANCAR.md). Relatório da primeira etapa: [`docs/relatorios/ANDROID_ETAPA_1.md`](docs/relatorios/ANDROID_ETAPA_1.md).
 
 - **Tecnologia:** Capacitor 8.6.2. Identificador permanente `com.kzanntech.biblequest`, nome "Bible Quest", Android mínimo API 24 (7.0), alvo API 36 (Android 16).
 - **Funciona sem internet:** o jogo inteiro vem dos arquivos locais de `dist`, copiados para dentro do aplicativo. Nada é carregado de um site remoto.
@@ -330,7 +330,7 @@ O Supabase será ativado com valores públicos no build: `VITE_SUPABASE_URL` e `
 
 O histórico completo, com todas as versões desde a 0.1, está em [`CHANGELOG.md`](CHANGELOG.md). As mais recentes:
 
+- **Arrumação para o lançamento** (04/12/2026): roteiro simples `docs/lancamento/COMO_LANCAR.md`, índice da documentação com o lançamento no topo e cabeçalho do README atualizado para a 1.0.0. Jogo inalterado.
 - **Recursos da Google Play** (01/12/2026): ícone 512, imagem de destaque e 7 capturas reais do APK 1.0.0 (emulador 1080 × 1920) em `docs/lancamento/google-play/`. Jogo inalterado.
 - **Privacidade no jogo** (01/12/2026): link "Política de Privacidade completa" na tela Sobre; e-mail de suporte `rmejssjemr@gmail.com` na política e na página da loja; o `deploy.yml` passa a exigir a página em `/privacidade/`, que ficará permanente quando chegar ao `main` (aguardando decisão).
 - **Política de Privacidade** (01/12/2026): página pública em `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/` (fonte `public/privacidade/index.html`), escrita a partir do que o app Android faz de fato. É publicada pelo fluxo da prévia, sem tocar nos arquivos do site oficial. Jogo inalterado.
-- **Assinatura Android** (01/12/2026): o fluxo do AAB de lançamento para sem os 4 segredos, recusa AAB sem assinatura, com chave de depuração ou com outra chave, roda pela etiqueta `android-v<versão>-<versionCode>` no ambiente protegido `assinatura-android` e guarda o AAB assinado por 1 dia. Passo a passo em `docs/lancamento/ASSINATURA_ANDROID_PASSO_A_PASSO.md`. Jogo e versão 1.0.0 inalterados.

@@ -56,9 +56,9 @@ Um produto Kzann Tech.
 
 | Item | Especificação oficial | Situação |
 |---|---|---|
-| Ícone da loja | 512 × 512 px, PNG 32 bits, até 1 MB | Gerar a partir de `tools/android/icone-frente.svg` (mesma arte do ícone do app) |
-| Imagem de destaque | 1024 × 500 px, JPG ou PNG 24 bits | **Pendente** (criar com a arte do jogo) |
-| Capturas de tela do celular | 2 a 8 capturas; JPG ou PNG 24 bits; lado menor ≥ 320 px e lado maior ≤ 3840 px, proporção até 2:1 | Capturar no aparelho físico (Central, mapa da História, fase, Quiz, guarda-roupa, Biblioteca). Não usar imagens ilustrativas |
+| Ícone da loja | 512 × 512 px, PNG 32 bits, até 1 MB | ✅ `google-play/icone/bible-quest-icone-512.png` |
+| Imagem de destaque | 1024 × 500 px, JPG ou PNG 24 bits | ✅ `google-play/destaque/bible-quest-destaque-1024x500.png` |
+| Capturas de tela do celular | 2 a 8 capturas; JPG ou PNG 24 bits; lado menor ≥ 320 px e lado maior ≤ 3840 px, proporção até 2:1 | ✅ 7 capturas reais do APK 1.0.0 em `google-play/capturas/` (ordem sugerida: 01, 02, 03, 04, 05, 07, 06) |
 | Capturas de tablet (7" e 10") | Opcionais; recomendadas | Opcional |
 
 Especificações: https://support.google.com/googleplay/android-developer/answer/9866151
