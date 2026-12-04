@@ -10,6 +10,7 @@ import '@fontsource/crimson-pro/600.css'
 import './styles/global.css'
 import './styles/tokens.css'
 import './styles/ponte.css'
+import './styles/ambientes.css'
 import './styles/acessibilidade.css'
 import './styles/componentes/base-botao.css'
 import './styles/componentes/base-painel.css'
@@ -27,16 +28,26 @@ import './styles/componentes/hud.css'
 import './styles/componentes/placa.css'
 import './styles/componentes/painel.css'
 import './styles/telas/acampamento.css'
+import './styles/telas/mapa-trilha.css'
 import './styles/alto-contraste.css'
 import { GameProvider } from './state/GameContext'
 import App from './App'
+import { LimiteDeErro } from './components/LimiteDeErro'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>
-      <GameProvider>
-        <App />
-      </GameProvider>
+      <LimiteDeErro>
+        <GameProvider>
+          <App />
+        </GameProvider>
+      </LimiteDeErro>
     </HashRouter>
   </StrictMode>,
 )
+
+// aplicativo Android: botão voltar, links externos e tela de abertura.
+// No site, __ANDROID__ vira false na compilação e este trecho (com a importação) sai do pacote.
+if (__ANDROID__) {
+  void import('./android/nativo').then((m) => m.iniciarAplicativo())
+}

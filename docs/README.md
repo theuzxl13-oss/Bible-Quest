@@ -1,4 +1,21 @@
-# Documentação técnica
+# Documentação
+
+## Lançamento na Google Play (comece aqui)
+
+| Arquivo | Para que serve |
+| --- | --- |
+| [`lancamento/COMO_LANCAR.md`](lancamento/COMO_LANCAR.md) | **Roteiro principal**, em linguagem simples: da conta de desenvolvedor até a loja |
+| [`lancamento/ASSINATURA_ANDROID_PASSO_A_PASSO.md`](lancamento/ASSINATURA_ANDROID_PASSO_A_PASSO.md) | Chave de upload, segredos no GitHub e geração do AAB assinado |
+| [`lancamento/PAGINA_DA_LOJA.md`](lancamento/PAGINA_DA_LOJA.md) | Textos da página da loja, prontos para copiar |
+| [`lancamento/PLAY_CONSOLE_DECLARACOES.md`](lancamento/PLAY_CONSOLE_DECLARACOES.md) | Respostas dos formulários da Play Console |
+| [`lancamento/POLITICA_DE_PRIVACIDADE.md`](lancamento/POLITICA_DE_PRIVACIDADE.md) | Política de privacidade em texto (publicada em `/privacidade/`) |
+| [`lancamento/google-play/`](lancamento/google-play/) | Ícone, imagem de destaque e capturas da loja ([relatório](relatorios/RECURSOS_GOOGLE_PLAY.md)) |
+| [`relatorios/AUDITORIA_FINAL_LANCAMENTO_1_0_0.md`](relatorios/AUDITORIA_FINAL_LANCAMENTO_1_0_0.md) | Auditoria final da versão 1.0.0 |
+| [`relatorios/AUDITORIA_ASSINATURA_ANDROID_1_0_0.md`](relatorios/AUDITORIA_ASSINATURA_ANDROID_1_0_0.md) | Auditoria da assinatura do AAB |
+
+## Histórico técnico
+
+Planos, auditorias e relatórios das etapas anteriores. A pasta `relatorios/` guarda todos os relatórios (`.md` e `.pdf`); os principais estão abaixo.
 
 | Pasta ou arquivo | Conteúdo |
 | --- | --- |
@@ -14,6 +31,15 @@
 | [`relatorios/BIBLE_QUEST_AUDITORIA_GERAL.pdf`](relatorios/BIBLE_QUEST_AUDITORIA_GERAL.pdf) | Relatório Geral de Auditoria Técnica (v0.16.1), em PDF |
 | [`relatorios/ETAPA_1_BACKUP_E_PUBLICACAO.pdf`](relatorios/ETAPA_1_BACKUP_E_PUBLICACAO.pdf) | Relatório da Etapa 1: ponto de retorno e publicação (v0.16.2), em PDF |
 | [`relatorios/ETAPA_2_CENTRAL_AJUSTES_FINAIS.pdf`](relatorios/ETAPA_2_CENTRAL_AJUSTES_FINAIS.pdf) e [`.md`](relatorios/ETAPA_2_CENTRAL_AJUSTES_FINAIS.md) | Ajustes finais da Central (v0.17.3): Desafio diário na cena, tablet, rótulos do celular, quadro sem texto, capturas e testes |
+| [`relatorios/AUDITORIA_PRONTIDAO_1_0.md`](relatorios/AUDITORIA_PRONTIDAO_1_0.md) e [`.pdf`](relatorios/AUDITORIA_PRONTIDAO_1_0.pdf) | Auditoria de prontidão para a 1.0 (Android): 23 áreas com evidência, situação, risco, prioridade, esforço e critério de aceitação; plano de entregas; evidência em `relatorios/evidencias/auditoria-1.0/` |
+| [`relatorios/ANDROID_TESTE_APARELHOS_FISICOS.md`](relatorios/ANDROID_TESTE_APARELHOS_FISICOS.md) e [`.pdf`](relatorios/ANDROID_TESTE_APARELHOS_FISICOS.pdf) | Roteiro de teste do Android em aparelhos físicos: instalação do APK de diagnóstico, coleta com `adb logcat`, dez cenários (ANR, abertura, Central, cena 3D, toques, internet e modo avião, 2D) e tabela comparativa |
+| [`relatorios/ANDROID_DIAGNOSTICO_CENTRAL_3D.md`](relatorios/ANDROID_DIAGNOSTICO_CENTRAL_3D.md) e [`.pdf`](relatorios/ANDROID_DIAGNOSTICO_CENTRAL_3D.pdf) | Diagnóstico da Central 3D no Android (build temporário): o valor que muda é `animacoesReduzidas`, alterado pela conexão do Playwright; ANR e bloqueios da thread principal ao abrir; recomendação. Registros em `relatorios/evidencias/android-diagnostico-central/` e `android-diagnostico-central-45314585471/` |
+| [`relatorios/ANDROID_ETAPA_1_FECHAMENTO.md`](relatorios/ANDROID_ETAPA_1_FECHAMENTO.md) e [`.pdf`](relatorios/ANDROID_ETAPA_1_FECHAMENTO.pdf) | Fechamento da etapa 1 do Android: sem a permissão INTERNET, ícone reduzido (tela de abertura mantida), diagnóstico da Central 3D (remontagem da cena e ANR no emulador) e validação; comparação do ícone em `relatorios/evidencias/android-etapa-1-fechamento/` |
+| [`relatorios/ANDROID_ETAPA_1_COMPLEMENTO.md`](relatorios/ANDROID_ETAPA_1_COMPLEMENTO.md) e [`.pdf`](relatorios/ANDROID_ETAPA_1_COMPLEMENTO.pdf) | Complemento da etapa 1 do Android: execuções do commit `e80b817`, avaliação visual no emulador, permissão INTERNET, depuração do WebView e ausência de segredos; evidências em `relatorios/evidencias/android-etapa-1/` |
+| [`relatorios/ANDROID_ETAPA_1.md`](relatorios/ANDROID_ETAPA_1.md) e [`.pdf`](relatorios/ANDROID_ETAPA_1.pdf) | Aplicativo Android, etapa 1 (branch `claude/bible-quest-android`): Capacitor 8, experiência nativa, recursos desativados só no aplicativo, GitHub Actions, verificação do APK e do emulador, limitações e pendências para o AAB e a Google Play |
+| [`relatorios/ETAPA_2_FASE_1_PASSO_1_7_BIBLIOTECA.md`](relatorios/ETAPA_2_FASE_1_PASSO_1_7_BIBLIOTECA.md) e [`.pdf`](relatorios/ETAPA_2_FASE_1_PASSO_1_7_BIBLIOTECA.pdf) | Versão 0.17.9 (passo 1.7, entrega 2): Biblioteca na paleta da Sala de Estudos, contraste, comparações e testes; evidências em `relatorios/evidencias/etapa-2-fase1-0.17.9-biblioteca/` |
+| [`relatorios/ETAPA_2_FASE_1_PASSO_1_7_CONQUISTAS.md`](relatorios/ETAPA_2_FASE_1_PASSO_1_7_CONQUISTAS.md) e [`.pdf`](relatorios/ETAPA_2_FASE_1_PASSO_1_7_CONQUISTAS.pdf) | Versão 0.17.8 (passo 1.7, entrega 1): Conquistas na paleta da Sala dos Troféus, contraste, medalhas, comparações e testes; evidências em `relatorios/evidencias/etapa-2-fase1-0.17.8-conquistas/` |
+| [`relatorios/ETAPA_2_FASE_1_PASSO_1_7_DIAGNOSTICO.md`](relatorios/ETAPA_2_FASE_1_PASSO_1_7_DIAGNOSTICO.md) e [`.pdf`](relatorios/ETAPA_2_FASE_1_PASSO_1_7_DIAGNOSTICO.pdf) | Passo 1.7 (diagnóstico e plano): alcance da ponte por tela, classificação de `data-ambiente`, estilos compartilhados, alto contraste, Central, matriz por ambiente, ordem de migração, riscos e critérios; evidências em `relatorios/evidencias/etapa-2-fase1-passo-1.7-diagnostico/` |
 | [`relatorios/evidencias/etapa-2-fase1-0.17.7/VERIFICACAO_PUBLICACAO.md`](relatorios/evidencias/etapa-2-fase1-0.17.7/VERIFICACAO_PUBLICACAO.md) | Publicação oficial da 0.17.7: integração ao `main`, testes, build, CI e verificação do site (versão, Central, modo normal, alto contraste e teclado) |
 | [`relatorios/ETAPA_2_FASE_1_PASSO_1_6.md`](relatorios/ETAPA_2_FASE_1_PASSO_1_6.md) e [`.pdf`](relatorios/ETAPA_2_FASE_1_PASSO_1_6.pdf) | Versão 0.17.7 (passo 1.6): diagnóstico dos dois altos contrastes, solução unificada, medições de texto e foco, comparações e testes; evidências em `relatorios/evidencias/etapa-2-fase1-0.17.7/` |
 | [`relatorios/ETAPA_2_FASE_1_PASSOS_1_4_E_1_5.md`](relatorios/ETAPA_2_FASE_1_PASSOS_1_4_E_1_5.md) e [`.pdf`](relatorios/ETAPA_2_FASE_1_PASSOS_1_4_E_1_5.pdf) | Versão 0.17.6 (passos 1.4 e 1.5): áreas de toque, foco, teclado, ambientes identificados, comparações visuais e finalização autorizada da Central (seção 14); evidências em `relatorios/evidencias/etapa-2-fase1-0.17.6/` |

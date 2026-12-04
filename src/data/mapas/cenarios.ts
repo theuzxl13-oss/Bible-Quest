@@ -44,24 +44,32 @@ export function cenarioGenerico(fases: number): ZonaPorFase[] {
   ]
 }
 
-/** Regiões do mapa do Modo Quiz: conhecimento, templos e enigmas. */
+/**
+ * Regiões do mapa do Modo Quiz — CAMINHO DOS ESCRIBAS: escolas antigas, torres
+ * de biblioteca, cavernas com jarros de pergaminhos, estandartes azuis e lajes
+ * de pedra. Chão de pedra e areia com sombras frias (azul profundo como cor de
+ * identidade, ouro e terracota como complemento). Os nomes das regiões e a
+ * ordem dos desafios não mudaram.
+ */
+const VEG_ESCRIBAS = ['oliveira', 'pedras', 'arbusto', 'palmeira'] as Zona['vegetacao']
+
 export const CENARIO_QUIZ: Record<string, ZonaPorFase[]> = {
   vale: [
-    { fases: [1, 2], nome: 'Pátio dos pergaminhos', chao: ['#c9dd8a', '#8fb862'], marcos: [{ tipo: 'pergaminho-pedestal' }, { tipo: 'livros' }, { tipo: 'braseiro' }], agua: 'lago', vegetacao: ['arvore', 'arbusto', 'pedras', 'flores'], densidade: 3 },
-    { fases: [3, 4], nome: 'Jardim dos enigmas', chao: ['#d9d895', '#b0b56a'], marcos: [{ tipo: 'ampulheta', escala: 1.2 }, { tipo: 'pedra-inscricao' }, { tipo: 'obelisco' }], vegetacao: ['oliveira', 'pedras', 'arbusto'], densidade: 2.8 },
-    { fases: [5, 6], nome: 'Biblioteca antiga', chao: ['#e3d4a2', '#c2ab76'], marcos: [{ tipo: 'biblioteca', onde: 'topo' }, { tipo: 'portal' }, { tipo: 'livros' }, { tipo: 'braseiro' }], agua: 'cachoeira', vegetacao: ['palmeira', 'pedras', 'arbusto'], densidade: 2.6 },
+    { fases: [1, 2], nome: 'Pátio dos pergaminhos', chao: ['#dcd8c4', '#a8b3ba'], marcos: [{ tipo: 'escola-escribas', onde: 'topo' }, { tipo: 'estandarte-azul' }, { tipo: 'mesa-escriba' }, { tipo: 'pergaminhos' }], agua: 'lago', vegetacao: VEG_ESCRIBAS, densidade: 2.8 },
+    { fases: [3, 4], nome: 'Jardim dos enigmas', chao: ['#d8ceb4', '#a89f8c'], marcos: [{ tipo: 'caverna-jarros', onde: 'topo' }, { tipo: 'jarros' }, { tipo: 'estandarte-azul' }, { tipo: 'pedra-inscricao' }], vegetacao: ['pedras', 'rocha-grande', 'oliveira', 'arbusto'], densidade: 2.6 },
+    { fases: [5, 6], nome: 'Biblioteca antiga', chao: ['#d3d6d6', '#97a3b3'], marcos: [{ tipo: 'torre-escribas', onde: 'topo' }, { tipo: 'estandarte-azul' }, { tipo: 'pergaminhos' }, { tipo: 'braseiro' }], agua: 'cachoeira', vegetacao: VEG_ESCRIBAS, densidade: 2.4 },
   ],
   planicie: [
-    { fases: [1, 3], nome: 'Campos do saber', chao: ['#ecd88e', '#d1b062'], marcos: [{ tipo: 'pedra-inscricao' }, { tipo: 'ampulheta' }, { tipo: 'trigo' }], vegetacao: ['trigo', 'oliveira', 'pedras'], densidade: 3 },
-    { fases: [4, 6], nome: 'Templo da planície', chao: ['#e6cf94', '#c9a868'], marcos: [{ tipo: 'templo', onde: 'topo' }, { tipo: 'obelisco' }, { tipo: 'braseiro' }], agua: 'lago', vegetacao: ['palmeira', 'pedras'], densidade: 2.6 },
+    { fases: [1, 3], nome: 'Campos do saber', chao: ['#e3d7b0', '#b6ae90'], marcos: [{ tipo: 'pedra-inscricao' }, { tipo: 'estandarte-azul' }, { tipo: 'mesa-escriba' }, { tipo: 'trigo' }], vegetacao: ['trigo', 'oliveira', 'pedras'], densidade: 2.8 },
+    { fases: [4, 6], nome: 'Templo da planície', chao: ['#dcd4bc', '#a6aab0'], marcos: [{ tipo: 'escola-escribas', onde: 'topo' }, { tipo: 'obelisco' }, { tipo: 'estandarte-azul' }, { tipo: 'braseiro' }], agua: 'lago', vegetacao: ['palmeira', 'pedras', 'oliveira'], densidade: 2.4 },
   ],
   montanhas: [
-    { fases: [1, 3], nome: 'Trilha dos sábios', chao: ['#c8d6b0', '#94a882'], marcos: [{ tipo: 'rocha-grande', escala: 1.2 }, { tipo: 'pergaminho-pedestal' }, { tipo: 'portal' }], agua: 'cachoeira', vegetacao: ['pedras', 'oliveira', 'arvore'], densidade: 3 },
-    { fases: [4, 6], nome: 'Biblioteca da montanha', chao: ['#d6d0c0', '#aaa08c'], marcos: [{ tipo: 'biblioteca', onde: 'topo' }, { tipo: 'livros' }, { tipo: 'ampulheta' }], vegetacao: ['pedras', 'rocha-grande', 'oliveira'], densidade: 2.4 },
+    { fases: [1, 3], nome: 'Trilha dos sábios', chao: ['#cfd0c4', '#949ca6'], marcos: [{ tipo: 'caverna-jarros', onde: 'topo' }, { tipo: 'jarros' }, { tipo: 'pergaminho-pedestal' }, { tipo: 'estandarte-azul' }], agua: 'cachoeira', vegetacao: ['pedras', 'rocha-grande', 'oliveira'], densidade: 2.6 },
+    { fases: [4, 6], nome: 'Biblioteca da montanha', chao: ['#cdd0d4', '#8e98a8'], marcos: [{ tipo: 'torre-escribas', onde: 'topo' }, { tipo: 'biblioteca' }, { tipo: 'pergaminhos' }, { tipo: 'estandarte-azul' }], vegetacao: ['pedras', 'rocha-grande', 'oliveira'], densidade: 2.2 },
   ],
   torre: [
-    { fases: [1, 3], nome: 'Escadaria', chao: ['#e2c9a4', '#bf9f74'], marcos: [{ tipo: 'obelisco' }, { tipo: 'braseiro' }, { tipo: 'pedra-inscricao' }], vegetacao: ['pedras', 'palmeira'], densidade: 2.4 },
-    { fases: [4, 6], nome: 'Torre dos especialistas', chao: ['#d9b98c', '#b48f62'], marcos: [{ tipo: 'templo', onde: 'topo' }, { tipo: 'portal' }, { tipo: 'braseiro' }], agua: 'lago', vegetacao: ['pedras', 'palmeira'], densidade: 2.2 },
+    { fases: [1, 3], nome: 'Escadaria', chao: ['#d9cdb4', '#a7a093'], marcos: [{ tipo: 'obelisco' }, { tipo: 'estandarte-azul' }, { tipo: 'braseiro' }, { tipo: 'pedra-inscricao' }], vegetacao: ['pedras', 'palmeira'], densidade: 2.2 },
+    { fases: [4, 6], nome: 'Torre dos especialistas', chao: ['#d2ccc0', '#8f96a4'], marcos: [{ tipo: 'torre-escribas', onde: 'topo', escala: 1.1 }, { tipo: 'templo' }, { tipo: 'estandarte-azul' }, { tipo: 'braseiro' }], agua: 'lago', vegetacao: ['pedras', 'palmeira'], densidade: 2 },
   ],
 }
 
@@ -88,12 +96,22 @@ export interface CenarioPartida {
   marcos: Zona['marcos']
   vegetacao: Zona['vegetacao']
   agua?: Zona['agua']
+  /** Céu próprio (alto, meio e horizonte); sem ele, o céu claro do acampamento. */
+  ceu?: [string, string, string]
+  /** Identidade visual da moldura (o Modo Quiz é o Caminho dos Escribas). */
+  identidade?: 'escribas'
 }
+
+/** Céu do Caminho dos Escribas: azul profundo que clareia em dourado no horizonte. */
+export const CEU_ESCRIBAS: [string, string, string] = ['#1d3566', '#5b80bd', '#f3e2b8']
 
 const PARA_PARTIDA = (z: ZonaPorFase): CenarioPartida => ({ nome: z.nome ?? '', chao: z.chao, marcos: z.marcos, vegetacao: z.vegetacao, agua: z.agua })
 
-/** Biblioteca antiga: cenário padrão do treino livre e do desafio diário. */
-export const CENARIO_BIBLIOTECA: CenarioPartida = PARA_PARTIDA(CENARIO_QUIZ.vale[2])
+/**
+ * Sala de Estudos (Biblioteca): paisagem aprovada, mantida exatamente como era
+ * (não acompanha a identidade nova do Quiz).
+ */
+export const CENARIO_BIBLIOTECA: CenarioPartida = { nome: 'Biblioteca antiga', chao: ['#e3d4a2', '#c2ab76'], marcos: [{ tipo: 'biblioteca', onde: 'topo' }, { tipo: 'portal' }, { tipo: 'livros' }, { tipo: 'braseiro' }], vegetacao: ['palmeira', 'pedras', 'arbusto'], agua: 'cachoeira' }
 
 /** Região do mapa do Modo História em que fica a fase (n = posição da fase no mundo, a partir de 1). */
 export function cenarioDaFaseNoMundo(mundoId: string, n: number, totalFases: number): CenarioPartida {
@@ -104,12 +122,28 @@ export function cenarioDaFaseNoMundo(mundoId: string, n: number, totalFases: num
 /** Região do mapa do Modo Quiz em que fica o desafio (n a partir de 1). */
 export function cenarioDoDesafio(regiaoId: string, n: number): CenarioPartida {
   const zonas = CENARIO_QUIZ[regiaoId] ?? CENARIO_QUIZ.vale
-  return PARA_PARTIDA(zonas.find((z) => n >= z.fases[0] && n <= z.fases[1]) ?? zonas[0])
+  return { ...PARA_PARTIDA(zonas.find((z) => n >= z.fases[0] && n <= z.fases[1]) ?? zonas[0]), ceu: CEU_ESCRIBAS, identidade: 'escribas' }
 }
 
-/** Paisagens das telas do acampamento. */
-export const CENARIO_PAGINAS: Record<'biblioteca' | 'conquistas' | 'perfil', CenarioPartida> = {
+/** Paisagens das telas do jogo (moldura de aventura). */
+export type PaginaComCenario = 'biblioteca' | 'conquistas' | 'perfil' | 'estatisticas' | 'ranking' | 'guardaRoupa' | 'configuracoes' | 'sobre' | 'linhaDoTempo' | 'livros' | 'entrada'
+
+export const CENARIO_PAGINAS: Record<PaginaComCenario, CenarioPartida> = {
   biblioteca: CENARIO_BIBLIOTECA,
   conquistas: { nome: 'Salão das conquistas', chao: ['#e6cf94', '#c9a868'], marcos: [{ tipo: 'templo' }, { tipo: 'obelisco' }, { tipo: 'braseiro' }, { tipo: 'pergaminho-pedestal' }], vegetacao: ['palmeira', 'pedras', 'oliveira'] },
   perfil: { nome: 'Acampamento', chao: ['#cfe08e', '#9cbf5e'], marcos: [{ tipo: 'tenda' }, { tipo: 'tenda' }, { tipo: 'braseiro' }, { tipo: 'ovelhas' }], vegetacao: ['oliveira', 'arbusto', 'flores'] },
+  // tenda do personagem: o mesmo acampamento, visto de outro ângulo
+  estatisticas: { nome: 'Tenda do personagem', chao: ['#d6df86', '#a9bf5a'], marcos: [{ tipo: 'tenda' }, { tipo: 'pedra-inscricao' }, { tipo: 'braseiro' }, { tipo: 'camelo' }], vegetacao: ['oliveira', 'arbusto', 'pedras'] },
+  ranking: { nome: 'Campo dos recordes', chao: ['#e6cf94', '#c9a868'], marcos: [{ tipo: 'obelisco' }, { tipo: 'tenda' }, { tipo: 'braseiro' }, { tipo: 'obelisco' }], vegetacao: ['palmeira', 'pedras', 'arbusto'] },
+  guardaRoupa: { nome: 'Tenda das vestes', chao: ['#cfe08e', '#9cbf5e'], marcos: [{ tipo: 'tenda' }, { tipo: 'camelo' }, { tipo: 'tenda' }, { tipo: 'flores' }], vegetacao: ['oliveira', 'flores', 'arbusto'] },
+  configuracoes: { nome: 'Acampamento ao entardecer', chao: ['#c9d68a', '#93a95c'], marcos: [{ tipo: 'tenda' }, { tipo: 'poco' }, { tipo: 'braseiro' }, { tipo: 'pedras' }], vegetacao: ['oliveira', 'arbusto', 'pedras'] },
+  sobre: { nome: 'Pedra das memórias', chao: ['#d6df86', '#a9bf5a'], marcos: [{ tipo: 'pedra-inscricao' }, { tipo: 'oliveira' }, { tipo: 'tenda' }, { tipo: 'flores' }], vegetacao: ['oliveira', 'flores', 'arbusto'] },
+  linhaDoTempo: { nome: 'Galeria do tempo', chao: ['#e3d4a2', '#c2ab76'], marcos: [{ tipo: 'ampulheta' }, { tipo: 'pedra-inscricao' }, { tipo: 'livros' }, { tipo: 'obelisco' }], vegetacao: ['palmeira', 'pedras', 'oliveira'] },
+  // trilha da jornada (Modo História): tendas, altar e o caminho entre as colinas
+  livros: { nome: 'Trilha da jornada', chao: ['#d3d88e', '#a7b45e'], marcos: [{ tipo: 'tenda' }, { tipo: 'altar' }, { tipo: 'oliveira', escala: 1.2 }, { tipo: 'camelo' }], vegetacao: ['oliveira', 'arbusto', 'pedras', 'palmeira'] },
+  // entrada no jogo: o vale claro diante do acampamento
+  entrada: { nome: 'Vale do acampamento', chao: ['#bfe67a', '#7fc451'], marcos: [{ tipo: 'tenda', escala: 1.1 }, { tipo: 'oliveira', escala: 1.2 }, { tipo: 'ovelhas' }, { tipo: 'flores' }], agua: 'lago', vegetacao: ['arvore', 'flores', 'arbusto'] },
 }
+
+/** Caminho dos Escribas (Modo Quiz): paisagem das telas e partidas do quiz fora do mapa (treino, diário, revisão). */
+export const CENARIO_ESCRIBAS: CenarioPartida = { ...PARA_PARTIDA(CENARIO_QUIZ.vale[2]), ceu: CEU_ESCRIBAS, identidade: 'escribas' }

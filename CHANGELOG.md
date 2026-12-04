@@ -2,6 +2,198 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
+## Arrumação para o lançamento — 04/12/2026 (versão 1.0.0, sem mudança de versão; branch claude/arrumacao)
+
+- Novo roteiro em linguagem simples: `docs/lancamento/COMO_LANCAR.md`, da conta de desenvolvedor até a loja, com quem faz cada passo.
+- `docs/README.md`: o lançamento na Google Play aparece primeiro; os planos, auditorias e relatórios antigos ficam em "Histórico técnico".
+- `docs/lancamento/PAGINA_DA_LOJA.md`: os materiais gráficos apontam para os arquivos prontos em `google-play/`.
+- `README.md`: cabeçalho e seção do aplicativo Android atualizados para a 1.0.0.
+- Inclui os recursos visuais da Google Play (PR #3) e a política de privacidade (PR #2), para levar tudo ao `main` num único PR. Nenhum código do jogo foi alterado.
+
+## Recursos visuais da Google Play — 01/12/2026 (versão 1.0.0, sem mudança de versão; branch claude/google-play-recursos)
+
+- `docs/lancamento/google-play/`: ícone 512 × 512 (RGBA, do SVG oficial), imagem de destaque 1024 × 500 (mapa do Éden, personagem feminina do modelo 3D final, título em Cinzel) e 7 capturas reais do APK 1.0.0 num emulador Android 16 de 1080 × 1920, com a jogadora criada pela interface do jogo.
+- Fluxo `.github/workflows/capturas-google-play.yml` e ferramentas em `tools/google-play/` (fora do jogo).
+- Relatório: `docs/relatorios/RECURSOS_GOOGLE_PLAY.md` e `.pdf`. Nenhum código do jogo foi alterado.
+- 03/12/2026: o relatório passa a informar a diferença real da branch, de 31 arquivos (antes dizia 17), incluindo `README.md` e `CHANGELOG.md`.
+
+## Link da Política de Privacidade no jogo, e-mail de suporte e publicação oficial preparada — 01/12/2026 (versão 1.0.0, sem mudança de versão)
+
+- **Tela Sobre** (seção "Privacidade e segurança"): link visível "Política de Privacidade completa" para `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/`. No Android, abre no navegador do aparelho, como os demais links externos. É a única mudança no jogo.
+- **E-mail de suporte** `rmejssjemr@gmail.com`, informado pelo proprietário, incluído na política (seção Contato e rodapé), na versão em texto e na página da loja (`PAGINA_DA_LOJA.md`).
+- **Publicação oficial preparada:** a página já fica em `public/privacidade/`, então todo build do site a inclui. O `deploy.yml` passa a exigir `dist/privacidade/index.html` antes de publicar. Simulação de um `main` com só a página: os 106 arquivos atuais ficaram idênticos ao site no ar, mais `privacidade/index.html`. O merge aguarda a decisão do proprietário.
+- **Testes:**
+  - `android.test.tsx`: o link aparece na tela Sobre e abre o endereço pelo navegador do sistema;
+  - `privacidade.test.ts`: e-mail oficial único, link no jogo e exigência no `deploy.yml`;
+  - verificação no emulador (`verificar-no-emulador.cjs`): toca no link e confere o navegador e o endereço.
+
+## Política de Privacidade do aplicativo Android — 01/12/2026 (versão 1.0.0, sem mudança de versão)
+
+- Nova página pública `public/privacidade/index.html`, publicada em `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/`:
+  - escrita a partir do código: o manifesto não declara permissões; as dependências são só React, Three.js, Capacitor e fontes; o pacote Android não tem Supabase nem chamadas de rede; o único link externo leva ao Wikimedia Commons; a exportação usa a área de transferência; e o Android faz cópia de segurança (`allowBackup`);
+  - traz os dados guardados no aparelho, o que não é coletado, crianças e LGPD, direitos (com os nomes reais dos botões), segurança e retenção, recursos futuros (separados do que existe na 1.0.0) e contato pelo e-mail de suporte da página da Google Play (nenhum e-mail ou endereço inventado);
+  - página estática, responsiva, com tema claro e escuro, sem scripts nem recursos externos; axe-core (WCAG 2 A/AA e boas práticas) sem violações no celular e no computador.
+- `pages-previa.yml` passa a publicar também `/privacidade/`, sem tocar nos arquivos do site oficial (conferidos byte a byte, com `/previa/` e `/privacidade/` fora da comparação); depois de publicar, confere a página no ar.
+- `src/test/privacidade.test.ts` (14 testes): a política confere com o manifesto, as dependências, o Capacitor, os dados guardados e os botões do Perfil.
+- `docs/lancamento/POLITICA_DE_PRIVACIDADE.md` passa a ser a versão em texto da página.
+- O jogo não mudou.
+
+## Assinatura Android do AAB de lançamento — 01/12/2026 (versão 1.0.0, sem mudança de versão)
+
+- `android-lancamento.yml` com as correções C1–C7 de `docs/relatorios/AUDITORIA_ASSINATURA_ANDROID_1_0_0.md`:
+  - C1: para logo no início se faltar qualquer um dos 4 segredos `BQ_UPLOAD_*`, dizendo quais (sem exibir valores);
+  - C2: a assinatura é conferida pelo texto do `jarsigner` (que devolve código 0 até para arquivo sem assinatura). Recusa AAB sem assinatura, com a chave de depuração ou com uma chave diferente da cadastrada; o SHA-256 do certificado vai para o resumo da execução;
+  - C3: base64 com quebras de linha do Windows ou do `certutil` é limpo; keystore, senha e apelido são conferidos com mensagens claras;
+  - C4: disparo pela etiqueta `android-v<versão>-<versionCode>`, que precisa bater com o commit (funciona sem levar o fluxo ao `main`);
+  - C5: ambiente protegido `assinatura-android` (segredos do ambiente, regra de etiqueta e aprovação opcional);
+  - C6: artefato `bible-quest-<versão>-versionCode-<n>-assinado`, guardado por 1 dia;
+  - C7: `src/test/assinatura.test.ts` (26 testes, que rodam os trechos de shell do fluxo com textos simulados, sem nenhuma chave ou senha).
+- Passo a passo do proprietário: `docs/lancamento/ASSINATURA_ANDROID_PASSO_A_PASSO.md`.
+- Jogo, conteúdo, versão 1.0.0 e identificador do pacote inalterados. Nada foi enviado à Google Play.
+
+## Revisão bíblica ARC 1911 concluída — 01/12/2026 (versão 1.0.0, sem mudança de versão)
+
+- **Aviso "Em revisão contra a fonte" removido**, com autorização do responsável, depois da conferência dos 9 trechos pendentes nas imagens das páginas impressas da *Biblia Sagrada*, Edição Revista e Corrigida, Lisboa, 1911 (acervo FaithofGod). Evidências em `docs/relatorios/VALIDACAO_FINAL_ARC1911.md`.
+- Ocorrências removidas (3):
+  - nota da fonte exibida nas fases do Modo História (`src/data/story/index.ts`): agora diz só "Texto bíblico: Almeida Revista e Corrigida, edição de 1911 (domínio público), com ortografia atualizada.";
+  - página Sobre (`src/pages/About.tsx`);
+  - comentário das perguntas gerais (`src/data/questions/geral.ts`).
+- Teste `arc1911.test.ts` atualizado: em vez de exigir o aviso, confere que ele não aparece mais e que a fonte continua identificada.
+- Nenhum texto bíblico, pergunta, resposta, explicação ou referência foi alterado.
+- `ROADMAP.md`: revisão textual de Gênesis e Êxodo marcada como concluída.
+
+## Correções editoriais ARC 1911 — 29/11/2026 a 01/12/2026 (versão 1.0.0)
+
+- Auditoria editorial (`docs/relatorios/AUDITORIA_EDITORIAL_ARC1911.md`) e 22 correções aplicadas (`CORRECOES_EDITORIAIS_ARC1911.md`): 9 passagens, 13 perguntas, ficha de Enoque e 8 referências completadas; Êxodo 3:14 passou a "SEREI O QUE SEREI".
+- Validação dos 9 trechos nas páginas impressas de 1911 (`VALIDACAO_FINAL_ARC1911.md`): todos aprovados.
+
+## Documentação — 24/11/2026 — auditoria de prontidão para a versão 1.0 (sem mudança no jogo)
+
+- `docs/relatorios/AUDITORIA_PRONTIDAO_1_0.md` e `.pdf`: 23 áreas avaliadas, cada uma com evidência no código, situação, risco, prioridade, esforço e critério de aceitação.
+- O relatório traz também o plano de entregas em 9 passos e as decisões necessárias.
+- Evidência: `docs/relatorios/evidencias/auditoria-1.0/personagens-na-central.png`.
+- Nenhum código, configuração ou fluxo foi alterado.
+
+## Android, preparação do teste em aparelhos físicos — 24/11/2026 (em avaliação)
+
+- **Build de diagnóstico ampliado:** os registros vão também para o `adb logcat` (etiqueta `BQDiag`), para medir num celular sem nenhuma ferramenta conectada. Registra:
+  - início do processo, `onCreate`, segundo plano e foco;
+  - boas-vindas visível, Central visível e cena 3D pronta;
+  - tempo de resposta aos toques e travamentos da thread principal.
+- **Novo analisador** `tools/android/diagnostico/analisar-logcat.cjs`: gera a tabela por abertura a partir do registro. Ele roda também no emulador, a cada execução do fluxo de diagnóstico.
+- **Roteiro** `docs/relatorios/ANDROID_TESTE_APARELHOS_FISICOS.md`, com:
+  - instalação, coleta com `adb logcat` e dez cenários (com internet, modo avião, segundo plano, toques durante a abertura e qualidade 2D);
+  - tabela comparativa entre o aparelho de entrada e o intermediário.
+- **APK de diagnóstico como artefato** (`bible-quest-0.17.9-diagnostico-NAO-DISTRIBUIR`), apagado em **7 dias**. Autorizado em 24/11/2026, sabendo que o repositório é público.
+- O jogo, o APK oficial e o site não mudaram, e nenhuma otimização foi feita.
+
+## Android, diagnóstico da Central 3D — 24/11/2026 — build temporário de diagnóstico (em avaliação)
+
+- **Novo fluxo `android-diagnostico.yml`** com um build temporário e separado: versão `0.17.9-diagnostico`, que não é guardada como artefato nem publicada.
+- **Instrumentação aplicada só dentro do executor** (`tools/android/diagnostico/instrumentar.cjs`). Ela registra:
+  - os quatro valores de que o efeito da cena 3D depende, antes e depois de cada execução, com o motivo;
+  - horário, montagem e desmontagem do canvas e ciclo de vida da página;
+  - bloqueios da thread principal do Android e ANR.
+- **Cenários:** abertura normal, modo avião e volta do segundo plano; com as animações do sistema desligadas, ligadas e desligadas de novo.
+- **APK oficial sem mudança:** o fluxo `android.yml` agora falha se encontrar qualquer instrumentação de diagnóstico no APK. Jogo, cena e site não mudaram, e nenhuma correção foi feita.
+
+## Android, etapa 1, fechamento — 24/11/2026 — permissão INTERNET, ícone e diagnóstico da Central 3D (em avaliação)
+
+- **Permissão INTERNET removida** do `AndroidManifest.xml`: o aplicativo não declara nenhuma permissão. Nenhuma permissão alternativa foi adicionada. O fluxo do APK passa a falhar se a permissão voltar.
+- **Links externos:** a verificação no emulador confere que "Fonte no Commons" abre no navegador do sistema e que o voltar retorna ao jogo.
+- **Ícone:** medalhão reduzido a 88 % dentro da área segura do ícone adaptativo, no colorido e no monocromático, com as mesmas cores, cruz e Bíblia.
+- **Tela de abertura sem mudança:** passa a usar imagem própria (`ic_splash`, cópia exata da anterior; desenho em `tools/android/icone-abertura.svg`). As imagens `splash.png` não mudaram.
+- **Central 3D ao reabrir sem internet:** novo diagnóstico `tools/android/diagnostico-central.cjs`, que só observa e não muda o jogo. Resultado em `docs/relatorios/ANDROID_ETAPA_1_FECHAMENTO.md`.
+- O jogo, o conteúdo e o site não mudaram: o build do site continua idêntico à 0.17.9.
+- **Testes:** 213, em 19 arquivos.
+- **Correção num teste (sem mudar o jogo):** o teste do desafio diário falhava em alguns dias, já na 0.17.9, porque o assistente que responde as perguntas não tratava o tipo "associar" (`match`), que o diário sorteia em certas datas (como 24/11/2026). O assistente passou a responder esse tipo.
+
+## Android, etapa 1, complemento — 23/11/2026 — verificações pedidas na avaliação (em avaliação)
+
+- Novo fluxo `android-verificacoes.yml` (iniciado à mão, ou quando ele mesmo muda), com o script `tools/android/verificacoes-complementares.cjs`:
+  - capturas da tela de abertura e do ícone no lançador;
+  - depuração do WebView ligada no APK de depuração e desligada num build de lançamento de teste (assinado só com a chave de depuração do executor, não publicado);
+  - teste do aplicativo sem a permissão INTERNET.
+- As capturas do emulador e os resultados ficam em `docs/relatorios/evidencias/android-etapa-1/`.
+- Complemento do relatório: `docs/relatorios/ANDROID_ETAPA_1_COMPLEMENTO.md`.
+- O jogo, o APK oficial e o site não mudaram.
+
+## Android, etapa 1 — 23/11/2026 — Aplicativo Android com Capacitor 8 (em avaliação)
+
+Branch `claude/bible-quest-android`, criada a partir de `4815afa` (0.17.9). Não foi integrada ao `main` nem publicada na Google Play. Relatório: `docs/relatorios/ANDROID_ETAPA_1.md`.
+
+- **Estrutura:**
+  - Capacitor 8.6.2 (`@capacitor/core`, `android`, `cli`) e os plugins oficiais `app` (botão voltar), `splash-screen` e `browser`;
+  - `capacitor.config.ts` com o identificador `com.kzanntech.biblequest`;
+  - projeto `android/` com mínimo API 24 e alvo API 36;
+  - o jogo vem dos arquivos locais de `dist`, sem site remoto, e funciona sem internet.
+- **Build do aplicativo separado do site:** `npm run build:android` (modo `android`, constante `__ANDROID__`). O build do site continua **idêntico à 0.17.9**: os 106 arquivos têm o mesmo SHA-256.
+- **Experiência nativa:**
+  - ícone adaptativo próprio, com versão monocromática;
+  - tela de abertura do Android 12+;
+  - barras do sistema no tom do jogo, com a página encaixada entre elas;
+  - botão voltar;
+  - retrato nos celulares e rotação livre em tablets;
+  - links externos no navegador do sistema;
+  - leitura em voz alta oculta.
+- **Só no aplicativo:**
+  - painel administrativo fora do pacote;
+  - multiplayer de demonstração desativado (sem o atalho, a rota leva ao treino livre);
+  - ranking sem a aba das partidas de demonstração;
+  - nenhum SDK de anúncios ou de análise.
+- **GitHub Actions** (`android.yml`): testes, typecheck, builds, APK de depuração como artefato e verificação num emulador Android 16. Sem chave de assinatura nem segredos.
+- **Testes:** 212, em 19 arquivos (15 novos em `android.test.tsx`).
+
+## 0.17.9 — 23/11/2026 — Passo 1.7, entrega 2: Biblioteca (Sala de Estudos) (em avaliação, não publicada)
+
+Desenvolvida só na branch `claude/loving-carson-8mrbjo`, sobre a 0.17.8; não foi integrada ao `main` nem publicada. Relatório: `docs/relatorios/ETAPA_2_FASE_1_PASSO_1_7_BIBLIOTECA.md`; evidências em `docs/relatorios/evidencias/etapa-2-fase1-0.17.9-biblioteca/`.
+
+- **Biblioteca, fichas de personagem, livro e lugar e linha do tempo:**
+  - fichas da página de aventura em papel;
+  - placas, abas, faixas de título e etiquetas de data em couro;
+  - destaques e progresso em lamparina;
+  - moldura terra;
+  - textos sobre o céu do topo em marfim.
+- **Contraste:** textos abaixo de 4,5:1 nas telas da Biblioteca, de 18 para **0**.
+- **Mesma metodologia de Conquistas:** regras só em `ambientes.css`, limitadas à Biblioteca e desligadas no alto contraste; nenhuma regra antiga removida.
+- **Preservado:**
+  - o alto contraste idêntico à 0.17.8;
+  - a Central idêntica;
+  - Conquistas, Perfil, Quiz e História sem alteração;
+  - foco, toque, cliques e teclado iguais.
+- **Testes:** 197, em 18 arquivos.
+
+## 0.17.8 — 23/11/2026 — Passo 1.7, entrega 1: Conquistas (Sala dos Troféus) (em avaliação, não publicada)
+
+Desenvolvida só na branch `claude/loving-carson-8mrbjo`; não foi integrada ao `main` nem publicada. Relatório: `docs/relatorios/ETAPA_2_FASE_1_PASSO_1_7_CONQUISTAS.md`; evidências em `docs/relatorios/evidencias/etapa-2-fase1-0.17.8-conquistas/`.
+
+- **Nova camada `src/styles/ambientes.css`:** só tokens, carregada depois da ponte. Toda regra fica limitada ao ambiente e desligada no alto contraste. Nesta entrega, só o bloco de Conquistas.
+- **Conquistas:**
+  - faixas de título em veludo com letras de ouro;
+  - cartões em pergaminho liso com moldura de ouro;
+  - conquistas e medalhas obtidas em placa de veludo;
+  - louro das medalhas em bronze, prata ou ouro, só pela aparência, sem mudar dados;
+  - bloqueadas sem transparência.
+- **Contraste:** textos abaixo de 4,5:1 em Conquistas, de 49 para **0**.
+- **Preservado:**
+  - o alto contraste idêntico à 0.17.7;
+  - a Central idêntica;
+  - Biblioteca, Perfil, Quiz e História sem alteração;
+  - foco, toque, cliques e teclado iguais;
+  - nenhuma regra antiga removida.
+- **Testes:** 196, em 18 arquivos (7 novos em `ambientes.test.ts`).
+
+## Documentação — 23/11/2026 — Passo 1.7: diagnóstico e planejamento (sem nova versão do jogo)
+
+- **Relatório:** `docs/relatorios/ETAPA_2_FASE_1_PASSO_1_7_DIAGNOSTICO.md` (e `.pdf`), sobre a migração das telas antigas para as paletas aprovadas, ambiente por ambiente.
+  - Matriz por ambiente: telas, componentes, cores atuais e de destino, alterações, riscos, critérios e esforço.
+  - Ordem proposta: Conquistas → Biblioteca → Perfil → Quiz → História.
+- **Medições (teste local, nada mudou no jogo):**
+  - a ponte alcança de 12% a 79% das telas com barra superior, mas de 0% a 6% dos mapas, cenas, perguntas, Biblioteca, Perfil e Conquistas, que usam cores fixas;
+  - a Central não depende das variáveis antigas.
+- **Risco principal:** uma regra de ambiente venceria o alto contraste. Toda regra fica sob `html:not([data-contrast='alto'])`.
+- **Código:** nenhuma linha alterada. Aguarda avaliação.
+
 ## 0.17.7 — 23/11/2026 — Fase 1 da Etapa 2, passo 1.6: alto contraste unificado (aprovada e publicada)
 
 **Publicação oficial (23/11/2026):**

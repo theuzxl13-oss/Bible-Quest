@@ -1,37 +1,43 @@
 import { Link, Navigate, useLocation } from 'react-router-dom'
-import { ArtImage, ArtCredit } from '../../components/ArtImage'
 import { Icon } from '../../components/Icon'
 import { useGame } from '../../state/GameContext'
 import { StepBar } from './StepBar'
 import { PlayerCharacter } from '../../components/character/PlayerCharacter'
+import { CenarioFundo } from '../../components/map/aventura/CenarioFundo'
+import { CENARIO_PAGINAS } from '../../data/mapas/cenarios'
 
-/** Etapa 1 — boas-vindas. */
+/**
+ * Etapa 1 — boas-vindas: tela de abertura do jogo. O vale claro do acampamento
+ * ao fundo e o brasão do título em madeira e pergaminho. Quem já tem
+ * personagem o vê parado junto ao brasão (sem a antiga animação de aceno).
+ */
 export default function Welcome() {
   const { profile } = useGame()
   const { pathname } = useLocation()
   if (pathname === '/' && profile?.character) return <Navigate to="/painel" replace />
   const next = !profile ? '/entrar' : !profile.character ? '/personagem' : '/painel'
   return (
-    <section className="welcome">
-      <ArtImage art="hero-jerusalem" className="hero-bg welcome-bg" priority />
-      <div className="hero-shade" />
-      <div className="welcome-rays" aria-hidden="true" />
-      <div className="container welcome-body">
+    <section className="av-pagina av-abertura">
+      <CenarioFundo cenario={CENARIO_PAGINAS.entrada} />
+      <div className="container av-abertura-corpo">
         {!profile?.character && <StepBar current={1} />}
+        <div className="av-brasao">
+          <p className="av-brasao-selo">Kzann Tech apresenta</p>
+          <h1 className="av-brasao-titulo">Bible Quest</h1>
+          <p className="av-brasao-lema">Uma jornada pelas Escrituras.</p>
+        </div>
         {profile?.character && (
           <div className="welcome-char">
-            <PlayerCharacter live size={170} pose="wave" title={`${profile.character.name} acena para você`} />
+            <PlayerCharacter live size={170} pose="idle" title={`${profile.character.name}, pronto para a jornada`} />
           </div>
         )}
-        <p className="eyebrow">Kzann Tech apresenta</p>
-        <h1 className="display welcome-title">Bible Quest</h1>
-        <p className="hero-slogan">Uma jornada pelas Escrituras.</p>
-        <p className="welcome-msg">Prepare-se para explorar as Escrituras, conhecer grandes histórias e iniciar sua própria jornada.</p>
-        <Link to={next} className="btn btn-gold btn-lg welcome-cta">
-          {profile?.character ? 'Continuar jornada' : 'Começar jornada'} <Icon name="arrowRight" />
-        </Link>
-        <p className="small muted welcome-note">Seu progresso fica salvo neste aparelho. Não pedimos e-mail, telefone nem data de nascimento.</p>
-        <ArtCredit art="hero-jerusalem" />
+        <div className="panel av-abertura-painel stack">
+          <p>Prepare-se para explorar as Escrituras, conhecer grandes histórias e iniciar sua própria jornada.</p>
+          <Link to={next} className="btn btn-gold btn-lg btn-block">
+            {profile?.character ? 'Continuar jornada' : 'Começar jornada'} <Icon name="arrowRight" />
+          </Link>
+          <p className="small muted">Seu progresso fica salvo neste aparelho. Não pedimos e-mail, telefone nem data de nascimento.</p>
+        </div>
       </div>
     </section>
   )

@@ -6,13 +6,16 @@ import { useGame } from '../../state/GameContext'
 import { Character } from '../character/Character'
 import type { IconName } from '../Icon'
 import { GameIcon } from '../GameIcon'
-import type { AlvoAcampamento, CampHandle } from '../../character3d/acampamento'
+import type { AlvoAcampamento, CentralHandle } from '../../character3d/acampamento'
+import { centralGuardada, centralPronta, chaveDaCentral, guardarCentral } from './cicloCentral'
 import type { Pose3D } from '../../character3d/rig'
 
 /*
  * Cena do acampamento: 3D (Three.js) quando o aparelho permite; caso contrário
  * (qualidade "2D" ou sem WebGL), um cenário ilustrado em camadas com o
  * personagem 2D. Os rótulos clicáveis são botões de verdade nos dois casos.
+ * A cena 3D é PERSISTENTE (cicloCentral.ts): criada uma vez por sessão, pausada ao sair da
+ * Central e retomada na volta, sem reconstruir o cenário nem recompilar os shaders.
  */
 
 export interface RotuloAcampamento {
@@ -42,9 +45,11 @@ export const CenaAcampamento = forwardRef<CenaApi, Props>(function CenaAcampamen
   const { settings } = useGame()
   const quality = resolveQuality(settings.graphics)
   const reduced = settings.reduceMotion || (typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches))
-  const [estado, setEstado] = useState<Estado>(quality === '2d' ? '2d' : 'carregando')
+  const chaveCena = chaveDaCentral(quality, reduced, elementos, bauPronto)
+  // volta à Central com a cena guardada e pronta: aparece direto, sem "Montando o acampamento…"
+  const [estado, setEstado] = useState<Estado>(() => (quality === '2d' ? '2d' : centralPronta(chaveCena) ? 'pronto' : 'carregando'))
   const palco = useRef<HTMLDivElement>(null)
-  const handle = useRef<CampHandle | null>(null)
+  const handle = useRef<CentralHandle | null>(null)
   const els = useRef(new Map<AlvoAcampamento, HTMLElement>())
   const selecionar = useRef(onSelect)
   selecionar.current = onSelect
@@ -53,34 +58,46 @@ export const CenaAcampamento = forwardRef<CenaApi, Props>(function CenaAcampamen
 
   useImperativeHandle(ref, () => ({ gesto: (p, s) => handle.current?.gesto(p, s) }), [])
 
-  const chaveElementos = elementos.join(',')
   useEffect(() => {
     if (quality === '2d' || !palco.current) return
     let cancelado = false
     const el = palco.current
-    import('../../character3d/acampamento')
-      .then(({ createCamp }) => {
-        if (cancelado) return
-        handle.current = createCamp(el, ultima.current, {
-          quality,
-          reduced,
-          elementos,
-          bauPronto,
-          rotulos: els.current,
-          onSelect: (a) => selecionar.current(a),
-          onReady: () => !cancelado && setEstado('pronto'),
+    const aoPronto = () => !cancelado && setEstado('pronto')
+    const guardada = centralGuardada<CentralHandle>(chaveCena)
+    if (guardada) {
+      // a mesma cena da visita anterior: só volta à página com os rótulos e callbacks desta tela
+      handle.current = guardada
+      guardada.retomar(el, els.current, (a) => selecionar.current(a), aoPronto)
+      guardada.setAppearance(ultima.current)
+    } else {
+      setEstado('carregando')
+      import('../../character3d/acampamento')
+        .then(({ createCamp }) => {
+          if (cancelado) return
+          const cena = createCamp(el, ultima.current, {
+            quality,
+            reduced,
+            elementos,
+            bauPronto,
+            rotulos: els.current,
+            onSelect: (a) => selecionar.current(a),
+            onReady: aoPronto,
+          })
+          handle.current = cena
+          guardarCentral(chaveCena, cena, el.querySelector('canvas'))
         })
-      })
-      .catch((e) => {
-        console.warn('Cena 3D do acampamento indisponível; usando o cenário 2D.', e)
-        if (!cancelado) setEstado('2d')
-      })
+        .catch((e) => {
+          console.warn('Cena 3D do acampamento indisponível; usando o cenário 2D.', e)
+          if (!cancelado) setEstado('2d')
+        })
+    }
     return () => {
       cancelado = true
-      handle.current?.dispose()
+      // sair da Central PAUSA a cena (não destrói): a volta é imediata e nada é recriado
+      handle.current?.pausar()
       handle.current = null
     }
-  }, [quality, reduced, chaveElementos, bauPronto]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [chaveCena]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const chave = appearanceKey(appearance)
   useEffect(() => {

@@ -11,6 +11,8 @@ import { useGame } from '../../state/GameContext'
 import { StepBar } from './StepBar'
 import { SeletorDeCor } from '../../components/character/editor/SeletorDeCor'
 import { EXPRESSOES, REGIOES_COR, definirCor, definirExpressao, restaurarOriginal } from '../../services/game/aparencia'
+import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
+import { CENARIO_PAGINAS } from '../../data/mapas/cenarios'
 
 /*
  * CRIADOR E GUARDA-ROUPA DO PERSONAGEM
@@ -45,7 +47,7 @@ const HAIR: { id: HairStyle; label: string }[] = [
 const FACES: { id: FaceStyle; label: string; help: string }[] = [
   { id: 'suave', label: 'Suave', help: 'Sobrancelhas naturais' },
   { id: 'marcante', label: 'Sobrancelhas marcantes', help: 'Olhar mais intenso' },
-  { id: 'sardas', label: 'Sardas', help: 'Pele com sardas (no desenho 2D)' },
+  { id: 'sardas', label: 'Sardas', help: 'Sardas no nariz e nas bochechas' },
 ]
 const BODIES: { id: BodyBuild; label: string }[] = [
   { id: 'masculino', label: 'Masculino' },
@@ -79,11 +81,11 @@ function DyePicker({ slot, draft, onChange }: { slot: 'tunica' | 'manto'; draft:
 }
 
 /** Opção com prévia no próprio personagem (botão de rádio acessível). */
-function Opcao({ name, label, checked, onChange, preview, portrait = true, help }: { name: string; label: string; checked: boolean; onChange: () => void; preview: CharacterAppearance; portrait?: boolean; help?: string }) {
+function Opcao({ name, label, checked, onChange, preview, portrait = true, rosto = false, help }: { name: string; label: string; checked: boolean; onChange: () => void; preview: CharacterAppearance; portrait?: boolean; rosto?: boolean; help?: string }) {
   return (
     <label className={`option-card ${checked ? 'is-on' : ''}`}>
       <input type="radio" name={name} checked={checked} onChange={onChange} />
-      <span className="option-preview"><Character appearance={preview} size={portrait ? 76 : 64} portrait={portrait} pose="still" /></span>
+      <span className="option-preview"><Character appearance={preview} size={portrait ? 76 : 64} portrait={portrait} closeup={rosto} pose="still" /></span>
       <strong>{label}</strong>
       {help && <span className="small muted">{help}</span>}
     </label>
@@ -105,9 +107,9 @@ export default function Wardrobe({ mode }: { mode: 'criar' | 'editar' }) {
   const viewer = useRef<CharacterViewApi>(null)
   const [spin, setSpin] = useState(false)
 
-  // Só segue para a chegada depois que o personagem salvo estiver no estado.
+  // Só segue para a Central depois que o personagem salvo estiver no estado.
   useEffect(() => {
-    if (created && saved) navigate('/chegada', { replace: true })
+    if (created && saved) navigate('/painel', { replace: true })
   }, [created, saved, navigate])
 
   if (!profile) return <Navigate to="/entrar" replace />
@@ -160,8 +162,14 @@ export default function Wardrobe({ mode }: { mode: 'criar' | 'editar' }) {
   const female = bodyOf(draft) === 'feminino'
 
   return (
-    <section className="onb wardrobe">
-      <div className="container stack-lg">
+    <PaginaAventura
+      titulo={mode === 'criar' ? 'Personalizar' : 'Guarda-roupa'}
+      subtitulo={mode === 'criar' ? 'Último passo antes da jornada' : 'Vestes e acessórios'}
+      icone="tunica"
+      cenario={mode === 'criar' ? CENARIO_PAGINAS.entrada : CENARIO_PAGINAS.guardaRoupa}
+      voltar={mode === 'criar' ? { para: '/personagem', rotulo: 'Voltar à escolha do personagem' } : undefined}
+    >
+      <div className="wardrobe stack-lg">
         {mode === 'criar' && <StepBar current={4} />}
         <header className="page-header">
           <p className="eyebrow">{mode === 'criar' ? 'Personalização' : 'Guarda-roupa'}</p>
@@ -215,8 +223,8 @@ export default function Wardrobe({ mode }: { mode: 'criar' | 'editar' }) {
                     <div className="option-grid">
                       {BODIES.map((b) => (
                         <Opcao key={b.id} name="body" label={b.label} checked={bodyOf(draft) === b.id} portrait={false}
-                          preview={{ ...draft, body: b.id, beard: b.id === 'feminino' ? 'nenhuma' : draft.beard }}
-                          onChange={() => update({ ...draft, body: b.id, beard: b.id === 'feminino' ? 'nenhuma' : draft.beard })} />
+                          preview={{ ...draft, base: b.id, body: b.id, beard: b.id === 'feminino' ? 'nenhuma' : draft.beard }}
+                          onChange={() => update({ ...draft, base: b.id, body: b.id, beard: b.id === 'feminino' ? 'nenhuma' : draft.beard })} />
                       ))}
                     </div>
                   </fieldset>
@@ -235,7 +243,7 @@ export default function Wardrobe({ mode }: { mode: 'criar' | 'editar' }) {
                     <legend>Rosto</legend>
                     <div className="option-grid">
                       {FACES.map((f) => (
-                        <Opcao key={f.id} name="face" label={f.label} checked={draft.face === f.id || (f.id === 'suave' && draft.face === 'barba')}
+                        <Opcao key={f.id} name="face" rosto label={f.label} checked={draft.face === f.id || (f.id === 'suave' && draft.face === 'barba')}
                           preview={{ ...draft, face: f.id, beard: beardOf(draft) }} onChange={() => update({ ...draft, face: f.id, beard: beardOf(draft) })} />
                       ))}
                     </div>
@@ -244,7 +252,7 @@ export default function Wardrobe({ mode }: { mode: 'criar' | 'editar' }) {
                     <legend>Expressão</legend>
                     <div className="option-grid">
                       {EXPRESSOES.map((e) => (
-                        <Opcao key={e.id} name="expressao" label={e.label} checked={(draft.expressao ?? 'neutra') === e.id}
+                        <Opcao key={e.id} name="expressao" rosto label={e.label} checked={(draft.expressao ?? 'neutra') === e.id}
                           preview={definirExpressao(draft, e.id)} onChange={() => update(definirExpressao(draft, e.id))} />
                       ))}
                     </div>
@@ -292,7 +300,7 @@ export default function Wardrobe({ mode }: { mode: 'criar' | 'editar' }) {
                   <legend>Barba</legend>
                   <div className="option-grid">
                     {BEARDS.map((b) => (
-                      <Opcao key={b.id} name="beard" label={b.label} checked={beardOf(draft) === b.id} preview={{ ...draft, beard: b.id, face: draft.face === 'barba' ? 'suave' : draft.face }}
+                      <Opcao key={b.id} name="beard" rosto label={b.label} checked={beardOf(draft) === b.id} preview={{ ...draft, beard: b.id, face: draft.face === 'barba' ? 'suave' : draft.face }}
                         onChange={() => update({ ...draft, beard: b.id, face: draft.face === 'barba' ? 'suave' : draft.face })} />
                     ))}
                   </div>
@@ -360,6 +368,6 @@ export default function Wardrobe({ mode }: { mode: 'criar' | 'editar' }) {
           )}
         </div>
       </div>
-    </section>
+    </PaginaAventura>
   )
 }

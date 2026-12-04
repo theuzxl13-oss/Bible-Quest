@@ -3,7 +3,7 @@ import type { QuestionInput } from './helpers'
 
 /*
  * Perguntas de toda a Bíblia usadas SOMENTE no Modo Livre (sem experienceId).
- * Citações: Almeida Revista e Corrigida 1911 (domínio público), em revisão.
+ * Citações: Almeida Revista e Corrigida 1911 (domínio público).
  * Onde a redação exata não foi conferida, o enunciado descreve o
  * acontecimento em vez de citar o texto.
  */
@@ -27,7 +27,7 @@ const list: GeneralInput[] = [
   },
   {
     id: 'lv-03', bookId: 'eclesiastes', type: 'book', difficulty: 2, category: 'livros',
-    prompt: 'Em qual livro está escrito: "Tudo tem o seu tempo determinado, e há tempo para todo o propósito debaixo do céu"?',
+    prompt: 'Em qual livro está escrito: "Tudo tem o seu tempo determinado, e todo o propósito debaixo do céu tem o seu tempo"?',
     options: ['Eclesiastes', 'Provérbios', 'Jó', 'Salmos'], answer: 0,
     explanation: 'Eclesiastes 3 lista vários "tempos" da vida humana.',
     reference: 'Eclesiastes 3:1',
@@ -41,7 +41,7 @@ const list: GeneralInput[] = [
   },
   {
     id: 'lv-05', bookId: '1-corintios', type: 'book', difficulty: 2, category: 'livros',
-    prompt: 'Em qual carta está escrito: "O amor é sofredor, é benigno"?',
+    prompt: 'Em qual carta está escrito: "A caridade é sofredora, é benigna"?',
     options: ['1 Coríntios', 'Gálatas', 'Efésios', '1 Pedro'], answer: 0,
     explanation: '1 Coríntios 13 é conhecido como o capítulo do amor.',
     reference: '1 Coríntios 13:4',
@@ -107,7 +107,7 @@ const list: GeneralInput[] = [
     prompt: 'Em qual livro está o relato da reconstrução dos muros de Jerusalém após o exílio?',
     options: ['Neemias', 'Ageu', 'Lamentações', 'Josué'], answer: 0,
     explanation: 'Neemias, copeiro do rei persa, lidera a reconstrução dos muros.',
-    reference: 'Neemias 2:17–18; 6:15',
+    reference: 'Neemias 1:11; 2:17–18; 6:15',
   },
   {
     id: 'lv-15', bookId: 'rute', type: 'book', difficulty: 2, category: 'livros',
@@ -130,7 +130,7 @@ const list: GeneralInput[] = [
     clues: ['Fui pastor de ovelhas em Belém.', 'Fui ungido por Samuel ainda jovem.', 'Venci o gigante Golias.'],
     options: ['Davi', 'Saul', 'Salomão', 'Samuel'], answer: 0,
     explanation: 'Davi foi ungido por Samuel e mais tarde se tornou rei de Israel.',
-    reference: '1 Samuel 16:11–13; 17:49–50',
+    reference: '1 Samuel 16:1, 11–13; 17:49–50',
   },
   {
     id: 'ge-02', bookId: 'ester', type: 'whoami', difficulty: 2, category: 'personagens',
@@ -154,7 +154,7 @@ const list: GeneralInput[] = [
     clues: ['Sou filho de Davi.', 'Pedi a Deus um coração entendido para julgar o povo.', 'Edifiquei o templo em Jerusalém.'],
     options: ['Salomão', 'Roboão', 'Ezequias', 'Josias'], answer: 0,
     explanation: 'Salomão pediu sabedoria e construiu o primeiro templo.',
-    reference: '1 Reis 3:9; 6:1, 14',
+    reference: '1 Reis 2:12; 3:9; 6:1, 14',
   },
   {
     id: 'ge-05', bookId: '2-reis', type: 'whoami', difficulty: 3, category: 'personagens',
@@ -191,7 +191,7 @@ const list: GeneralInput[] = [
     prompt: 'Davi foi o primeiro rei de Israel.',
     answer: false,
     explanation: 'O primeiro rei foi Saul, ungido por Samuel. Davi veio depois.',
-    reference: '1 Samuel 10:1; 16:13',
+    reference: '1 Samuel 10:1, 24; 11:15; 16:13',
   },
   {
     id: 'ge-10', bookId: 'apocalipse', type: 'truefalse', difficulty: 1, category: 'livros',

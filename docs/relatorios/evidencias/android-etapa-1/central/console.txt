@@ -1,0 +1,197 @@
+--------- beginning of main
+12-01 15:01:40.388 I/chromium(10333): [1201/150140.388382:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-01 15:01:40.562 W/chromium(10333): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-01 15:01:40.600 E/chromium(10333): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.kzanntech.biblequest/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-01 15:01:40.601 E/chromium(10333): [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-01 15:01:40.601 E/chromium(10333): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.kzanntech.biblequest/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-01 15:01:40.601 E/chromium(10333): [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-01 15:01:40.736 D/Capacitor(10333): Starting BridgeActivity
+12-01 15:01:40.793 D/Capacitor(10333): Registering plugin instance: CapacitorCookies
+12-01 15:01:40.805 D/Capacitor(10333): Registering plugin instance: WebView
+12-01 15:01:40.814 D/Capacitor(10333): Registering plugin instance: CapacitorHttp
+12-01 15:01:40.815 D/Capacitor(10333): Registering plugin instance: SystemBars
+12-01 15:01:40.821 D/Capacitor(10333): Registering plugin instance: App
+12-01 15:01:40.828 D/Capacitor(10333): Registering plugin instance: Browser
+12-01 15:01:40.835 D/Capacitor(10333): Registering plugin instance: SplashScreen
+12-01 15:01:40.892 W/Capacitor(10333): Unable to read file at path public/plugins
+12-01 15:01:40.899 D/Capacitor(10333): Loading app at https://localhost
+12-01 15:01:40.976 W/chromium(10394): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-01 15:01:40.976 W/chromium(10394): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-01 15:01:40.976 W/chromium(10394): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-01 15:01:40.999 D/Capacitor(10333): App started
+12-01 15:01:41.031 D/Capacitor(10333): App resumed
+12-01 15:01:41.066 W/chromium(10333): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-01 15:01:41.135 D/Capacitor(10333): Handling local request: https://localhost/
+12-01 15:01:41.455 D/Capacitor(10333): Handling local request: https://localhost/assets/index-CVmwZU6q.js
+12-01 15:01:41.458 D/Capacitor(10333): Handling local request: https://localhost/assets/index-CGtMQa9N.css
+12-01 15:01:41.687 W/chromium( 3046): [WARNING:controller_impl.cc(1187)] Background download complete, client: 6, completion type: 0, file size:24028
+12-01 15:01:41.955 I/chromium(10465): [INFO:child_process_service.cc(73)] ChildProcessService: Exiting child process.
+12-01 15:01:42.204 E/chromium(10394): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:01:42.207 E/chromium(10394): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:01:42.267 D/Capacitor(10333): Handling local request: https://localhost/assets/nativo-CiOhFBuC.js
+12-01 15:01:42.379 D/Capacitor(10333): Handling local request: https://localhost/assets/inter-latin-wght-normal-Dx4kXJAl.woff2
+12-01 15:01:42.381 D/Capacitor(10333): Handling local request: https://localhost/assets/cinzel-latin-700-normal-Dkw14w9r.woff2
+12-01 15:01:42.410 D/Capacitor(10333): Handling local request: https://localhost/assets/runtime-DJWNAP3-.js
+12-01 15:01:42.423 E/chromium(10394): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:01:42.425 E/chromium(10394): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:01:42.434 D/Capacitor(10333): Handling local request: https://localhost/favicon.svg
+12-01 15:01:42.447 D/Capacitor(10333): Handling local request: https://localhost/favicon.svg
+12-01 15:01:42.447 D/Capacitor(10333): Handling local request: https://localhost/favicon.svg
+12-01 15:01:42.466 I/Capacitor/Console(10333): File:  - Line 350 - Msg: [object Object]
+12-01 15:01:42.476 V/Capacitor(10333): callback: 92258259, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-01 15:01:42.499 I/Capacitor/Console(10333): File:  - Line 350 - Msg: [object Object]
+12-01 15:01:42.508 V/Capacitor(10333): callback: 92258260, pluginId: SplashScreen, methodName: hide, methodData: {"fadeOutDuration":200}
+12-01 15:01:42.519 I/Capacitor/Console(10333): File:  - Line 334 - Msg: undefined
+12-01 15:01:42.527 D/Capacitor(10333): Handling local request: https://localhost/assets/acampamento-B2FIcwaK.js
+12-01 15:01:57.414 D/Capacitor(10333): Handling local request: https://localhost/models/personagem/heroi-masculino-leve.glb
+12-01 15:02:12.470 D/Capacitor(10333): Handling local request: https://localhost/favicon.svg
+12-01 15:04:23.438 I/chromium(12489): [1201/150423.429399:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-01 15:04:23.538 W/chromium(12489): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-01 15:04:23.703 D/Capacitor(12489): Starting BridgeActivity
+12-01 15:04:23.731 D/Capacitor(12489): Registering plugin instance: CapacitorCookies
+12-01 15:04:23.736 D/Capacitor(12489): Registering plugin instance: WebView
+12-01 15:04:23.739 D/Capacitor(12489): Registering plugin instance: CapacitorHttp
+12-01 15:04:23.743 D/Capacitor(12489): Registering plugin instance: SystemBars
+12-01 15:04:23.748 D/Capacitor(12489): Registering plugin instance: App
+12-01 15:04:23.749 D/Capacitor(12489): Registering plugin instance: Browser
+12-01 15:04:23.753 D/Capacitor(12489): Registering plugin instance: SplashScreen
+12-01 15:04:23.794 W/Capacitor(12489): Unable to read file at path public/plugins
+12-01 15:04:23.798 D/Capacitor(12489): Loading app at https://localhost
+12-01 15:04:23.852 D/Capacitor(12489): App started
+12-01 15:04:23.861 D/Capacitor(12489): App resumed
+12-01 15:04:23.870 W/chromium(12560): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-01 15:04:23.870 W/chromium(12560): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-01 15:04:23.870 W/chromium(12560): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-01 15:04:23.934 D/Capacitor(12489): Handling local request: https://localhost/
+12-01 15:04:24.113 W/chromium(12489): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-01 15:04:24.246 D/Capacitor(12489): Handling local request: https://localhost/assets/index-CVmwZU6q.js
+12-01 15:04:24.248 D/Capacitor(12489): Handling local request: https://localhost/assets/index-CGtMQa9N.css
+12-01 15:04:24.708 D/Capacitor(12489): Handling local request: https://localhost/assets/nativo-CiOhFBuC.js
+12-01 15:04:24.924 D/Capacitor(12489): Handling local request: https://localhost/assets/inter-latin-wght-normal-Dx4kXJAl.woff2
+12-01 15:04:24.925 D/Capacitor(12489): Handling local request: https://localhost/assets/cinzel-latin-700-normal-Dkw14w9r.woff2
+12-01 15:04:24.945 E/chromium(12560): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:04:24.945 E/chromium(12560): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:04:24.958 D/Capacitor(12489): Handling local request: https://localhost/assets/runtime-DJWNAP3-.js
+12-01 15:04:24.962 E/chromium(12560): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:04:24.970 E/chromium(12560): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:04:24.975 D/Capacitor(12489): Handling local request: https://localhost/favicon.svg
+12-01 15:04:24.976 I/Capacitor/Console(12489): File:  - Line 350 - Msg: [object Object]
+12-01 15:04:24.982 D/Capacitor(12489): Handling local request: https://localhost/favicon.svg
+12-01 15:04:24.985 D/Capacitor(12489): Handling local request: https://localhost/favicon.svg
+12-01 15:04:24.994 V/Capacitor(12489): callback: 11961655, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-01 15:04:24.998 I/Capacitor/Console(12489): File:  - Line 350 - Msg: [object Object]
+12-01 15:04:25.010 V/Capacitor(12489): callback: 11961656, pluginId: SplashScreen, methodName: hide, methodData: {"fadeOutDuration":200}
+12-01 15:04:25.019 D/Capacitor(12489): Handling local request: https://localhost/assets/acampamento-B2FIcwaK.js
+12-01 15:04:25.026 E/chromium(12560): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:04:25.033 E/chromium(12560): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:04:25.155 I/Capacitor/Console(12489): File:  - Line 334 - Msg: undefined
+12-01 15:04:33.974 D/Capacitor(12489): Handling local request: https://localhost/models/personagem/heroi-masculino-leve.glb
+12-01 15:04:46.499 D/Capacitor(12489): Handling local request: https://localhost/favicon.svg
+12-01 15:06:22.296 W/chromium(12390): [1201/150622.295676:WARNING:dns_config_service_android.cc(69)] Failed to read DnsConfig.
+12-01 15:06:22.305 W/chromium(12390): [1201/150622.305165:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "true
+12-01 15:06:22.305 W/chromium(12390): 
+12-01 15:06:30.424 D/Capacitor(12489): Handling local request: https://localhost/#/painel
+12-01 15:06:32.121 D/Capacitor(12489): Handling local request: https://localhost/assets/index-CVmwZU6q.js
+12-01 15:06:32.123 D/Capacitor(12489): Handling local request: https://localhost/assets/index-CGtMQa9N.css
+12-01 15:06:32.206 D/Capacitor(12489): Handling local request: https://localhost/assets/nativo-CiOhFBuC.js
+12-01 15:06:32.259 D/Capacitor(12489): Handling local request: https://localhost/assets/inter-latin-wght-normal-Dx4kXJAl.woff2
+12-01 15:06:32.262 D/Capacitor(12489): Handling local request: https://localhost/assets/cinzel-latin-700-normal-Dkw14w9r.woff2
+12-01 15:06:32.273 D/Capacitor(12489): Handling local request: https://localhost/favicon.svg
+12-01 15:06:32.295 D/Capacitor(12489): Handling local request: https://localhost/assets/acampamento-B2FIcwaK.js
+12-01 15:06:32.300 D/Capacitor(12489): Handling local request: https://localhost/assets/runtime-DJWNAP3-.js
+12-01 15:06:32.319 I/Capacitor/Console(12489): File:  - Line 350 - Msg: [object Object]
+12-01 15:06:32.501 I/Capacitor/Console(12489): File:  - Line 350 - Msg: [object Object]
+12-01 15:06:32.504 V/Capacitor(12489): callback: 60976735, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-01 15:06:32.722 V/Capacitor(12489): callback: 60976736, pluginId: SplashScreen, methodName: hide, methodData: {"fadeOutDuration":200}
+12-01 15:06:33.004 D/Capacitor(12489): Handling local request: https://localhost/models/personagem/heroi-masculino-leve.glb
+12-01 15:06:43.512 I/Capacitor/Console(12489): File:  - Line 334 - Msg: undefined
+12-01 15:08:19.734 I/chromium(14231): [1201/150819.729368:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-01 15:08:19.780 W/chromium(14231): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-01 15:08:19.863 D/Capacitor(14231): Starting BridgeActivity
+12-01 15:08:19.884 D/Capacitor(14231): Registering plugin instance: CapacitorCookies
+12-01 15:08:19.886 D/Capacitor(14231): Registering plugin instance: WebView
+12-01 15:08:19.887 D/Capacitor(14231): Registering plugin instance: CapacitorHttp
+12-01 15:08:19.889 D/Capacitor(14231): Registering plugin instance: SystemBars
+12-01 15:08:19.890 D/Capacitor(14231): Registering plugin instance: App
+12-01 15:08:19.892 D/Capacitor(14231): Registering plugin instance: Browser
+12-01 15:08:19.894 D/Capacitor(14231): Registering plugin instance: SplashScreen
+12-01 15:08:19.915 W/Capacitor(14231): Unable to read file at path public/plugins
+12-01 15:08:19.918 D/Capacitor(14231): Loading app at https://localhost
+12-01 15:08:19.952 D/Capacitor(14231): App started
+12-01 15:08:19.952 W/chromium(14257): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-01 15:08:19.952 W/chromium(14257): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-01 15:08:19.953 W/chromium(14257): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-01 15:08:19.958 D/Capacitor(14231): App resumed
+12-01 15:08:19.996 D/Capacitor(14231): Handling local request: https://localhost/
+12-01 15:08:20.094 W/chromium(14231): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-01 15:08:20.152 D/Capacitor(14231): Handling local request: https://localhost/assets/index-CVmwZU6q.js
+12-01 15:08:20.154 D/Capacitor(14231): Handling local request: https://localhost/assets/index-CGtMQa9N.css
+12-01 15:08:20.300 D/Capacitor(14231): Handling local request: https://localhost/assets/nativo-CiOhFBuC.js
+12-01 15:08:20.362 D/Capacitor(14231): Handling local request: https://localhost/assets/inter-latin-wght-normal-Dx4kXJAl.woff2
+12-01 15:08:20.363 D/Capacitor(14231): Handling local request: https://localhost/assets/cinzel-latin-700-normal-Dkw14w9r.woff2
+12-01 15:08:20.364 E/chromium(14257): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:08:20.364 E/chromium(14257): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:08:20.371 D/Capacitor(14231): Handling local request: https://localhost/assets/runtime-DJWNAP3-.js
+12-01 15:08:20.371 D/Capacitor(14231): Handling local request: https://localhost/favicon.svg
+12-01 15:08:20.374 E/chromium(14257): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:08:20.375 E/chromium(14257): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:08:20.381 D/Capacitor(14231): Handling local request: https://localhost/favicon.svg
+12-01 15:08:20.386 I/Capacitor/Console(14231): File:  - Line 350 - Msg: [object Object]
+12-01 15:08:20.391 D/Capacitor(14231): Handling local request: https://localhost/favicon.svg
+12-01 15:08:20.394 V/Capacitor(14231): callback: 98339875, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-01 15:08:20.402 I/Capacitor/Console(14231): File:  - Line 350 - Msg: [object Object]
+12-01 15:08:20.410 V/Capacitor(14231): callback: 98339876, pluginId: SplashScreen, methodName: hide, methodData: {"fadeOutDuration":200}
+12-01 15:08:20.423 E/chromium(14257): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:08:20.423 E/chromium(14257): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:08:20.438 D/Capacitor(14231): Handling local request: https://localhost/assets/acampamento-B2FIcwaK.js
+12-01 15:08:20.537 I/Capacitor/Console(14231): File:  - Line 334 - Msg: undefined
+12-01 15:08:30.980 D/Capacitor(14231): Handling local request: https://localhost/models/personagem/heroi-masculino-leve.glb
+12-01 15:08:42.308 D/Capacitor(14231): Handling local request: https://localhost/favicon.svg
+12-01 15:09:44.396 D/Capacitor(14231): App paused
+12-01 15:09:45.484 D/Capacitor(14231): App stopped
+12-01 15:09:45.484 D/Capacitor(14231): Saving instance state!
+12-01 15:09:46.820 D/Capacitor(14231): App restarted
+12-01 15:09:46.820 D/Capacitor(14231): App started
+12-01 15:09:46.871 D/Capacitor(14231): App resumed
+12-01 15:10:20.115 I/chromium(15439): [1201/151020.110159:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-01 15:10:20.214 W/chromium(15439): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-01 15:10:20.285 E/chromium(15439): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.kzanntech.biblequest/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-01 15:10:20.285 E/chromium(15439): [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-01 15:10:20.396 D/Capacitor(15439): Starting BridgeActivity
+12-01 15:10:20.419 D/Capacitor(15439): Registering plugin instance: CapacitorCookies
+12-01 15:10:20.422 D/Capacitor(15439): Registering plugin instance: WebView
+12-01 15:10:20.423 D/Capacitor(15439): Registering plugin instance: CapacitorHttp
+12-01 15:10:20.426 D/Capacitor(15439): Registering plugin instance: SystemBars
+12-01 15:10:20.429 D/Capacitor(15439): Registering plugin instance: App
+12-01 15:10:20.431 D/Capacitor(15439): Registering plugin instance: Browser
+12-01 15:10:20.434 D/Capacitor(15439): Registering plugin instance: SplashScreen
+12-01 15:10:20.463 W/Capacitor(15439): Unable to read file at path public/plugins
+12-01 15:10:20.469 D/Capacitor(15439): Loading app at https://localhost
+12-01 15:10:20.535 D/Capacitor(15439): App started
+12-01 15:10:20.549 D/Capacitor(15439): App resumed
+12-01 15:10:20.554 W/chromium(15505): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-01 15:10:20.554 W/chromium(15505): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-01 15:10:20.554 W/chromium(15505): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-01 15:10:20.638 D/Capacitor(15439): Handling local request: https://localhost/
+12-01 15:10:20.641 W/chromium(15439): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-01 15:10:20.927 D/Capacitor(15439): Handling local request: https://localhost/assets/index-CVmwZU6q.js
+12-01 15:10:20.928 D/Capacitor(15439): Handling local request: https://localhost/assets/index-CGtMQa9N.css
+12-01 15:10:21.507 D/Capacitor(15439): Handling local request: https://localhost/assets/nativo-CiOhFBuC.js
+12-01 15:10:21.596 D/Capacitor(15439): Handling local request: https://localhost/assets/inter-latin-wght-normal-Dx4kXJAl.woff2
+12-01 15:10:21.598 D/Capacitor(15439): Handling local request: https://localhost/assets/cinzel-latin-700-normal-Dkw14w9r.woff2
+12-01 15:10:21.638 E/chromium(15505): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:10:21.641 E/chromium(15505): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:10:21.715 D/Capacitor(15439): Handling local request: https://localhost/assets/runtime-DJWNAP3-.js
+12-01 15:10:21.726 E/chromium(15505): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:10:21.729 E/chromium(15505): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:10:21.735 D/Capacitor(15439): Handling local request: https://localhost/favicon.svg
+12-01 15:10:21.743 D/Capacitor(15439): Handling local request: https://localhost/favicon.svg
+12-01 15:10:21.744 D/Capacitor(15439): Handling local request: https://localhost/favicon.svg
+12-01 15:10:21.754 I/Capacitor/Console(15439): File:  - Line 350 - Msg: [object Object]
+12-01 15:10:21.761 V/Capacitor(15439): callback: 220952, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-01 15:10:21.797 I/Capacitor/Console(15439): File:  - Line 350 - Msg: [object Object]
+12-01 15:10:21.808 V/Capacitor(15439): callback: 220953, pluginId: SplashScreen, methodName: hide, methodData: {"fadeOutDuration":200}
+12-01 15:10:21.996 I/Capacitor/Console(15439): File:  - Line 334 - Msg: undefined
+12-01 15:10:22.146 D/Capacitor(15439): Handling local request: https://localhost/assets/acampamento-B2FIcwaK.js
+12-01 15:10:30.325 D/Capacitor(15439): Handling local request: https://localhost/models/personagem/heroi-masculino-leve.glb
+12-01 15:10:53.830 D/Capacitor(15439): Handling local request: https://localhost/favicon.svg

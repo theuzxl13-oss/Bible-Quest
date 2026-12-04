@@ -6,7 +6,7 @@ export const GENESIS_EXTRA_QUESTIONS = bank('genesis', [
   {
     id: 'hm-01', experienceId: 'gn-homem-mulher', type: 'complete', difficulty: 1, category: 'versiculos',
     prompt: 'Complete o versículo.',
-    verse: 'Não é bom que o homem esteja ____; far-lhe-ei uma adjutora que esteja como diante dele.',
+    verse: 'Não é bom que o homem esteja ____; far-lhe-ei uma ajudadora que esteja como diante dele.',
     options: ['só', 'triste', 'cansado', 'longe'], answer: 0,
     explanation: 'Depois dessa afirmação, Adão dá nome aos animais e em seguida a mulher é formada.',
     reference: 'Gênesis 2:18',
@@ -36,7 +36,7 @@ export const GENESIS_EXTRA_QUESTIONS = bank('genesis', [
   {
     id: 'ed-02', experienceId: 'gn-eden', type: 'complete', difficulty: 1, category: 'versiculos',
     prompt: 'Complete o versículo.',
-    verse: 'E o Senhor Deus fez brotar da terra toda árvore agradável à vista e boa para comida, e a árvore da ____ no meio do jardim, e a árvore da ciência do bem e do mal.',
+    verse: 'E o Senhor Deus fez brotar da terra toda a árvore agradável à vista e boa para comida, e a árvore da ____ no meio do jardim, e a árvore da ciência do bem e do mal.',
     options: ['vida', 'sabedoria', 'luz', 'paz'], answer: 0,
     explanation: 'Gênesis 2:9 menciona duas árvores especiais no jardim.',
     reference: 'Gênesis 2:9',
@@ -110,7 +110,7 @@ export const GENESIS_EXTRA_QUESTIONS = bank('genesis', [
   {
     id: 'co-01', experienceId: 'gn-corrupcao', type: 'whoami', difficulty: 2, category: 'personagens',
     prompt: 'Quem sou eu?',
-    clues: ['Fui pai de Matusalém.', 'Andei com Deus.', 'Não fui mais visto, porque Deus para si me tomou.'],
+    clues: ['Fui pai de Matusalém.', 'Andei com Deus.', 'Já não estava mais, porque Deus para si me tomou.'],
     options: ['Enoque', 'Noé', 'Sete', 'Lameque'], answer: 0,
     explanation: 'Enoque é lembrado em Hebreus 11:5 como exemplo de fé.',
     reference: 'Gênesis 5:21–24',
@@ -139,7 +139,7 @@ export const GENESIS_EXTRA_QUESTIONS = bank('genesis', [
   {
     id: 'co-05', experienceId: 'gn-corrupcao', type: 'complete', difficulty: 1, category: 'versiculos',
     prompt: 'Complete o versículo.',
-    verse: 'E andou Enoque com ____; e não se viu mais, porquanto Deus para si o tomou.',
+    verse: 'E andou Enoque com ____; e não estava mais, porquanto Deus para si o tomou.',
     options: ['Deus', 'Noé', 'os anjos', 'seu pai'], answer: 0,
     explanation: 'A expressão "andar com Deus" descreve uma vida de comunhão com Ele.',
     reference: 'Gênesis 5:24',
@@ -220,7 +220,7 @@ export const GENESIS_EXTRA_QUESTIONS = bank('genesis', [
   {
     id: 'je-04', experienceId: 'gn-jaco-esau', type: 'complete', difficulty: 1, category: 'versiculos',
     prompt: 'Complete o versículo.',
-    verse: 'E sonhou: e eis uma ____ posta na terra, cujo topo tocava nos céus.',
+    verse: 'E sonhou: e eis uma ____ era posta na terra, cujo topo tocava nos céus.',
     options: ['escada', 'torre', 'coluna', 'árvore'], answer: 0,
     explanation: 'No sonho, os anjos de Deus subiam e desciam pela escada.',
     reference: 'Gênesis 28:12',
@@ -263,6 +263,6 @@ export const GENESIS_EXTRA_QUESTIONS = bank('genesis', [
       { a: 'Rebeca', b: 'Mãe dos gêmeos' },
     ],
     explanation: 'Labão era irmão de Rebeca e, portanto, tio de Jacó.',
-    reference: 'Gênesis 25:27; 29:10, 16',
+    reference: 'Gênesis 25:24–27; 29:10, 16',
   },
 ])

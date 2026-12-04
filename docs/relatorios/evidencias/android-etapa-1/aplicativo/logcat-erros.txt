@@ -1,0 +1,28 @@
+--------- beginning of main
+12-01 14:55:28.435  2831  2954 E chromium: [ERROR:simple_version_upgrade.cc(151)] Failed to write a new fake index.
+12-01 14:55:32.096  2945  3037 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:55:32.138  2945  3037 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:55:34.749  3126  3126 E chromium: [1201/145534.749725:ERROR:aw_component_update_service.cc(285)] No directory found for component llkgjffcdpffmhiakmfcdcblohccpfmo
+12-01 14:55:36.135  2945  3037 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:55:36.154  2945  3037 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:56:05.338  4391  4463 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.kzanntech.biblequest/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-01 14:56:05.338  4391  4463 E chromium: [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-01 14:56:05.340  4391  4466 E chromium: [ERROR:simple_index_file.cc(304)] Could not create a directory to hold the index file
+12-01 14:56:06.850  4457  4550 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:56:06.851  4457  4550 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:56:06.884  4457  4550 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:56:06.884  4457  4550 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:56:37.813  5254  5379 E chromium: [ERROR:simple_version_upgrade.cc(151)] Failed to write a new fake index.
+12-01 14:56:37.815  5254  5369 E chromium: [ERROR:simple_version_upgrade.cc(151)] Failed to write a new fake index.
+12-01 14:56:41.538  5366  5458 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:56:41.539  5366  5458 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:56:41.556  5366  5458 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:56:41.574  5366  5458 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:59:11.470  7504  7570 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:59:11.471  7504  7570 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:59:11.517  7504  7570 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 14:59:11.517  7504  7570 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:00:24.074  9514  9567 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:00:24.074  9514  9567 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:00:24.085  9514  9567 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-01 15:00:24.086  9514  9567 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw

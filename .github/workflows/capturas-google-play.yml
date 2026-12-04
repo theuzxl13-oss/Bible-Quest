@@ -1,0 +1,111 @@
+name: Capturas da Google Play (APK 1.0.0 no emulador)
+
+# Capturas de tela REAIS para a página do Bible Quest na Google Play.
+# - Compila o APK de depuração deste commit (mesmo jogo do build de lançamento; o de depuração é o
+#   único que o Playwright consegue conduzir) e confere que a versão é a do package.json.
+# - Roda num emulador Android 16 (API 36) com perfil pixel_2: tela 1080 × 1920 (9:16).
+# - tools/google-play/capturas-emulador.cjs cria a jogadora PELA INTERFACE do jogo e captura as telas
+#   só quando estão prontas, sem avisos do sistema.
+# - Grava as capturas (PNG de 24 bits, sem transparência) em docs/lancamento/google-play/capturas/
+#   nesta mesma branch (só documentação). Não gera AAB, não usa chaves e não publica nada.
+
+on:
+  push:
+    branches: ['claude/google-play-recursos']
+    paths:
+      - '.github/workflows/capturas-google-play.yml'
+      - 'tools/google-play/capturas-emulador.cjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: capturas-google-play
+  cancel-in-progress: true
+
+jobs:
+  capturas:
+    name: APK 1.0.0 e capturas no emulador (1080 × 1920)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: SDK do Android (plataforma 36 e build-tools 36)
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Build do aplicativo e APK de depuração
+        run: |
+          npm ci
+          npm run build:android
+          npx cap sync android
+          (cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug)
+
+      - name: Conferir a versão do APK
+        run: |
+          VERSAO=$(node -p "require('./package.json').version")
+          AAPT2=$(ls "$ANDROID_HOME"/build-tools/36.0.0/aapt2)
+          "$AAPT2" dump badging android/app/build/outputs/apk/debug/app-debug.apk | head -1 | tee badging.txt
+          grep -q "versionName='$VERSAO'" badging.txt || { echo "::error::APK não é a versão $VERSAO"; exit 1; }
+          echo "VERSAO=$VERSAO" >> "$GITHUB_ENV"
+
+      - name: Playwright (só a biblioteca, para conduzir o WebView do aplicativo)
+        run: npm install --no-save --no-package-lock playwright@1.63.0
+
+      - name: Habilitar a aceleração (KVM)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Emulador e capturas
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            adb shell wm size
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            node tools/google-play/capturas-emulador.cjs capturas-brutas
+
+      - name: Gravar as capturas na branch (PNG de 24 bits)
+        run: |
+          DEST=docs/lancamento/google-play/capturas
+          mkdir -p "$DEST"
+          python3 -m pip install --quiet pillow
+          python3 - capturas-brutas "$DEST" <<'PY'
+          import json, pathlib, sys
+          from PIL import Image
+          origem, destino = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+          for f in sorted(origem.glob('*.png')):
+              im = Image.open(f).convert('RGB')
+              w, h = im.size
+              assert max(w, h) <= 2 * min(w, h), f'{f.name}: proporção acima de 2:1 ({w}x{h})'
+              assert 320 <= min(w, h) and max(w, h) <= 3840, f'{f.name}: dimensões fora do limite ({w}x{h})'
+              im.save(destino / f.name, optimize=True)
+              print(f.name, im.size, im.mode)
+          PY
+          cp capturas-brutas/capturas.json "$DEST/capturas.json"
+          cp badging.txt "$DEST/apk-badging.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          git commit -m "Google Play: capturas reais do APK $VERSAO no emulador 1080 × 1920 (execução ${{ github.run_id }}) [skip ci]"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"

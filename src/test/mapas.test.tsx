@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import App from '../App'
@@ -94,6 +94,15 @@ describe('mapa de aventura do Modo História', () => {
     await user.click(await screen.findByRole('button', { name: 'Como funciona o mapa' }))
     const ajuda = screen.getByRole('dialog', { name: 'Como funciona' })
     expect(within(ajuda).getByText(/separado do modo quiz/i)).toBeInTheDocument()
+  })
+})
+
+describe('reformulação visual: abertura do mundo removida', () => {
+  it('o mundo aberto pela primeira vez é registrado como visto, sem a antiga tela de abertura', async () => {
+    const { services } = setup('/historia', (p) => { p.worldsSeen = [] })
+    expect(await screen.findByRole('heading', { name: 'Modo História', level: 1 })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /entrar no mundo/i })).not.toBeInTheDocument()
+    await waitFor(() => expect(services.progress.load().worldsSeen).toContain('mundo-genesis'))
   })
 })
 

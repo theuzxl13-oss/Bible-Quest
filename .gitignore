@@ -8,3 +8,7 @@ lab/
 tools/personagem/fonte/
 tools/personagem/saida/
 __pycache__/
+# chaves de assinatura do Android: NUNCA no repositório
+*.jks
+*.keystore
+keystore.properties

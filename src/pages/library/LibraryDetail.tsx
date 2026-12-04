@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArtImage } from '../../components/ArtImage'
 import { Icon } from '../../components/Icon'
@@ -13,6 +14,17 @@ import { useGame } from '../../state/GameContext'
 import NotFound from '../NotFound'
 import { firstPhaseWith } from './Library'
 import { DATING_LABEL, TIMELINE } from '../../data/timeline'
+import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
+import { CENARIO_PAGINAS } from '../../data/mapas/cenarios'
+
+/** Moldura das fichas da Biblioteca: a Sala de Estudos ao fundo e o botão de voltar à aba de origem. */
+function FichaAventura({ subtitulo, aba, children }: { subtitulo: string; aba: string; children: ReactNode }) {
+  return (
+    <PaginaAventura titulo="Biblioteca" subtitulo={subtitulo} icone="book" cenario={CENARIO_PAGINAS.biblioteca} voltar={{ para: `/biblioteca${aba}`, rotulo: 'Voltar à Biblioteca' }} estreita>
+      {children}
+    </PaginaAventura>
+  )
+}
 
 function PhaseLinks({ ids }: { ids: string[] }) {
   const { progress } = useGame()
@@ -34,12 +46,14 @@ function PhaseLinks({ ids }: { ids: string[] }) {
 
 function Locked({ label, phase }: { label: string; phase?: string }) {
   return (
-    <div className="container section narrow center stack">
-      <Icon name="lock" size={36} />
-      <h1>Ficha ainda bloqueada</h1>
-      <p className="muted">Você vai conhecer {label} {phase ? `na fase ${phaseNumber(phase)}` : 'em uma próxima fase'} da jornada.</p>
-      <Link to="/biblioteca" className="btn btn-gold">Voltar à Biblioteca</Link>
-    </div>
+    <FichaAventura subtitulo="Ficha bloqueada" aba="">
+      <section className="panel center stack">
+        <Icon name="lock" size={36} />
+        <h1>Ficha ainda bloqueada</h1>
+        <p className="muted">Você vai conhecer {label} {phase ? `na fase ${phaseNumber(phase)}` : 'em uma próxima fase'} da jornada.</p>
+        <Link to="/biblioteca" className="btn btn-gold">Voltar à Biblioteca</Link>
+      </section>
+    </FichaAventura>
   )
 }
 
@@ -51,8 +65,8 @@ export function CharacterSheet() {
   if (!progress.library.characters[c.id]) return <Locked label="este personagem" phase={firstPhaseWith('characters', c.id)?.id} />
   const phases = STORY_SEQUENCE.filter((e) => e.characters.includes(c.id)).map((e) => e.id)
   return (
-    <article className="container section narrow stack-lg sheet">
-      <Link to="/biblioteca" className="back-link"><Icon name="arrowLeft" size={16} /> Biblioteca</Link>
+    <FichaAventura subtitulo="Personagem bíblico" aba="">
+      <article className="panel stack-lg sheet">
       <header className="sheet-head">
         <span className="portrait sheet-portrait"><ArtImage art={c.image} focus={c.focus} className="portrait-img" sizes="160px" /></span>
         <div>
@@ -98,7 +112,8 @@ export function CharacterSheet() {
       <section><h2>Lições</h2><ul className="bullets">{c.lessons.map((l) => <li key={l}>{l}</li>)}</ul></section>
       <section><h2>Referências bíblicas</h2><ul className="refs-inline">{c.references.map((r) => <li key={r}>{r}</li>)}</ul></section>
       <section><h2>Na jornada</h2><PhaseLinks ids={phases} /></section>
-    </article>
+      </article>
+    </FichaAventura>
   )
 }
 
@@ -110,8 +125,8 @@ export function PlaceSheet() {
   if (!progress.library.places[pl.id]) return <Locked label="este lugar" phase={firstPhaseWith('places', pl.id)?.id} />
   const phases = STORY_SEQUENCE.filter((e) => e.places.includes(pl.id)).map((e) => e.id)
   return (
-    <article className="container section narrow stack-lg sheet">
-      <Link to="/biblioteca?aba=lugares" className="back-link"><Icon name="arrowLeft" size={16} /> Biblioteca</Link>
+    <FichaAventura subtitulo="Lugar bíblico" aba="?aba=lugares">
+      <article className="panel stack-lg sheet">
       <figure className="about-figure"><ArtImage art={pl.image} className="about-img" sizes="(min-width: 900px) 760px, 100vw" /></figure>
       <header>
         <p className="eyebrow">Lugar bíblico</p>
@@ -121,7 +136,8 @@ export function PlaceSheet() {
       <section><h2>Acontecimentos relacionados</h2><ul className="bullets">{pl.events.map((e) => <li key={e}>{e}</li>)}</ul></section>
       <section><h2>Referências bíblicas</h2><ul className="refs-inline">{pl.references.map((r) => <li key={r}>{r}</li>)}</ul></section>
       <section><h2>Na jornada</h2><PhaseLinks ids={phases} /></section>
-    </article>
+      </article>
+    </FichaAventura>
   )
 }
 
@@ -134,8 +150,8 @@ export function BookSheet() {
   const c = bookCompletion(b.id, progress)
   const exps = experiencesOf(b.id)
   return (
-    <article className="container section narrow stack-lg sheet">
-      <Link to="/biblioteca?aba=livros" className="back-link"><Icon name="arrowLeft" size={16} /> Biblioteca</Link>
+    <FichaAventura subtitulo="Livro da Bíblia" aba="?aba=livros">
+      <article className="panel stack-lg sheet">
       <header>
         <p className="eyebrow">{TESTAMENT_LABEL[b.testament]} · {GROUP_INFO[b.group].label} · {b.chapters} {b.chapters === 1 ? 'capítulo' : 'capítulos'}</p>
         <h1>{b.name}</h1>
@@ -156,6 +172,7 @@ export function BookSheet() {
           </>
         )}
       </section>
-    </article>
+      </article>
+    </FichaAventura>
   )
 }

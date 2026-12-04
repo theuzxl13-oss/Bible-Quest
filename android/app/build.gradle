@@ -1,0 +1,86 @@
+apply plugin: 'com.android.application'
+
+import groovy.json.JsonSlurper
+
+// Versão do aplicativo (preparação da 1.0):
+// - versionName vem do package.json (a mesma versão mostrada no jogo, em Sobre);
+// - versionCode é o número inteiro que a Google Play exige maior a cada envio.
+//   Regra: some 1 a cada AAB enviado à Play Console (teste interno, fechado ou produção).
+def versaoDoJogo = new JsonSlurper().parse(file('../../package.json')).version
+def codigoDaVersao = 1
+
+// Assinatura de lançamento (chave de UPLOAD da Play App Signing). Nada fica no repositório:
+// os dados vêm de variáveis de ambiente (fluxo android-lancamento.yml, com os segredos do GitHub)
+// ou do arquivo ~/.gradle/gradle.properties do computador de quem gera o AAB.
+//   BQ_UPLOAD_KEYSTORE           caminho do arquivo .jks
+//   BQ_UPLOAD_KEYSTORE_PASSWORD  senha do arquivo
+//   BQ_UPLOAD_KEY_ALIAS          apelido da chave
+//   BQ_UPLOAD_KEY_PASSWORD       senha da chave
+// Sem esses dados, bundleRelease gera um AAB SEM assinatura (a Play Console recusa; serve
+// só para conferir a compilação).
+def assinatura = { String nome -> System.getenv(nome) ?: (project.findProperty(nome) ?: null) }
+def temAssinatura = assinatura('BQ_UPLOAD_KEYSTORE') && assinatura('BQ_UPLOAD_KEYSTORE_PASSWORD') && assinatura('BQ_UPLOAD_KEY_ALIAS') && assinatura('BQ_UPLOAD_KEY_PASSWORD')
+
+android {
+    namespace = "com.kzanntech.biblequest"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.kzanntech.biblequest"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode codigoDaVersao
+        versionName versaoDoJogo
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (temAssinatura) {
+            upload {
+                storeFile file(assinatura('BQ_UPLOAD_KEYSTORE'))
+                storePassword assinatura('BQ_UPLOAD_KEYSTORE_PASSWORD')
+                keyAlias assinatura('BQ_UPLOAD_KEY_ALIAS')
+                keyPassword assinatura('BQ_UPLOAD_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (temAssinatura) signingConfig signingConfigs.upload
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

@@ -1,0 +1,126 @@
+{
+  "api": "36",
+  "falhas": 0,
+  "resultado": [
+    {
+      "nome": "emulador com Android API 36",
+      "ok": true,
+      "detalhe": "API 36"
+    },
+    {
+      "nome": "a página vem dos arquivos do aplicativo",
+      "ok": true,
+      "detalhe": "https://localhost"
+    },
+    {
+      "nome": "a primeira tela é a de boas-vindas (sem perfil)",
+      "ok": true,
+      "detalhe": "(rota inicial)"
+    },
+    {
+      "nome": "a Central abre com o perfil",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "nome": "a cena da Central termina de carregar",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "nome": "painel administrativo inacessível",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "nome": "multiplayer de demonstração inacessível (leva ao treino livre)",
+      "ok": true,
+      "detalhe": "#/quiz/treino"
+    },
+    {
+      "nome": "sem atalho para as salas multiplayer",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "nome": "leitura em voz alta oculta nas Configurações",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "nome": "a Biblioteca abre (a Central sai da tela)",
+      "ok": true,
+      "detalhe": "#/biblioteca"
+    },
+    {
+      "nome": "voltar na Biblioteca leva de volta à Central (o aplicativo continua aberto)",
+      "ok": true,
+      "detalhe": "#/painel"
+    },
+    {
+      "nome": "voltar na Central sai do aplicativo",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "nome": "link externo abre fora do aplicativo (navegador do sistema)",
+      "ok": true,
+      "detalhe": "topResumedActivity=ActivityRecord{191239817 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t11}"
+    },
+    {
+      "nome": "observação: o voltar do navegador devolveu o jogo",
+      "ok": true,
+      "detalhe": "sim"
+    },
+    {
+      "nome": "depois do navegador, o jogo continua na mesma tela",
+      "ok": true,
+      "detalhe": "#/sobre"
+    },
+    {
+      "nome": "a tela Sobre mostra o link da Política de Privacidade",
+      "ok": true,
+      "detalhe": "https://theuzxl13-oss.github.io/Bible-Quest/privacidade/"
+    },
+    {
+      "nome": "o link da Política de Privacidade abre no navegador do sistema",
+      "ok": true,
+      "detalhe": "topResumedActivity=ActivityRecord{8143526 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t11}"
+    },
+    {
+      "nome": "o navegador recebeu o endereço da Política de Privacidade",
+      "ok": true,
+      "detalhe": "dat=https://theuzxl13-oss.github.io/Bible-Quest/privacidade/"
+    },
+    {
+      "nome": "depois da Política de Privacidade, o jogo continua na tela Sobre",
+      "ok": true,
+      "detalhe": "#/sobre"
+    },
+    {
+      "nome": "nenhuma requisição para a internet",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "nome": "sem internet, o aplicativo abre direto na Central (progresso salvo)",
+      "ok": true,
+      "detalhe": "#/painel"
+    },
+    {
+      "nome": "sem internet, a Central mostra o jogador",
+      "ok": true,
+      "detalhe": ""
+    },
+    {
+      "nome": "observação: avisos de \"o aplicativo não está respondendo\" (ANR)",
+      "ok": true,
+      "detalhe": "2 ANR: 12-01 14:55:43.927   584  3616 E ActivityManager: ANR in com.kzanntech.biblequest (com.kzanntech.biblequest/.MainActivity) | 12-01 14:55:43.927   584  3616 E ActivityManager: Reason: Input dispatching timed out (f2a4a70 com.kzanntech.biblequest/com.kzanntech.biblequest.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true))."
+    },
+    {
+      "nome": "nenhum travamento (FATAL EXCEPTION)",
+      "ok": true,
+      "detalhe": ""
+    }
+  ]
+}

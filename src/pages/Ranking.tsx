@@ -8,15 +8,20 @@ import { dayKey } from '../services/game/dates'
 import { visibleStreak } from '../services/game/streak'
 import { useGame } from '../state/GameContext'
 import { quizCompletion } from '../services/game/quizMap'
+import { ANDROID } from '../plataforma'
+import { PaginaAventura } from '../components/map/aventura/PaginaAventura'
+import { CENARIO_PAGINAS } from '../data/mapas/cenarios'
 
 type Tab = 'geral' | 'historia' | 'livre' | 'diario' | 'multiplayer'
-const TABS: { id: Tab; label: string }[] = [
+const TODAS: { id: Tab; label: string }[] = [
   { id: 'geral', label: 'XP geral' },
   { id: 'historia', label: 'Modo História' },
   { id: 'livre', label: 'Modo Quiz' },
   { id: 'diario', label: 'Desafio diário' },
   { id: 'multiplayer', label: 'Multiplayer (futuro)' },
 ]
+// no aplicativo Android, sem a aba das partidas de demonstração
+const TABS = ANDROID ? TODAS.filter((t) => t.id !== 'multiplayer') : TODAS
 
 /**
  * Rankings. Sem servidor não existe classificação entre jogadores; a tela
@@ -41,7 +46,7 @@ export default function Ranking() {
   }
 
   return (
-    <div className="container section stack-lg narrow">
+    <PaginaAventura titulo="Ranking" subtitulo="Seus recordes" icone="crown" cenario={CENARIO_PAGINAS.ranking} voltar={{ para: '/perfil', rotulo: 'Voltar ao perfil' }} estreita>
       <PageHeader eyebrow="Rankings" title="Seus recordes">
         Classificações por categoria.
       </PageHeader>
@@ -66,6 +71,6 @@ export default function Ranking() {
         </div>
         {tab === 'multiplayer' && <p className="small muted">As partidas multiplayer desta versão são demonstrações contra participantes fictícios e não rendem XP.</p>}
       </section>
-    </div>
+    </PaginaAventura>
   )
 }

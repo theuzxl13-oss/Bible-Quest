@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { Icon } from '../../components/Icon'
 import { GameIcon } from '../../components/GameIcon'
 import { QuizRunner, type QuizRules } from '../../components/quiz/QuizRunner'
@@ -8,6 +8,8 @@ import { TIME_ATTACK_MAX_ERRORS, TIME_ATTACK_SECONDS } from '../../services/game
 import type { FreeLevel, FreeModeId } from '../../types'
 import { useGame } from '../../state/GameContext'
 import NotFound from '../NotFound'
+import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
+import { CENARIO_ESCRIBAS } from '../../data/mapas/cenarios'
 
 const BASE_RULES: Record<FreeModeId, QuizRules> = {
   aleatorias: { lives: 0 },
@@ -69,8 +71,7 @@ export default function FreePlay() {
 
   const minNeeded = 5
   return (
-    <div className="container section narrow stack">
-      <Link to="/quiz/treino" className="back-link"><Icon name="arrowLeft" size={16} /> Treino livre</Link>
+    <PaginaAventura titulo="Treino livre" subtitulo={mode.title} icone="cerebro" cenario={CENARIO_ESCRIBAS} voltar={{ para: '/quiz/treino', rotulo: 'Voltar ao treino livre' }} estreita>
       <div className="panel mode-intro stack">
         <span className="mode-icon mode-icon-lg"><GameIcon name={mode.icon} size={40} /></span>
         <p className="eyebrow">Modo Quiz · Treino livre</p>
@@ -131,6 +132,6 @@ export default function FreePlay() {
           </button>
         )}
       </div>
-    </div>
+    </PaginaAventura>
   )
 }

@@ -13,7 +13,11 @@
     - Passos 1.4 (acessibilidade base) e 1.5 (`data-ambiente` só como identificação) implementados na versão 0.17.6, aprovada e publicada em 21/11/2026 (`docs/relatorios/evidencias/etapa-2-fase1-0.17.6/VERIFICACAO_PUBLICACAO.md`) (`docs/relatorios/ETAPA_2_FASE_1_PASSOS_1_4_E_1_5.md`). Na Central entraram só as duas correções autorizadas (foco do painel de missões e selo de aviso).
     - Avaliação técnica: passos 1.4 e 1.5 aprovados. Na finalização autorizada da Central, entraram o anel duplo no foco dos rótulos, do topo, das placas dos modos e do "Continuar", e a área de toque de 46 px nos rótulos (seção 14 do relatório). Nada da Central fica pendente.
     - Passo 1.6 (alto contraste unificado) implementado na versão 0.17.7, aprovada e publicada em 23/11/2026 (`docs/relatorios/ETAPA_2_FASE_1_PASSO_1_6.md` e `docs/relatorios/evidencias/etapa-2-fase1-0.17.7/VERIFICACAO_PUBLICACAO.md`).
-    - Próximos: os passos 1.7 e 1.8, aguardando autorização. Sugestão registrada: ligar o alto contraste pela preferência do sistema (`prefers-contrast`), como funcionalidade nova. Os tons dos ambientes continuam sem aplicação.
+    - Passo 1.7: diagnóstico e plano feitos em 23/11/2026 (`docs/relatorios/ETAPA_2_FASE_1_PASSO_1_7_DIAGNOSTICO.md`), com a ordem proposta Conquistas → Biblioteca → Perfil → Quiz → História, uma entrega por ambiente. Plano aprovado (452682b).
+      - Entrega 1, Conquistas: versão 0.17.8, em 23/11/2026, só na branch de desenvolvimento e aguardando avaliação (`docs/relatorios/ETAPA_2_FASE_1_PASSO_1_7_CONQUISTAS.md`).
+      - Entrega 2, Biblioteca: versão 0.17.9, em 23/11/2026, só na branch de desenvolvimento e aguardando avaliação (`docs/relatorios/ETAPA_2_FASE_1_PASSO_1_7_BIBLIOTECA.md`).
+      - Próximas: Perfil, Quiz e História, uma de cada vez, com autorização.
+    - Próximo depois do 1.7: o passo 1.8. Sugestão registrada: ligar o alto contraste pela preferência do sistema (`prefers-contrast`), como funcionalidade nova. Os tons dos ambientes continuam sem aplicação.
     - A Etapa 3 ainda não começou.
   - **Etapa 2 (v0.16.5), direção artística:** decisões G1–G8 e as seis decisões da Central aprovadas; plano técnico da Central do Jogador (tela piloto) em `docs/relatorios/ETAPA_2_CENTRAL_PLANO_TECNICO_FINAL.pdf`, aguardando aprovação para implementar (versão 0.17.0).
   - **Etapa 1 (v0.16.2), auditoria técnica e backup:** tag de retorno `v0.16.1` e publicação só pelo `main` (`docs/planos/PUBLICACAO-E-BACKUP.md`). **Concluída:** duas publicações seguidas pelo `main` verificadas (execuções 45 e 46) e tag `v0.16.1` confirmada no GitHub.
@@ -49,7 +53,8 @@
 
 **Painel administrativo:** o JSON exportado pelo painel (perguntas e rascunhos de experiências) serve como formato de entrada para a revisão.
 
-- Revisão teológica e textual completa dos trechos da Almeida 1911 contra a fonte.
+- ~~Revisão textual dos trechos de Gênesis e Êxodo contra a Almeida 1911~~: **concluída em 01/12/2026** (auditoria editorial, 22 correções e conferência dos 9 trechos pendentes nas páginas impressas da edição de Lisboa, 1911; ver `docs/relatorios/VALIDACAO_FINAL_ARC1911.md`). Cada novo livro passa pela mesma conferência antes de ser publicado.
+- Revisão teológica dos textos do jogo (introduções, explicações e perguntas).
 - Revisão das perguntas por especialistas (campo `reviewed_by`).
 - Novas jornadas:
   - Jacó;
@@ -111,6 +116,14 @@
 - Estatísticas agregadas e anonimizadas: taxa de acerto por pergunta, para identificar perguntas confusas.
 
 ## Fase 6 — Aplicativo Android
+
+- **Etapa 1 (23/11/2026, em avaliação):** Capacitor 8 (API 24 a 36), experiência nativa, recursos desativados só no aplicativo e APK de depuração pelo GitHub Actions, na branch `claude/bible-quest-android` (`docs/relatorios/ANDROID_ETAPA_1.md`).
+- **Próximas etapas (com autorização):**
+  - AAB assinado, com a chave de envio guardada pela Kzann Tech e a assinatura do app pela Google Play;
+  - política de privacidade publicada;
+  - página da loja (ícone de 512 px, imagem de destaque e capturas);
+  - declarações da Play Console;
+  - teste interno e depois teste fechado (12 testadores por 14 dias, se a conta for pessoal criada depois de 13/11/2023).
 
 - Empacotar com **Capacitor**. O app já usa `base: './'` e `HashRouter`, compatíveis com WebView.
 - Ícones, splash screen, notificações locais opcionais para lembrar o desafio diário (com consentimento) e modo offline.

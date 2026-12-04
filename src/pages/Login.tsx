@@ -1,11 +1,13 @@
 import { useState, type FormEvent } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import type { AgeRange } from '../types'
-import { ArtImage } from '../components/ArtImage'
+import { PaginaAventura } from '../components/map/aventura/PaginaAventura'
+import { CENARIO_PAGINAS } from '../data/mapas/cenarios'
 import { Icon } from '../components/Icon'
 import { Notice } from '../components/ui'
 import { StepBar } from './onboarding/StepBar'
 import { useGame } from '../state/GameContext'
+import { ANDROID } from '../plataforma'
 
 const AGES: { id: AgeRange; label: string }[] = [
   { id: 'ate12', label: 'Até 12 anos' },
@@ -39,10 +41,8 @@ export default function Login() {
   }
 
   return (
-    <section className="auth">
-      <ArtImage art="place-raheh" className="hero-bg" priority decorative />
-      <div className="hero-shade" />
-      <div className="container auth-grid">
+    <PaginaAventura titulo="Identificação" subtitulo="Crie seu perfil de aventureiro" icone="user" cenario={CENARIO_PAGINAS.entrada} voltar={{ para: '/boas-vindas', rotulo: 'Voltar às boas-vindas' }}>
+      <div className="auth-grid">
         <form className="panel auth-form" onSubmit={submit} noValidate aria-describedby={error ? 'auth-error' : undefined}>
           <StepBar current={2} />
           <p className="eyebrow">Identificação</p>
@@ -78,7 +78,7 @@ export default function Login() {
               ))}
             </div>
             {ageRange === 'ate12' && (
-              <small className="muted">Recomendamos que um responsável acompanhe. Recursos online ficarão restritos a salas privadas com código.</small>
+              <small className="muted">{ANDROID ? 'Recomendamos que um responsável acompanhe. O aplicativo não tem conversa, contas online nem anúncios.' : 'Recomendamos que um responsável acompanhe. Recursos online ficarão restritos a salas privadas com código.'}</small>
             )}
           </fieldset>
 
@@ -95,18 +95,23 @@ export default function Login() {
         </form>
 
         <aside className="panel auth-aside">
-          <h2>Conta online</h2>
-          <p className="tag tag-demo">Em breve</p>
-          <p className="muted">
-            A sincronização entre dispositivos, o ranking global e o multiplayer real usarão Supabase Auth com login
-            seguro no servidor. Esta versão publicada no GitHub Pages é estática e não oferece autenticação segura.
-          </p>
+          {/* no aplicativo Android não há conta online nem servidor: o painel fala só do que existe */}
+          {!ANDROID && (
+            <>
+            <h2>Conta online</h2>
+            <p className="tag tag-demo">Em breve</p>
+            <p className="muted">
+              A sincronização entre dispositivos, o ranking global e o multiplayer real usarão Supabase Auth com login
+              seguro no servidor. Esta versão publicada no GitHub Pages é estática e não oferece autenticação segura.
+            </p>
+            </>
+          )}
           <Notice tone="info" icon="shield" title="Privacidade por padrão">
             Não coletamos e-mail, telefone, localização ou fotos. Você pode exportar ou apagar seus dados a qualquer
             momento em Perfil.
           </Notice>
         </aside>
       </div>
-    </section>
+    </PaginaAventura>
   )
 }

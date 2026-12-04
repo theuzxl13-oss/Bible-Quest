@@ -8,6 +8,8 @@ import { characterReviewQuestions, masteredTopics, pendingErrors, reviewQuestion
 import { phaseNumber } from '../services/game/journeyMap'
 import { useGame } from '../state/GameContext'
 import type { Question } from '../types'
+import { PaginaAventura } from '../components/map/aventura/PaginaAventura'
+import { CENARIO_ESCRIBAS } from '../data/mapas/cenarios'
 
 /** Revisão inteligente: aprende com os erros registrados em todos os modos. */
 export default function Review() {
@@ -50,7 +52,7 @@ export default function Review() {
   const general = reviewQuestions(progress, questionPool, 8)
 
   return (
-    <div className="container section stack-lg">
+    <PaginaAventura titulo="Revisão" subtitulo="Aprenda com seus erros" icone="scroll" cenario={CENARIO_ESCRIBAS}>
       <PageHeader eyebrow="Revisão inteligente" title="Aprenda com seus erros">
         O jogo registra cada resposta. Assuntos com menos de 70% de acertos aparecem aqui para revisão. Revisões rendem
         XP de prática, dentro do limite diário.
@@ -165,6 +167,6 @@ export default function Review() {
           )}
         </>
       )}
-    </div>
+    </PaginaAventura>
   )
 }

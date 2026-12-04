@@ -12,6 +12,8 @@ import { summarizeMatch, timeAttackPoints } from '../../services/game/scoring'
 import { QUICK_REACTIONS, type QuickReaction, type Room } from '../../services/multiplayer/contracts'
 import { createMultiplayerService } from '../../services/multiplayer/supabaseMultiplayer'
 import { useGame } from '../../state/GameContext'
+import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
+import { CENARIO_ESCRIBAS } from '../../data/mapas/cenarios'
 
 type Phase = 'lobby' | 'room' | 'playing' | 'finished'
 
@@ -129,7 +131,8 @@ export default function Multiplayer() {
   const lastRes = results[results.length - 1]
 
   return (
-    <div className="mp">
+    <PaginaAventura titulo="Multiplayer" subtitulo="Salas privadas" icone="users" cenario={CENARIO_ESCRIBAS} voltar={{ para: '/quiz', rotulo: 'Voltar ao Caminho dos Escribas' }}>
+    <div className="mp stack-lg">
       <div className="mp-statusbar" role="status">
         <div className="container mp-statusbar-inner">
           <span className="server-dot" aria-hidden="true" />
@@ -138,9 +141,8 @@ export default function Multiplayer() {
         </div>
       </div>
 
-      <div className="container section stack-lg">
+      <div className="stack-lg">
         <header className="page-header">
-          <Link to="/quiz" className="back-link"><Icon name="arrowLeft" size={16} /> Mapa do Modo Quiz</Link>
           <p className="eyebrow">Modo Quiz · Multiplayer</p>
           <h1>Salas privadas</h1>
         </header>
@@ -315,5 +317,6 @@ export default function Multiplayer() {
         )}
       </div>
     </div>
+    </PaginaAventura>
   )
 }

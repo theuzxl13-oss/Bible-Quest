@@ -6,7 +6,7 @@ export const JOSE_QUESTIONS = bank('genesis', [
     prompt: 'Quem era o pai de José?',
     options: ['Jacó', 'Isaque', 'Abraão', 'Labão'], answer: 0,
     explanation: 'José era filho de Jacó, também chamado Israel, e de Raquel.',
-    reference: 'Gênesis 37:2–3',
+    reference: 'Gênesis 30:24; 37:2–3',
   },
   {
     id: 'jo-02', experienceId: 'gn-jose-sonhos', type: 'complete', difficulty: 1, category: 'versiculos',
@@ -29,7 +29,7 @@ export const JOSE_QUESTIONS = bank('genesis', [
     clues: ['Fui o primogênito de Jacó.', 'Convenci meus irmãos a lançarem José numa cova em vez de matá-lo.', 'Pretendia devolvê-lo ao pai.'],
     options: ['Rúben', 'Judá', 'Benjamim', 'Levi'], answer: 0,
     explanation: 'Rúben tentou livrar José das mãos dos irmãos para restituí-lo ao pai.',
-    reference: 'Gênesis 37:21–22',
+    reference: 'Gênesis 35:23; 37:21–22',
   },
   {
     id: 'jo-05', experienceId: 'gn-jose-sonhos', type: 'multiple', difficulty: 2, category: 'narrativa',
@@ -95,7 +95,7 @@ export const JOSE_QUESTIONS = bank('genesis', [
   {
     id: 'jo-12', experienceId: 'gn-jose-egito', type: 'complete', difficulty: 2, category: 'versiculos',
     prompt: 'Complete o versículo.',
-    verse: 'Isso não está em mim; Deus dará resposta de ____ a Faraó.',
+    verse: 'Sem mim é isso; Deus responderá ____ a Faraó.',
     options: ['paz', 'vida', 'honra', 'glória'], answer: 0,
     explanation: 'José atribui a Deus a capacidade de interpretar os sonhos.',
     reference: 'Gênesis 41:16',
@@ -152,7 +152,7 @@ export const JOSE_QUESTIONS = bank('genesis', [
   {
     id: 'jo-19', experienceId: 'gn-jose-perdao', type: 'complete', difficulty: 1, category: 'versiculos',
     prompt: 'Complete o versículo.',
-    verse: 'Vós bem intentastes mal contra mim, porém Deus o tornou em ____.',
+    verse: 'Vós bem intentastes mal contra mim, porém Deus o intentou para ____.',
     options: ['bem', 'glória', 'vitória', 'honra'], answer: 0,
     explanation: 'José reconhece a mão de Deus mesmo nas injustiças que sofreu.',
     reference: 'Gênesis 50:20',

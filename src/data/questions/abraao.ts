@@ -60,7 +60,7 @@ export const ABRAAO_QUESTIONS = bank('genesis', [
   {
     id: 'ab-08', experienceId: 'gn-promessa', type: 'complete', difficulty: 2, category: 'versiculos',
     prompt: 'Complete o versículo.',
-    verse: 'E creu ele no Senhor, e foi-lhe imputado isto por ____.',
+    verse: 'E creu ele no Senhor, e imputou-lhe isto por ____.',
     options: ['justiça', 'graça', 'herança', 'honra'], answer: 0,
     explanation: 'Este versículo é um dos mais citados do Antigo Testamento no Novo.',
     reference: 'Gênesis 15:6',

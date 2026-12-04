@@ -1,0 +1,312 @@
+{
+  "cenario": "2-animacoes-ligadas-aviao",
+  "execucoesDoEfeito": [
+    {
+      "t": 364,
+      "hora": "2026-11-24T15:30:56.555Z",
+      "tipo": "efeito executa #1",
+      "motivo": [
+        "(primeira vez)"
+      ],
+      "antes": null,
+      "depois": {
+        "qualidade": "leve",
+        "animacoesReduzidas": false,
+        "reduceMotionConfiguracao": false,
+        "prefersReducedMotion": false,
+        "configuracaoGraficos": "auto",
+        "elementos": "tenda,fogueira,mesa,quadro,bau",
+        "bauPronto": false,
+        "estado": "carregando"
+      }
+    }
+  ],
+  "resumo": [
+    "    271 ms  prefers-reduced-motion inicial",
+    "    277 ms  pageshow",
+    "    354 ms  render: valores mudaram mudou=[\"(primeira vez)\"]",
+    "    364 ms  efeito executa #1 motivo=[\"(primeira vez)\"]",
+    "  16422 ms  +canvas",
+    "  22594 ms  cena pronta",
+    "  45267 ms  teste: Playwright conectado ao WebView"
+  ],
+  "bloqueiosDaThreadPrincipal": [
+    "11-24 15:30:53.063 I/BQDiag  (14560): cenario: 2-animacoes-ligadas-aviao",
+    "11-24 15:30:56.205 I/BQDiag  (14594): onCreate | desde o início do processo=1152 ms | relogio=1795534256205 | inicioDoProcessoRelogio=1795534255053",
+    "11-24 15:30:56.234 I/BQDiag  (14594): onResume | relogio=1795534256234",
+    "11-24 15:30:56.461 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|página iniciada|relogio=1795534256460|t=269|{\"url\":\"https://localhost/\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE2A.250530.026.D1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36\"}",
+    "11-24 15:30:56.464 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|prefers-reduced-motion inicial|relogio=1795534256462|t=271|false",
+    "11-24 15:30:56.468 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|pageshow|relogio=1795534256468|t=277|{\"persisted\":false}",
+    "11-24 15:30:56.546 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|render: valores mudaram|relogio=1795534256545|t=354|{\"mudou\":[\"(primeira vez)\"],\"valores\":{\"qualidade\":\"leve\",\"animacoesReduzidas\":false,\"reduceMotionConfiguracao\":false,\"prefersReducedMotion\":false,\"configuracaoGraficos\":\"auto\",\"elementos\":\"tenda,fogueira,mesa,quadro,bau\",\"bauPronto\":false,\"estado\":\"carregando\"}}",
+    "11-24 15:30:56.556 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|efeito executa #1|relogio=1795534256555|t=364|{\"motivo\":[\"(primeira vez)\"],\"antes\":null,\"depois\":{\"qualidade\":\"leve\",\"animacoesReduzidas\":false,\"reduceMotionConfiguracao\":false,\"prefersReducedMotion\":false,\"configuracaoGraficos\":\"auto\",\"elementos\":\"tenda,fogueira,mesa,quadro,bau\",\"bauPronto\":false,\"estado\":\"carregando\"}}",
+    "11-24 15:30:56.713 I/BQDiag  (14594): foco da janela=true | relogio=1795534256713",
+    "11-24 15:31:03.430 W/BQDiag  (14594): thread principal bloqueada por 6597 ms (fim do bloqueio) | relogio=1795534263430",
+    "11-24 15:31:12.624 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|+canvas|relogio=1795534272614|t=16422|",
+    "11-24 15:31:12.624 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|Central visível|relogio=1795534272615|t=16423|",
+    "11-24 15:31:12.772 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|tarefa longa (JS)|relogio=1795534272760|t=16569|{\"ms\":16037,\"inicio\":386}",
+    "11-24 15:31:12.772 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|quadro atrasado|relogio=1795534272761|t=16570|{\"ms\":16100}",
+    "11-24 15:31:18.102 W/BQDiag  (14594): thread principal bloqueada por 857 ms (fim do bloqueio) | relogio=1795534278102",
+    "11-24 15:31:18.504 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|quadro atrasado|relogio=1795534278442|t=22250|{\"ms\":600}",
+    "11-24 15:31:18.505 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|tarefa longa (JS)|relogio=1795534278456|t=22265|{\"ms\":4727,\"inicio\":17522}",
+    "11-24 15:31:18.505 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|quadro atrasado|relogio=1795534278462|t=22270|{\"ms\":4717}",
+    "11-24 15:31:19.160 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|cena pronta|relogio=1795534278785|t=22594|",
+    "11-24 15:31:21.378 W/BQDiag  (14594): thread principal bloqueada por 966 ms (fim do bloqueio) | relogio=1795534281378",
+    "11-24 15:31:24.182 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|tarefa longa (JS)|relogio=1795534284053|t=27862|{\"ms\":4340,\"inicio\":22537}",
+    "11-24 15:31:24.186 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|tarefa longa (JS)|relogio=1795534284053|t=27862|{\"ms\":977,\"inicio\":26882}",
+    "11-24 15:31:24.189 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|quadro atrasado|relogio=1795534284057|t=27866|{\"ms\":5217}",
+    "11-24 15:31:24.625 W/BQDiag  (14594): thread principal bloqueada por 541 ms (fim do bloqueio) | relogio=1795534284625",
+    "11-24 15:31:25.198 W/BQDiag  (14594): thread principal bloqueada por 565 ms (fim do bloqueio) | relogio=1795534285198",
+    "11-24 15:31:25.480 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|tarefa longa (JS)|relogio=1795534285359|t=29168|{\"ms\":1243,\"inicio\":27875}",
+    "11-24 15:31:25.480 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|quadro atrasado|relogio=1795534285364|t=29173|{\"ms\":1133}",
+    "11-24 15:31:32.396 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|tarefa longa (JS)|relogio=1795534292343|t=36152|{\"ms\":217,\"inicio\":35934}",
+    "11-24 15:31:41.459 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|teste: Playwright conectado ao WebView|relogio=1795534301458|t=45267|",
+    "11-24 15:31:42.152 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|toque|relogio=1795534302043|t=45851|{\"evento\":\"pointerdown\",\"duracaoMs\":456,\"atrasoDeEntradaMs\":67}",
+    "11-24 15:31:42.152 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|toque|relogio=1795534302043|t=45852|{\"evento\":\"pointerup\",\"duracaoMs\":456,\"atrasoDeEntradaMs\":68}",
+    "11-24 15:31:42.425 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|toque|relogio=1795534302174|t=45983|{\"evento\":\"click\",\"duracaoMs\":640,\"atrasoDeEntradaMs\":88}",
+    "11-24 15:31:43.859 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|toque|relogio=1795534303755|t=47564|{\"evento\":\"pointerdown\",\"duracaoMs\":512,\"atrasoDeEntradaMs\":90}",
+    "11-24 15:31:43.859 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|toque|relogio=1795534303757|t=47565|{\"evento\":\"pointerup\",\"duracaoMs\":512,\"atrasoDeEntradaMs\":90}",
+    "11-24 15:31:44.077 I/Capacitor/Console(14594): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|toque|relogio=1795534303871|t=47679|{\"evento\":\"click\",\"duracaoMs\":624,\"atrasoDeEntradaMs\":285}"
+  ],
+  "anr": [],
+  "amAnr": [],
+  "eventos": [
+    {
+      "t": 269,
+      "hora": "2026-11-24T15:30:56.460Z",
+      "tipo": "página iniciada",
+      "detalhe": {
+        "url": "https://localhost/",
+        "userAgent": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE2A.250530.026.D1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36"
+      }
+    },
+    {
+      "t": 271,
+      "hora": "2026-11-24T15:30:56.462Z",
+      "tipo": "prefers-reduced-motion inicial",
+      "detalhe": false
+    },
+    {
+      "t": 277,
+      "hora": "2026-11-24T15:30:56.468Z",
+      "tipo": "pageshow",
+      "detalhe": {
+        "persisted": false
+      }
+    },
+    {
+      "t": 354,
+      "hora": "2026-11-24T15:30:56.545Z",
+      "tipo": "render: valores mudaram",
+      "detalhe": {
+        "mudou": [
+          "(primeira vez)"
+        ],
+        "valores": {
+          "qualidade": "leve",
+          "animacoesReduzidas": false,
+          "reduceMotionConfiguracao": false,
+          "prefersReducedMotion": false,
+          "configuracaoGraficos": "auto",
+          "elementos": "tenda,fogueira,mesa,quadro,bau",
+          "bauPronto": false,
+          "estado": "carregando"
+        }
+      }
+    },
+    {
+      "t": 364,
+      "hora": "2026-11-24T15:30:56.555Z",
+      "tipo": "efeito executa #1",
+      "detalhe": {
+        "motivo": [
+          "(primeira vez)"
+        ],
+        "antes": null,
+        "depois": {
+          "qualidade": "leve",
+          "animacoesReduzidas": false,
+          "reduceMotionConfiguracao": false,
+          "prefersReducedMotion": false,
+          "configuracaoGraficos": "auto",
+          "elementos": "tenda,fogueira,mesa,quadro,bau",
+          "bauPronto": false,
+          "estado": "carregando"
+        }
+      }
+    },
+    {
+      "t": 16422,
+      "hora": "2026-11-24T15:31:12.614Z",
+      "tipo": "+canvas"
+    },
+    {
+      "t": 16423,
+      "hora": "2026-11-24T15:31:12.615Z",
+      "tipo": "Central visível"
+    },
+    {
+      "t": 16569,
+      "hora": "2026-11-24T15:31:12.760Z",
+      "tipo": "tarefa longa (JS)",
+      "detalhe": {
+        "ms": 16037,
+        "inicio": 386
+      }
+    },
+    {
+      "t": 16570,
+      "hora": "2026-11-24T15:31:12.761Z",
+      "tipo": "quadro atrasado",
+      "detalhe": {
+        "ms": 16100
+      }
+    },
+    {
+      "t": 22250,
+      "hora": "2026-11-24T15:31:18.442Z",
+      "tipo": "quadro atrasado",
+      "detalhe": {
+        "ms": 600
+      }
+    },
+    {
+      "t": 22265,
+      "hora": "2026-11-24T15:31:18.456Z",
+      "tipo": "tarefa longa (JS)",
+      "detalhe": {
+        "ms": 4727,
+        "inicio": 17522
+      }
+    },
+    {
+      "t": 22270,
+      "hora": "2026-11-24T15:31:18.462Z",
+      "tipo": "quadro atrasado",
+      "detalhe": {
+        "ms": 4717
+      }
+    },
+    {
+      "t": 22594,
+      "hora": "2026-11-24T15:31:18.785Z",
+      "tipo": "cena pronta"
+    },
+    {
+      "t": 27862,
+      "hora": "2026-11-24T15:31:24.053Z",
+      "tipo": "tarefa longa (JS)",
+      "detalhe": {
+        "ms": 4340,
+        "inicio": 22537
+      }
+    },
+    {
+      "t": 27862,
+      "hora": "2026-11-24T15:31:24.053Z",
+      "tipo": "tarefa longa (JS)",
+      "detalhe": {
+        "ms": 977,
+        "inicio": 26882
+      }
+    },
+    {
+      "t": 27866,
+      "hora": "2026-11-24T15:31:24.057Z",
+      "tipo": "quadro atrasado",
+      "detalhe": {
+        "ms": 5217
+      }
+    },
+    {
+      "t": 29168,
+      "hora": "2026-11-24T15:31:25.359Z",
+      "tipo": "tarefa longa (JS)",
+      "detalhe": {
+        "ms": 1243,
+        "inicio": 27875
+      }
+    },
+    {
+      "t": 29173,
+      "hora": "2026-11-24T15:31:25.364Z",
+      "tipo": "quadro atrasado",
+      "detalhe": {
+        "ms": 1133
+      }
+    },
+    {
+      "t": 36152,
+      "hora": "2026-11-24T15:31:32.343Z",
+      "tipo": "tarefa longa (JS)",
+      "detalhe": {
+        "ms": 217,
+        "inicio": 35934
+      }
+    },
+    {
+      "t": 45267,
+      "hora": "2026-11-24T15:31:41.458Z",
+      "tipo": "teste: Playwright conectado ao WebView"
+    },
+    {
+      "t": 45851,
+      "hora": "2026-11-24T15:31:42.043Z",
+      "tipo": "toque",
+      "detalhe": {
+        "evento": "pointerdown",
+        "duracaoMs": 456,
+        "atrasoDeEntradaMs": 67
+      }
+    },
+    {
+      "t": 45852,
+      "hora": "2026-11-24T15:31:42.043Z",
+      "tipo": "toque",
+      "detalhe": {
+        "evento": "pointerup",
+        "duracaoMs": 456,
+        "atrasoDeEntradaMs": 68
+      }
+    },
+    {
+      "t": 45983,
+      "hora": "2026-11-24T15:31:42.174Z",
+      "tipo": "toque",
+      "detalhe": {
+        "evento": "click",
+        "duracaoMs": 640,
+        "atrasoDeEntradaMs": 88
+      }
+    },
+    {
+      "t": 47564,
+      "hora": "2026-11-24T15:31:43.755Z",
+      "tipo": "toque",
+      "detalhe": {
+        "evento": "pointerdown",
+        "duracaoMs": 512,
+        "atrasoDeEntradaMs": 90
+      }
+    },
+    {
+      "t": 47565,
+      "hora": "2026-11-24T15:31:43.757Z",
+      "tipo": "toque",
+      "detalhe": {
+        "evento": "pointerup",
+        "duracaoMs": 512,
+        "atrasoDeEntradaMs": 90
+      }
+    },
+    {
+      "t": 47679,
+      "hora": "2026-11-24T15:31:43.871Z",
+      "tipo": "toque",
+      "detalhe": {
+        "evento": "click",
+        "duracaoMs": 624,
+        "atrasoDeEntradaMs": 285
+      }
+    }
+  ]
+}

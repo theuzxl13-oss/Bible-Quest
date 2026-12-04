@@ -53,7 +53,7 @@ export const GENESIS: Experience[] = experiences('genesis', [
         reference: 'Gênesis 2:7',
         text: 'E formou o Senhor Deus o homem do pó da terra e soprou em seus narizes o fôlego da vida; e o homem foi feito alma vivente.',
       },
-      { reference: 'Gênesis 2:18', text: 'Não é bom que o homem esteja só; far-lhe-ei uma adjutora que esteja como diante dele.' },
+      { reference: 'Gênesis 2:18', text: 'Não é bom que o homem esteja só; far-lhe-ei uma ajudadora que esteja como diante dele.' },
     ],
     references: ['Gênesis 1:26–31', 'Gênesis 2:4–7', 'Gênesis 2:18–25'],
     learning: [
@@ -152,7 +152,7 @@ export const GENESIS: Experience[] = experiences('genesis', [
       'Com o tempo, a terra se enche de violência. No meio dessa geração, um homem acha graça diante do Senhor.',
     ],
     passages: [
-      { reference: 'Gênesis 5:24', text: 'E andou Enoque com Deus; e não se viu mais, porquanto Deus para si o tomou.' },
+      { reference: 'Gênesis 5:24', text: 'E andou Enoque com Deus; e não estava mais, porquanto Deus para si o tomou.' },
       { reference: 'Gênesis 6:8', text: 'Noé, porém, achou graça aos olhos do Senhor.' },
     ],
     references: ['Gênesis 5:1–32', 'Gênesis 6:1–8', 'Hebreus 11:5'],
@@ -317,7 +317,7 @@ export const GENESIS: Experience[] = experiences('genesis', [
       'Quando Ló é levado cativo numa guerra entre reis, Abrão reúne seus homens e parte para resgatá-lo. Na volta, um rei-sacerdote sai ao seu encontro.',
     ],
     passages: [
-      { reference: 'Gênesis 13:8', text: 'Ora, não haja contenda entre mim e ti e entre os meus pastores e os teus pastores, porque irmãos somos.' },
+      { reference: 'Gênesis 13:8', text: 'Ora, não haja contenda entre mim e ti e entre os meus pastores e os teus pastores, porque irmãos varões somos.' },
     ],
     references: ['Gênesis 13:1–18', 'Gênesis 14:1–24', 'Gênesis 19:1–29', 'Hebreus 7:1–3'],
     learning: [
@@ -341,7 +341,7 @@ export const GENESIS: Experience[] = experiences('genesis', [
     ],
     passages: [
       { reference: 'Gênesis 15:5', text: 'Olha, agora, para os céus e conta as estrelas, se as podes contar.' },
-      { reference: 'Gênesis 15:6', text: 'E creu ele no Senhor, e foi-lhe imputado isto por justiça.' },
+      { reference: 'Gênesis 15:6', text: 'E creu ele no Senhor, e imputou-lhe isto por justiça.' },
     ],
     references: ['Gênesis 15:1–21', 'Gênesis 16:1–16', 'Gênesis 17:1–27', 'Romanos 4:3', 'Gálatas 3:6'],
     learning: [
@@ -390,7 +390,7 @@ export const GENESIS: Experience[] = experiences('genesis', [
     passages: [
       {
         reference: 'Gênesis 28:12',
-        text: 'E sonhou: e eis uma escada posta na terra, cujo topo tocava nos céus; e eis que os anjos de Deus subiam e desciam por ela.',
+        text: 'E sonhou: e eis uma escada era posta na terra, cujo topo tocava nos céus; e eis que os anjos de Deus subiam e desciam por ela.',
       },
     ],
     references: ['Gênesis 25:19–34', 'Gênesis 27:1–45', 'Gênesis 28:10–22', 'Hebreus 12:16–17'],
@@ -460,7 +460,7 @@ export const GENESIS: Experience[] = experiences('genesis', [
     ],
     passages: [
       { reference: 'Gênesis 39:2', text: 'E o Senhor estava com José, e foi varão próspero.' },
-      { reference: 'Gênesis 41:16', text: 'Isso não está em mim; Deus dará resposta de paz a Faraó.' },
+      { reference: 'Gênesis 41:16', text: 'Sem mim é isso; Deus responderá paz a Faraó.' },
     ],
     references: ['Gênesis 39:1–23', 'Gênesis 40:1–23', 'Gênesis 41:1–57', 'Atos 7:9–10'],
     learning: [
@@ -482,7 +482,7 @@ export const GENESIS: Experience[] = experiences('genesis', [
     ],
     passages: [
       { reference: 'Gênesis 45:4', text: 'Eu sou José, vosso irmão, a quem vendestes para o Egito.' },
-      { reference: 'Gênesis 50:20', text: 'Vós bem intentastes mal contra mim, porém Deus o tornou em bem.' },
+      { reference: 'Gênesis 50:20', text: 'Vós bem intentastes mal contra mim, porém Deus o intentou para bem.' },
     ],
     references: ['Gênesis 42–45', 'Gênesis 46:1–7', 'Gênesis 47:1–12', 'Gênesis 50:15–26'],
     learning: [

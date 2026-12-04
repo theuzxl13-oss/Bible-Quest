@@ -3,9 +3,9 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import type { CharacterAppearance } from '../types'
 import { appearanceKey } from '../data/character/look'
 import { buildCharacter, type Pose3D, type Quality3D, type Rig } from './rig'
-import { buildHero, loadHero, modeloDe, soCores } from './heroi'
+import { arquivoLeve, buildHero, loadHero, modeloDe, soCores } from './heroi'
 import { bodyOf } from '../data/character/look'
-import { createRenderer, createScene, fitDistance, FRAMES, type Framing } from './stage'
+import { createRenderer, createScene, enquadrar, fitDistance, FRAMES, liberarCena, type Framing } from './stage'
 
 /*
  * PONTO DE ENTRADA 3D (carregado sob demanda, fora do pacote inicial)
@@ -24,7 +24,10 @@ export let modeloEmUso: 'glb' | 'procedural' = 'glb'
 export async function montar(a: CharacterAppearance, quality: Quality3D): Promise<Rig> {
   try {
     // modelo próprio da base; se ainda não existir ou falhar, o modelo do corpo
-    const gltf = await loadHero(modeloDe(a)).catch(() => loadHero(bodyOf(a)))
+    // modo leve: variante otimizada do mesmo modelo (heroi-<modelo>-leve.glb); se faltar, o completo
+    const modelo = modeloDe(a)
+    const gltf = await (quality === 'leve' ? loadHero(arquivoLeve(modelo)).catch(() => loadHero(modelo)) : loadHero(modelo))
+      .catch(() => loadHero(bodyOf(a)))
     const rig = buildHero(gltf, a, quality)
     await (rig as Rig & { ready?: Promise<void> }).ready
     modeloEmUso = 'glb'
@@ -62,7 +65,8 @@ export function createViewer(container: HTMLElement, appearance: CharacterAppear
   container.appendChild(canvas)
   const scene = createScene(renderer, opts.quality)
   const camera = new THREE.PerspectiveCamera(26, 1, 0.05, 30)
-  const frame = FRAMES[opts.framing]
+  let frame = FRAMES[opts.framing]
+  let enquadrado = false
   let rig: Rig | null = null
   let key = ''
   let pose = opts.pose
@@ -97,6 +101,14 @@ export function createViewer(container: HTMLElement, appearance: CharacterAppear
       }
       rig = next
       scene.add(rig.root)
+      if (!enquadrado) {
+        // primeiro personagem: o enquadramento passa a ser medido nele (altura e cabeça reais)
+        enquadrado = true
+        frame = enquadrar(rig.root, opts.framing)
+        controls.target.copy(frame.target)
+        baseDist = 0
+        resize()
+      }
       container.classList.remove('is-loading')
       opts.onReady?.()
     })
@@ -211,10 +223,17 @@ export function createViewer(container: HTMLElement, appearance: CharacterAppear
       ro.disconnect()
       io.disconnect()
       controls.dispose()
-      rig?.dispose()
+      if (rig) {
+        scene.remove(rig.root)
+        // personagem com geometrias e texturas próprias (heroi.ts): liberar não afeta a Central nem as fotos
+        rig.dispose()
+      }
+      liberarCena(scene)
       scene.environment?.dispose()
       renderer.dispose()
-      renderer.forceContextLoss()
+      // sem forceContextLoss(): ele bloqueia a página até a GPU terminar (1–10 s medidos na saída da
+      // Central). Sem nada mais prendendo o renderizador, o contexto some quando o coletor de lixo o
+      // recolher (CENA3D_MENU_AUDITORIA.md § 3.3 e § 7).
       canvas.remove()
     },
   }
@@ -258,7 +277,17 @@ export function snapshot(a: CharacterAppearance, o: SnapshotOptions): Promise<st
           const again = images.get(k)
           if (again) return resolve(again)
           if (!shared || shared.quality !== o.quality) {
-            shared?.renderer.dispose()
+            if (shared) {
+              // outra qualidade: o renderizador das fotos é trocado; solta os personagens e o palco dele
+              for (const r of rigs.values()) {
+                shared.scene.remove(r.root)
+                r.dispose()
+              }
+              rigs.clear()
+              liberarCena(shared.scene)
+              shared.scene.environment?.dispose()
+              shared.renderer.dispose()
+            }
             const renderer = createRenderer(o.quality, undefined, true)
             shared = { renderer, scene: createScene(renderer, o.quality), camera: new THREE.PerspectiveCamera(26, 1, 0.05, 30), quality: o.quality }
           }
@@ -282,7 +311,7 @@ export function snapshot(a: CharacterAppearance, o: SnapshotOptions): Promise<st
           renderer.setSize(o.width, o.height, false)
           camera.aspect = o.width / o.height
           camera.updateProjectionMatrix()
-          const f = FRAMES[o.framing]
+          const f = enquadrar(rig.root, o.framing)
           const d = fitDistance(camera, f.height)
           const az = o.azimuth ?? 0.3
           camera.position.set(Math.sin(az) * d, f.target.y + d * 0.06, Math.cos(az) * d)

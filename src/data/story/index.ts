@@ -33,4 +33,4 @@ export function bookOfExperience(e: Experience) {
 }
 
 export const BIBLE_SOURCE_NOTE =
-  'Texto bíblico: Almeida Revista e Corrigida, edição de 1911 (domínio público), com ortografia atualizada. Em revisão contra a fonte.'
+  'Texto bíblico: Almeida Revista e Corrigida, edição de 1911 (domínio público), com ortografia atualizada.'

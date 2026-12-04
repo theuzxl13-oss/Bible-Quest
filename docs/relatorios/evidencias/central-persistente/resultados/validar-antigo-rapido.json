@@ -1,0 +1,957 @@
+{
+ "erros": [],
+ "pausada": {
+  "contexto_central": 2,
+  "desenhos_na_cena_3s": 7902,
+  "desenhos_em_5s_pausada": 0,
+  "perdido": true
+ },
+ "alvos": [
+  {
+   "id": "tenda",
+   "rotulo_visivel": "sim",
+   "destino_pelo_rotulo": "#/guarda-roupa",
+   "destino_pelo_toque_no_cenario": "#/guarda-roupa"
+  },
+  {
+   "id": "mesa",
+   "rotulo_visivel": "sim",
+   "destino_pelo_rotulo": "#/biblioteca",
+   "destino_pelo_toque_no_cenario": "#/painel"
+  },
+  {
+   "id": "quadro",
+   "rotulo_visivel": "sim",
+   "destino_pelo_rotulo": "#/diario",
+   "destino_pelo_toque_no_cenario": "#/diario"
+  },
+  {
+   "id": "bau",
+   "rotulo_visivel": "sim",
+   "destino_pelo_rotulo": "#/conquistas",
+   "destino_pelo_toque_no_cenario": "#/conquistas"
+  },
+  {
+   "id": "personagem",
+   "rotulo_visivel": null,
+   "destino_pelo_rotulo": null,
+   "destino_pelo_toque_no_cenario": "#/guarda-roupa"
+  }
+ ],
+ "heap_apos_visitas": {
+  "SkinnedMesh": 220,
+  "WebGLRenderer": 23,
+  "AnimationMixer": 4,
+  "HTMLCanvasElement": 1,
+  "WebGL2RenderingContext": 1,
+  "Scene": 2
+ },
+ "gl_apos_visitas": {
+  "contextos_criados": 24,
+  "contextos_perdidos": 23,
+  "contextos_ainda_na_memoria_js": 23,
+  "contextos_coletados": 1,
+  "contextos_ativos": 1,
+  "objetos_gl_nos_ativos": {
+   "Texture": 120,
+   "Buffer": 153,
+   "Framebuffer": 40,
+   "Renderbuffer": 0,
+   "Program": 17,
+   "Shader": 0,
+   "VertexArray": 60
+  },
+  "compilacoes_de_shader": 1232,
+  "criados_total": {
+   "Texture": 876,
+   "Framebuffer": 260,
+   "Renderbuffer": 24,
+   "Buffer": 10500,
+   "Program": 616,
+   "Shader": 1232,
+   "VertexArray": 5313
+  },
+  "apagados_total": {
+   "Shader": 1232,
+   "Framebuffer": 154,
+   "Renderbuffer": 24,
+   "Texture": 668,
+   "VertexArray": 5253,
+   "Program": 489,
+   "Buffer": 10249
+  },
+  "por_contexto": [
+   {
+    "id": 0,
+    "perdido": true,
+    "texturas": 0,
+    "buffers": 0,
+    "programas": 0,
+    "mpix": 0
+   },
+   {
+    "id": 1,
+    "perdido": false,
+    "texturas": 120,
+    "buffers": 153,
+    "programas": 17,
+    "mpix": 13.21
+   },
+   {
+    "id": 2,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 3,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 4,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 5,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 6,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 7,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 8,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 9,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 10,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 11,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 12,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 13,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 14,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 15,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 16,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 17,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 18,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 19,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 20,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 21,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 22,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 23,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   }
+  ]
+ },
+ "recriacao": {
+  "tarefas_longas_ao_trocar_qualidade": [
+   157
+  ],
+  "ms_ate_cena_leve": 2203,
+  "tarefas_longas_na_recriacao": [
+   334,
+   312,
+   1528
+  ],
+  "heap": {
+   "WebGLRenderer": 24,
+   "SkinnedMesh": 257,
+   "HTMLCanvasElement": 1,
+   "WebGL2RenderingContext": 1,
+   "AnimationMixer": 4,
+   "Scene": 2
+  },
+  "gl": {
+   "contextos_criados": 26,
+   "contextos_perdidos": 24,
+   "contextos_ainda_na_memoria_js": 25,
+   "contextos_coletados": 1,
+   "contextos_ativos": 2,
+   "objetos_gl_nos_ativos": {
+    "Texture": 75,
+    "Buffer": 68,
+    "Framebuffer": 42,
+    "Renderbuffer": 0,
+    "Program": 24,
+    "Shader": 0,
+    "VertexArray": 11
+   },
+   "compilacoes_de_shader": 1296,
+   "criados_total": {
+    "Texture": 935,
+    "Framebuffer": 308,
+    "Renderbuffer": 30,
+    "Buffer": 11041,
+    "Program": 648,
+    "Shader": 1296,
+    "VertexArray": 5445
+   },
+   "apagados_total": {
+    "Shader": 1296,
+    "Framebuffer": 197,
+    "Renderbuffer": 30,
+    "Texture": 768,
+    "VertexArray": 5434,
+    "Program": 514,
+    "Buffer": 10870
+   },
+   "por_contexto": [
+    {
+     "id": 0,
+     "perdido": true,
+     "texturas": 0,
+     "buffers": 0,
+     "programas": 0,
+     "mpix": 0
+    },
+    {
+     "id": 1,
+     "perdido": false,
+     "texturas": 49,
+     "buffers": 1,
+     "programas": 17,
+     "mpix": 13.21
+    },
+    {
+     "id": 2,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 3,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 4,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 5,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 6,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 7,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 8,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 9,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 10,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 11,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 12,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 13,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 1,
+     "programas": 5,
+     "mpix": 8.05
+    },
+    {
+     "id": 14,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 15,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 1,
+     "programas": 5,
+     "mpix": 8.05
+    },
+    {
+     "id": 16,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 17,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 18,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 19,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 20,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 21,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 22,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 5,
+     "mpix": 7.28
+    },
+    {
+     "id": 23,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 1,
+     "programas": 5,
+     "mpix": 8.05
+    },
+    {
+     "id": 24,
+     "perdido": false,
+     "texturas": 26,
+     "buffers": 67,
+     "programas": 7,
+     "mpix": 5.35
+    },
+    {
+     "id": 25,
+     "perdido": true,
+     "texturas": 4,
+     "buffers": 5,
+     "programas": 0,
+     "mpix": 4.58
+    }
+   ]
+  }
+ },
+ "guarda_roupa": [
+  {
+   "visita": 1,
+   "entrada_ms": 186,
+   "saida_ms": 1853,
+   "longas_na_saida": [
+    1839
+   ]
+  },
+  {
+   "visita": 2,
+   "entrada_ms": 526,
+   "saida_ms": 4118,
+   "longas_na_saida": [
+    4104
+   ]
+  },
+  {
+   "visita": 3,
+   "entrada_ms": 544,
+   "saida_ms": 3994,
+   "longas_na_saida": [
+    3982
+   ]
+  },
+  {
+   "visita": 4,
+   "entrada_ms": 685,
+   "saida_ms": 2581,
+   "longas_na_saida": [
+    2565
+   ]
+  },
+  {
+   "visita": 5,
+   "entrada_ms": 552,
+   "saida_ms": 2541,
+   "longas_na_saida": [
+    2524
+   ]
+  },
+  {
+   "visita": 6,
+   "entrada_ms": 770,
+   "saida_ms": 2455,
+   "longas_na_saida": [
+    2440
+   ]
+  },
+  {
+   "visita": 7,
+   "entrada_ms": 702,
+   "saida_ms": 2359,
+   "longas_na_saida": [
+    2345
+   ]
+  },
+  {
+   "visita": 8,
+   "entrada_ms": 761,
+   "saida_ms": 2847,
+   "longas_na_saida": [
+    2834
+   ]
+  },
+  {
+   "visita": 9,
+   "entrada_ms": 575,
+   "saida_ms": 2966,
+   "longas_na_saida": [
+    2951
+   ]
+  },
+  {
+   "visita": 10,
+   "entrada_ms": 585,
+   "saida_ms": 2801,
+   "longas_na_saida": [
+    2786
+   ]
+  }
+ ],
+ "heap_apos_guarda_roupa": {
+  "Scene": 2,
+  "SkinnedMesh": 257,
+  "WebGLRenderer": 34,
+  "AnimationMixer": 4,
+  "HTMLCanvasElement": 1,
+  "WebGL2RenderingContext": 1
+ },
+ "gl_apos_guarda_roupa": {
+  "contextos_criados": 36,
+  "contextos_perdidos": 34,
+  "contextos_ainda_na_memoria_js": 35,
+  "contextos_coletados": 1,
+  "contextos_ativos": 2,
+  "objetos_gl_nos_ativos": {
+   "Texture": 75,
+   "Buffer": 68,
+   "Framebuffer": 42,
+   "Renderbuffer": 0,
+   "Program": 24,
+   "Shader": 0,
+   "VertexArray": 11
+  },
+  "compilacoes_de_shader": 1676,
+  "criados_total": {
+   "Texture": 1235,
+   "Framebuffer": 768,
+   "Renderbuffer": 90,
+   "Buffer": 11861,
+   "Program": 838,
+   "Shader": 1676,
+   "VertexArray": 5765
+  },
+  "apagados_total": {
+   "Shader": 1676,
+   "Framebuffer": 627,
+   "Renderbuffer": 90,
+   "Texture": 1028,
+   "VertexArray": 5754,
+   "Program": 654,
+   "Buffer": 11680
+  },
+  "por_contexto": [
+   {
+    "id": 0,
+    "perdido": true,
+    "texturas": 0,
+    "buffers": 0,
+    "programas": 0,
+    "mpix": 0
+   },
+   {
+    "id": 1,
+    "perdido": false,
+    "texturas": 49,
+    "buffers": 1,
+    "programas": 17,
+    "mpix": 13.21
+   },
+   {
+    "id": 2,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 3,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 4,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 5,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 6,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 7,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 8,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 9,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 10,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 11,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 12,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 13,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 14,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 15,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 16,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 17,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 18,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 19,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 20,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 21,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 22,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 5,
+    "mpix": 7.28
+   },
+   {
+    "id": 23,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 24,
+    "perdido": false,
+    "texturas": 26,
+    "buffers": 67,
+    "programas": 7,
+    "mpix": 5.35
+   },
+   {
+    "id": 25,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 5,
+    "programas": 0,
+    "mpix": 4.58
+   },
+   {
+    "id": 26,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 27,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 28,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 29,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 30,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 31,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 32,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 33,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 34,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   },
+   {
+    "id": 35,
+    "perdido": true,
+    "texturas": 4,
+    "buffers": 1,
+    "programas": 5,
+    "mpix": 8.05
+   }
+  ]
+ }
+}

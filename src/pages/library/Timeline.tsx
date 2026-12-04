@@ -7,21 +7,25 @@ import { DATING_LABEL, TIMELINE } from '../../data/timeline'
 import { getExperience } from '../../data/story'
 import { isExperienceUnlocked } from '../../services/game/progression'
 import { useGame } from '../../state/GameContext'
+import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
+import { CENARIO_PAGINAS } from '../../data/mapas/cenarios'
 
 export default function Timeline() {
   const { progress } = useGame()
   const eras = [...new Set(TIMELINE.map((t) => t.era))]
   return (
-    <div className="container section stack-lg narrow">
+    <PaginaAventura titulo="Linha do tempo" subtitulo="Os acontecimentos em ordem" icone="clock" cenario={CENARIO_PAGINAS.linhaDoTempo} voltar={{ para: '/biblioteca', rotulo: 'Voltar à Biblioteca' }} estreita>
       <PageHeader eyebrow="Biblioteca Bíblica" title="Linha do tempo">
         Os principais acontecimentos em ordem. Cada um indica o tipo de informação de data:
       </PageHeader>
+      <section className="panel stack-sm">
       <ul className="dating-legend">
         <li><span className="dating dating-biblico">{DATING_LABEL.biblico}</span> o próprio texto bíblico indica a sequência ou o dado.</li>
         <li><span className="dating dating-estimado">{DATING_LABEL.estimado}</span> data aproximada com amplo apoio histórico.</li>
         <li><span className="dating dating-debatido">{DATING_LABEL.debatido}</span> estudiosos propõem datas ou leituras diferentes.</li>
       </ul>
       <p className="small muted">A ordem dos livros na Bíblia nem sempre é a ordem cronológica dos acontecimentos. Por exemplo, o livro de Jó aparece entre os poéticos, e muitos profetas viveram durante os reinados narrados em Reis.</p>
+      </section>
       {eras.map((era) => (
         <section key={era} aria-labelledby={`era-${era}`}>
           <h2 id={`era-${era}`} className="section-title">{era}</h2>
@@ -48,6 +52,6 @@ export default function Timeline() {
           </ol>
         </section>
       ))}
-    </div>
+    </PaginaAventura>
   )
 }

@@ -9,10 +9,13 @@ import type { Pose3D, Quality3D, Rig } from './rig'
 
 /*
  * PERSONAGEM 3D A PARTIR DO MODELO GLB (tools/personagem → public/models/personagem)
- * Malha humana MakeHuman (CC0) com esqueleto de 163 ossos, roupas drapeadas por
- * simulação de tecido no Blender, animações e expressões. Cada variante (cabelo,
- * túnica, manto, cinto, calçado, acessório) é uma malha com nome próprio; a
- * aparência do jogador decide o que fica visível e as cores.
+ * Desde a reformulação visual (entrega 1), os dois modelos (masculino e feminino) são
+ * MODULARES e do mesmo estilo (tools/personagem/modular): corpo estilizado com o rosto
+ * repintado, e peças separadas no mesmo esqueleto (7 cabelos esculpidos, barbas,
+ * sobrancelhas, sardas, túnicas, mantos, cintos, calçados e acessórios), animações e
+ * expressões. A aparência do jogador decide o que fica visível e as cores.
+ * O caminho do modelo v0.7 (MakeHuman) e o do estilizado de peça única (v0.8) continuam
+ * aceitos, para um GLB antigo em cache não quebrar o jogo.
  */
 
 const BASE = (import.meta.env?.BASE_URL ?? './') + 'models/personagem/'
@@ -38,6 +41,14 @@ export function modeloDe(a: CharacterAppearance): string {
  */
 export function soCores(a: CharacterAppearance, b: CharacterAppearance) {
   return modeloDe(a) === modeloDe(b) && a.equipped.acessorios.join(',') === b.equipped.acessorios.join(',')
+}
+
+/**
+ * Variante do modo gráfico leve: mesmas peças, esqueleto, animações e expressões; cabelos, roupas
+ * e acessórios com metade dos triângulos e texturas (exceto a pele do rosto) com metade da resolução.
+ */
+export function arquivoLeve(modelo: string) {
+  return `${modelo}-leve`
 }
 
 export function heroUrl(modelo: string) {
@@ -84,11 +95,13 @@ const ACESSORIO: Record<string, string> = {
 }
 const CLIPE: Record<Pose3D, string> = { idle: 'Idle', walk: 'Walk', celebrate: 'Victory', react: 'Discovery', wave: 'Greeting', still: 'Idle' }
 /** Expressão de repouso escolhida pelo jogador (v0.8): morph targets de cada uma. */
-const EXPRESSAO_BASE: Record<string, Record<string, number>> = {
+export const EXPRESSAO_BASE: Record<string, Record<string, number>> = {
+  // as formas do modelo modular já foram desenhadas para serem legíveis nas miniaturas na intensidade 1
+  // (sorriso: linha da boca curvada; alegria: sorriso largo e olhos sorrindo; surpresa: olhos e boca abertos)
   neutra: {},
-  sorriso: { Sorriso: 0.8 },
-  alegria: { Alegria: 0.85 },
-  surpresa: { Surpresa: 0.7 },
+  sorriso: { Sorriso: 1 },
+  alegria: { Alegria: 1 },
+  surpresa: { Surpresa: 1.3 },
 }
 const EXPRESSAO: Partial<Record<Pose3D, Record<string, number>>> = {
   celebrate: { Alegria: 1 },
@@ -150,6 +163,42 @@ function tingirRegiao(m: THREE.MeshStandardMaterial, base: string, alvo: string,
       )
   }
   m.customProgramCacheKey = () => 'regiao'
+}
+
+/** Cores da faixa bordada (fundo, fio): a barra do item, ou um tom profundo da túnica puxado para o ocre. */
+export function coresDaBarra(tunica: string, trim?: string): [string, string] {
+  const fundo = trim ?? `#${new THREE.Color(hexShade(tunica, -0.3)).lerp(new THREE.Color('#6e3a1a'), 0.35).getHexString()}`
+  const lf = new THREE.Color(fundo)
+  const l = 0.2126 * lf.r + 0.7152 * lf.g + 0.0722 * lf.b
+  // fio claro sobre fundo escuro; sobre barra já dourada, um ouro mais claro
+  const fio = l > 0.35 ? hexShade(fundo, 0.22) : '#e2bf6e'
+  return [fundo, fio]
+}
+
+/** Linha do pesponto: um pouco mais escura que a túnica clara, mais clara que a túnica escura. */
+export function corDaCostura(tunica: string) {
+  const c = new THREE.Color(tunica)
+  const l = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+  return hexShade(tunica, l > 0.4 ? -0.22 : 0.2)
+}
+
+/** Faixa bordada: a textura traz o claro-escuro do tecido (R) e o desenho do fio (G). */
+function bordado(m: THREE.MeshStandardMaterial, fundo: string, fio: string) {
+  const u = { uFundo: { value: new THREE.Color(fundo) }, uFio: { value: new THREE.Color(fio) } }
+  m.color.set('#ffffff')
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, u)
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform vec3 uFundo; uniform vec3 uFio;')
+      .replace(
+        '#include <map_fragment>',
+        `#ifdef USE_MAP
+        vec4 t = texture2D( map, vMapUv );
+        diffuseColor.rgb = mix( uFundo * t.r, uFio * ( 0.75 + 0.35 * t.r ), clamp( t.g, 0.0, 1.0 ) );
+      #endif`,
+      )
+  }
+  m.customProgramCacheKey = () => 'bordado'
 }
 
 interface Faixas { listra?: string; barra?: string; bainha: number; bordas?: boolean }
@@ -225,9 +274,15 @@ export function pecasVisiveis(a: CharacterAppearance): string[] {
   const look = resolveLook(a)
   const acess = look.accessories.map((x) => x.kind)
   const out: string[] = ['Tunica_cima', look.tunic.short ? 'Tunica_saia_curta' : 'Tunica_saia']
+  // acabamento costurado da túnica (modelo modular): gola e punhos bordados, barra da saia em uso
+  out.push('Tunica_gola', look.tunic.short ? 'Tunica_barra_curta' : 'Tunica_barra')
+  // rosto (modelo modular): sobrancelhas normais ou marcantes, e sardas
+  out.push(look.face === 'marcante' ? 'Sobrancelhas_marcantes' : 'Sobrancelhas')
+  if (look.face === 'sardas') out.push('Sardas')
   if (!acess.includes('lenco')) out.push(CABELO[look.hairStyle] ?? 'Cabelo_curto')
   if (look.mantle) out.push(...(MANTO[look.mantle.style] ?? ['Manto']))
   if (look.belt) out.push(CINTO[look.belt.style] ?? 'Cinto_couro')
+  if (look.belt?.buckle) out.push('Cinto_fivela')
   out.push(CALCADO[look.foot.style] ?? 'Sandalia_simples')
   if (look.beard !== 'nenhuma') out.push(look.beard === 'cheia' ? 'Barba_cheia' : 'Barba_curta')
   for (const k of acess) out.push(ACESSORIO[k])
@@ -236,9 +291,13 @@ export function pecasVisiveis(a: CharacterAppearance): string[] {
 
 /** Todas as peças opcionais que o modelo GLB precisa conter. */
 export const PECAS_DO_MODELO = [
-  ...Object.values(CABELO), 'Tunica_cima', 'Tunica_saia', 'Tunica_saia_curta', 'Manto', 'Manto_longo', 'Xale', 'Capuz',
+  ...Object.values(CABELO), 'Tunica_cima', 'Tunica_saia', 'Tunica_saia_curta', 'Tunica_gola', 'Tunica_barra', 'Tunica_barra_curta',
+  'Cinto_fivela', 'Manto', 'Manto_longo', 'Xale', 'Capuz',
   ...Object.values(CINTO), ...Object.values(CALCADO), 'Barba_curta', 'Barba_cheia', ...Object.values(ACESSORIO),
 ]
+
+/** Peças do rosto do modelo modular (além de PECAS_DO_MODELO). */
+export const PECAS_DO_ROSTO = ['Sobrancelhas', 'Sobrancelhas_marcantes', 'Sardas']
 
 /**
  * Saturação extra da pele no modelo estilizado: só os tons claros ganham (a luz azulada do
@@ -253,6 +312,11 @@ export function saturacaoPele(hex?: string) {
 
 /** Regiões do modelo estilizado (v0.8), em que a aparência troca a cor. */
 export const REGIOES_ESTILIZADO = ['Pele', 'Cabelo', 'Tunica', 'Manto', 'Faixa', 'Couro'] as const
+
+/** O GLB é o modelo modular da reformulação visual (peças separadas, mesmo estilo nos dois corpos)? */
+export function ehModular(gltf: { scene: { userData: Record<string, unknown> } }) {
+  return gltf.scene.userData?.estilo === 'modular'
+}
 
 /** O GLB é o modelo estilizado (gerado de imagem, peça única com regiões de cor)? */
 export function ehEstilizado(gltf: { scene: { userData: Record<string, unknown> } }) {
@@ -276,11 +340,53 @@ export interface HeroRig extends Rig {
   ready: Promise<void>
 }
 
+/*
+ * RECURSOS PRÓPRIOS DE CADA PERSONAGEM (auditoria CENA3D_MENU_AUDITORIA.md, § 3.1)
+ * O GLB fica em cache e é compartilhado (Central, Guarda-roupa, fotos do HUD). Quando um
+ * renderizador envia uma geometria ou textura à GPU, o three.js põe nela um ouvinte de "dispose"
+ * que aponta para ele; se a geometria é a do cache, nunca descartada, o renderizador antigo fica
+ * preso a ela para sempre. Por isso cada personagem montado recebe as SUAS geometrias e texturas:
+ * - geometria própria: um BufferGeometry novo que aponta para os MESMOS atributos (mesmos vértices,
+ *   sem duplicar memória do processador);
+ * - textura própria: clone que aponta para a MESMA imagem (Source), sem duplicar memória.
+ * Ao descartar o personagem, só os ouvintes dele saem; nenhum outro renderizador é afetado.
+ */
+export function geometriaPropria(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  const n = new THREE.BufferGeometry()
+  n.name = g.name
+  n.setIndex(g.index)
+  for (const [k, at] of Object.entries(g.attributes)) n.setAttribute(k, at)
+  Object.assign(n.morphAttributes, g.morphAttributes)
+  n.morphTargetsRelative = g.morphTargetsRelative
+  for (const gr of g.groups) n.addGroup(gr.start, gr.count, gr.materialIndex)
+  n.drawRange.start = g.drawRange.start
+  n.drawRange.count = g.drawRange.count
+  n.boundingBox = g.boundingBox?.clone() ?? null
+  n.boundingSphere = g.boundingSphere?.clone() ?? null
+  n.userData = g.userData
+  return n
+}
+
+/** Troca, num material, cada textura pelo clone próprio do personagem (mesma imagem). */
+function texturasProprias(m: THREE.Material, proprias: Map<THREE.Texture, THREE.Texture>) {
+  const reg = m as unknown as Record<string, unknown>
+  for (const [k, v] of Object.entries(reg)) {
+    if (!(v instanceof THREE.Texture)) continue
+    let c = proprias.get(v)
+    if (!c) {
+      c = v.clone()
+      proprias.set(v, c)
+    }
+    reg[k] = c
+  }
+}
+
 /** Monta um personagem a partir do GLB carregado e da aparência salva. */
 export function buildHero(gltf: GLTF, a: CharacterAppearance, quality: Quality3D): Rig {
   const look = resolveLook(a)
   const root = cloneSkinned(gltf.scene) as THREE.Group
   root.name = 'personagem'
+  const proprias = new Map<THREE.Texture, THREE.Texture>()
   const meshes = new Map<string, THREE.Mesh[]>()
   root.traverse((o) => {
     const m = o as THREE.Mesh
@@ -292,15 +398,20 @@ export function buildHero(gltf: GLTF, a: CharacterAppearance, quality: Quality3D
       m.frustumCulled = false
       // cada personagem tem seus próprios materiais (cores independentes)
       m.material = Array.isArray(m.material) ? m.material.map(paraStandard) : paraStandard(m.material as THREE.Material)
+      // e as suas próprias geometria e texturas (mesmos dados; ver geometriaPropria)
+      m.geometry = geometriaPropria(m.geometry)
+      for (const mt of Array.isArray(m.material) ? m.material : [m.material]) texturasProprias(mt, proprias)
     }
   })
   const mostrar = (nome: string, v: boolean) => meshes.get(nome)?.forEach((m) => (m.visible = v))
   const todos = [...meshes.keys()]
   for (const n of todos) {
-    if (/^(Cabelo_|Tunica_saia|Manto|Xale|Capuz|Cinto_|Sandalia_|Botas|Barba_|Acessorio_|Bolsa|Odre|Lenco|Colar)/.test(n)) mostrar(n, false)
+    if (/^(Cabelo_|Tunica_saia|Tunica_gola|Tunica_barra|Manto|Xale|Capuz|Cinto_|Sandalia_|Botas|Barba_|Acessorio_|Bolsa|Odre|Lenco|Colar|Sardas|Sobrancelhas_)/.test(n)) mostrar(n, false)
   }
 
   const acess = look.accessories.map((x) => x.kind)
+  const modular = ehModular(gltf)
+  if (modular) mostrar('Sobrancelhas', false)
   for (const n of pecasVisiveis(a)) mostrar(n, true)
   const estilizado = ehEstilizado(gltf)
   if (estilizado) {
@@ -329,15 +440,34 @@ export function buildHero(gltf: GLTF, a: CharacterAppearance, quality: Quality3D
     if (!mesh.isMesh || estilizado) return
     const mats = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as THREE.MeshStandardMaterial[]
     for (const m of mats) {
-      const n = m.name.split('__')[0]
-      if (n.startsWith('Cabelo')) {
+      // sem o sufixo numérico do Blender (Sobrancelhas.001, Barba.001, Cabelo.001)
+      const n = m.name.split('__')[0].replace(/\.\d+$/, '')
+      if (modular && (n.startsWith('Cabelo') || n === 'Barba')) {
+        // cabelo e barba esculpidos (sólidos): a textura em cinza dá os fios e a cor vem do jogador
+        tingirPorLuminancia(m, hairHex, 1.16)
+        m.roughness = 0.5
+      } else if (modular && n === 'Pele') {
+        // pele: só os texels com cor de pele mudam de tom (olhos, lábios e cílios pintados ficam)
+        const base = (m.userData as { base?: string }).base ?? '#dd9375'
+        tingirRegiao(m, base, look.skin, saturacaoPele(look.skin))
+        ;(m.userData.regiao as { uExp: { value: number } }).uExp.value = 0.5
+        m.roughness = 0.62
+      } else if (n === 'Sardas') {
+        m.color.set('#6a3018')
+        m.transparent = true
+        m.depthWrite = false
+        m.polygonOffset = true
+        m.polygonOffsetFactor = -2
+      } else if (n.startsWith('Cabelo')) {
         tingirPorLuminancia(m, hairHex, 1.12)
         m.transparent = true
         m.depthWrite = true
         m.alphaTest = 0.05
         m.side = THREE.DoubleSide
       } else if (n === 'Sobrancelhas') {
-        tingirPorLuminancia(m, hexShade(hairHex, look.face === 'marcante' ? -0.12 : -0.04), look.face === 'marcante' ? 0.75 : 0.95)
+        // sobrancelhas marcantes (peça própria no modelo modular): mais escuras que o cabelo
+        const marcante = look.face === 'marcante' || mesh.userData.peca === 'Sobrancelhas_marcantes'
+        tingirPorLuminancia(m, hexShade(hairHex, marcante ? -0.3 : -0.04), marcante ? 0.6 : 0.95)
       } else if (n === 'Barba') {
         tingirPorLuminancia(m, hairHex, 1.1)
         m.vertexColors = true
@@ -348,7 +478,22 @@ export function buildHero(gltf: GLTF, a: CharacterAppearance, quality: Quality3D
       } else if (n === 'Tunica') {
         m.color.set(look.tunic.color)
         const nome = mesh.userData.peca as string
-        tecidoComFaixas(m, { listra: look.tunic.stripes, barra: look.tunic.trim, bainha: BAINHA[nome] ?? -1 })
+        // no modelo modular a barra é uma peça costurada (Tunica_barra); o shader só faz as listras
+        tecidoComFaixas(m, { listra: look.tunic.stripes, barra: modular ? undefined : look.tunic.trim, bainha: modular ? -1 : BAINHA[nome] ?? -1 })
+      } else if (n === 'Barra') {
+        // faixa bordada da gola, dos punhos e da barra: cor da barra do item (ou um tom profundo da
+        // túnica com ocre) e fio do bordado em ouro claro
+        const [fundo, fio] = coresDaBarra(look.tunic.color, look.tunic.trim)
+        bordado(m, fundo, fio)
+        m.roughness = 0.75
+      } else if (n === 'Costura') {
+        m.color.set(corDaCostura(look.tunic.color))
+        m.alphaTest = 0.5
+        m.transparent = false
+      } else if (n === 'Metal') {
+        m.color.set(look.belt?.buckle ?? '#b08840')
+        m.metalness = 0.7
+        m.roughness = 0.35
       } else if (n === 'Manto' && look.mantle) {
         m.color.set(look.mantle.color)
         const nome = mesh.userData.peca as string
@@ -380,11 +525,14 @@ export function buildHero(gltf: GLTF, a: CharacterAppearance, quality: Quality3D
     const mesh = o as THREE.Mesh
     if (mesh.isMesh && !estilizado && (mesh.material as THREE.Material).name.startsWith('Pele')) peleMats.push(mesh.material as THREE.MeshStandardMaterial)
   })
-  if (!estilizado) peleMats.forEach((m) => m.color.set(ajuste))
-  const ready = estilizado || arquivo.endsWith('clara')
+  if (!estilizado && !modular) peleMats.forEach((m) => m.color.set(ajuste))
+  let descartado = false
+  const ready = estilizado || modular || arquivo.endsWith('clara')
     ? Promise.resolve()
     : pele(arquivo).then((t) => peleMats.forEach((m) => {
+        if (descartado) return
         m.map = t
+        texturasProprias(m, proprias)
         m.needsUpdate = true
       })).catch(() => undefined)
 
@@ -485,14 +633,22 @@ export function buildHero(gltf: GLTF, a: CharacterAppearance, quality: Quality3D
       root,
       update,
       dispose() {
+        // libera só o que é deste personagem: materiais, geometrias e texturas próprias e o
+        // esqueleto (textura dos ossos); o GLB em cache continua intacto para os outros
+        descartado = true
         mixer.stopAllAction()
+        mixer.uncacheRoot(root)
         root.traverse((o) => {
           const m = o as THREE.Mesh
           if (m.isMesh) {
             const mats = Array.isArray(m.material) ? m.material : [m.material]
             mats.forEach((x) => x.dispose())
+            m.geometry.dispose()
+            ;(m as THREE.SkinnedMesh).skeleton?.dispose()
           }
         })
+        for (const t of proprias.values()) t.dispose()
+        proprias.clear()
       },
     },
     { ready, recolorir },

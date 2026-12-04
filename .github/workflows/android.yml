@@ -1,0 +1,157 @@
+name: Aplicativo Android (APK de depuração)
+
+# Gera o APK de DEPURAÇÃO do Bible Quest (Capacitor 8, Android 16 / API 36)
+# e o testa num emulador. Não usa chave de assinatura nem segredos, e não
+# publica nada (nem no GitHub Pages, nem na Google Play).
+# O site continua sendo verificado e publicado só pelo deploy.yml.
+
+on:
+  push:
+    branches: ['claude/bible-quest-android']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: Testes, build e APK de depuração
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      # o executor do GitHub já traz o SDK do Android; só faltam a plataforma e o build-tools 36
+      - name: SDK do Android (plataforma 36 e build-tools 36)
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Dependências
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Testes
+        run: npm test
+
+      - name: Build do site
+        run: npm run build
+
+      - name: Build do aplicativo e sincronização do Capacitor
+        run: |
+          npm run build:android
+          npx cap sync android
+
+      - name: Compilar o APK de depuração
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Compilar e verificar o AAB de lançamento (sem assinatura; só confere a compilação)
+        run: |
+          (cd android && ./gradlew --no-daemon bundleRelease)
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          ls -la "$AAB"
+          VERSAO=$(node -p "require('./package.json').version")
+          unzip -l "$AAB" > conteudo-aab.txt
+          grep -q "base/assets/public/index.html" conteudo-aab.txt || { echo "::error::AAB sem o jogo"; exit 1; }
+          if grep -E "\.so$" conteudo-aab.txt; then echo "::warning::bibliotecas nativas no AAB"; else echo "AAB sem bibliotecas nativas (.so)"; fi
+          curl -sSL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          java -jar bundletool.jar dump manifest --bundle "$AAB" > manifesto-aab.xml
+          cat manifesto-aab.xml
+          grep -q 'package="com.kzanntech.biblequest"' manifesto-aab.xml || { echo "::error::applicationId inesperado"; exit 1; }
+          grep -q "android:versionName=\"$VERSAO\"" manifesto-aab.xml || { echo "::error::versionName diferente de $VERSAO"; exit 1; }
+          grep -q 'android:targetSdkVersion="36"' manifesto-aab.xml || { echo "::error::targetSdk diferente de 36"; exit 1; }
+          if grep "uses-permission" manifesto-aab.xml | grep -q 'android.permission\.'; then echo "::error::o AAB declara permissões do sistema"; exit 1; fi
+          echo "AAB de lançamento compila (assinatura: só com a chave de upload, ver android-lancamento.yml)"
+
+      - name: Verificar o APK
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          AAPT2=$(ls "$ANDROID_HOME"/build-tools/36.0.0/aapt2)
+          "$AAPT2" dump badging "$APK" > badging.txt
+          grep -vE "^application-label-" badging.txt
+          exige() { grep -q "$1" "$2" || { echo "::error::não encontrado em $2: $1"; exit 1; }; }
+          exige "package: name='com.kzanntech.biblequest'" badging.txt
+          VERSAO=$(node -p "require('./package.json').version")
+          exige "versionName='$VERSAO'" badging.txt
+          exige "minSdkVersion:'24'" badging.txt
+          exige "targetSdkVersion:'36'" badging.txt
+          exige "launchable-activity: name='com.kzanntech.biblequest.MainActivity'" badging.txt
+          unzip -l "$APK" > conteudo.txt
+          exige "assets/public/index.html" conteudo.txt
+          exige "assets/public/models/personagem/heroi-masculino.glb" conteudo.txt
+          if grep -q "AdminApp" conteudo.txt; then echo "::error::o painel administrativo está no APK"; exit 1; fi
+          unzip -p "$APK" assets/public/index.html | grep -q "viewport-fit=cover" && { echo "::error::viewport-fit=cover no HTML do aplicativo"; exit 1; } || true
+          unzip -p "$APK" assets/capacitor.config.json > capacitor.config.json
+          cat capacitor.config.json
+          if grep -q '"server"' capacitor.config.json; then echo "::error::o aplicativo carrega um servidor remoto"; exit 1; fi
+          echo "Permissões:"; grep "uses-permission" badging.txt || echo "(nenhuma)"
+          if grep -q "android.permission.INTERNET" badging.txt; then echo "::error::o APK declara a permissão INTERNET"; exit 1; fi
+          # o APK oficial não pode ter nada do build de diagnóstico da Central 3D
+          if unzip -p "$APK" 'assets/public/assets/*.js' | grep -q "__bqDiag"; then echo "::error::instrumentação de diagnóstico no APK oficial"; exit 1; fi
+          if unzip -p "$APK" 'classes*.dex' | grep -aq "BQDiag"; then echo "::error::vigia de diagnóstico no APK oficial"; exit 1; fi
+          # sem código nativo próprio: nenhuma biblioteca .so (requisitos de 64 bits e 16 KB não se aplicam)
+          if grep -E "\.so$" conteudo.txt; then echo "::warning::o APK contém bibliotecas nativas: conferir 64 bits e alinhamento de 16 KB"; else echo "Sem bibliotecas nativas (.so)"; fi
+          ls -la "$APK"
+
+      - name: Publicar o APK como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: bible-quest-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+          if-no-files-found: error
+
+  emulador:
+    name: Teste no emulador Android 16 (API 36)
+    needs: apk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bible-quest-debug-apk
+          path: apk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright (só a biblioteca, para falar com o WebView do aplicativo)
+        run: npm install --no-save --no-package-lock playwright@1.63.0
+      - name: Habilitar a aceleração (KVM)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Instalar e verificar no emulador
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            adb install -r apk/app-debug.apk
+            node tools/android/verificar-no-emulador.cjs verificacao-android
+      - name: Publicar as capturas e o resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verificacao-no-emulador
+          path: verificacao-android
+          retention-days: 30

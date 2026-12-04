@@ -1,0 +1,240 @@
+{
+  "cenario": "3-animacoes-desligadas-normal-conexao-aos-70s",
+  "execucoesDoEfeito": [
+    {
+      "t": 390,
+      "hora": "2026-11-24T15:34:17.545Z",
+      "tipo": "efeito executa #1",
+      "motivo": [
+        "(primeira vez)"
+      ],
+      "antes": null,
+      "depois": {
+        "qualidade": "leve",
+        "animacoesReduzidas": true,
+        "reduceMotionConfiguracao": false,
+        "prefersReducedMotion": true,
+        "configuracaoGraficos": "auto",
+        "elementos": "tenda,fogueira,mesa,quadro,bau",
+        "bauPronto": false,
+        "estado": "carregando"
+      }
+    }
+  ],
+  "resumo": [
+    "    299 ms  prefers-reduced-motion inicial true",
+    "    304 ms  pageshow",
+    "    372 ms  render: valores mudaram mudou=[\"(primeira vez)\"]",
+    "    390 ms  efeito executa #1 motivo=[\"(primeira vez)\"]",
+    "   8926 ms  +canvas",
+    "  12166 ms  cena pronta",
+    "  70317 ms  prefers-reduced-motion mudou",
+    "  71296 ms  teste: Playwright conectado ao WebView"
+  ],
+  "bloqueiosDaThreadPrincipal": [
+    "11-24 15:34:14.644 I/BQDiag  (16772): cenario: 3-animacoes-desligadas-normal-conexao-aos-70s",
+    "11-24 15:34:17.163 I/BQDiag  (16815): onCreate | desde o início do processo=406 ms | relogio=1795534457162 | inicioDoProcessoRelogio=1795534456756",
+    "11-24 15:34:17.178 I/BQDiag  (16815): onResume | relogio=1795534457178",
+    "11-24 15:34:17.454 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|página iniciada|relogio=1795534457452|t=297|{\"url\":\"https://localhost/\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE2A.250530.026.D1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36\"}",
+    "11-24 15:34:17.455 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|prefers-reduced-motion inicial|relogio=1795534457455|t=299|true",
+    "11-24 15:34:17.460 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|pageshow|relogio=1795534457459|t=304|{\"persisted\":false}",
+    "11-24 15:34:17.528 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|render: valores mudaram|relogio=1795534457527|t=372|{\"mudou\":[\"(primeira vez)\"],\"valores\":{\"qualidade\":\"leve\",\"animacoesReduzidas\":true,\"reduceMotionConfiguracao\":false,\"prefersReducedMotion\":true,\"configuracaoGraficos\":\"auto\",\"elementos\":\"tenda,fogueira,mesa,quadro,bau\",\"bauPronto\":false,\"estado\":\"carregando\"}}",
+    "11-24 15:34:17.545 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|efeito executa #1|relogio=1795534457545|t=390|{\"motivo\":[\"(primeira vez)\"],\"antes\":null,\"depois\":{\"qualidade\":\"leve\",\"animacoesReduzidas\":true,\"reduceMotionConfiguracao\":false,\"prefersReducedMotion\":true,\"configuracaoGraficos\":\"auto\",\"elementos\":\"tenda,fogueira,mesa,quadro,bau\",\"bauPronto\":false,\"estado\":\"carregando\"}}",
+    "11-24 15:34:22.991 W/BQDiag  (16815): thread principal bloqueada por 5188 ms (fim do bloqueio) | relogio=1795534462991",
+    "11-24 15:34:22.992 I/BQDiag  (16815): foco da janela=true | relogio=1795534462991",
+    "11-24 15:34:26.081 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|+canvas|relogio=1795534466081|t=8926|",
+    "11-24 15:34:26.082 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|Central visível|relogio=1795534466082|t=8927|",
+    "11-24 15:34:26.090 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|tarefa longa (JS)|relogio=1795534466088|t=8932|{\"ms\":8519,\"inicio\":406}",
+    "11-24 15:34:26.090 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|quadro atrasado|relogio=1795534466088|t=8933|{\"ms\":8517}",
+    "11-24 15:34:27.426 W/BQDiag  (16815): thread principal bloqueada por 1178 ms (fim do bloqueio) | relogio=1795534467426",
+    "11-24 15:34:29.076 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|tarefa longa (JS)|relogio=1795534469073|t=11918|{\"ms\":2955,\"inicio\":8958}",
+    "11-24 15:34:29.076 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|quadro atrasado|relogio=1795534469073|t=11918|{\"ms\":2950}",
+    "11-24 15:34:29.322 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|cena pronta|relogio=1795534469321|t=12166|",
+    "11-24 15:34:30.882 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|tarefa longa (JS)|relogio=1795534470880|t=13725|{\"ms\":1538,\"inicio\":12051}",
+    "11-24 15:34:30.889 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|quadro atrasado|relogio=1795534470889|t=13733|{\"ms\":1600}",
+    "11-24 15:34:31.726 W/BQDiag  (16815): thread principal bloqueada por 562 ms (fim do bloqueio) | relogio=1795534471726",
+    "11-24 15:34:31.844 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|tarefa longa (JS)|relogio=1795534471843|t=14688|{\"ms\":944,\"inicio\":13738}",
+    "11-24 15:34:31.845 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|quadro atrasado|relogio=1795534471843|t=14688|{\"ms\":950}",
+    "11-24 15:34:36.295 I/BQDiag  (16815): foco da janela=false | relogio=1795534476295",
+    "11-24 15:35:27.477 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|prefers-reduced-motion mudou|relogio=1795534527472|t=70317|false",
+    "11-24 15:35:28.447 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|quadro atrasado|relogio=1795534528395|t=71239|{\"ms\":550}",
+    "11-24 15:35:28.470 W/BQDiag  (16815): thread principal bloqueada por 594 ms (fim do bloqueio) | relogio=1795534528470",
+    "11-24 15:35:28.619 I/Capacitor/Console(16815): File: https://localhost/assets/index-CUWWKCsR.js - Line 2 - Msg: BQDiag|teste: Playwright conectado ao WebView|relogio=1795534528452|t=71296|",
+    "11-24 15:35:33.249 W/BQDiag  (16815): thread principal bloqueada por 563 ms (fim do bloqueio) | relogio=1795534533249"
+  ],
+  "anr": [
+    "11-24 15:34:35.821 E/ActivityManager(  611): ANR in com.kzanntech.biblequest (com.kzanntech.biblequest/.MainActivity)",
+    "11-24 15:34:35.821 E/ActivityManager(  611): Reason: Input dispatching timed out (899cc03 com.kzanntech.biblequest/com.kzanntech.biblequest.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true))."
+  ],
+  "amAnr": [
+    "11-24 15:34:22.705 I/am_anr  (  611): [0,16815,com.kzanntech.biblequest,552123974,Input dispatching timed out (899cc03 com.kzanntech.biblequest/com.kzanntech.biblequest.MainActivity is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).]"
+  ],
+  "eventos": [
+    {
+      "t": 297,
+      "hora": "2026-11-24T15:34:17.452Z",
+      "tipo": "página iniciada",
+      "detalhe": {
+        "url": "https://localhost/",
+        "userAgent": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE2A.250530.026.D1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36"
+      }
+    },
+    {
+      "t": 299,
+      "hora": "2026-11-24T15:34:17.455Z",
+      "tipo": "prefers-reduced-motion inicial",
+      "detalhe": true
+    },
+    {
+      "t": 304,
+      "hora": "2026-11-24T15:34:17.459Z",
+      "tipo": "pageshow",
+      "detalhe": {
+        "persisted": false
+      }
+    },
+    {
+      "t": 372,
+      "hora": "2026-11-24T15:34:17.527Z",
+      "tipo": "render: valores mudaram",
+      "detalhe": {
+        "mudou": [
+          "(primeira vez)"
+        ],
+        "valores": {
+          "qualidade": "leve",
+          "animacoesReduzidas": true,
+          "reduceMotionConfiguracao": false,
+          "prefersReducedMotion": true,
+          "configuracaoGraficos": "auto",
+          "elementos": "tenda,fogueira,mesa,quadro,bau",
+          "bauPronto": false,
+          "estado": "carregando"
+        }
+      }
+    },
+    {
+      "t": 390,
+      "hora": "2026-11-24T15:34:17.545Z",
+      "tipo": "efeito executa #1",
+      "detalhe": {
+        "motivo": [
+          "(primeira vez)"
+        ],
+        "antes": null,
+        "depois": {
+          "qualidade": "leve",
+          "animacoesReduzidas": true,
+          "reduceMotionConfiguracao": false,
+          "prefersReducedMotion": true,
+          "configuracaoGraficos": "auto",
+          "elementos": "tenda,fogueira,mesa,quadro,bau",
+          "bauPronto": false,
+          "estado": "carregando"
+        }
+      }
+    },
+    {
+      "t": 8926,
+      "hora": "2026-11-24T15:34:26.081Z",
+      "tipo": "+canvas"
+    },
+    {
+      "t": 8927,
+      "hora": "2026-11-24T15:34:26.082Z",
+      "tipo": "Central visível"
+    },
+    {
+      "t": 8932,
+      "hora": "2026-11-24T15:34:26.088Z",
+      "tipo": "tarefa longa (JS)",
+      "detalhe": {
+        "ms": 8519,
+        "inicio": 406
+      }
+    },
+    {
+      "t": 8933,
+      "hora": "2026-11-24T15:34:26.088Z",
+      "tipo": "quadro atrasado",
+      "detalhe": {
+        "ms": 8517
+      }
+    },
+    {
+      "t": 11918,
+      "hora": "2026-11-24T15:34:29.073Z",
+      "tipo": "tarefa longa (JS)",
+      "detalhe": {
+        "ms": 2955,
+        "inicio": 8958
+      }
+    },
+    {
+      "t": 11918,
+      "hora": "2026-11-24T15:34:29.073Z",
+      "tipo": "quadro atrasado",
+      "detalhe": {
+        "ms": 2950
+      }
+    },
+    {
+      "t": 12166,
+      "hora": "2026-11-24T15:34:29.321Z",
+      "tipo": "cena pronta"
+    },
+    {
+      "t": 13725,
+      "hora": "2026-11-24T15:34:30.880Z",
+      "tipo": "tarefa longa (JS)",
+      "detalhe": {
+        "ms": 1538,
+        "inicio": 12051
+      }
+    },
+    {
+      "t": 13733,
+      "hora": "2026-11-24T15:34:30.889Z",
+      "tipo": "quadro atrasado",
+      "detalhe": {
+        "ms": 1600
+      }
+    },
+    {
+      "t": 14688,
+      "hora": "2026-11-24T15:34:31.843Z",
+      "tipo": "tarefa longa (JS)",
+      "detalhe": {
+        "ms": 944,
+        "inicio": 13738
+      }
+    },
+    {
+      "t": 14688,
+      "hora": "2026-11-24T15:34:31.843Z",
+      "tipo": "quadro atrasado",
+      "detalhe": {
+        "ms": 950
+      }
+    },
+    {
+      "t": 70317,
+      "hora": "2026-11-24T15:35:27.472Z",
+      "tipo": "prefers-reduced-motion mudou",
+      "detalhe": false
+    },
+    {
+      "t": 71239,
+      "hora": "2026-11-24T15:35:28.395Z",
+      "tipo": "quadro atrasado",
+      "detalhe": {
+        "ms": 550
+      }
+    },
+    {
+      "t": 71296,
+      "hora": "2026-11-24T15:35:28.452Z",
+      "tipo": "teste: Playwright conectado ao WebView"
+    }
+  ]
+}

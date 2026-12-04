@@ -16,6 +16,7 @@ import { useGame } from '../state/GameContext'
 import { PlayerCharacter } from '../components/character/PlayerCharacter'
 import { PaginaAventura } from '../components/map/aventura/PaginaAventura'
 import { CENARIO_PAGINAS } from '../data/mapas/cenarios'
+import { ANDROID } from '../plataforma'
 
 const AGE_LABEL = { ate12: 'Até 12 anos', '13a17': '13 a 17 anos', '18mais': '18 anos ou mais' }
 
@@ -36,6 +37,15 @@ export default function ProfilePage() {
   const [nick, setNick] = useState(profile!.nickname)
   const [avatar, setAvatar] = useState(profile!.avatar)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  // aplicativo Android: o WebView não baixa arquivos; os dados vão para a área de transferência e aparecem em texto
+  const [exportado, setExportado] = useState<string | null>(null)
+  const [copiado, setCopiado] = useState(false)
+  const exportarNoAplicativo = () => {
+    const texto = exportData()
+    setExportado(texto)
+    setCopiado(false)
+    navigator.clipboard?.writeText(texto).then(() => setCopiado(true), () => setCopiado(false))
+  }
   const p = profile!
   const lp = levelProgress(progress.xp)
   const accuracy = progress.stats.answered ? Math.round((progress.stats.correct / progress.stats.answered) * 100) : 0
@@ -190,15 +200,21 @@ export default function ProfilePage() {
 
       <section className="panel stack" aria-labelledby="dados">
         <h2 id="dados">Seus dados</h2>
-        <p className="muted">De acordo com a LGPD, você pode acessar, exportar e apagar seus dados. Nesta versão eles existem apenas neste navegador.</p>
+        <p className="muted">De acordo com a LGPD, você pode acessar, exportar e apagar seus dados. Nesta versão eles existem apenas {ANDROID ? 'neste aparelho' : 'neste navegador'}.</p>
         <div className="row-actions">
-          <button type="button" className="btn btn-outline" onClick={() => downloadText('bible-quest-dados.json', exportData())}>
+          <button type="button" className="btn btn-outline" onClick={() => (ANDROID ? exportarNoAplicativo() : downloadText('bible-quest-dados.json', exportData()))}>
             <Icon name="download" size={18} /> Exportar meus dados
           </button>
           <button type="button" className="btn btn-danger" onClick={() => setConfirmDelete(true)}>
             <Icon name="trash" size={18} /> Apagar perfil e progresso
           </button>
         </div>
+        {exportado !== null && (
+          <div className="stack-sm">
+            <p className="small" role="status">{copiado ? 'Dados copiados. Cole em um bloco de notas ou e-mail para guardar.' : 'Selecione e copie o texto abaixo para guardar seus dados.'}</p>
+            <textarea className="dados-exportados" readOnly value={exportado} rows={8} aria-label="Seus dados em texto" onFocus={(e) => e.currentTarget.select()} />
+          </div>
+        )}
         {confirmDelete && (
           <div className="notice notice-warn confirm" role="alertdialog" aria-labelledby="del-t">
             <p id="del-t"><strong>Apagar tudo?</strong> Perfil, XP, histórico e conquistas serão removidos deste dispositivo. Não é possível desfazer.</p>

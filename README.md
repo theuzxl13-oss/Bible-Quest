@@ -10,7 +10,8 @@ O jogador cria o **próprio personagem** (que não representa ninguém da Bíbli
 | | |
 | --- | --- |
 | **Jogar agora** | https://theuzxl13-oss.github.io/Bible-Quest/ |
-| **Versão** | 0.17.7 (Central do Jogador, Fase 0 da identidade nas demais telas e, da Fase 1, base visual comum, acessibilidade base, identificação dos ambientes e alto contraste unificado) |
+| **Aplicativo Android** | Versão 1.0.0 pronta para a Google Play. **Como lançar:** [`docs/lancamento/COMO_LANCAR.md`](docs/lancamento/COMO_LANCAR.md) |
+| **Versão** | 1.0.0 (site e aplicativo Android). O site oficial passa a mostrar a 1.0.0 quando a versão chegar ao `main`; até lá, mostra a 0.17.7 |
 | **Histórico** | [`CHANGELOG.md`](CHANGELOG.md) |
 | **Próximos passos** | [`ROADMAP.md`](ROADMAP.md) |
 | **Documentação técnica** | [`docs/`](docs/README.md) |
@@ -25,9 +26,10 @@ O jogador cria o **próprio personagem** (que não representa ninguém da Bíbli
 6. [Como acrescentar conteúdo](#como-acrescentar-conteúdo)
 7. [Testes](#testes)
 8. [Publicação no GitHub Pages](#publicação-no-github-pages)
-9. [O que depende de servidor](#o-que-depende-de-servidor)
-10. [Conteúdo bíblico e licenças](#conteúdo-bíblico-e-licenças)
-11. [Histórico de atualizações](#histórico-de-atualizações)
+9. [Aplicativo Android](#aplicativo-android)
+10. [O que depende de servidor](#o-que-depende-de-servidor)
+11. [Conteúdo bíblico e licenças](#conteúdo-bíblico-e-licenças)
+12. [Histórico de atualizações](#histórico-de-atualizações)
 
 ## Como jogar
 
@@ -130,6 +132,7 @@ O jogador cria o **próprio personagem** (que não representa ninguém da Bíbli
 - **Fontes auto-hospedadas:** Cinzel, Inter e Crimson Pro.
 - **Blender 4 e Python** para gerar os modelos 3D (`tools/`).
 - **GitHub Actions** para testar e publicar.
+- **Capacitor 8** para o aplicativo Android (Android 7 a 16; alvo API 36).
 
 ## Executar no computador
 
@@ -150,6 +153,8 @@ npm run dev
 | `npm test` | Roda os testes |
 | `npm run build` | Gera a versão de produção em `dist/` |
 | `npm run preview` | Serve a versão de produção localmente |
+| `npm run build:android` | Gera a versão do aplicativo Android em `dist/` (modo `android`) |
+| `npm run android:sync` | Gera a versão do aplicativo e copia para o projeto Android (`npx cap sync android`) |
 
 ## Organização das pastas
 
@@ -200,7 +205,7 @@ npm run dev
     │   ├── library/         Biblioteca e linha do tempo
     │   └── *.tsx            Acampamento (Dashboard), diário, resultado, perfil, configurações e outras
     ├── admin/               Painel administrativo (carregado sob demanda)
-    ├── styles/              Visual: global.css (telas antigas), tokens.css (tokens em 4 camadas), ponte.css (variáveis antigas → tokens), acessibilidade.css (áreas de toque e foco), alto-contraste.css (alto contraste unificado), componentes/ (Central e componentes base bq-*) e telas/
+    ├── styles/              Visual: global.css (telas antigas), tokens.css (tokens em 4 camadas), ponte.css (variáveis antigas → tokens), acessibilidade.css (áreas de toque e foco), alto-contraste.css (alto contraste unificado), ambientes.css (paletas por ambiente, desde a 0.17.8: Conquistas e Biblioteca), componentes/ (Central e componentes base bq-*) e telas/
     └── test/                Testes automatizados
 ```
 
@@ -225,7 +230,7 @@ Siga o guia em `tools/personagem/README.md` e o plano em `docs/planos/EDITOR-3D-
 
 ## Testes
 
-São 190 testes automatizados (Vitest e Testing Library), em 17 arquivos de `src/test/`:
+São 213 testes automatizados (Vitest e Testing Library), em 19 arquivos de `src/test/`:
 
 | Arquivo | O que verifica |
 | --- | --- |
@@ -237,12 +242,14 @@ São 190 testes automatizados (Vitest e Testing Library), em 17 arquivos de `src
 | `icones` | Ícones ilustrados: cobertura, ids únicos e alternativa de traço |
 | `central` | Central do Jogador: acessos preservados, painel de missões pelo teclado e pelo botão de fechar, rótulos da cena, o Desafio diário pelos dois caminhos, "Continuar", visibilidade da navegação, os 13 elementos do acampamento e cores só nos tokens |
 | `ponte` | Base visual da Fase 1: variáveis antigas com os valores exatos de antes, ordem de importação, tokens da Central intactos, tokens de ambiente e nenhum HEX nos arquivos novos |
+| `ambientes` | Passo 1.7: camada de paletas por ambiente (sem HEX, regras só dentro de ambientes autorizados e fora do alto contraste, sem Central, ponte intacta, ordem de carregamento e contraste dos pares de Conquistas e da Biblioteca) |
 | `altoContraste` | Passo 1.6: um só alto contraste (sem HEX nas regras, variáveis e superfícies do modo antigo cobertas, contraste dos pares de tokens, ordem de carregamento, preferência salva com a animação reduzida e anel do foco na Central) |
 | `acessibilidade` | Passos 1.4 e 1.5: ambiente de cada rota e marca no Layout, atributo sem efeito na tela (só `tokens.css` o seleciona), foco preso e Esc nas janelas dos mapas, Tab que pula o que o painel de missões aberto encobre, áreas de toque e cor do foco, e, na Central, só as correções autorizadas (painel de missões, selo, anel duplo dos rótulos, topo, placas e Continuar, e toque dos rótulos) |
 | `base` | Componentes base (bq-*): botão, painel, cartão, janela (foco preso e Esc), aviso, mensagem rápida, campo, progresso, abas (setas), cabeçalho e voltar |
 | `fase0` | Fase 0 da Etapa 2: nomes oficiais da navegação, Desafio diário como destino secundário, versão vinda do pacote e acesso à linha do tempo |
 | `mapas` | Regiões dos mapas de aventura, cenário de cada partida, cabeçalho com dados reais, seletor de dificuldade, bloqueios, independência dos modos, cena da fase e telas do acampamento (Biblioteca, Conquistas, Perfil) |
 | `flow` | Fluxos de tela completos, do cadastro ao resultado, incluindo o acampamento |
+| `android` | Aplicativo Android: painel administrativo e multiplayer de demonstração inacessíveis, ranking só com recordes do aparelho, leitura em voz alta oculta, exportar e apagar dados, botão voltar, links externos no navegador, configuração do Capacitor (identificador, `dist` local, sem site remoto), API 24/36, ícones e tela de abertura, nenhum SDK de anúncios ou análise |
 
 O ambiente de teste não tem WebGL, então as telas usam o personagem e o acampamento em 2D. O 3D é conferido no navegador (Playwright), no celular e no computador, a cada versão.
 
@@ -264,6 +271,37 @@ Configuração do GitHub:
 
 O build usa `base: './'` e `HashRouter`, então funciona em qualquer subpasta.
 
+## Aplicativo Android
+
+Versão 1.0.0, pronta para a Google Play e ainda não publicada. **Roteiro do lançamento:** [`docs/lancamento/COMO_LANCAR.md`](docs/lancamento/COMO_LANCAR.md). Relatório da primeira etapa: [`docs/relatorios/ANDROID_ETAPA_1.md`](docs/relatorios/ANDROID_ETAPA_1.md).
+
+- **Tecnologia:** Capacitor 8.6.2. Identificador permanente `com.kzanntech.biblequest`, nome "Bible Quest", Android mínimo API 24 (7.0), alvo API 36 (Android 16).
+- **Funciona sem internet:** o jogo inteiro vem dos arquivos locais de `dist`, copiados para dentro do aplicativo. Nada é carregado de um site remoto.
+- **Sem permissões:** o aplicativo não pede nenhuma permissão, nem a de internet. Os links externos abrem no navegador do sistema.
+- **Build do aplicativo:** `vite build --mode android` define `__ANDROID__` como verdadeiro. No build do site essa constante é falsa e o código exclusivo do aplicativo sai do pacote: o site continua idêntico, byte a byte.
+- **Desativado no aplicativo, nesta primeira versão:**
+  - painel administrativo (rota e módulo fora do pacote);
+  - multiplayer de demonstração (a rota leva ao treino livre);
+  - leitura em voz alta.
+
+  A implementação de cada um continua no projeto e no site.
+- **Experiência nativa:**
+  - ícone adaptativo com versão monocromática;
+  - tela de abertura do Android 12+;
+  - barras do sistema no tom do jogo, com a página encaixada entre elas;
+  - botão voltar (fecha a janela aberta, volta uma tela, sai na Central);
+  - retrato nos celulares e rotação livre em tablets;
+  - links externos no navegador do sistema.
+- **Verificações complementares** (`.github/workflows/android-verificacoes.yml`, iniciado à mão): tela de abertura, ícone, depuração do WebView só no APK de depuração e teste sem a permissão INTERNET; evidências em `docs/relatorios/evidencias/android-etapa-1/`.
+- **Build no GitHub Actions** (`.github/workflows/android.yml`): typecheck, testes, build do site (conferido contra a 0.17.9), build do aplicativo, `cap sync`, APK de depuração, verificação do APK e teste num emulador Android 16. O APK fica disponível como artefato do fluxo. Não há chave de assinatura nem segredos no repositório.
+- **AAB de lançamento assinado** (`.github/workflows/android-lancamento.yml`): roda pela etiqueta `android-v<versão>-<versionCode>`, no ambiente protegido `assinatura-android`, com os 4 segredos `BQ_UPLOAD_*`; para sem os segredos e recusa AAB sem assinatura, com chave de depuração ou com outra chave; nunca envia à Google Play. Passo a passo em `docs/lancamento/ASSINATURA_ANDROID_PASSO_A_PASSO.md`.
+- **Pastas:**
+  - `android/`: projeto Android;
+  - `capacitor.config.ts`: configuração do Capacitor;
+  - `src/android/`: integração nativa;
+  - `src/plataforma.ts`: constante `ANDROID`;
+  - `tools/android/`: ícones, verificação no emulador e perfil de teste.
+
 ## O que depende de servidor
 
 Esta é uma versão estática: o progresso fica salvo **só no navegador** (`localStorage`).
@@ -282,7 +320,8 @@ O Supabase será ativado com valores públicos no build: `VITE_SUPABASE_URL` e `
 
 - **Texto bíblico:**
   - só trechos curtos da Almeida Revista e Corrigida de 1911 (domínio público), sempre com referência;
-  - antes de uma publicação oficial, revise cada trecho contra a fonte (`src/data/story/` e perguntas "Complete o versículo").
+  - os trechos de Gênesis e Êxodo foram conferidos contra a edição de 1911 (auditoria e correções de 29/11/2026; trechos pendentes conferidos nas páginas impressas em 01/12/2026, ver `docs/relatorios/VALIDACAO_FINAL_ARC1911.md`);
+  - cada trecho novo (`src/data/story/` e perguntas "Complete o versículo") passa pela mesma conferência antes de uma publicação oficial.
 - **Narrativa:** a narrativa dramatizada é identificada como tal e não atribui falas a Deus, a Jesus ou a personagens bíblicos.
 - **Imagens:** 29 obras em domínio público do Wikimedia Commons, com créditos em `src/data/images.ts` e na tela Sobre.
 - **Modelos 3D:** origem, ferramenta, data e licença de cada arquivo em `public/models/personagem/LICENCAS.md`.
@@ -291,7 +330,7 @@ O Supabase será ativado com valores públicos no build: `VITE_SUPABASE_URL` e `
 
 O histórico completo, com todas as versões desde a 0.1, está em [`CHANGELOG.md`](CHANGELOG.md). As mais recentes:
 
-- **0.17.7** (23/11/2026): Fase 1 da Etapa 2, passo 1.6 (alto contraste unificado em terra e marfim, sem texto ilegível nos cartões claros: de 257 textos abaixo do mínimo para 0) e foco que não para atrás do painel de missões aberto; aprovada e publicada no GitHub Pages.
-- **0.17.6** (21/11/2026): Fase 1 da Etapa 2, passos 1.4 e 1.5 (áreas de toque de 44 px, foco com contraste, foco preso nas janelas dos mapas e `data-ambiente` só como identificação); na Central, foco do painel de missões, selo de aviso e, na finalização autorizada, anel duplo em todos os controles e toque dos rótulos com 46 px; aprovada e publicada no GitHub Pages.
-- **0.17.5** (16/11/2026): Fase 1 da Etapa 2, passos 1.1 a 1.3 (tokens em quatro camadas, ponte de compatibilidade com os valores antigos e 11 componentes base), sem mudança na tela; aprovada e publicada no GitHub Pages.
-- **Documentação** (16/11/2026): auditoria visual da Fase 1 da Etapa 2 e proposta da base comum (tokens e componentes), aguardando aprovação (sem nova versão do jogo).
+- **Arrumação para o lançamento** (04/12/2026): roteiro simples `docs/lancamento/COMO_LANCAR.md`, índice da documentação com o lançamento no topo e cabeçalho do README atualizado para a 1.0.0. Jogo inalterado.
+- **Recursos da Google Play** (01/12/2026): ícone 512, imagem de destaque e 7 capturas reais do APK 1.0.0 (emulador 1080 × 1920) em `docs/lancamento/google-play/`. Jogo inalterado.
+- **Privacidade no jogo** (01/12/2026): link "Política de Privacidade completa" na tela Sobre; e-mail de suporte `rmejssjemr@gmail.com` na política e na página da loja; o `deploy.yml` passa a exigir a página em `/privacidade/`, que ficará permanente quando chegar ao `main` (aguardando decisão).
+- **Política de Privacidade** (01/12/2026): página pública em `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/` (fonte `public/privacidade/index.html`), escrita a partir do que o app Android faz de fato. É publicada pelo fluxo da prévia, sem tocar nos arquivos do site oficial. Jogo inalterado.

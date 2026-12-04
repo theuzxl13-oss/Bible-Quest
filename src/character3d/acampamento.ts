@@ -40,12 +40,49 @@ export interface CampHandle {
   setAppearance(a: CharacterAppearance): void
   /** Toca um gesto (comemoração, descoberta, aceno) e volta à espera. */
   gesto(p: Pose3D, segundos?: number): void
-  dispose(): void
+  /**
+   * Destrói a cena. Com `perderContexto`, libera a GPU na hora com forceContextLoss(), que BLOQUEIA
+   * a página até a GPU terminar: só usar com o aplicativo fora da tela (CENA3D_MENU_AUDITORIA.md § 3.3).
+   */
+  dispose(opcoes?: { perderContexto?: boolean }): void
+}
+
+/**
+ * CENTRAL PERSISTENTE: a mesma cena serve a todas as visitas da sessão.
+ * - pausar(): sai da página sem destruir nada; para laço, intervalo, observadores e eventos e solta
+ *   o contêiner, os rótulos e os callbacks da tela que saiu;
+ * - retomar(): volta à página com o contêiner, os rótulos e os callbacks da tela nova; o personagem
+ *   acena de novo, como numa chegada. Nada é reconstruído nem recompilado.
+ */
+export interface CentralHandle extends CampHandle {
+  pausar(): void
+  retomar(container: HTMLElement, rotulos: Map<AlvoAcampamento, HTMLElement>, onSelect: (a: AlvoAcampamento) => void, onReady?: () => void): void
+  /** O personagem já está na cena. */
+  readonly pronta: boolean
+  readonly pausada: boolean
 }
 
 // ---------- materiais e utilidades ----------
 
 const lerp = THREE.MathUtils.lerp
+
+/**
+ * Telas (canvas) das texturas desenhadas UMA vez por sessão: todas são determinísticas (sementes
+ * fixas), então recriar a cena (outra qualidade, novo elemento) reaproveita o desenho. Cada cena
+ * cria as suas CanvasTexture sobre a mesma tela; descartar a textura não apaga a tela.
+ */
+const telas = new Map<string, HTMLCanvasElement>()
+function tela(chave: string, largura: number, altura: number, desenhar: (g: CanvasRenderingContext2D) => void) {
+  let c = telas.get(chave)
+  if (!c) {
+    c = document.createElement('canvas')
+    c.width = largura
+    c.height = altura
+    desenhar(c.getContext('2d')!)
+    telas.set(chave, c)
+  }
+  return c
+}
 
 function criarMateriais(quality: Quality3D) {
   const cache = new Map<string, THREE.Material>()
@@ -73,18 +110,17 @@ function criarMateriais(quality: Quality3D) {
 
 /** Grão discreto (terra, pedra, tecido): variação de tom em manchas pequenas. */
 function texturaGrao() {
-  const c = document.createElement('canvas')
-  c.width = c.height = 128
-  const g = c.getContext('2d')!
-  g.fillStyle = '#ffffff'
-  g.fillRect(0, 0, 128, 128)
-  let semente = 7
-  const aleatorio = () => ((semente = (semente * 16807) % 2147483647) / 2147483647)
-  for (let i = 0; i < 900; i++) {
-    const v = 200 + Math.floor(aleatorio() * 55)
-    g.fillStyle = `rgb(${v},${v},${v})`
-    g.fillRect(aleatorio() * 128, aleatorio() * 128, 1 + aleatorio() * 3, 1 + aleatorio() * 3)
-  }
+  const c = tela('grao', 128, 128, (g) => {
+    g.fillStyle = '#ffffff'
+    g.fillRect(0, 0, 128, 128)
+    let semente = 7
+    const aleatorio = () => ((semente = (semente * 16807) % 2147483647) / 2147483647)
+    for (let i = 0; i < 900; i++) {
+      const v = 200 + Math.floor(aleatorio() * 55)
+      g.fillStyle = `rgb(${v},${v},${v})`
+      g.fillRect(aleatorio() * 128, aleatorio() * 128, 1 + aleatorio() * 3, 1 + aleatorio() * 3)
+    }
+  })
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   t.wrapS = t.wrapT = THREE.RepeatWrapping
@@ -93,19 +129,18 @@ function texturaGrao() {
 
 /** Veios de madeira: faixas onduladas em tons próximos. */
 function texturaVeios() {
-  const c = document.createElement('canvas')
-  c.width = c.height = 128
-  const g = c.getContext('2d')!
-  g.fillStyle = '#ffffff'
-  g.fillRect(0, 0, 128, 128)
-  for (let y = 0; y < 128; y += 2) {
-    const v = 205 + Math.round(Math.sin(y * 0.45) * 22 + Math.sin(y * 0.13) * 14)
-    g.strokeStyle = `rgb(${v},${v},${v})`
-    g.lineWidth = 1.5
-    g.beginPath()
-    for (let x = 0; x <= 128; x += 8) g.lineTo(x, y + Math.sin(x * 0.08 + y * 0.3) * 1.6)
-    g.stroke()
-  }
+  const c = tela('veios', 128, 128, (g) => {
+    g.fillStyle = '#ffffff'
+    g.fillRect(0, 0, 128, 128)
+    for (let y = 0; y < 128; y += 2) {
+      const v = 205 + Math.round(Math.sin(y * 0.45) * 22 + Math.sin(y * 0.13) * 14)
+      g.strokeStyle = `rgb(${v},${v},${v})`
+      g.lineWidth = 1.5
+      g.beginPath()
+      for (let x = 0; x <= 128; x += 8) g.lineTo(x, y + Math.sin(x * 0.08 + y * 0.3) * 1.6)
+      g.stroke()
+    }
+  })
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   t.wrapS = t.wrapT = THREE.RepeatWrapping
@@ -124,18 +159,16 @@ function malha(geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z =
 
 /** Textura de tecido listrado (tendas e estandarte). */
 function texturaListrada(base: string, listra: string, n = 6) {
-  const c = document.createElement('canvas')
-  c.width = 128
-  c.height = 128
-  const g = c.getContext('2d')!
-  g.fillStyle = base
-  g.fillRect(0, 0, 128, 128)
-  g.fillStyle = listra
-  for (let i = 0; i < n; i++) g.fillRect((i * 128) / n, 0, 128 / n / 3, 128)
-  // trama discreta
-  g.globalAlpha = 0.08
-  g.fillStyle = '#000'
-  for (let y = 0; y < 128; y += 3) g.fillRect(0, y, 128, 1)
+  const c = tela(`listrada|${base}|${listra}|${n}`, 128, 128, (g) => {
+    g.fillStyle = base
+    g.fillRect(0, 0, 128, 128)
+    g.fillStyle = listra
+    for (let i = 0; i < n; i++) g.fillRect((i * 128) / n, 0, 128 / n / 3, 128)
+    // trama discreta
+    g.globalAlpha = 0.08
+    g.fillStyle = '#000'
+    for (let y = 0; y < 128; y += 3) g.fillRect(0, y, 128, 1)
+  })
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   t.wrapS = t.wrapT = THREE.RepeatWrapping
@@ -144,14 +177,13 @@ function texturaListrada(base: string, listra: string, n = 6) {
 
 /** Mancha suave e redonda (fumaça, brilho, sombra). */
 function texturaMancha(cor = '255,255,255') {
-  const c = document.createElement('canvas')
-  c.width = c.height = 64
-  const g = c.getContext('2d')!
-  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32)
-  gr.addColorStop(0, `rgba(${cor},1)`)
-  gr.addColorStop(1, `rgba(${cor},0)`)
-  g.fillStyle = gr
-  g.fillRect(0, 0, 64, 64)
+  const c = tela(`mancha|${cor}`, 64, 64, (g) => {
+    const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32)
+    gr.addColorStop(0, `rgba(${cor},1)`)
+    gr.addColorStop(1, `rgba(${cor},0)`)
+    g.fillStyle = gr
+    g.fillRect(0, 0, 64, 64)
+  })
   return new THREE.CanvasTexture(c)
 }
 
@@ -239,21 +271,20 @@ function construirChao() {
 
 /** Terra com cascalho e tufos (repetida no chão). */
 function texturaChao() {
-  const c = document.createElement('canvas')
-  c.width = c.height = 256
-  const g = c.getContext('2d')!
-  g.fillStyle = '#ffffff'
-  g.fillRect(0, 0, 256, 256)
-  let semente = 11
-  const aleatorio = () => ((semente = (semente * 16807) % 2147483647) / 2147483647)
-  for (let i = 0; i < 2200; i++) {
-    const v = 185 + Math.floor(aleatorio() * 70)
-    g.fillStyle = `rgb(${v},${v - 4},${v - 12})`
-    const r = 0.6 + aleatorio() * 2.2
-    g.beginPath()
-    g.arc(aleatorio() * 256, aleatorio() * 256, r, 0, Math.PI * 2)
-    g.fill()
-  }
+  const c = tela('chao', 256, 256, (g) => {
+    g.fillStyle = '#ffffff'
+    g.fillRect(0, 0, 256, 256)
+    let semente = 11
+    const aleatorio = () => ((semente = (semente * 16807) % 2147483647) / 2147483647)
+    for (let i = 0; i < 2200; i++) {
+      const v = 185 + Math.floor(aleatorio() * 70)
+      g.fillStyle = `rgb(${v},${v - 4},${v - 12})`
+      const r = 0.6 + aleatorio() * 2.2
+      g.beginPath()
+      g.arc(aleatorio() * 256, aleatorio() * 256, r, 0, Math.PI * 2)
+      g.fill()
+    }
+  })
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   t.wrapS = t.wrapT = THREE.RepeatWrapping
@@ -633,50 +664,48 @@ function construirBau(m: Mats, pronto: boolean) {
  * "Desafio diário" e a placa "Missões" do HUD.
  */
 function texturaQuadro() {
-  const c = document.createElement('canvas')
-  c.width = 256
-  c.height = 192
-  const g = c.getContext('2d')!
-  g.fillStyle = '#efe0bb'
-  g.fillRect(0, 0, 256, 192)
-  g.strokeStyle = 'rgba(92, 61, 34, 0.35)'
-  g.lineWidth = 3
-  g.strokeRect(8, 8, 240, 176)
-  // sol nascente
-  g.fillStyle = '#d9a441'
-  g.beginPath()
-  g.arc(128, 62, 22, Math.PI, 0)
-  g.fill()
-  g.strokeStyle = '#d9a441'
-  g.lineWidth = 4
-  g.lineCap = 'round'
-  for (let i = 1; i < 8; i++) {
-    const a = Math.PI + (i * Math.PI) / 8
+  const c = tela('quadro', 256, 192, (g) => {
+    g.fillStyle = '#efe0bb'
+    g.fillRect(0, 0, 256, 192)
+    g.strokeStyle = 'rgba(92, 61, 34, 0.35)'
+    g.lineWidth = 3
+    g.strokeRect(8, 8, 240, 176)
+    // sol nascente
+    g.fillStyle = '#d9a441'
     g.beginPath()
-    g.moveTo(128 + Math.cos(a) * 30, 62 + Math.sin(a) * 30)
-    g.lineTo(128 + Math.cos(a) * 40, 62 + Math.sin(a) * 40)
-    g.stroke()
-  }
-  g.fillStyle = 'rgba(92, 61, 34, 0.55)'
-  g.fillRect(70, 64, 116, 3)
-  // três bilhetes presos por alfinetes
-  const bilhetes: [number, number, number][] = [[44, 84, -0.06], [104, 80, 0.04], [164, 86, -0.03]]
-  for (const [x, y, r] of bilhetes) {
-    g.save()
-    g.translate(x + 24, y + 30)
-    g.rotate(r)
-    g.fillStyle = 'rgba(0, 0, 0, 0.12)'
-    g.fillRect(-22, -26, 48, 60)
-    g.fillStyle = '#fbf3df'
-    g.fillRect(-24, -30, 48, 60)
-    g.fillStyle = 'rgba(92, 61, 34, 0.4)'
-    for (let i = 0; i < 4; i++) g.fillRect(-16, -12 + i * 11, 32 - (i % 2) * 10, 3)
-    g.fillStyle = '#a63a2a'
-    g.beginPath()
-    g.arc(0, -24, 4, 0, Math.PI * 2)
+    g.arc(128, 62, 22, Math.PI, 0)
     g.fill()
-    g.restore()
-  }
+    g.strokeStyle = '#d9a441'
+    g.lineWidth = 4
+    g.lineCap = 'round'
+    for (let i = 1; i < 8; i++) {
+      const a = Math.PI + (i * Math.PI) / 8
+      g.beginPath()
+      g.moveTo(128 + Math.cos(a) * 30, 62 + Math.sin(a) * 30)
+      g.lineTo(128 + Math.cos(a) * 40, 62 + Math.sin(a) * 40)
+      g.stroke()
+    }
+    g.fillStyle = 'rgba(92, 61, 34, 0.55)'
+    g.fillRect(70, 64, 116, 3)
+    // três bilhetes presos por alfinetes
+    const bilhetes: [number, number, number][] = [[44, 84, -0.06], [104, 80, 0.04], [164, 86, -0.03]]
+    for (const [x, y, r] of bilhetes) {
+      g.save()
+      g.translate(x + 24, y + 30)
+      g.rotate(r)
+      g.fillStyle = 'rgba(0, 0, 0, 0.12)'
+      g.fillRect(-22, -26, 48, 60)
+      g.fillStyle = '#fbf3df'
+      g.fillRect(-24, -30, 48, 60)
+      g.fillStyle = 'rgba(92, 61, 34, 0.4)'
+      for (let i = 0; i < 4; i++) g.fillRect(-16, -12 + i * 11, 32 - (i % 2) * 10, 3)
+      g.fillStyle = '#a63a2a'
+      g.beginPath()
+      g.arc(0, -24, 4, 0, Math.PI * 2)
+      g.fill()
+      g.restore()
+    }
+  })
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   return t
@@ -786,24 +815,22 @@ function estandarte(m: Mats) {
   const g = new THREE.Group()
   g.add(malha(new THREE.CylinderGeometry(0.04, 0.045, 3, 6), m.std('#5a3d24'), 0, 1.5, 0))
   g.add(malha(new THREE.SphereGeometry(0.07, 8, 6), m.std('#e0b44c', { metalness: 0.6, roughness: 0.4 }), 0, 3.03, 0))
-  const c = document.createElement('canvas')
-  c.width = 64
-  c.height = 96
-  const x = c.getContext('2d')!
-  x.fillStyle = '#8e3328'
-  x.fillRect(0, 0, 64, 96)
-  x.fillStyle = '#e0b44c'
-  x.fillRect(0, 8, 64, 4)
-  x.fillRect(0, 84, 64, 4)
-  // lamparina estilizada
-  x.beginPath()
-  x.ellipse(32, 52, 16, 8, 0, 0, Math.PI * 2)
-  x.fill()
-  x.beginPath()
-  x.moveTo(32, 26)
-  x.quadraticCurveTo(40, 36, 32, 44)
-  x.quadraticCurveTo(24, 36, 32, 26)
-  x.fill()
+  const c = tela('estandarte', 64, 96, (x) => {
+    x.fillStyle = '#8e3328'
+    x.fillRect(0, 0, 64, 96)
+    x.fillStyle = '#e0b44c'
+    x.fillRect(0, 8, 64, 4)
+    x.fillRect(0, 84, 64, 4)
+    // lamparina estilizada
+    x.beginPath()
+    x.ellipse(32, 52, 16, 8, 0, 0, Math.PI * 2)
+    x.fill()
+    x.beginPath()
+    x.moveTo(32, 26)
+    x.quadraticCurveTo(40, 36, 32, 44)
+    x.quadraticCurveTo(24, 36, 32, 26)
+    x.fill()
+  })
   const tex = new THREE.CanvasTexture(c)
   tex.colorSpace = THREE.SRGBColorSpace
   const geo = new THREE.PlaneGeometry(0.62, 0.95, 8, 1)
@@ -918,14 +945,21 @@ const MEIO: Record<string, [number, number]> = {
   'tenda-grande': [-2.2, -12.5],
 }
 
-export function createCamp(container: HTMLElement, appearance: CharacterAppearance, opts: CampOptions): CampHandle {
+export function createCamp(container0: HTMLElement, appearance: CharacterAppearance, opts: CampOptions): CentralHandle {
+  // tudo o que vem da tela que mostra a cena é trocável (retomar) e solto ao pausar
+  let container: HTMLElement | null = container0
+  let rotulos = opts.rotulos
+  let aoSelecionar = opts.onSelect
+  let aoPronto = opts.onReady
+  // as opções guardadas não seguram os rótulos nem os callbacks da 1ª tela (a cena vive a sessão toda)
+  opts = { ...opts, rotulos: new Map(), onSelect: () => undefined, onReady: undefined }
   const { quality, reduced } = opts
   const renderer = createRenderer(quality)
   renderer.setClearColor('#9dbbd2', 1)
   renderer.toneMappingExposure = 1.0
   const canvas = renderer.domElement
   canvas.className = 'camp-canvas'
-  container.appendChild(canvas)
+  container0.appendChild(canvas)
 
   const scene = new THREE.Scene()
   // névoa quente de fim de tarde: dá profundidade às cordilheiras
@@ -1015,6 +1049,8 @@ export function createCamp(container: HTMLElement, appearance: CharacterAppearan
   let ultima: CharacterAppearance | null = null
   let pedido = 0
   let disposed = false
+  let pausada = false
+  const paralelo = renderer.extensions.has('KHR_parallel_shader_compile')
   const setAppearance = (a: CharacterAppearance) => {
     const k = appearanceKey(a)
     if (k === chave) return
@@ -1026,7 +1062,10 @@ export function createCamp(container: HTMLElement, appearance: CharacterAppearan
     }
     ultima = a
     const meu = ++pedido
-    montar(a, quality).then((novo) => {
+    montar(a, quality).then(async (novo) => {
+      if (disposed || meu !== pedido) return novo.dispose()
+      // compila os shaders do personagem sem travar a página (KHR_parallel_shader_compile)
+      if (paralelo) await renderer.compileAsync(novo.root, camera, scene).catch(() => undefined)
       if (disposed || meu !== pedido) return novo.dispose()
       if (rig) {
         scene.remove(rig.root)
@@ -1037,7 +1076,7 @@ export function createCamp(container: HTMLElement, appearance: CharacterAppearan
         if ((o as THREE.Mesh).isMesh) o.castShadow = true
       })
       scene.add(rig.root)
-      opts.onReady?.()
+      aoPronto?.()
     })
   }
   setAppearance(appearance)
@@ -1086,7 +1125,7 @@ export function createCamp(container: HTMLElement, appearance: CharacterAppearan
     if (!inicio || Math.hypot(ev.clientX - inicio.x, ev.clientY - inicio.y) > 8) return
     inicio = null
     const a = alvoEm(ev)
-    if (a) opts.onSelect(a)
+    if (a) aoSelecionar(a)
   }
   const onMove = (ev: PointerEvent) => {
     if (ev.pointerType !== 'mouse') return
@@ -1100,8 +1139,8 @@ export function createCamp(container: HTMLElement, appearance: CharacterAppearan
   // "Missões"): atualizadas a cada segundo, em coordenadas do palco da cena
   let evitar: { e: number; t: number; d: number; b: number }[] = []
   const medirInterface = () => {
-    const palco = container.closest('.camp-stage')
-    if (!palco) return
+    const palco = container?.closest('.camp-stage')
+    if (!palco || !container) return
     const base = container.getBoundingClientRect()
     evitar = Array.from(palco.querySelectorAll('.camp-hud > *, .camp-missoes-botao')).map((el) => {
       const r = el.getBoundingClientRect()
@@ -1113,11 +1152,21 @@ export function createCamp(container: HTMLElement, appearance: CharacterAppearan
   let estreita = 0
   const alvoCamera = new THREE.Vector3()
   const posCamera = new THREE.Vector3()
+  const tamanho = { w: 0, h: 0, d: 0 }
   const resize = () => {
+    if (!container) return
     const w = Math.max(1, container.clientWidth)
     const h = Math.max(1, container.clientHeight)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, quality === 'alta' ? 1.75 : 1))
-    renderer.setSize(w, h, false)
+    const densidade = Math.min(window.devicePixelRatio || 1, quality === 'alta' ? 1.75 : 1)
+    // só realoca o buffer de desenho quando o tamanho muda de fato: na volta à Central (retomar),
+    // o mesmo tamanho não pode recriar o buffer a cada visita
+    if (w !== tamanho.w || h !== tamanho.h || densidade !== tamanho.d) {
+      tamanho.w = w
+      tamanho.h = h
+      tamanho.d = densidade
+      renderer.setPixelRatio(densidade)
+      renderer.setSize(w, h, false)
+    }
     const aspect = w / h
     camera.aspect = aspect
     estreita = THREE.MathUtils.clamp((1.25 - aspect) / 0.7, 0, 1)
@@ -1151,7 +1200,7 @@ export function createCamp(container: HTMLElement, appearance: CharacterAppearan
     resize()
     medirInterface()
   })
-  ro.observe(container)
+  ro.observe(container0)
 
   // ---------- laço ----------
   let visivel = true
@@ -1159,7 +1208,7 @@ export function createCamp(container: HTMLElement, appearance: CharacterAppearan
     visivel = e.some((x) => x.isIntersecting)
     laco()
   })
-  io.observe(container)
+  io.observe(container0)
   let t = 0
   let ultimo = performance.now()
   const minimo = quality === 'leve' ? 1 / 30 : 0
@@ -1167,11 +1216,12 @@ export function createCamp(container: HTMLElement, appearance: CharacterAppearan
   const FOLGA = 18
   const ENTRE = 28
   const posicionarRotulos = () => {
+    if (!container) return
     const w = container.clientWidth
     const h = container.clientHeight
     const postos: { e: number; t: number; d: number; b: number }[] = []
     for (const a of alvos) {
-      const el = opts.rotulos.get(a.id)
+      const el = rotulos.get(a.id)
       if (!el) continue
       v.copy(a.ancora()).project(camera)
       // Etapa 2: se o objeto sai do quadro pelos lados (telas estreitas), o rótulo
@@ -1201,7 +1251,7 @@ export function createCamp(container: HTMLElement, appearance: CharacterAppearan
   let quadros = 0
   const canto = new THREE.Vector3()
   const medirPersonagem = () => {
-    if (!rig) return
+    if (!rig || !container) return
     const cabeca = rig.root.getObjectByName('head')
     rig.root.updateWorldMatrix(true, true)
     const topoY = cabeca ? cabeca.getWorldPosition(canto).y + 0.16 : 1.75
@@ -1225,10 +1275,11 @@ export function createCamp(container: HTMLElement, appearance: CharacterAppearan
     }
     container.dataset.objetos = JSON.stringify(areas)
   }
-  const medidor = window.setInterval(() => {
+  const medir = () => {
     medirPersonagem()
     medirInterface()
-  }, 1000)
+  }
+  let medidor = window.setInterval(medir, 1000)
   const tick = () => {
     const agora = performance.now()
     const passou = (agora - ultimo) / 1000
@@ -1252,29 +1303,90 @@ export function createCamp(container: HTMLElement, appearance: CharacterAppearan
     posicionarRotulos()
     if (++quadros % 30 === 0) medirPersonagem()
   }
-  const laco = () => renderer.setAnimationLoop(!disposed && visivel && document.visibilityState !== 'hidden' ? tick : null)
+  const laco = () => renderer.setAnimationLoop(!disposed && !pausada && visivel && document.visibilityState !== 'hidden' ? tick : null)
   const onVis = () => laco()
   document.addEventListener('visibilitychange', onVis)
   if (reduced) animacoes.length = 0
   fogo.animar(0)
-  laco()
-  renderer.render(scene, camera)
-  posicionarRotulos()
-  medirPersonagem()
+  const comecar = () => {
+    if (disposed || pausada) return
+    laco()
+    renderer.render(scene, camera)
+    posicionarRotulos()
+    medirPersonagem()
+  }
+  // shaders do cenário compilados em paralelo antes do primeiro quadro, quando o aparelho permite
+  if (paralelo) renderer.compileAsync(scene, camera).then(comecar, comecar)
+  else comecar()
+
+  // solta tudo o que veio da tela que mostrava a cena (para não reter o DOM desmontado)
+  const soltarTela = () => {
+    container = null
+    rotulos = new Map()
+    aoSelecionar = () => undefined
+    aoPronto = undefined
+    evitar = []
+    inicio = null
+  }
+  const pararTudo = () => {
+    renderer.setAnimationLoop(null)
+    window.clearInterval(medidor)
+    document.removeEventListener('visibilitychange', onVis)
+    ro.disconnect()
+    io.disconnect()
+  }
 
   return {
     setAppearance,
     gesto,
-    dispose() {
+    get pronta() {
+      return rig !== null
+    },
+    get pausada() {
+      return pausada
+    },
+    pausar() {
+      if (disposed || pausada) return
+      pausada = true
+      pararTudo()
+      canvas.remove()
+      soltarTela()
+    },
+    retomar(c, novosRotulos, onSelect, onReady) {
+      if (disposed) return
+      container = c
+      rotulos = novosRotulos
+      aoSelecionar = onSelect
+      aoPronto = onReady
+      c.appendChild(canvas)
+      pausada = false
+      visivel = true
+      document.addEventListener('visibilitychange', onVis)
+      ro.observe(c)
+      io.observe(c)
+      medidor = window.setInterval(medir, 1000)
+      resize()
+      window.setTimeout(medirInterface, 0)
+      ultimo = performance.now()
+      // chegada: o personagem acena, como quando a cena era montada a cada visita
+      if (!reduced) {
+        pose = 'wave'
+        fimGesto = t + 3.2
+        proximoGesto = t + (opts.bauPronto ? 5 : 14)
+      }
+      laco()
+      renderer.render(scene, camera)
+      posicionarRotulos()
+      medirPersonagem()
+      if (rig) onReady?.()
+    },
+    dispose(opcoes = {}) {
+      if (disposed) return
       disposed = true
-      window.clearInterval(medidor)
-      renderer.setAnimationLoop(null)
-      document.removeEventListener('visibilitychange', onVis)
+      pararTudo()
       canvas.removeEventListener('pointerdown', onDown)
       canvas.removeEventListener('pointerup', onUp)
       canvas.removeEventListener('pointermove', onMove)
-      ro.disconnect()
-      io.disconnect()
       if (rig) {
         scene.remove(rig.root)
         rig.dispose()
@@ -1289,8 +1401,10 @@ export function createCamp(container: HTMLElement, appearance: CharacterAppearan
         }
       })
       renderer.dispose()
-      renderer.forceContextLoss()
+      // só fora da tela: a perda forçada do contexto bloqueia a página até a GPU terminar
+      if (opcoes.perderContexto) renderer.forceContextLoss()
       canvas.remove()
+      soltarTela()
     },
   }
 }

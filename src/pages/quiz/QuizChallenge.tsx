@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 import { PlayerCharacter } from '../../components/character/PlayerCharacter'
 import { Icon } from '../../components/Icon'
 import { QuizRunner } from '../../components/quiz/QuizRunner'
@@ -13,6 +13,8 @@ import { PASS_RATIO, QUIZ_FIRST_CLEAR_BONUS, STAR_RULES } from '../../services/g
 import { useGame } from '../../state/GameContext'
 import NotFound from '../NotFound'
 import { roundRules } from '../free/FreePlay'
+import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
+import { cenarioDaPartida } from '../../data/mapas/partida'
 
 /** Mínimo de perguntas para um desafio do mapa ser jogável. */
 export const QUIZ_MIN_QUESTIONS = 3
@@ -57,8 +59,7 @@ export default function QuizChallenge() {
   const rules = roundRules(node.mode, node.level, Math.min(node.count, available))
 
   return (
-    <div className="container section narrow stack">
-      <Link to="/quiz" className="back-link"><Icon name="arrowLeft" size={16} /> Mapa do Modo Quiz</Link>
+    <PaginaAventura titulo={region.title} subtitulo={`Desafio ${index} de ${region.nodes.length}`} icone="cerebro" cenario={cenarioDaPartida({ quizNodeId: node.id })} voltar={{ para: '/quiz', rotulo: 'Voltar ao Caminho dos Escribas' }} estreita>
       <div className="panel mode-intro stack quiz-intro" style={{ ['--banner' as string]: region.theme.banner }}>
         <div className="quiz-intro-head">
           <span className="quiz-intro-char"><PlayerCharacter size={84} pose="idle" /></span>
@@ -89,6 +90,6 @@ export default function QuizChallenge() {
           </button>
         )}
       </div>
-    </div>
+    </PaginaAventura>
   )
 }

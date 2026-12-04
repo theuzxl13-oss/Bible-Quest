@@ -1,5 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArtImage, ArtCredit } from '../../components/ArtImage'
+import { ArtImage } from '../../components/ArtImage'
+import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
+import { QuadroArte } from '../../components/map/aventura/QuadroArte'
+import { CENARIO_PAGINAS } from '../../data/mapas/cenarios'
 import { Icon } from '../../components/Icon'
 import { ProgressBar, Stars } from '../../components/ui'
 import { BOOKS, GROUP_INFO, TESTAMENT_LABEL, getBook } from '../../data/bible/canon'
@@ -24,29 +27,23 @@ export default function BookPage() {
   const nextBook = BOOKS[idx + 1]
 
   return (
-    <>
-      <section className="hero hero-mid">
-        <ArtImage art={image} className="hero-bg" priority />
-        <div className="hero-shade" />
-        <div className="container hero-content">
-          <Link to="/historia/livros" className="back-link"><Icon name="arrowLeft" size={16} /> Todos os livros</Link>
-          <p className="eyebrow">{TESTAMENT_LABEL[book.testament]} · {GROUP_INFO[book.group].label} · {book.chapters} capítulos</p>
-          <h1 className="display-sm">{book.name}</h1>
-          <div className="route-status">
-            <span className="tag">{BOOK_STATUS_LABEL[status]}</span>
-            {medal && <span className={`medal medal-${medal}`}><Icon name="laurel" size={16} /> Medalha de {medal}</span>}
-          </div>
-          {c.total > 0 && (
-            <div className="hero-meter">
-              <ProgressBar value={c.done} max={c.total} label={`Conclusão de ${book.name}`} />
-              <span className="small">{c.done}/{c.total} fases · {percent(c.ratio)} · {c.stars}/{c.maxStars} estrelas</span>
-            </div>
-          )}
-          <ArtCredit art={image} />
+    <PaginaAventura titulo={book.name} subtitulo={`${GROUP_INFO[book.group].label} · ${book.chapters} capítulos`} icone="book" cenario={CENARIO_PAGINAS.livros} voltar={{ para: '/historia/livros', rotulo: 'Voltar a todos os livros' }}>
+      <QuadroArte art={image}>
+        <p className="eyebrow">{TESTAMENT_LABEL[book.testament]} · {GROUP_INFO[book.group].label} · {book.chapters} capítulos</p>
+        <h1>{book.name}</h1>
+        <div className="route-status">
+          <span className="tag">{BOOK_STATUS_LABEL[status]}</span>
+          {medal && <span className={`medal medal-${medal}`}><Icon name="laurel" size={16} /> Medalha de {medal}</span>}
         </div>
-      </section>
+        {c.total > 0 && (
+          <div className="hero-meter">
+            <ProgressBar value={c.done} max={c.total} label={`Conclusão de ${book.name}`} />
+            <span className="small">{c.done}/{c.total} fases · {percent(c.ratio)} · {c.stars}/{c.maxStars} estrelas</span>
+          </div>
+        )}
+      </QuadroArte>
 
-      <div className="container section">
+      <div>
         {exps.length === 0 ? (
           <div className="panel stack center">
             <h2>Em preparação</h2>
@@ -100,6 +97,6 @@ export default function BookPage() {
           </>
         )}
       </div>
-    </>
+    </PaginaAventura>
   )
 }

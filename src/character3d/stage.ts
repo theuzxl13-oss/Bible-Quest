@@ -9,12 +9,14 @@ import { contactShadow } from './textures'
  * câmera enquadrada no corpo inteiro ou no retrato.
  */
 
-export type Framing = 'corpo' | 'retrato' | 'busto'
+export type Framing = 'corpo' | 'retrato' | 'busto' | 'rosto'
 
 export const FRAMES: Record<Framing, { target: THREE.Vector3; height: number }> = {
   corpo: { target: new THREE.Vector3(0, 0.9, 0), height: 1.98 },
   busto: { target: new THREE.Vector3(0, 1.38, 0), height: 0.95 },
   retrato: { target: new THREE.Vector3(0, 1.6, 0), height: 0.42 },
+  /** Só o rosto (miniaturas de rosto e expressão no guarda-roupa). */
+  rosto: { target: new THREE.Vector3(0, 1.57, 0), height: 0.25 },
 }
 
 export function createRenderer(quality: Quality3D, canvas?: HTMLCanvasElement, preserve = false) {
@@ -23,6 +25,10 @@ export function createRenderer(quality: Quality3D, canvas?: HTMLCanvasElement, p
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 0.92
   renderer.setClearColor(0x000000, 0)
+  // Conferência de erros de shader: no desenvolvimento, sim (diagnóstico); em produção, não.
+  // Ela chama getProgramInfoLog no primeiro uso de cada programa, o que espera a compilação
+  // terminar e trava a página (760–840 ms por entrada na Central, CENA3D_MENU_AUDITORIA.md § 3.2).
+  renderer.debug.checkShaderErrors = import.meta.env.DEV
   if (quality === 'alta') {
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFShadowMap
@@ -31,6 +37,23 @@ export function createRenderer(quality: Quality3D, canvas?: HTMLCanvasElement, p
 }
 
 const ambientes = new WeakMap<THREE.WebGLRenderer, THREE.Texture>()
+
+/**
+ * Libera geometrias, materiais e texturas de uma cena (as do palco são próprias: a sombra de
+ * contato é um clone da textura em cache). Usado quando o renderizador dela vai embora, para
+ * nenhum recurso que sobrevive prender o renderizador antigo (CENA3D_MENU_AUDITORIA.md § 3.1).
+ */
+export function liberarCena(scene: THREE.Object3D) {
+  scene.traverse((o) => {
+    const mesh = o as THREE.Mesh
+    if (mesh.geometry) mesh.geometry.dispose()
+    const mats = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : []
+    for (const mt of mats) {
+      for (const val of Object.values(mt)) if (val instanceof THREE.Texture) val.dispose()
+      mt.dispose()
+    }
+  })
+}
 
 export function createScene(renderer: THREE.WebGLRenderer, quality: Quality3D) {
   const scene = new THREE.Scene()
@@ -65,7 +88,7 @@ export function createScene(renderer: THREE.WebGLRenderer, quality: Quality3D) {
   const fill = new THREE.HemisphereLight('#fff6e8', '#4a3524', 0.8)
   scene.add(key, key.target, rim, fill)
 
-  const contact = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8), new THREE.MeshBasicMaterial({ map: contactShadow(), transparent: true, depthWrite: false }))
+  const contact = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8), new THREE.MeshBasicMaterial({ map: contactShadow().clone(), transparent: true, depthWrite: false }))
   contact.rotation.x = -Math.PI / 2
   contact.position.y = 0.002
   scene.add(contact)
@@ -79,6 +102,35 @@ export function createScene(renderer: THREE.WebGLRenderer, quality: Quality3D) {
 }
 
 /** Distância da câmera para caber a altura desejada. */
+/**
+ * Enquadramento medido no próprio personagem (reformulação visual): os corpos masculino e
+ * feminino têm alturas diferentes, então o retrato, o busto e o corpo inteiro são calculados
+ * pela altura real (malhas visíveis) e pela posição do osso da cabeça. Sem o osso, usa FRAMES.
+ */
+export function enquadrar(root: THREE.Object3D, framing: Framing): { target: THREE.Vector3; height: number } {
+  root.updateMatrixWorld(true)
+  let nuca: number | null = null
+  root.traverse((o) => {
+    if (nuca === null && (o as THREE.Bone).isBone && o.name === 'head') nuca = o.getWorldPosition(new THREE.Vector3()).y
+  })
+  const caixa = new THREE.Box3()
+  root.traverse((o) => {
+    const m = o as THREE.Mesh
+    let visivel = m.visible
+    for (let p = m.parent; p && visivel; p = p.parent) visivel = p.visible
+    if (m.isMesh && visivel) caixa.expandByObject(m, false)
+  })
+  const base = FRAMES[framing]
+  if (nuca === null || caixa.isEmpty()) return base
+  const topo = caixa.max.y
+  const k = Math.max(0.6, Math.min(1.6, (topo - nuca) / 0.21))
+  // rosto: enquadramento fechado (olhos, sobrancelhas e boca legíveis nas miniaturas pequenas)
+  if (framing === 'rosto') return { target: new THREE.Vector3(0, nuca + (topo - nuca) * 0.2, 0), height: 0.21 * k }
+  if (framing === 'retrato') return { target: new THREE.Vector3(0, nuca + (topo - nuca) * 0.48, 0), height: 0.42 * k }
+  if (framing === 'busto') return { target: new THREE.Vector3(0, nuca - 0.12 * k, 0), height: 0.95 * k }
+  return { target: new THREE.Vector3(0, topo * 0.53, 0), height: topo * 1.165 }
+}
+
 export function fitDistance(camera: THREE.PerspectiveCamera, height: number) {
   const fov = THREE.MathUtils.degToRad(camera.fov)
   const byH = height / 2 / Math.tan(fov / 2)

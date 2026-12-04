@@ -4,6 +4,9 @@ import { Notice, PageHeader } from '../components/ui'
 import { useGame } from '../state/GameContext'
 import { QUALITY_LABEL, resolveQuality } from '../character3d/quality'
 import type { Settings } from '../types'
+import { ANDROID } from '../plataforma'
+import { PaginaAventura } from '../components/map/aventura/PaginaAventura'
+import { CENARIO_PAGINAS } from '../data/mapas/cenarios'
 
 const GRAPHICS: { id: Settings['graphics']; label: string; help: string }[] = [
   { id: 'auto', label: 'Automática', help: 'Escolhe conforme a capacidade do aparelho.' },
@@ -34,7 +37,7 @@ export default function SettingsPage() {
   const { settings, updateSettings, profile } = useGame()
   const speech = typeof window !== 'undefined' && 'speechSynthesis' in window
   return (
-    <div className="container section stack-lg narrow">
+    <PaginaAventura titulo="Configurações" subtitulo="Ajustes do jogo" icone="settings" cenario={CENARIO_PAGINAS.configuracoes} estreita>
       <PageHeader eyebrow="Configurações" title="Preferências e acessibilidade">
         As preferências ficam salvas neste dispositivo.
       </PageHeader>
@@ -54,13 +57,16 @@ export default function SettingsPage() {
         </fieldset>
         <Toggle id="contrast" label="Alto contraste" help="Aumenta o contraste de textos, bordas e botões." checked={settings.highContrast} onChange={(v) => updateSettings({ highContrast: v })} />
         <Toggle id="motion" label="Reduzir animações" help="Remove transições e efeitos de movimento." checked={settings.reduceMotion} onChange={(v) => updateSettings({ reduceMotion: v })} />
-        <Toggle
-          id="read"
-          label="Botões de leitura em voz alta"
-          help={speech ? 'Mostra o botão "Ouvir" nas introduções, usando a voz do seu dispositivo.' : 'Seu navegador não oferece síntese de voz.'}
-          checked={settings.readAloud}
-          onChange={(v) => updateSettings({ readAloud: v })}
-        />
+        {/* leitura em voz alta: oculta no aplicativo Android nesta primeira versão */}
+        {!ANDROID && (
+          <Toggle
+            id="read"
+            label="Botões de leitura em voz alta"
+            help={speech ? 'Mostra o botão "Ouvir" nas introduções, usando a voz do seu dispositivo.' : 'Seu navegador não oferece síntese de voz.'}
+            checked={settings.readAloud}
+            onChange={(v) => updateSettings({ readAloud: v })}
+          />
+        )}
       </section>
 
       <section className="panel stack" aria-labelledby="jogo">
@@ -93,6 +99,6 @@ export default function SettingsPage() {
         </Notice>
         <Link to="/sobre" className="link">Leia a política de privacidade resumida em Sobre</Link>
       </section>
-    </div>
+    </PaginaAventura>
   )
 }
