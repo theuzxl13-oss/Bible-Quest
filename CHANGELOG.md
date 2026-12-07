@@ -2,6 +2,11 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
+## Contexto completo do projeto — 07/12/2026 (versão 1.0.0, sem mudança de versão)
+
+- Novo `docs/CONTEXTO_DO_PROJETO.md`: o que é o jogo, tecnologias, comandos, os três modos de build, pastas, rotas, dados do jogador, regras editoriais, aplicativo Android, fluxos do GitHub Actions, branches, testes e a lista do que falta fazer (lançamento na Google Play e planos seguintes). Feito para que pessoas e assistentes de IA continuem o trabalho.
+- Ligado no topo de `docs/README.md` e no cabeçalho do `README.md`. Nenhum código do jogo foi alterado.
+
 ## Arrumação para o lançamento — 04/12/2026 (versão 1.0.0, sem mudança de versão; branch claude/arrumacao)
 
 - Novo roteiro em linguagem simples: `docs/lancamento/COMO_LANCAR.md`, da conta de desenvolvedor até a loja, com quem faz cada passo.

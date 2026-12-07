@@ -14,7 +14,7 @@ O jogador cria o **próprio personagem** (que não representa ninguém da Bíbli
 | **Versão** | 1.0.0 (site e aplicativo Android). O site oficial passa a mostrar a 1.0.0 quando a versão chegar ao `main`; até lá, mostra a 0.17.7 |
 | **Histórico** | [`CHANGELOG.md`](CHANGELOG.md) |
 | **Próximos passos** | [`ROADMAP.md`](ROADMAP.md) |
-| **Documentação técnica** | [`docs/`](docs/README.md) |
+| **Documentação técnica** | [`docs/`](docs/README.md) · **contexto completo do projeto:** [`docs/CONTEXTO_DO_PROJETO.md`](docs/CONTEXTO_DO_PROJETO.md) |
 
 ## Sumário
 
@@ -330,7 +330,7 @@ O Supabase será ativado com valores públicos no build: `VITE_SUPABASE_URL` e `
 
 O histórico completo, com todas as versões desde a 0.1, está em [`CHANGELOG.md`](CHANGELOG.md). As mais recentes:
 
+- **Contexto do projeto** (07/12/2026): `docs/CONTEXTO_DO_PROJETO.md` explica o código inteiro, as regras e o que falta fazer, para pessoas e assistentes de IA. Jogo inalterado.
 - **Arrumação para o lançamento** (04/12/2026): roteiro simples `docs/lancamento/COMO_LANCAR.md`, índice da documentação com o lançamento no topo e cabeçalho do README atualizado para a 1.0.0. Jogo inalterado.
 - **Recursos da Google Play** (01/12/2026): ícone 512, imagem de destaque e 7 capturas reais do APK 1.0.0 (emulador 1080 × 1920) em `docs/lancamento/google-play/`. Jogo inalterado.
 - **Privacidade no jogo** (01/12/2026): link "Política de Privacidade completa" na tela Sobre; e-mail de suporte `rmejssjemr@gmail.com` na política e na página da loja; o `deploy.yml` passa a exigir a página em `/privacidade/`, que ficará permanente quando chegar ao `main` (aguardando decisão).
-- **Política de Privacidade** (01/12/2026): página pública em `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/` (fonte `public/privacidade/index.html`), escrita a partir do que o app Android faz de fato. É publicada pelo fluxo da prévia, sem tocar nos arquivos do site oficial. Jogo inalterado.
