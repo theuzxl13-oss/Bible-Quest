@@ -1,5 +1,7 @@
 # Documentação
 
+**Para entender o projeto inteiro (pessoas ou assistentes de IA):** [`CONTEXTO_DO_PROJETO.md`](CONTEXTO_DO_PROJETO.md), com o que é, como o código está organizado, as regras e o que falta fazer.
+
 ## Lançamento na Google Play (comece aqui)
 
 | Arquivo | Para que serve |
