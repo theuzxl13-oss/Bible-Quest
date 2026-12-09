@@ -23,7 +23,7 @@ export function createRenderer(quality: Quality3D, canvas?: HTMLCanvasElement, p
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: preserve, powerPreference: quality === 'alta' ? 'high-performance' : 'low-power' })
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 0.92
+  renderer.toneMappingExposure = 0.98
   renderer.setClearColor(0x000000, 0)
   // Conferência de erros de shader: no desenvolvimento, sim (diagnóstico); em produção, não.
   // Ela chama getProgramInfoLog no primeiro uso de cada programa, o que espera a compilação

@@ -238,12 +238,12 @@ html[data-motion='reduzido'] { --dur-toque: 0ms; --dur-estado: 0ms; --dur-janela
 :root {
   --botao-altura: var(--toque-min);
   --botao-altura-grande: 56px;
-  --botao-raio: var(--raio-m);
+  --botao-raio: 18px;
   --botao-padding: var(--esp-2) var(--esp-4);
   --botao-fonte: var(--fonte-16);
-  --painel-raio: var(--raio-g);
+  --painel-raio: 24px;
   --painel-padding: var(--esp-4);
-  --cartao-raio: var(--raio-m);
+  --cartao-raio: 20px;
   --janela-raio: var(--raio-janela);
   --janela-largura: min(94vw, 520px);
   --aviso-raio: var(--raio-m);
@@ -388,4 +388,39 @@ html[data-contrast='alto'] {
   --mapa-quiz-ouro: #c99a32;
   --mapa-foco: #2a7fd8;
   --mapa-branco: #fff;
+}
+
+
+/* ---------- Redesign visual 1.0 — primeira fatia (branch local, em avaliação) ----------
+   Direção aprovada: 3D limpo e expressivo, luz de dia, pergaminho claro,
+   madeira tátil e cores vivas por modo. Estes tokens novos convivem com os
+   anteriores; as telas antigas só mudam quando forem migradas por partes. */
+:root {
+  --ceu-vivo: #79B9E3;
+  --ceu-claro: #CDEAF7;
+  --folha-viva: #69A84F;
+  --historia-viva: #4C8A57;
+  --historia-profunda: #2E633D;
+  --quiz-vivo: #3B7DB8;
+  --quiz-profundo: #214F7C;
+  --pergaminho-claro: #FFF6DE;
+  --madeira-clara: #A06A38;
+  --madeira-media: #754622;
+  --madeira-profunda: #4A2C15;
+  --bronze-claro: #E2B56F;
+  --superficie-pergaminho-vivo: linear-gradient(180deg, var(--pergaminho-claro), var(--pergaminho) 58%, var(--pergaminho-escuro));
+  --superficie-madeira-viva: repeating-linear-gradient(90deg, rgba(255, 226, 178, 0.05) 0 2px, transparent 2px 54px), linear-gradient(180deg, var(--madeira-clara), var(--madeira-media) 55%, var(--madeira-profunda));
+  --superficie-historia: linear-gradient(180deg, var(--historia-viva), var(--historia-profunda) 78%);
+  --superficie-quiz: linear-gradient(180deg, var(--quiz-vivo), var(--quiz-profundo) 78%);
+  --raio-acao: 24px;
+  --sombra-tatil: inset 0 2px 0 rgba(255, 248, 225, 0.45), inset 0 -3px 0 rgba(43, 29, 16, 0.22), 0 5px 0 rgba(43, 29, 16, 0.55), 0 12px 22px rgba(43, 29, 16, 0.28);
+  --sombra-pergaminho: inset 0 2px 0 rgba(255, 255, 255, 0.75), inset 0 -3px 0 rgba(122, 82, 52, 0.18), 0 5px 0 rgba(74, 47, 28, 0.45), 0 12px 22px rgba(43, 29, 16, 0.25);
+}
+html[data-contrast='alto'] {
+  --superficie-pergaminho-vivo: var(--pergaminho);
+  --superficie-madeira-viva: var(--terra-900);
+  --superficie-historia: var(--terra-900);
+  --superficie-quiz: var(--terra-900);
+  --sombra-tatil: none;
+  --sombra-pergaminho: none;
 }

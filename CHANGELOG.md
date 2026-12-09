@@ -2,6 +2,12 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
+## Redesign visual 1.0 — primeira fatia em avaliação — 09/12/2026 (versão 1.0.0, sem mudança de versão; prévia em /previa/)
+
+- Plano por partes em `docs/planos/REDESIGN_VISUAL_1_0.md`: ordem das telas, riscos de performance/peso e separação entre CSS/UI e novos modelos 3D.
+- Sistema visual base com luz de dia, pergaminho claro, madeira tátil e cores vivas de História/Quiz; Central redesenhada (HUD, Missões, rótulos, ações e navegação) e iluminação do acampamento mais clara, sem trocar o personagem 3D nem adicionar assets.
+- Conteúdo, regras, progresso, ids e permissões inalterados. Aguardando aprovação antes de expandir, publicar no site oficial ou retomar testadores.
+
 ## Contexto completo do projeto — 07/12/2026 (versão 1.0.0, sem mudança de versão)
 
 - Novo `docs/CONTEXTO_DO_PROJETO.md`: o que é o jogo, tecnologias, comandos, os três modos de build, pastas, rotas, dados do jogador, regras editoriais, aplicativo Android, fluxos do GitHub Actions, branches, testes e a lista do que falta fazer (lançamento na Google Play e planos seguintes). Feito para que pessoas e assistentes de IA continuem o trabalho.

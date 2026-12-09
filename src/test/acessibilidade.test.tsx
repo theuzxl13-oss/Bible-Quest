@@ -172,9 +172,9 @@ describe('passo 1.4: estilos de acessibilidade', () => {
     expect(placa).toMatch(/\.camp-continuar:focus-visible\s*\{\s*box-shadow:\s*0 0 0 3px var\(--marfim\)/)
     // nenhum foco da Central usa mais o azul-claro (--foco), que tinha contraste baixo sobre o cenário
     for (const css of [placa, hud, semComentarios(ler('src/styles/componentes/painel.css'))]) expect(css).not.toMatch(/focus-visible[^}]*var\(--foco\)/)
-    // área de toque: 30 + 2 × 8 e 28 + 2 × 9 (celular), acima de 44 px
-    expect(placa).toMatch(/\.camp-label::before\s*\{[^}]*inset:\s*-8px -5px/)
-    expect(placa).toMatch(/\.camp-label::before\s*\{\s*inset:\s*-9px -5px/)
+    // área de toque no redesign: 34 + 2 × 6 e 32 + 2 × 7 (celular) = 46 px
+    expect(placa).toMatch(/\.camp-label::before\s*\{[^}]*inset:\s*-6px -5px/)
+    expect(placa).toMatch(/\.camp-label::before\s*\{\s*inset:\s*-7px -5px/)
   })
 })
 

@@ -195,7 +195,7 @@ function construirCeu() {
     side: THREE.BackSide,
     depthWrite: false,
     fog: false,
-    uniforms: { topo: { value: new THREE.Color('#2f5a8c') }, meio: { value: new THREE.Color('#9dbbd2') }, horizonte: { value: new THREE.Color('#f2d2a0') } },
+    uniforms: { topo: { value: new THREE.Color('#4f96c8') }, meio: { value: new THREE.Color('#b9dff2') }, horizonte: { value: new THREE.Color('#ffe3ae') } },
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader:
       'uniform vec3 topo; uniform vec3 meio; uniform vec3 horizonte; varying vec3 vP; void main(){ float h = clamp(vP.y, -0.1, 1.0); vec3 c = mix(horizonte, meio, smoothstep(0.0, 0.18, h)); c = mix(c, topo, smoothstep(0.18, 0.75, h)); gl_FragColor = vec4(c, 1.0); }',
@@ -242,10 +242,10 @@ function construirChao() {
   geo.rotateX(-Math.PI / 2)
   const pos = geo.attributes.position
   const cores: number[] = []
-  const terra = new THREE.Color('#b9946a')
-  const caminho = new THREE.Color('#a8865c')
-  const grama = new THREE.Color('#7f9450')
-  const gramaLonge = new THREE.Color('#566f3c')
+  const terra = new THREE.Color('#c69d68')
+  const caminho = new THREE.Color('#b58d5d')
+  const grama = new THREE.Color('#7fa653')
+  const gramaLonge = new THREE.Color('#5d7f42')
   const c = new THREE.Color()
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i)
@@ -955,21 +955,21 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
   opts = { ...opts, rotulos: new Map(), onSelect: () => undefined, onReady: undefined }
   const { quality, reduced } = opts
   const renderer = createRenderer(quality)
-  renderer.setClearColor('#9dbbd2', 1)
-  renderer.toneMappingExposure = 1.0
+  renderer.setClearColor('#b9dff2', 1)
+  renderer.toneMappingExposure = 1.08
   const canvas = renderer.domElement
   canvas.className = 'camp-canvas'
   container0.appendChild(canvas)
 
   const scene = new THREE.Scene()
   // névoa quente de fim de tarde: dá profundidade às cordilheiras
-  scene.fog = new THREE.Fog('#d8c7a8', 24, 360)
+  scene.fog = new THREE.Fog('#d9e8cf', 26, 360)
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 400)
   const m = criarMateriais(quality)
   const animacoes: ((t: number) => void)[] = []
 
   // luz de fim de tarde
-  const sol = new THREE.DirectionalLight('#ffd49a', 2.7)
+  const sol = new THREE.DirectionalLight('#ffe0ae', 2.9)
   sol.position.set(7, 9, 5)
   if (quality === 'alta') {
     sol.castShadow = true
@@ -979,11 +979,11 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     sol.shadow.normalBias = 0.03
   }
   // preenchimento vindo da câmera, para o rosto do personagem não ficar escuro
-  const frente = new THREE.DirectionalLight('#fff0dc', 0.9)
+  const frente = new THREE.DirectionalLight('#fff4e2', 1.05)
   frente.position.set(-1, 3, 8)
   // (sem luz extra de contorno: custava cerca de 10% dos quadros em aparelhos
   // sem placa de vídeo; o céu mais frio da luz hemisférica faz esse papel)
-  scene.add(sol, sol.target, frente, new THREE.HemisphereLight('#c2d6f0', '#6b4a2b', 1.2))
+  scene.add(sol, sol.target, frente, new THREE.HemisphereLight('#d9ecff', '#7a5a35', 1.35))
 
   scene.add(construirCeu(), construirNuvens(m), construirChao(), construirPedrasDoCaminho(m), construirMontanhas(m))
   scene.add(construirCordilheira(m), construirFlorestas(m, quality), construirRochedos(m), construirTufos(m, quality))

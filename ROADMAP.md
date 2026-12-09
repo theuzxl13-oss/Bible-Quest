@@ -1,5 +1,9 @@
 # Bible Quest — Roadmap
 
+## Redesign visual 1.0 (em avaliação, por partes)
+
+- Em 09/12/2026, o proprietário pausou o envio aos testadores para redesenhar antes do teste fechado. Primeira fatia na branch local `redesign-visual-1-0`: base visual + Central, sem novos assets/modelos. Plano e critérios em `docs/planos/REDESIGN_VISUAL_1_0.md`; expansão, novo AAB e testadores só após aprovação.
+
 ## Fase 1 — Versão estática (concluída)
 
 - **0.1:** primeira versão jogável, com 5 jornadas, perfil local, ranking e multiplayer de demonstração, e protótipo administrativo.
