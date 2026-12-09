@@ -1,12 +1,13 @@
-/* Navegação global inferior (redesign 1.0): convés de madeira com cinco
-   placas táteis (Central, História, Quiz, Biblioteca, Perfil), como na
-   imagem-conceito. Na Central ela é mais alta e encosta no convés de ações,
-   formando um bloco só. Computador (≥ 960 px): só na Central; as demais
-   telas mantêm a barra superior até serem migradas. */
+/* Navegação global inferior (redesign 1.0, passe de fidelidade): cinco
+   placas táteis de madeira (Central, História, Quiz, Biblioteca, Perfil),
+   como na imagem-conceito. Nas demais telas ela é fixa embaixo; na Central
+   ela mora no convés da própria tela, ACIMA das ações HISTÓRIA/Começar/QUIZ,
+   formando um bloco só de madeira. Computador (≥ 960 px): só na Central; as
+   demais telas mantêm a barra superior até serem migradas. */
 .app.is-camp { --nav-altura: 88px; }
 .nav-global {
   position: fixed; z-index: 45; left: 0; right: 0; bottom: 0;
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(4px, 1.4vw, 12px);
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(5px, 1.6vw, 14px);
   height: calc(var(--nav-altura) + env(safe-area-inset-bottom));
   padding: 0 max(clamp(8px, 2.6vw, 26px), env(safe-area-inset-right)) env(safe-area-inset-bottom) max(clamp(8px, 2.6vw, 26px), env(safe-area-inset-left));
   background:
@@ -17,37 +18,64 @@
   box-shadow: inset 0 2px 0 rgba(255, 240, 210, 0.3), 0 -8px 20px rgba(43, 29, 16, 0.35);
 }
 .nav-global-link {
-  position: relative; margin: 5px 0; min-height: 44px; min-width: 0;
+  position: relative; margin: 5px 0; min-height: 48px; min-width: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   border-radius: 18px; text-decoration: none;
-  background: linear-gradient(180deg, rgba(255, 226, 178, 0.16), rgba(0, 0, 0, 0.14));
-  border: 2.5px solid rgba(34, 22, 13, 0.75);
-  box-shadow: inset 0 2px 0 rgba(255, 240, 210, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 3px 0 rgba(43, 29, 16, 0.55);
-  color: var(--marfim); font-size: var(--fonte-12); font-weight: 800; letter-spacing: 0.01em;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 226, 178, 0.05) 0 2px, transparent 2px 13px),
+    linear-gradient(180deg, rgba(255, 226, 178, 0.22), rgba(0, 0, 0, 0.16));
+  border: 2.5px solid rgba(34, 22, 13, 0.8);
+  box-shadow: inset 0 2.5px 0 rgba(255, 240, 210, 0.4), inset 0 -4px 0 rgba(0, 0, 0, 0.32), 0 4px 0 rgba(43, 29, 16, 0.55);
+  color: var(--marfim); font-family: var(--font-body); font-size: var(--fonte-14); font-weight: 850; letter-spacing: 0.01em;
   text-shadow: 0 2px 2px rgba(0, 0, 0, 0.55);
-  transition: background var(--dur-estado) var(--curva-saida), color var(--dur-estado) var(--curva-saida), transform var(--dur-toque) var(--curva-saida);
+  transition: background var(--dur-estado) var(--curva-saida), color var(--dur-estado) var(--curva-saida), transform var(--dur-toque) var(--curva-saida), filter var(--dur-toque) ease;
 }
-.nav-global-icon { display: grid; place-items: center; width: 30px; height: 30px; }
-.nav-global-icon .game-icon { width: 28px; height: 28px; transition: transform var(--dur-estado) var(--curva-saida); }
+.nav-global-icon { display: grid; place-items: center; width: 34px; height: 32px; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45)); }
+.nav-global-icon .game-icon { width: 30px; height: 30px; transition: transform var(--dur-estado) var(--curva-saida); }
 .nav-global-link:hover { color: var(--texto-sobre-escuro); filter: brightness(1.14); }
 .nav-global-link:active { transform: translateY(2px); }
 .nav-global-link:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; box-shadow: 0 0 0 3px var(--marfim), 0 3px 0 rgba(43, 29, 16, 0.55); }
 .nav-global-link.active {
-  color: var(--texto-sobre-acao); background: var(--acao-principal);
-  border-color: var(--terra-900); text-shadow: 0 1px 0 rgba(255, 248, 225, 0.65);
-  box-shadow: inset 0 3px 0 rgba(255, 248, 225, 0.55), inset 0 -4px 0 rgba(0, 0, 0, 0.25), 0 4px 0 rgba(43, 29, 16, 0.6);
+  color: var(--texto-sobre-acao); background: var(--superficie-continuar);
+  border-color: var(--continuar-borda); text-shadow: 0 1px 0 rgba(255, 248, 225, 0.65);
+  box-shadow: inset 0 3px 0 rgba(255, 248, 225, 0.6), inset 0 -5px 0 rgba(122, 58, 10, 0.35), 0 4px 0 rgba(43, 29, 16, 0.6);
 }
-.nav-global-link.active .game-icon { transform: translateY(-1px) scale(1.1); filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25)); }
+.nav-global-link.active .game-icon { transform: translateY(-1px) scale(1.08); filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25)); }
 
+/* Central: a navegação é a fileira de cima do convés (sem fundo próprio —
+   a madeira é do convés) e as placas são mais altas, como na referência */
+.camp-conves .nav-global {
+  position: static; height: auto; z-index: auto;
+  padding: 11px max(clamp(10px, 2.6vw, 26px), env(safe-area-inset-right)) 5px max(clamp(10px, 2.6vw, 26px), env(safe-area-inset-left));
+  background: none; border-top: 0; box-shadow: none;
+}
+.camp-conves .nav-global-link { margin: 0; min-height: 74px; border-radius: 19px; }
+.camp-conves .nav-global-icon { width: 38px; height: 36px; }
+.camp-conves .nav-global-icon .game-icon { width: 35px; height: 35px; }
+
+@media (max-width: 599px) {
+  .nav-global-link { font-size: 0.82rem; }
+  .camp-conves .nav-global { gap: 7px; padding-top: 10px; padding-bottom: 4px; }
+  .camp-conves .nav-global-link { min-height: 72px; border-radius: 17px; }
+  .camp-conves .nav-global-icon { width: 35px; height: 33px; }
+  .camp-conves .nav-global-icon .game-icon { width: 32px; height: 32px; }
+}
 @media (min-width: 960px) {
   .nav-global { display: none; }
   .app.is-camp { --nav-altura: 84px; }
   .app.is-camp .nav-global { display: grid; }
-  .app.is-camp.has-tabs { padding-bottom: calc(var(--nav-altura) + env(safe-area-inset-bottom)); }
   .nav-global-link { font-size: var(--fonte-14); margin: 9px 0; }
-  .nav-global-icon { width: 36px; height: 36px; }
-  .nav-global-icon .game-icon { width: 34px; height: 34px; }
+  .camp-conves .nav-global-link { margin: 0; min-height: 78px; }
+  .camp-conves .nav-global-icon { width: 40px; height: 38px; }
+  .camp-conves .nav-global-icon .game-icon { width: 37px; height: 37px; }
 }
 html[data-contrast='alto'] .nav-global { background: var(--terra-900); border-color: var(--marfim); }
+html[data-contrast='alto'] .camp-conves .nav-global { background: none; }
 html[data-contrast='alto'] .nav-global-link { background: var(--terra-900); border-color: var(--marfim); box-shadow: none; }
 html[data-contrast='alto'] .nav-global-link.active { background: var(--marfim); color: var(--tinta); text-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-global-link, .nav-global-icon .game-icon { transition: none; }
+  .nav-global-link:active, .nav-global-link.active .game-icon { transform: none; }
+}
+html[data-motion='reduzido'] .nav-global-link, html[data-motion='reduzido'] .nav-global-icon .game-icon { transition: none; }
+html[data-motion='reduzido'] .nav-global-link:active, html[data-motion='reduzido'] .nav-global-link.active .game-icon { transform: none; }

@@ -19,6 +19,26 @@ import type { AccessoryItem, BeltItem, FootwearItem, MantleItem, TunicItem } fro
 
 export type CharacterPose = 'idle' | 'walk' | 'celebrate' | 'react' | 'wave' | 'still'
 
+/** Mesmo acabamento do 3D: cor muito saturada vira tom empoeirado (roxo → lilás). */
+function tomSuave(hex: string): string {
+  const n = parseInt(hex.slice(1), 16)
+  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255
+  const max = Math.max(r, g, b), min = Math.min(r, g, b)
+  const l = (max + min) / 2
+  if (max === min) return hex
+  const d = max - min
+  const sat = l > 0.5 ? d / (2 - max - min) : d / (max + min)
+  if (sat <= 0.42) return hex
+  const h = max === r ? ((g - b) / d + (g < b ? 6 : 0)) / 6 : max === g ? ((b - r) / d + 2) / 6 : ((r - g) / d + 4) / 6
+  const s2 = 0.4 + (sat - 0.42) * 0.4
+  const l2 = Math.min(0.72, l + Math.min(0.16, (sat - 0.42) * 0.38) * (l < 0.62 ? 1 : 0.3))
+  const c = (1 - Math.abs(2 * l2 - 1)) * s2
+  const x = c * (1 - Math.abs(((h * 6) % 2) - 1))
+  const m = l2 - c / 2
+  const rgb = h < 1 / 6 ? [c, x, 0] : h < 2 / 6 ? [x, c, 0] : h < 3 / 6 ? [0, c, x] : h < 4 / 6 ? [0, x, c] : h < 5 / 6 ? [x, 0, c] : [c, 0, x]
+  return `#${rgb.map((v) => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('')}`
+}
+
 function shade(hex: string, amount: number): string {
   const n = parseInt(hex.slice(1), 16)
   const ch = (v: number) => Math.max(0, Math.min(255, Math.round(v + amount * 255)))
@@ -56,13 +76,14 @@ export function Character2D({ appearance: a, size = 120, pose = 'idle', portrait
   const neck = acc.find((x) => x.place === 'pescoco')
 
   const fem = look.body === 'feminino'
-  const cloth = tunic.color
+  const cloth = tomSuave(tunic.color)
   const clothDark = shade(cloth, -0.17)
   const clothLine = shade(cloth, -0.28)
   const hem = tunic.short ? 126 : 138
   const hemHalf = fem ? 34 : 32
   const ombro = fem ? 19 : 21
-  const mDark = mantle ? shade(mantle.color, -0.15) : ''
+  const mantleColor = mantle ? tomSuave(mantle.color) : ''
+  const mDark = mantle ? shade(mantleColor, -0.15) : ''
   const hood = mantle?.style === 'capuz'
   // retrato/closeup bem fechados no rosto: a miniatura continua legível
   const viewBox = closeup ? '26 10 68 68' : portrait ? '20 2 80 80' : '0 0 120 160'
@@ -72,8 +93,8 @@ export function Character2D({ appearance: a, size = 120, pose = 'idle', portrait
   const faixa = a.cores?.faixa ?? '#7e2f35'
   const couro = '#7a4a26'
   const couroEscuro = '#5b3b22'
-  const colete = '#a67c52'
-  const coleteEscuro = '#75512f'
+  const colete = '#b08d5f'
+  const coleteEscuro = '#7d5f3a'
   const surpresa = look.expressao === 'surpresa'
   const sobrancelhaY = surpresa ? -2.5 : 0
 
@@ -96,7 +117,7 @@ export function Character2D({ appearance: a, size = 120, pose = 'idle', portrait
           <path
             d={`M34 74 Q60 62 86 74 L92 ${mantle.style === 'longo' ? 146 : 134} Q60 ${mantle.style === 'longo' ? 152 : 141} 28 ${mantle.style === 'longo' ? 146 : 134} Z`}
             fill={mDark}
-            stroke={shade(mantle.color, -0.3)}
+            stroke={shade(mantleColor, -0.3)}
             strokeWidth="1.2"
             strokeLinejoin="round"
           />
@@ -212,23 +233,23 @@ export function Character2D({ appearance: a, size = 120, pose = 'idle', portrait
 
         {/* manto: frente */}
         {mantle && (mantle.style === 'manto' || hood) && (
-          <g stroke={shade(mantle.color, -0.28)} strokeWidth="1.2" strokeLinejoin="round">
-            <path d="M40 73 Q35 104 33 130 L47 128 Q49 99 53 77 Z" fill={mantle.color} />
-            <path d="M80 73 Q85 104 87 130 L73 128 Q71 99 67 77 Z" fill={mantle.color} />
+          <g stroke={shade(mantleColor, -0.28)} strokeWidth="1.2" strokeLinejoin="round">
+            <path d="M40 73 Q35 104 33 130 L47 128 Q49 99 53 77 Z" fill={mantleColor} />
+            <path d="M80 73 Q85 104 87 130 L73 128 Q71 99 67 77 Z" fill={mantleColor} />
           </g>
         )}
         {mantle?.style === 'longo' && (
           <g strokeLinejoin="round">
-            <path d="M40 72 Q33 112 29 144 L47 142 Q49 100 54 76 Z" fill={mantle.color} stroke={shade(mantle.color, -0.28)} strokeWidth="1.2" />
-            <path d="M80 72 Q87 112 91 144 L73 142 Q71 100 66 76 Z" fill={mantle.color} stroke={shade(mantle.color, -0.28)} strokeWidth="1.2" />
+            <path d="M40 72 Q33 112 29 144 L47 142 Q49 100 54 76 Z" fill={mantleColor} stroke={shade(mantleColor, -0.28)} strokeWidth="1.2" />
+            <path d="M80 72 Q87 112 91 144 L73 142 Q71 100 66 76 Z" fill={mantleColor} stroke={shade(mantleColor, -0.28)} strokeWidth="1.2" />
             {mantle.trim && <path d="M47 142 Q49 100 54 76 M73 142 Q71 100 66 76" stroke={mantle.trim} strokeWidth="2.6" fill="none" />}
           </g>
         )}
         {mantle?.style === 'xale' && (
           <g>
-            <path d="M37 71 Q60 93 83 71 L87 87 Q60 110 33 87 Z" fill={mantle.color} stroke={shade(mantle.color, -0.28)} strokeWidth="1.2" strokeLinejoin="round" />
+            <path d="M37 71 Q60 93 83 71 L87 87 Q60 110 33 87 Z" fill={mantleColor} stroke={shade(mantleColor, -0.28)} strokeWidth="1.2" strokeLinejoin="round" />
             {mantle.stripes && <path d="M35 82 Q60 102 85 82" stroke={mantle.stripes} strokeWidth="2.8" fill="none" />}
-            <path d="M38 90 L36 98 M46 96 L45 104 M74 96 L75 104 M82 90 L84 98" stroke={mantle.color} strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M38 90 L36 98 M46 96 L45 104 M74 96 L75 104 M82 90 L84 98" stroke={mantleColor} strokeWidth="2.2" strokeLinecap="round" />
           </g>
         )}
 
@@ -265,29 +286,40 @@ export function Character2D({ appearance: a, size = 120, pose = 'idle', portrait
 
         {/* braços: manga larga 3/4 bordada, antebraço e mão */}
         <g className="ch-arm-l">
-          <path d="M45 71 L32 77 L27 101 Q35 107 42 104 L45 88 Z" fill={mantle && mantle.style !== 'xale' ? mantle.color : clothDark} stroke={mantle && mantle.style !== 'xale' ? shade(mantle.color, -0.28) : clothLine} strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="M45 71 L32 77 L27 101 Q35 107 42 104 L45 88 Z" fill={mantle && mantle.style !== 'xale' ? mantleColor : clothDark} stroke={mantle && mantle.style !== 'xale' ? shade(mantleColor, -0.28) : clothLine} strokeWidth="1.2" strokeLinejoin="round" />
           <path d="M28.5 97.5 Q35 103 41.5 100.5" stroke={fio} strokeWidth="3" fill="none" strokeLinecap="round" />
           <path d="M29 105 L25.5 115 Q29 119 33 115 L35 107 Z" fill={skin} />
-          <circle cx="28" cy="118" r="6.2" fill={skin} stroke={skinDark} strokeWidth=".9" />
+          <g fill={skin} stroke={skinDark} strokeWidth=".7">
+            <path d="M23.5 116 Q22.8 124 25.2 124.6 Q27.2 124.8 27.4 119 L27.6 115 Z" />
+            <path d="M27.4 117 Q27 126 29.6 126.4 Q31.8 126.4 31.8 119.5 L31.6 115.5 Z" />
+            <path d="M31.6 116.5 Q31.8 124.5 34 124.2 Q36 123.8 35.4 117 L34.6 114.5 Z" />
+            <path d="M34.8 113 Q37.6 114.5 37 117.5 Q36.4 119.8 34.4 118.4 Z" />
+          </g>
         </g>
         <g className="ch-arm-r">
-          <path d="M75 71 L88 77 L93 101 Q85 107 78 104 L75 88 Z" fill={mantle && mantle.style !== 'xale' ? mantle.color : clothDark} stroke={mantle && mantle.style !== 'xale' ? shade(mantle.color, -0.28) : clothLine} strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="M75 71 L88 77 L93 101 Q85 107 78 104 L75 88 Z" fill={mantle && mantle.style !== 'xale' ? mantleColor : clothDark} stroke={mantle && mantle.style !== 'xale' ? shade(mantleColor, -0.28) : clothLine} strokeWidth="1.2" strokeLinejoin="round" />
           <path d="M91.5 97.5 Q85 103 78.5 100.5" stroke={fio} strokeWidth="3" fill="none" strokeLinecap="round" />
           <path d="M91 105 L94.5 115 Q91 119 87 115 L85 107 Z" fill={skin} />
-          <circle cx="92" cy="118" r="6.2" fill={skin} stroke={skinDark} strokeWidth=".9" />
+          <g fill={skin} stroke={skinDark} strokeWidth=".7">
+            <path d="M96.5 116 Q97.2 124 94.8 124.6 Q92.8 124.8 92.6 119 L92.4 115 Z" />
+            <path d="M92.6 117 Q93 126 90.4 126.4 Q88.2 126.4 88.2 119.5 L88.4 115.5 Z" />
+            <path d="M88.4 116.5 Q88.2 124.5 86 124.2 Q84 123.8 84.6 117 L85.4 114.5 Z" />
+            <path d="M85.2 113 Q82.4 114.5 83 117.5 Q83.6 119.8 85.6 118.4 Z" />
+          </g>
         </g>
 
         {/* tranças na frente dos ombros, como no conceito */}
         {!hood && a.hairStyle === 'tranca' && (
           <g>
             {[-1, 1].map((lado) => {
-              const cx = 60 + lado * 21
+              const cx = 60 + lado * 22
               return (
                 <g key={lado}>
                   {[69, 78, 87, 96].map((cy, i) => (
                     <g key={cy}>
-                      <ellipse cx={cx + (i % 2 ? lado * 1.6 : -lado * 1.6)} cy={cy} rx="5.2" ry="6.2" fill={hair} stroke={hairDark} strokeWidth="1" transform={`rotate(${lado * (i % 2 ? 18 : -18)} ${cx} ${cy})`} />
-                      <path d={`M${cx - 3.5} ${cy - 3} Q${cx} ${cy} ${cx + 3.5} ${cy - 3}`} stroke={hairLight} strokeWidth="1.4" fill="none" opacity=".65" strokeLinecap="round" />
+                      <ellipse cx={cx + (i % 2 ? lado * 1.3 : -lado * 1.3)} cy={cy} rx="5.7" ry="6.5" fill={hair} stroke={hairDark} strokeWidth=".9" transform={`rotate(${lado * (i % 2 ? 20 : -20)} ${cx} ${cy})`} />
+                      <path d={`M${cx - 3.4} ${cy - 3.4} Q${cx} ${cy - .4} ${cx + 3.4} ${cy - 3.4}`} stroke={hairLight} strokeWidth="1.3" fill="none" opacity=".6" strokeLinecap="round" />
+                      <path d={`M${cx - 3.2} ${cy + 3.6} Q${cx} ${cy + 1.2} ${cx + 3.2} ${cy + 3.6}`} stroke={hairDark} strokeWidth="1.1" fill="none" opacity=".55" strokeLinecap="round" />
                     </g>
                   ))}
                   <rect x={cx - 4} y="100.5" width="8" height="5" rx="2.4" fill={faixa} stroke={shade(faixa, -0.28)} strokeWidth=".9" />
@@ -303,8 +335,8 @@ export function Character2D({ appearance: a, size = 120, pose = 'idle', portrait
           <g strokeLinejoin="round">
             <path d="M79 72 Q60 93 42 107" stroke={couroEscuro} strokeWidth="4.4" fill="none" strokeLinecap="round" />
             <path d="M79 72 Q60 93 42 107" stroke="#c9a24a" strokeWidth="1.1" strokeDasharray="3 2.6" fill="none" opacity=".85" />
-            <rect x="29" y="106" width="20" height="18" rx="4" fill={couro} stroke={couroEscuro} strokeWidth="1.4" />
-            <path d="M29 110 h20 v4 q-10 4 -20 0 Z" fill={couroEscuro} />
+            <rect x="30.5" y="105" width="17" height="20" rx="4" fill={couro} stroke={couroEscuro} strokeWidth="1.4" />
+            <path d="M30.5 110 h17 v4 q-8.5 4 -17 0 Z" fill={couroEscuro} />
             <rect x="36" y="113" width="5.5" height="5.5" rx="1.4" fill="#c9a24a" stroke="#8a6420" strokeWidth=".9" />
             <path d="M32 120.5 h14" stroke="#c9a24a" strokeWidth="1.1" strokeDasharray="3 2.4" opacity=".8" />
           </g>
@@ -332,11 +364,14 @@ export function Character2D({ appearance: a, size = 120, pose = 'idle', portrait
         {/* olhos grandes e vivos */}
         {[49.5, 70.5].map((cx) => (
           <g key={cx}>
-            <ellipse cx={cx} cy="48.5" rx="6.2" ry="7.2" fill="#fffaf2" />
-            <circle cx={cx} cy="49.2" r="4.3" fill={iris} />
-            <circle cx={cx} cy="49.4" r="2.2" fill="#1a100a" />
-            <circle cx={cx + 1.6} cy="46.9" r="1.5" fill="#fff" />
-            <circle cx={cx - 1.8} cy="51.6" r=".8" fill="#fff" opacity=".9" />
+            <ellipse cx={cx} cy="48.5" rx="6.3" ry="7.4" fill="#fffaf2" />
+            <circle cx={cx} cy="49.2" r="4.7" fill={shade(iris, -0.18)} />
+            <circle cx={cx} cy="49.2" r="4.15" fill={iris} />
+            <circle cx={cx} cy="49.2" r="2.9" fill={shade(iris, 0.16)} opacity=".8" />
+            <circle cx={cx} cy="49.4" r="2.1" fill="#1a100a" />
+            <circle cx={cx + 1.7} cy="46.7" r="1.6" fill="#fff" />
+            <circle cx={cx - 1.9} cy="51.8" r=".85" fill="#fff" opacity=".9" />
+            <path d={`M${cx - 5.4} 43.6 Q${cx} 41.2 ${cx + 5.4} 43.6 L${cx + 5.4} 45.4 Q${cx} 43.2 ${cx - 5.4} 45.4 Z`} fill="rgba(36,22,16,.16)" />
             <path d={`M${cx - 6.2} 46.2 Q${cx} 40.6 ${cx + 6.2} 46.2`} stroke="#241610" strokeWidth={fem ? 2.7 : 2.3} fill="none" strokeLinecap="round" />
             <path d={`M${cx - 4.5} 54.4 Q${cx} 56.4 ${cx + 4.5} 54.4`} stroke={skinDark} strokeWidth="1" fill="none" opacity=".65" strokeLinecap="round" />
           </g>
@@ -344,18 +379,20 @@ export function Character2D({ appearance: a, size = 120, pose = 'idle', portrait
         <path
           d={`M42.5 ${38.6 + sobrancelhaY} Q49.5 ${35.4 + sobrancelhaY} 56.5 ${38.6 + sobrancelhaY} M63.5 ${38.6 + sobrancelhaY} Q70.5 ${35.4 + sobrancelhaY} 77.5 ${38.6 + sobrancelhaY}`}
           stroke={hairDark}
-          strokeWidth={a.face === 'marcante' ? 3.4 : 2.2}
+          strokeWidth={a.face === 'marcante' ? 3.6 : 2.9}
           fill="none"
           strokeLinecap="round"
         />
         <path d="M60 53 Q62.2 57 59.4 58.6" stroke={skinDark} strokeWidth="1.5" fill="none" strokeLinecap="round" />
         {/* bochechas */}
-        <ellipse cx="42.5" cy="58" rx="5.4" ry="3.3" fill="#e07a6a" opacity={look.beard === 'cheia' ? '.2' : '.34'} />
-        <ellipse cx="77.5" cy="58" rx="5.4" ry="3.3" fill="#e07a6a" opacity={look.beard === 'cheia' ? '.2' : '.34'} />
+        <ellipse cx="42.5" cy="58" rx="6.4" ry="4" fill="#e07a6a" opacity={look.beard === 'cheia' ? '.12' : '.3'} />
+        <ellipse cx="77.5" cy="58" rx="6.4" ry="4" fill="#e07a6a" opacity={look.beard === 'cheia' ? '.12' : '.2'} />
+        <ellipse cx="42.5" cy="58" rx="3.8" ry="2.3" fill="#e88a72" opacity={look.beard === 'cheia' ? '.14' : '.24'} />
+        <ellipse cx="77.5" cy="58" rx="3.8" ry="2.3" fill="#e88a72" opacity={look.beard === 'cheia' ? '.14' : '.24'} />
         {a.face === 'sardas' && (
-          <g fill={shade(skin, -0.3)} opacity=".8">
-            {[[45, 55.5], [48.5, 57.5], [42, 57.5], [75, 55.5], [71.5, 57.5], [78, 57.5], [57, 56.5], [60, 57.5], [63, 56.5]].map(([x, y], i) => (
-              <circle key={i} cx={x} cy={y} r="1.05" />
+          <g fill={shade(skin, -0.28)} opacity=".55">
+            {[[45, 55.5], [48.5, 57.5], [42, 57.5], [46.5, 59], [75, 55.5], [71.5, 57.5], [78, 57.5], [73.5, 59], [57, 56.5], [60, 57.3], [63, 56.5], [58.5, 55.2], [61.5, 55.2]].map(([x, y], i) => (
+              <circle key={i} cx={x} cy={y} r=".72" />
             ))}
           </g>
         )}
@@ -400,6 +437,7 @@ export function Character2D({ appearance: a, size = 120, pose = 'idle', portrait
           <g>
             <path d="M33 49 Q33 17 60 16 Q87 17 87 49 Q81 30 61.5 29 Q60 34 58.5 29 Q39 30 33 49 Z" fill={hair} stroke={hairDark} strokeWidth="1.1" strokeLinejoin="round" />
             <path d="M43 29 Q50 22.5 57 22 M77 29 Q70 22.5 63 22" stroke={hairLight} strokeWidth="2.8" fill="none" strokeLinecap="round" opacity=".5" />
+            <path d="M40 34 Q48 26 56 25 M80 34 Q72 26 64 25 M37 41 Q42 32 50 29 M83 41 Q78 32 70 29" stroke={hairLight} strokeWidth="1.5" fill="none" strokeLinecap="round" opacity=".32" />
             {a.hairStyle !== 'tranca' && (
               <g fill={hair} stroke={hairDark} strokeWidth="1" strokeLinejoin="round">
                 <path d={a.hairStyle === 'ondulado' ? 'M35 42 Q31 58 37 68 Q32 80 39 92 Q45 82 43 64 Q42 50 35 42 Z' : 'M35 42 Q31 68 38 94 Q45 84 43.5 60 Q42.5 48 35 42 Z'} />
@@ -441,8 +479,8 @@ export function Character2D({ appearance: a, size = 120, pose = 'idle', portrait
         )}
         {hood && (
           <g>
-            <path d="M31 57 Q30 13 60 12 Q90 13 89 57 Q84 28 60 27 Q36 28 31 57 Z" fill={mantle!.color} stroke={shade(mantle!.color, -0.3)} strokeWidth="1.2" strokeLinejoin="round" />
-            <path d="M36 50 Q38 27 60 25.5 Q82 27 84 50" stroke={shade(mantle!.color, 0.22)} strokeWidth="2.4" fill="none" opacity=".7" strokeLinecap="round" />
+            <path d="M31 57 Q30 13 60 12 Q90 13 89 57 Q84 28 60 27 Q36 28 31 57 Z" fill={mantleColor} stroke={shade(mantleColor, -0.3)} strokeWidth="1.2" strokeLinejoin="round" />
+            <path d="M36 50 Q38 27 60 25.5 Q82 27 84 50" stroke={shade(mantleColor, 0.22)} strokeWidth="2.4" fill="none" opacity=".7" strokeLinecap="round" />
           </g>
         )}
 

@@ -51,7 +51,7 @@ export function PainelMissoes({ itens, pendentes, rodape }: { itens: ItemMissao[
         aria-controls={id}
         onClick={() => setAberto((a) => !a)}
       >
-        <GameIcon name="scroll" size={27} /> Missões
+        <span className="camp-missoes-icone" aria-hidden="true"><GameIcon name="scroll" size={30} /></span><span className="camp-missoes-texto">Missões</span>
         {pendentes > 0 && <span className="camp-badge" aria-label={`${pendentes} ${pendentes === 1 ? 'missão disponível' : 'missões disponíveis'}`}>{pendentes}</span>}
       </button>
       <section ref={painel} id={id} className="camp-painel" aria-label="Missões" hidden={!aberto}>

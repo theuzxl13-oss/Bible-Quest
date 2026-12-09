@@ -101,6 +101,87 @@ export function hexShade(hex: string, l: number, s = 0) {
   return `#${c.getHexString()}`
 }
 
+/**
+ * Acabamento de animação 3D para tecidos: cores muito saturadas/escuras são
+ * suavizadas (menos saturação, um pouco mais de luz) sem trocar o matiz —
+ * um roxo vivo vira o lilás empoeirado da referência; tons já suaves
+ * (linho, terra, azul) ficam praticamente iguais. A escolha do jogador e o
+ * tingimento continuam reconhecíveis.
+ */
+export function tomSuave(hex: string) {
+  const c = new THREE.Color(hex)
+  const hsl = c.getHSL({ h: 0, s: 0, l: 0 })
+  if (hsl.s <= 0.42) return hex
+  const s = 0.4 + (hsl.s - 0.42) * 0.4
+  const l = hsl.l + Math.min(0.16, (hsl.s - 0.42) * 0.38) * (hsl.l < 0.62 ? 1 : 0.3)
+  c.setHSL(hsl.h, s, Math.min(0.72, l))
+  return `#${c.getHexString()}`
+}
+
+/** Tubo com raio que afina da base à ponta (mecha, cílios, sobrancelha, caule). */
+export function taperedTube(points: THREE.Vector3[], r0: number, r1: number, segs = 16, radial = 6) {
+  const curve = new THREE.CatmullRomCurve3(points)
+  const geo = new THREE.TubeGeometry(curve, segs, 1, radial, false)
+  const pos = geo.attributes.position as THREE.BufferAttribute
+  const v = new THREE.Vector3()
+  for (let i = 0; i < pos.count; i++) {
+    const ring = Math.min(segs, Math.floor(i / (radial + 1)))
+    const k = ring / segs
+    const c = curve.getPointAt(k)
+    // afina com curva suave e fecha a ponta sem virar espinho
+    const r = lerp(r0, r1, k * k * (3 - 2 * k))
+    v.fromBufferAttribute(pos, i).sub(c).multiplyScalar(r).add(c)
+    pos.setXYZ(i, v.x, v.y, v.z)
+  }
+  geo.computeVertexNormals()
+  smoothSeams(geo)
+  return geo
+}
+
+/**
+ * Fita que deita sobre uma superfície (mecha lisa sobre a casca do cabelo,
+ * alça achatada da bolsa): largura que afina nas pontas, sem volume espetado.
+ * `normalAt` dá a direção "para fora" em cada ponto do caminho.
+ */
+export function ribbon(points: THREE.Vector3[], w0: number, w1: number, normalAt: (p: THREE.Vector3, k: number) => THREE.Vector3, segs = 14) {
+  const curve = new THREE.CatmullRomCurve3(points)
+  const pos: number[] = []
+  const uv: number[] = []
+  const idx: number[] = []
+  const p = new THREE.Vector3()
+  const tan = new THREE.Vector3()
+  const side = new THREE.Vector3()
+  for (let i = 0; i <= segs; i++) {
+    const k = i / segs
+    curve.getPointAt(k, p)
+    curve.getTangentAt(k, tan)
+    side.crossVectors(tan, normalAt(p, k)).normalize()
+    if (side.lengthSq() < 0.1) side.set(1, 0, 0)
+    const w = lerp(w0, w1, k) * Math.sin(Math.PI * clamp(k, 0.02, 0.98)) ** 0.25
+    pos.push(p.x - side.x * w, p.y - side.y * w, p.z - side.z * w, p.x + side.x * w, p.y + side.y * w, p.z + side.z * w)
+    uv.push(0, k, 1, k)
+    if (i < segs) {
+      const a = i * 2
+      idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2)
+    }
+  }
+  const geo = new THREE.BufferGeometry()
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
+  geo.setIndex(idx)
+  geo.computeVertexNormals()
+  return geo
+}
+
+/** Caixa de cantos bem arredondados (bolsa, fivela) a partir de uma esfera deformada. */
+export function roundedBox(w: number, h: number, d: number, ws = 24, hs = 18) {
+  const geo = backSeamSphere(1, ws, hs)
+  return deform(geo, (p) => {
+    const f = (v: number) => Math.sign(v) * Math.abs(v) ** 0.62
+    p.set(f(p.x) * w, f(p.y) * h, f(p.z) * d)
+  })
+}
+
 /*
  * Cache de geometrias determinísticas (cabeça, cabelo, túnica, manto...).
  * São compartilhadas entre personagens e nunca descartadas com eles.

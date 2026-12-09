@@ -1,19 +1,20 @@
-/* Placas da Central (redesign 1.0): plaquinhas de madeira penduradas nos
-   objetos da cena (Biblioteca, Desafio diário, Recompensas, Personagem) e o
-   convés de madeira inferior com as ações grandes História/Continuar/Quiz,
-   como na imagem-conceito. */
+/* Placas da Central (redesign 1.0, passe de fidelidade): Biblioteca,
+   Desafio diário e Recompensas em etiquetas discretas sobre os objetos 3D
+   (que já têm placa própria), Personagem em placa de couro costurada como
+   na referência — e as ações grandes HISTÓRIA / Começar-Continuar / QUIZ
+   no convés de madeira, abaixo da navegação principal. */
 .camp-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .camp-label {
   position: absolute; left: 0; top: 0; pointer-events: auto; will-change: transform;
-  display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 16px 4px 7px;
-  border-radius: 13px; border: 2.5px solid var(--terra-900);
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 5px 17px 5px 8px;
+  border-radius: 13px; border: 2.5px solid var(--madeira-borda);
   background:
-    repeating-linear-gradient(0deg, rgba(255, 226, 178, 0.06) 0 2px, transparent 2px 13px),
+    repeating-linear-gradient(0deg, rgba(255, 226, 178, 0.07) 0 2px, transparent 2px 12px),
     linear-gradient(180deg, var(--madeira-clara), var(--madeira-media) 55%, var(--madeira-profunda));
   color: var(--texto-sobre-escuro);
-  font-family: var(--font-display); font-weight: 700; font-size: var(--fonte-14); letter-spacing: 0.02em;
+  font-family: var(--font-body); font-weight: 850; font-size: var(--fonte-16); letter-spacing: 0.01em;
   white-space: nowrap; cursor: pointer;
-  box-shadow: inset 0 2px 0 rgba(255, 240, 210, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.32), 0 4px 0 rgba(43, 29, 16, 0.55), 0 10px 18px rgba(43, 29, 16, 0.3);
+  box-shadow: inset 0 2.5px 0 rgba(255, 240, 210, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.34), 0 4px 0 rgba(43, 29, 16, 0.55), 0 11px 19px rgba(43, 29, 16, 0.32);
   text-shadow: 0 2px 2px rgba(0, 0, 0, 0.55);
   opacity: 0.98;
   transition: opacity var(--dur-estado) ease, filter var(--dur-estado) ease;
@@ -22,91 +23,144 @@
 .camp-label::before { content: ''; position: absolute; inset: -6px -5px; }
 /* cordões da plaquinha pendurada */
 .camp-label::after {
-  content: ''; position: absolute; left: 16px; right: 16px; top: -11px; height: 11px;
-  border-left: 2.5px solid rgba(74, 47, 28, 0.85); border-right: 2.5px solid rgba(74, 47, 28, 0.85);
+  content: ''; position: absolute; left: 17px; right: 17px; top: -12px; height: 12px;
+  border-left: 2.5px solid rgba(74, 47, 28, 0.9); border-right: 2.5px solid rgba(74, 47, 28, 0.9);
   pointer-events: none;
 }
 .camp-label:hover, .camp-label:focus-visible { opacity: 1; filter: brightness(1.12); }
-/* 0.17.6 (autorizado): anel duplo como o do botão Missões — tinta por fora, marfim por dentro */
+/* anel duplo de foco — tinta por fora, marfim por dentro */
 .camp-label:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; box-shadow: 0 0 0 3px var(--marfim), 0 2px 8px rgba(0, 0, 0, 0.25); }
 .camp-label[data-visivel='nao'] { opacity: 0; pointer-events: none; }
-.camp-label-icon { display: grid; place-items: center; width: 30px; height: 30px; margin: -3px 0; border-radius: 50%; background: rgba(255, 240, 210, 0.2); box-shadow: inset 0 1px 0 rgba(255, 248, 225, 0.5); }
-.camp-label-icon .game-icon { width: 23px; height: 23px; }
-/* Personagem: placa em couro/madeira no canto inferior, como na referência */
-.camp-label-tenda { border-radius: var(--raio-pilula); padding-right: 20px; }
+.camp-label-icon { display: grid; place-items: center; width: 31px; height: 31px; margin: -3px 0; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.4)); }
+.camp-label-icon .game-icon { width: 27px; height: 27px; }
+/* Biblioteca, Desafio diário e Recompensas: os objetos 3D já têm placa
+   própria (mesa, quadro e baú), então o botão HTML não duplica uma placa
+   opaca sobre eles — fica só uma etiqueta discreta e translúcida com o
+   nome, sem ícone nem cordões, para não cobrir personagem/quadro/baú.
+   A área de toque continua a do botão (min-height + ::before), o badge e o
+   aria-label não mudam, e hover/foco acendem a etiqueta em pergaminho. */
+.camp-label-mesa, .camp-label-quadro, .camp-label-bau {
+  padding: 4px 6px; border-color: transparent; background: transparent;
+  box-shadow: none; text-shadow: none; font-size: 0.86rem; opacity: 1;
+}
+.camp-label-mesa::after, .camp-label-quadro::after, .camp-label-bau::after { display: none; }
+.camp-label-mesa .camp-label-icon, .camp-label-quadro .camp-label-icon, .camp-label-bau .camp-label-icon { display: none; }
+.camp-label-mesa .camp-label-text, .camp-label-quadro .camp-label-text, .camp-label-bau .camp-label-text {
+  padding: 3px 11px; border-radius: var(--raio-pilula);
+  background: rgba(43, 29, 16, 0.42); color: var(--pergaminho-claro);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(255, 240, 210, 0.28);
+  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+  transition: background var(--dur-estado) ease, color var(--dur-estado) ease;
+}
+.camp-label-mesa:hover, .camp-label-quadro:hover, .camp-label-bau:hover { filter: none; }
+:is(.camp-label-mesa, .camp-label-quadro, .camp-label-bau):is(:hover, :focus-visible) .camp-label-text {
+  background: var(--pergaminho-claro); color: var(--tinta); text-shadow: none;
+  box-shadow: inset 0 0 0 1.5px var(--terra-600), 0 3px 8px rgba(43, 29, 16, 0.35);
+}
+/* Personagem: placa de couro costurada no canto inferior, como na referência */
+.camp-label-tenda {
+  border-radius: var(--raio-pilula); padding: 6px 22px 6px 12px; min-height: 48px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 226, 178, 0.05) 0 2px, transparent 2px 11px),
+    linear-gradient(180deg, var(--terra-500), var(--terra-600) 58%, var(--madeira-profunda));
+  outline: 2px dashed rgba(255, 240, 210, 0.55); outline-offset: -7px;
+}
+.camp-label-tenda:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
 .camp-badge {
-  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px;
-  /* 0.17.6 (autorizado): vermelho mais escuro, marfim sobre ele 5,6:1 (antes 4,05:1) */
-  border-radius: var(--raio-pilula); background: var(--feedback-selo); color: var(--marfim);
-  font-size: var(--fonte-12); font-weight: 850; box-shadow: 0 0 0 2.5px var(--terra-900), 0 3px 6px rgba(0, 0, 0, 0.35);
+  display: inline-grid; place-items: center; min-width: 23px; height: 23px; padding: 0 6px;
+  /* vermelho escuro: marfim sobre ele 5,6:1 */
+  border-radius: var(--raio-pilula);
+  background: var(--feedback-selo);
+  color: var(--marfim);
+  font-size: var(--fonte-12); font-weight: 900;
+  box-shadow: inset 0 1.5px 0 rgba(255, 240, 210, 0.45), 0 0 0 2.5px var(--terra-900), 0 3px 6px rgba(0, 0, 0, 0.35);
   animation: unlock-pop var(--dur-janela) var(--curva-mola) both;
 }
-.camp-label .camp-badge { position: absolute; top: -11px; right: -11px; min-width: 26px; height: 26px; font-size: 0.82rem; }
+.camp-label .camp-badge { position: absolute; top: -12px; right: -12px; min-width: 29px; height: 29px; font-size: 0.9rem; z-index: 1; }
+/* nas etiquetas discretas o selo encosta na etiqueta, sem flutuar longe do objeto */
+.camp-label-quadro .camp-badge, .camp-label-bau .camp-badge { top: -7px; right: -5px; }
 
-/* convés inferior de madeira: [História] [Continuar] [Quiz] grandes e táteis,
-   colado na navegação global, formando um bloco só */
+/* ações do convés: [HISTÓRIA] [Começar/Continuar] [QUIZ], ícone sobre o
+   rótulo, grandes e táteis, como na referência */
 .camp-acoes {
-  position: absolute; z-index: 4; left: 0; right: 0; bottom: 0;
-  display: grid; grid-template-columns: 1fr minmax(0, 1.25fr) 1fr; gap: clamp(8px, 2vw, 16px);
-  padding: 12px max(clamp(10px, 2.6vw, 26px), env(safe-area-inset-right)) 14px max(clamp(10px, 2.6vw, 26px), env(safe-area-inset-left));
-  background:
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 2px, transparent 2px 92px),
-    repeating-linear-gradient(0deg, rgba(255, 226, 178, 0.05) 0 2px, transparent 2px 26px),
-    linear-gradient(180deg, var(--madeira-media), var(--madeira-profunda) 70%);
-  border-top: 3px solid var(--terra-900);
-  box-shadow: inset 0 2px 0 rgba(255, 240, 210, 0.35), 0 -10px 24px rgba(43, 29, 16, 0.3);
+  display: grid; grid-template-columns: 1fr minmax(0, 1.28fr) 1fr; gap: clamp(8px, 2vw, 16px);
+  padding: 4px max(clamp(10px, 2.6vw, 26px), env(safe-area-inset-right)) calc(13px + env(safe-area-inset-bottom)) max(clamp(10px, 2.6vw, 26px), env(safe-area-inset-left));
 }
 .camp-modo, .camp-continuar {
-  position: relative; display: flex; align-items: center; justify-content: center; gap: var(--esp-3);
-  min-height: 84px; min-width: 0; padding: 10px 16px; border-radius: 22px; text-decoration: none;
-  border: 3px solid var(--terra-900);
-  box-shadow: inset 0 3px 0 rgba(255, 248, 225, 0.5), inset 0 -5px 0 rgba(0, 0, 0, 0.28), 0 5px 0 rgba(43, 29, 16, 0.6), 0 12px 20px rgba(0, 0, 0, 0.3);
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 98px; min-width: 0; padding: 10px 12px 9px; border-radius: 22px; text-decoration: none; text-align: center;
+  border: 3px solid var(--madeira-borda);
+  box-shadow: inset 0 3px 0 rgba(255, 248, 225, 0.5), inset 0 -6px 0 rgba(0, 0, 0, 0.28), 0 5px 0 rgba(43, 29, 16, 0.6), 0 12px 20px rgba(0, 0, 0, 0.3);
   transition: transform var(--dur-toque) var(--curva-saida), filter var(--dur-toque) ease;
 }
-.camp-modo { color: var(--texto-sobre-escuro); background: var(--superficie-historia); }
-.camp-modo[data-modo='quiz'] { background: var(--superficie-quiz); }
-.camp-modo-texto, .camp-continuar-texto { display: grid; gap: 1px; min-width: 0; line-height: 1.12; }
+.camp-modo { color: var(--texto-sobre-escuro); background: var(--superficie-historia-viva); border-color: var(--historia-borda); }
+.camp-modo[data-modo='quiz'] { background: var(--superficie-quiz-viva); border-color: var(--quiz-borda); }
+.camp-modo-texto, .camp-continuar-texto { display: grid; gap: 1px; min-width: 0; justify-items: center; line-height: 1.12; }
 .camp-modo-texto strong {
-  font-family: var(--font-display); font-weight: 700; font-size: var(--fonte-22);
-  letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.45);
+  font-family: var(--font-body); font-weight: 900; font-size: var(--fonte-22);
+  letter-spacing: 0.045em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.5);
 }
-.camp-modo-texto small { font-size: var(--fonte-12); color: var(--marfim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.camp-modo-progresso { font-size: var(--fonte-12); font-weight: 800; color: var(--destaque); font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
-.camp-modo-icone { flex-shrink: 0; display: grid; place-items: center; width: 52px; height: 52px; }
+/* a descrição dos modos continua no nome acessível; na placa fica só o
+   rótulo e o progresso real, como na referência */
+.camp-modo-texto small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.camp-modo-progresso { font-size: var(--fonte-12); font-weight: 850; color: var(--destaque); font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65); }
+.camp-modo-icone { flex-shrink: 0; display: grid; place-items: center; width: 48px; height: 44px; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.4)); }
+.camp-modo-icone .game-icon { width: 46px; height: 46px; }
 .camp-continuar {
-  text-align: center; color: var(--texto-sobre-acao);
-  background: var(--acao-principal);
+  color: var(--pergaminho-inset);
+  background: var(--superficie-continuar);
+  border-color: var(--continuar-borda);
   font: inherit; cursor: pointer;
 }
+/* "Começar/Continuar" branco como na referência: o contorno marrom e a
+   sombra de apoio seguram o contraste sobre o laranja */
 .camp-continuar-texto strong {
-  font-family: var(--font-display); font-size: clamp(1.35rem, 3.4vw, 1.9rem); font-weight: 700; line-height: 1.05;
-  text-shadow: 0 1px 0 rgba(255, 248, 225, 0.7);
+  font-family: var(--font-body); font-size: clamp(1.6rem, 3.6vw, 2.1rem); font-weight: 900; line-height: 1.05;
+  letter-spacing: 0.01em; color: var(--pergaminho-inset);
+  -webkit-text-stroke: 1.2px var(--continuar-borda);
+  text-shadow: 0 2.5px 0 var(--continuar-borda), 0 4px 5px rgba(122, 62, 6, 0.55);
 }
-.camp-continuar-texto small { font-size: var(--fonte-14); font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.camp-continuar-texto small {
+  font-size: var(--fonte-14); font-weight: 850; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  color: var(--pergaminho-inset); text-shadow: 0 1.5px 0 var(--continuar-borda), 0 2px 4px rgba(122, 62, 6, 0.7);
+}
 .camp-modo:hover, .camp-continuar:hover { filter: brightness(1.09); transform: translateY(-2px); }
 .camp-modo:active, .camp-continuar:active { transform: translateY(3px); box-shadow: inset 0 3px 0 rgba(255, 248, 225, 0.4), inset 0 -3px 0 rgba(0, 0, 0, 0.28), 0 2px 0 rgba(43, 29, 16, 0.6); }
-/* 0.17.6 (autorizado): anel duplo; as sombras originais continuam por trás */
+/* anel duplo de foco; as sombras originais continuam por trás */
 .camp-modo:focus-visible, .camp-continuar:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
 .camp-modo:focus-visible { box-shadow: 0 0 0 3px var(--marfim), var(--sombra-tatil); }
 .camp-continuar:focus-visible { box-shadow: 0 0 0 3px var(--marfim), var(--sombra-tatil); }
 
 @media (max-width: 599px) {
-  .camp-acoes { gap: 8px; grid-template-columns: 1fr minmax(0, 1.3fr) 1fr; padding-top: 10px; padding-bottom: 12px; }
-  .camp-modo { flex-direction: column; text-align: center; gap: 1px; padding: 8px 4px 7px; min-height: 92px; border-radius: 20px; }
-  .camp-modo-icone { width: 40px; height: 40px; }
-  .camp-modo-texto { justify-items: center; }
-  .camp-modo-texto strong { font-size: var(--fonte-16); }
-  .camp-modo-texto small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .camp-modo-progresso { font-size: 0.68rem; }
-  .camp-continuar { padding: 8px 6px; min-height: 92px; border-radius: 20px; }
-  .camp-continuar-texto strong { font-size: 1.22rem; letter-spacing: 0; }
+  .camp-acoes { gap: 8px; grid-template-columns: 1fr minmax(0, 1.32fr) 1fr; padding-top: 3px; padding-bottom: calc(11px + env(safe-area-inset-bottom)); }
+  .camp-modo, .camp-continuar { min-height: 94px; border-radius: 20px; padding: 8px 5px 7px; }
+  .camp-modo-icone { width: 44px; height: 40px; }
+  .camp-modo-icone .game-icon { width: 42px; height: 42px; }
+  .camp-modo-texto strong { font-size: 1.1rem; letter-spacing: 0.03em; }
+  /* celular: só ícone + HISTÓRIA/QUIZ na placa, como na referência; o
+     progresso some da vista mas continua no nome acessível do link
+     (aria-label) e neste texto só para leitor de tela */
+  .camp-modo-progresso { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .camp-continuar-texto strong { font-size: 1.46rem; letter-spacing: 0; }
   .camp-continuar-texto small { font-size: var(--fonte-12); }
-  .camp-label { min-height: 38px; padding: 3px 13px 3px 5px; font-size: var(--fonte-12); }
+  .camp-label { min-height: 42px; padding: 4px 14px 4px 6px; font-size: 0.92rem; }
   .camp-label::before { inset: -7px -5px; }
-  .camp-label-icon { width: 27px; height: 27px; }
-  .camp-label-icon .game-icon { width: 21px; height: 21px; }
+  .camp-label-icon { width: 28px; height: 28px; }
+  .camp-label-icon .game-icon { width: 24px; height: 24px; }
+  .camp-label-mesa, .camp-label-quadro, .camp-label-bau { padding: 3px 5px; font-size: 0.8rem; }
+  .camp-label-tenda { min-height: 46px; padding: 5px 19px 5px 10px; }
 }
-html[data-contrast='alto'] .camp-label, html[data-contrast='alto'] .camp-modo { background: var(--terra-900); border-color: var(--marfim); }
-html[data-contrast='alto'] .camp-acoes { background: var(--terra-900); border-top-color: var(--marfim); box-shadow: none; }
-html[data-contrast='alto'] .camp-continuar { background: var(--pergaminho); border-color: var(--marfim); }
+html[data-contrast='alto'] .camp-label, html[data-contrast='alto'] .camp-modo { background: var(--terra-900); border-color: var(--marfim); color: var(--marfim); text-shadow: none; outline: none; }
+/* alto contraste: etiqueta discreta volta a placa sólida legível */
+html[data-contrast='alto'] :is(.camp-label-mesa, .camp-label-quadro, .camp-label-bau) .camp-label-text { background: transparent; color: var(--marfim); text-shadow: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-contrast='alto'] .camp-continuar { background: var(--pergaminho); border-color: var(--marfim); color: var(--tinta); }
+html[data-contrast='alto'] .camp-continuar-texto :is(strong, small) { color: var(--tinta); -webkit-text-stroke: 0; text-shadow: none; }
+html[data-contrast='alto'] :is(.camp-label, .camp-modo, .camp-continuar):focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; box-shadow: 0 0 0 3px var(--marfim); }
+@media (prefers-reduced-motion: reduce) {
+  .camp-modo, .camp-continuar, .camp-label-text { transition: none; }
+  .camp-modo:hover, .camp-continuar:hover, .camp-modo:active, .camp-continuar:active { transform: none; }
+}
+html[data-motion='reduzido'] :is(.camp-modo, .camp-continuar, .camp-label-text) { transition: none; }
+html[data-motion='reduzido'] :is(.camp-modo, .camp-continuar):is(:hover, :active) { transform: none; }

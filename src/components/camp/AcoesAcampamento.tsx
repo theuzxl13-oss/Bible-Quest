@@ -33,9 +33,9 @@ export function AcoesAcampamento({
   return (
     <nav className="camp-acoes" aria-label="Modos de jogo">
       <Link to="/historia" className="camp-modo" data-modo="historia" aria-label={`Modo História: Explore as Escrituras. ${historia.feitas} de ${historia.total} fases`} onMouseEnter={() => onGesto('historia')} onFocus={() => onGesto('historia')}>
-        <span className="camp-modo-icone" aria-hidden="true"><GameIcon name="map" size={46} /></span>
+        <span className="camp-modo-icone" aria-hidden="true"><GameIcon name="map" size={48} /></span>
         <span className="camp-modo-texto">
-          <strong><span className="sr-only">Modo </span>História</strong>
+          <strong><span className="sr-only">Modo </span>HISTÓRIA</strong>
           <small>Explore as Escrituras</small>
           <span className="camp-modo-progresso">{historia.feitas} de {historia.total} fases</span>
         </span>
@@ -47,9 +47,9 @@ export function AcoesAcampamento({
         </span>
       </button>
       <Link to="/quiz" className="camp-modo" data-modo="quiz" aria-label={`Modo Quiz: Teste seu conhecimento. ${quiz.feitos} de ${quiz.total} desafios`} onMouseEnter={() => onGesto('quiz')} onFocus={() => onGesto('quiz')}>
-        <span className="camp-modo-icone" aria-hidden="true"><GameIcon name="cerebro" size={46} /></span>
+        <span className="camp-modo-icone" aria-hidden="true"><GameIcon name="cerebro" size={48} /></span>
         <span className="camp-modo-texto">
-          <strong><span className="sr-only">Modo </span>Quiz</strong>
+          <strong><span className="sr-only">Modo </span>QUIZ</strong>
           <small>Teste seu conhecimento</small>
           <span className="camp-modo-progresso">{quiz.feitos} de {quiz.total} desafios</span>
         </span>

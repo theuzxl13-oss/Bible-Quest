@@ -1,8 +1,32 @@
-/* Central do Jogador (redesign 1.0): acampamento em tela cheia acima do
-   convés de madeira (ações + navegação); sem rolagem nem rolagem lateral. */
+/* Central do Jogador (redesign 1.0, passe de fidelidade): acampamento em
+   tela cheia acima do convés de madeira — navegação principal na fileira de
+   cima e ações HISTÓRIA/Começar-Continuar/QUIZ embaixo, como na referência;
+   sem rolagem nem rolagem lateral. */
 .app.is-camp .topbar { display: none; }
 .app.is-camp main { padding-top: 0; }
-.camp { --camp-h: calc(100dvh - var(--nav-altura) - env(safe-area-inset-bottom)); }
+/* o convés ocupa a faixa da antiga navegação fixa: a página fecha em 100dvh */
+.app.is-camp.has-tabs { padding-bottom: calc(var(--nav-altura) + env(safe-area-inset-bottom)); }
+.camp {
+  position: relative;
+  --camp-h: calc(100dvh - var(--nav-altura) - env(safe-area-inset-bottom));
+  /* altura aproximada do convés inteiro (navegação + ações), para o painel
+     de missões do celular abrir acima dele */
+  --conves-altura: 206px;
+}
+/* convés de madeira: encosta no fim da cena e desce até a borda da tela,
+   ocupando também a faixa que era da navegação fixa */
+.camp-conves {
+  position: absolute; z-index: 4; left: 0; right: 0;
+  bottom: calc(-1 * (var(--nav-altura) + env(safe-area-inset-bottom)));
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 2px, transparent 2px 92px),
+    repeating-linear-gradient(0deg, rgba(255, 226, 178, 0.05) 0 2px, transparent 2px 26px),
+    linear-gradient(180deg, var(--madeira-media), var(--madeira-profunda) 72%);
+  border-top: 3px solid var(--madeira-borda);
+  box-shadow: inset 0 2.5px 0 rgba(255, 240, 210, 0.35), 0 -12px 26px rgba(43, 29, 16, 0.32);
+}
+@media (max-width: 599px) { .camp { --conves-altura: 194px; } }
+html[data-contrast='alto'] .camp-conves { background: var(--terra-900); border-top-color: var(--marfim); box-shadow: none; }
 .camp-stage { position: relative; height: var(--camp-h); min-height: 540px; overflow: hidden; background: var(--ceu-vivo); isolation: isolate; }
 .camp-scene { position: absolute; inset: 0; }
 .camp-canvas-host { position: absolute; inset: 0; }
@@ -110,10 +134,10 @@
   .camp-paint-table { left: 0; top: 58%; transform: scale(0.86); transform-origin: left; }
   .camp-paint-fire { left: 13%; top: 69%; transform: scale(0.9); }
   .camp-paint-forest { width: 34%; }
-  .camp-scene.is-2d .camp-label-tenda { left: 92px; top: calc(100% - 124px); }
+  .camp-scene.is-2d .camp-label-tenda { left: 94px; top: calc(100% - 118px); }
   .camp-scene.is-2d .camp-label-mesa { left: 17%; top: 57%; }
-  .camp-scene.is-2d .camp-label-quadro { left: 78%; top: 32%; }
-  .camp-scene.is-2d .camp-label-bau { left: 82%; top: 71%; }
+  .camp-scene.is-2d .camp-label-quadro { left: 73%; top: 33%; }
+  .camp-scene.is-2d .camp-label-bau { left: 79%; top: 71%; }
 }
 @media (prefers-reduced-motion: reduce) { .camp-badge, .camp-paint-fire i, .camp-loading-fire, .camp-painel { animation: none !important; } }
 html[data-motion='reduzido'] .camp-badge, html[data-motion='reduzido'] .camp-paint-fire i, html[data-motion='reduzido'] .camp-painel { animation: none !important; }

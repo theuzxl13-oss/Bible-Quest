@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { BeardStyle, HairStyle } from '../types'
 import { HEAD_H, headShape } from './anatomy'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { backSeamSphere, deform, gauss, memoGeo, noise3, rng, smoothstep, table } from './math'
+import { backSeamSphere, deform, gauss, memoGeo, noise3, ribbon, rng, smoothstep, table, taperedTube } from './math'
 
 /*
  * CABELO E BARBA
@@ -13,8 +13,10 @@ import { backSeamSphere, deform, gauss, memoGeo, noise3, rng, smoothstep, table 
  */
 
 const HAIRLINE_SHORT: [number, number][] = [[0, 0.6], [0.5, 0.54], [0.95, 0.3], [1.2, 0.02], [1.33, -0.12], [1.45, 0.2], [1.8, 0.2], [2.15, -0.25], [2.6, -0.5], [Math.PI, -0.58]]
-const HAIRLINE_LONG: [number, number][] = [[0, 0.6], [0.5, 0.54], [0.95, 0.26], [1.2, -0.1], [1.5, -0.55], [Math.PI, -0.62]]
-const HAIRLINE_BACK: [number, number][] = [[0, 0.62], [0.5, 0.55], [0.95, 0.32], [1.2, 0.05], [1.33, -0.06], [1.45, 0.22], [1.8, 0.22], [2.15, -0.25], [2.6, -0.5], [Math.PI, -0.58]]
+const HAIRLINE_LONG: [number, number][] = [[0, 0.64], [0.5, 0.57], [0.95, 0.24], [1.2, -0.16], [1.5, -0.55], [Math.PI, -0.62]]
+const HAIRLINE_BACK: [number, number][] = [[0, 0.64], [0.5, 0.57], [0.95, 0.3], [1.2, 0.02], [1.33, -0.08], [1.45, 0.2], [1.8, 0.2], [2.15, -0.25], [2.6, -0.5], [Math.PI, -0.58]]
+// tranças: laterais cheias descendo junto às bochechas até a mandíbula (sem "capacete")
+const HAIRLINE_TRANCA: [number, number][] = [[0, 0.64], [0.5, 0.57], [0.95, 0.22], [1.2, -0.2], [1.42, -0.34], [1.65, -0.18], [2.0, -0.3], [2.6, -0.52], [Math.PI, -0.58]]
 
 interface StyleSpec {
   line: [number, number][]
@@ -25,11 +27,11 @@ interface StyleSpec {
 
 const SPECS: Record<HairStyle, StyleSpec> = {
   raspado: { line: HAIRLINE_SHORT, thick: 0.022, ridges: 0 },
-  curto: { line: HAIRLINE_SHORT, thick: 0.17, ridges: 0.06 },
-  ondulado: { line: HAIRLINE_LONG, thick: 0.19, ridges: 0.07 },
-  longo: { line: HAIRLINE_LONG, thick: 0.17, ridges: 0.06 },
-  tranca: { line: HAIRLINE_BACK, thick: 0.14, ridges: 0.12 },
-  coque: { line: HAIRLINE_BACK, thick: 0.14, ridges: 0.12 },
+  curto: { line: HAIRLINE_SHORT, thick: 0.18, ridges: 0.018 },
+  ondulado: { line: HAIRLINE_LONG, thick: 0.205, ridges: 0.02 },
+  longo: { line: HAIRLINE_LONG, thick: 0.2, ridges: 0.016 },
+  tranca: { line: HAIRLINE_TRANCA, thick: 0.19, ridges: 0.014 },
+  coque: { line: HAIRLINE_BACK, thick: 0.17, ridges: 0.014 },
   cacheado: { line: HAIRLINE_SHORT, thick: 0.34, ridges: 0, lumpy: true },
 }
 
@@ -38,7 +40,7 @@ function shellAt(u: THREE.Vector3, style: HairStyle, thickMul: number) {
   const spec = SPECS[style]
   const a = Math.abs(Math.atan2(u.x, u.z))
   // linha do cabelo levemente irregular, como na natureza
-  const lineY = table(spec.line, a) + 0.05 * (noise3(u.x * 9 + 1, u.y * 9, u.z * 9) - 0.5)
+  const lineY = table(spec.line, a) + 0.022 * (noise3(u.x * 9 + 1, u.y * 9, u.z * 9) - 0.5)
   const m = smoothstep(lineY - 0.03, lineY + 0.16, u.y)
   const lon = Math.atan2(u.x, u.z)
   let t = spec.thick + 0.035 * smoothstep(0.2, 1, u.y) * (style === 'raspado' ? 0 : 1)
@@ -46,7 +48,16 @@ function shellAt(u: THREE.Vector3, style: HairStyle, thickMul: number) {
   if (spec.ridges) t *= 1 + spec.ridges * Math.sin(lon * 22 + u.y * 5) * smoothstep(-0.6, 0.6, u.y + 0.3)
   if (spec.lumpy) t *= 0.78 + 0.45 * noise3(u.x * 6 + 3, u.y * 6, u.z * 6)
   if (style === 'ondulado' || style === 'longo') t += 0.04 * gauss(u.x, u.y, 0.2, 0.66, 0.35, 0.12) * smoothstep(0, 0.6, u.z)
-  return { m, t: t * thickMul }
+  // risca central da referência: sulco fino no topo, com o cabelo varrido
+  // para os lados em duas massas lisas e volumosas (nada espetado)
+  if (style === 'tranca' || style === 'longo' || style === 'ondulado' || style === 'coque') {
+    const topo = smoothstep(0.25, 0.75, u.y) * smoothstep(-0.75, 0.1, u.z)
+    t -= 0.055 * gauss(u.x, u.y, 0, 0.85, 0.055, 0.5) * topo
+    t += 0.042 * (gauss(u.x, u.y, 0.42, 0.72, 0.3, 0.34) + gauss(u.x, u.y, -0.42, 0.72, 0.3, 0.34)) * topo
+    // laterais que descem lisas junto ao rosto, emoldurando as bochechas
+    t += 0.055 * gauss(Math.abs(u.x), u.y, 0.92, -0.02, 0.18, 0.5)
+  }
+  return { m, t: Math.max(0.012, t) * thickMul }
 }
 
 export function buildHair(style: HairStyle, female: boolean, mat: THREE.Material, opts: { covered: boolean; lockMat?: THREE.Material; mantle?: boolean; leve?: boolean; marcante?: boolean; tieMat?: THREE.Material }) {
@@ -88,65 +99,46 @@ export function buildHair(style: HairStyle, female: boolean, mat: THREE.Material
   return g
 }
 
-/** Tubo afinando até a ponta (uma mecha). */
-function lockTube(points: THREE.Vector3[], r0: number, r1: number, segs = 14) {
-  const curve = new THREE.CatmullRomCurve3(points)
-  const radial = 5
-  const geo = new THREE.TubeGeometry(curve, segs, 1, radial, false)
-  const pos = geo.attributes.position as THREE.BufferAttribute
-  const v = new THREE.Vector3()
-  for (let i = 0; i < pos.count; i++) {
-    const ring = Math.floor(i / (radial + 1))
-    const c = curve.getPointAt(Math.min(1, ring / segs))
-    const k = ring / segs
-    const r = r0 + (r1 - r0) * k
-    v.fromBufferAttribute(pos, i).sub(c).multiplyScalar(r).add(c)
-    pos.setXYZ(i, v.x, v.y, v.z)
-  }
-  geo.computeVertexNormals()
-  return geo
-}
-
-/** Mechas sobre a casca: saem do redemoinho (ou da risca) e descem até a linha do cabelo. */
+/**
+ * Mechas lisas sobre a casca: fitas largas que deitam na superfície, saindo
+ * da risca central (ou do redemoinho, no curto) em direção à linha do
+ * cabelo. Substituem os tubos antigos, que espetavam na silhueta.
+ */
 function capLocks(style: HairStyle, female: boolean, leve = false, marcante = false) {
   const r = rng(style.length * 97 + (female ? 7 : 3))
   const geos: THREE.BufferGeometry[] = []
   const back = style === 'tranca' || style === 'coque'
   const long = style === 'longo' || style === 'ondulado'
-  const n = Math.round((long ? 80 : back ? 65 : 75) * (leve ? 0.5 : 1))
-  const crown = new THREE.Vector3(0, 0.82, -0.55).normalize()
-  const knot = new THREE.Vector3(0, 0.35, -0.94).normalize()
+  const n = Math.round((long ? 46 : back ? 42 : 40) * (leve ? 0.55 : 1))
+  const crown = new THREE.Vector3(0, 0.86, -0.5).normalize()
+  const knot = new THREE.Vector3(0, 0.32, -0.95).normalize()
   const dir = new THREE.Vector3()
-  const pos = new THREE.Vector3()
   let made = 0
   let guard = 0
-  while (made < n && guard++ < n * 30) {
-    // ponto final perto da linha do cabelo (franja, têmporas, nuca)
+  while (made < n && guard++ < n * 40) {
     const e = new THREE.Vector3(r() * 2 - 1, r() * 1.6 - 0.6, r() * 2 - 1)
     if (e.lengthSq() < 0.05) continue
     e.normalize()
     const sh = shellAt(e, style, 1)
-    if (sh.m < 0.25 || sh.m > 0.97) continue
+    if (sh.m < 0.3 || sh.m > 0.98) continue
     let start: THREE.Vector3
     if (back) start = e.clone()
-    else if (long) start = new THREE.Vector3(Math.sign(e.x || 1) * 0.07, 0.99, 0.12).normalize()
-    else start = crown.clone().add(new THREE.Vector3((r() - 0.5) * 0.15, 0, (r() - 0.5) * 0.15)).normalize()
+    else if (long) start = new THREE.Vector3(Math.sign(e.x || 1) * 0.06, 0.98, 0.1).normalize()
+    else start = crown.clone().add(new THREE.Vector3((r() - 0.5) * 0.12, 0, (r() - 0.5) * 0.12)).normalize()
     const end = back ? knot.clone() : e
     const pts: THREE.Vector3[] = []
-    const steps = 10
-    const over = back ? 1 : 1.02 + r() * 0.04
+    const steps = 9
     for (let i = 0; i <= steps; i++) {
-      const s = (i / steps) * over
-      dir.copy(start).lerp(end, s).normalize()
+      const k = i / steps
+      dir.copy(start).lerp(end, k).normalize()
       const base = headShape(dir, female, undefined, marcante)
       const here = shellAt(dir, style, 1)
-      const arch = 0.35 * Math.sin(Math.PI * Math.min(1, s)) * here.t
-      const off = Math.max(0.12 * HEAD_H, (here.t * here.m * 0.92 + arch) * HEAD_H)
-      pos.copy(base).add(base.clone().normalize().multiplyScalar(off))
-      pts.push(pos.clone())
+      // deitada sobre a casca: só um fio acima da superfície, sem arco
+      const off = Math.max(0.1 * HEAD_H, here.t * here.m * HEAD_H) + 0.0016
+      pts.push(base.clone().add(base.clone().normalize().multiplyScalar(off)))
     }
-    const w = (long ? 0.0064 : 0.006) * (0.75 + r() * 0.45)
-    geos.push(lockTube(pts, w, w * 0.25, leve ? 7 : 10))
+    const w = (long || back ? 0.0135 : 0.0105) * (0.8 + r() * 0.45)
+    geos.push(ribbon(pts, w, w * 0.55, (pt) => pt.clone().normalize(), leve ? 7 : 10))
     made++
   }
   return mergeGeometries(geos)!
@@ -204,7 +196,7 @@ function curtainLocks(style: HairStyle, len: number, leve = false) {
   const r = rng(77)
   const geos: THREE.BufferGeometry[] = []
   const p = new THREE.Vector3()
-  for (let k = 0; k < (leve ? 45 : 85); k++) {
+  for (let k = 0; k < (leve ? 30 : 55); k++) {
     const s = r() * 2 - 1.0
     const t0 = r() * 0.15
     const t1 = (0.75 + r() * 0.3) * len
@@ -215,32 +207,59 @@ function curtainLocks(style: HairStyle, len: number, leve = false) {
       const out = new THREE.Vector3(p.x, 0, p.z + 0.005).normalize().multiplyScalar(0.004 + 0.003 * Math.sin(t * 9 + k))
       pts.push(p.clone().add(out))
     }
-    const w = 0.0048 * (0.7 + r() * 0.6)
-    geos.push(lockTube(pts, w, w * 0.2, leve ? 7 : 9))
+    const w = 0.0085 * (0.7 + r() * 0.6)
+    geos.push(ribbon(pts, w, w * 0.4, (pt) => new THREE.Vector3(pt.x, 0, pt.z + 0.005).normalize(), leve ? 7 : 9))
   }
   return mergeGeometries(geos)!
 }
 
-/** Duas tranças sobre os ombros, como na referência. */
+/**
+ * Duas tranças sobre os ombros, como na referência: três mechas entrelaçadas
+ * em hélice ao redor de um eixo que desce junto ao rosto até o peito,
+ * afinando até a amarração — sem as contas grandes da versão anterior.
+ */
 function braids(mat: THREE.Material, tieMat?: THREE.Material, leve = false) {
   const g = new THREE.Group()
   for (const side of [-1, 1]) {
-    for (let i = 0; i < 9; i++) {
-      const r = 0.039 - i * 0.0016
-      const seg = new THREE.Mesh(new THREE.SphereGeometry(r, leve ? 10 : 16, leve ? 8 : 12), mat)
-      seg.scale.set(1.1, 1.35, 0.9)
-      const t = i / 8
-      seg.position.set(side * (0.175 - 0.035 * t) + (i % 2 ? 0.009 : -0.009), -0.06 - i * 0.052, 0.055 + 0.11 * t)
-      seg.rotation.z = (i % 2 ? 0.38 : -0.38) * side
-      seg.rotation.x = -0.18
-      g.add(seg)
+    // eixo da trança: nasce atrás da orelha e cai na frente do ombro
+    const axis = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(side * 0.172, 0.015, -0.01),
+      new THREE.Vector3(side * 0.182, -0.08, 0.05),
+      new THREE.Vector3(side * 0.174, -0.165, 0.1),
+      new THREE.Vector3(side * 0.162, -0.25, 0.132),
+      new THREE.Vector3(side * 0.154, -0.33, 0.15),
+    ])
+    // núcleo para não abrir vãos entre as mechas
+    const corePts = axis.getPoints(leve ? 10 : 16)
+    g.add(new THREE.Mesh(taperedTube(corePts, 0.027, 0.017, leve ? 12 : 20, leve ? 7 : 10), mat))
+    const turns = 3.9
+    for (let strand = 0; strand < 3; strand++) {
+      const pts: THREE.Vector3[] = []
+      const steps = leve ? 42 : 72
+      for (let i = 0; i <= steps; i++) {
+        const k = i / steps
+        const c = axis.getPointAt(k)
+        const a = k * turns * Math.PI * 2 + (strand * Math.PI * 2) / 3 + side * 0.4
+        const rr = 0.0205 * (1 - 0.36 * k)
+        pts.push(new THREE.Vector3(
+          c.x + Math.cos(a) * rr,
+          c.y + Math.sin(a) * rr * 0.34,
+          c.z + Math.sin(a) * rr * 0.92,
+        ))
+      }
+      g.add(new THREE.Mesh(taperedTube(pts, 0.0195, 0.0125, leve ? 42 : 72, leve ? 6 : 8), mat))
     }
-    const tie = new THREE.Mesh(new THREE.TorusGeometry(0.02, 0.007, 6, leve ? 12 : 18), tieMat ?? mat)
-    tie.rotation.x = Math.PI / 2 - 0.2
-    tie.position.set(side * 0.14, -0.5, 0.17)
-    const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.024, 0.075, leve ? 10 : 14), mat)
-    tuft.rotation.x = Math.PI - 0.2
-    tuft.position.set(side * 0.14, -0.545, 0.175)
+    const end = axis.getPointAt(1)
+    const tie = new THREE.Mesh(new THREE.TorusGeometry(0.0215, 0.0075, 6, leve ? 12 : 18), tieMat ?? mat)
+    tie.rotation.x = Math.PI / 2 - 0.16
+    tie.position.copy(end).add(new THREE.Vector3(0, -0.008, 0.002))
+    // pontinha solta abaixo da amarração, afinando
+    const tuftPts = [
+      end.clone().add(new THREE.Vector3(0, -0.012, 0.002)),
+      end.clone().add(new THREE.Vector3(side * 0.004, -0.038, 0.006)),
+      end.clone().add(new THREE.Vector3(side * 0.007, -0.062, 0.008)),
+    ]
+    const tuft = new THREE.Mesh(taperedTube(tuftPts, 0.016, 0.004, 8, leve ? 6 : 8), mat)
     g.add(tie, tuft)
   }
   g.name = 'trancas'
@@ -253,20 +272,55 @@ function braids(mat: THREE.Material, tieMat?: THREE.Material, leve = false) {
  * quando há lenço, louros ou capuz equipados.
  */
 export function buildHeadband(style: HairStyle, mat: THREE.Material, leve = false) {
-  const k = style === 'cacheado' ? 1.1 : style === 'raspado' ? 0.94 : 1.02
-  const geo = new THREE.TorusGeometry(1, 0.105, leve ? 8 : 12, leve ? 36 : 56)
+  // faixa larga de tecido trançado, como na referência: banda sólida que
+  // acompanha a elipse da cabeça sobre o cabelo, levemente inclinada
+  const k = style === 'cacheado' ? 1.09 : style === 'raspado' ? 0.93 : 1.015
+  const S = leve ? 40 : 64
+  const rx = 0.208 * k
+  const rz = 0.185 * k
+  const cy = 0.14
+  const half = 0.034 // meia-largura da faixa (banda larga tecida, como na referência)
+  const pos: number[] = []
+  const uv: number[] = []
+  const idx: number[] = []
+  // quatro anéis: externo-inferior, externo-superior, interno-superior, interno-inferior
+  const rings: [number, number][] = [[1, -half], [0.985, half], [0.94, half], [0.955, -half]]
+  for (let j = 0; j < rings.length; j++) {
+    const [scale, dy] = rings[j]
+    for (let i = 0; i <= S; i++) {
+      const a = (i / S) * Math.PI * 2
+      const x = Math.sin(a) * rx * scale
+      const z = Math.cos(a) * rz * scale - 0.008
+      // arco da referência: alta na testa, descendo pelas laterais até as orelhas
+      const y = cy + dy + 0.02 * Math.cos(a)
+      pos.push(x, y, z)
+      uv.push(i / S, j / (rings.length - 1))
+    }
+  }
+  for (let j = 0; j < rings.length; j++) {
+    const j2 = (j + 1) % rings.length
+    for (let i = 0; i < S; i++) {
+      const a = j * (S + 1) + i
+      const b = a + 1
+      const c = j2 * (S + 1) + i
+      const d = c + 1
+      idx.push(a, b, c, b, d, c)
+    }
+  }
+  const geo = new THREE.BufferGeometry()
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
+  geo.setIndex(idx)
+  geo.computeVertexNormals()
   const faixa = new THREE.Mesh(geo, mat)
   faixa.name = 'faixa-testa'
-  faixa.scale.set(0.192 * k, 0.175 * k, 0.195)
-  faixa.rotation.x = Math.PI / 2 + 0.18
-  faixa.position.set(0, 0.135, 0.012)
   return faixa
 }
 
 function bun(female: boolean, mat: THREE.Material, covered: boolean, marcante = false) {
   const g = new THREE.Group()
   const p = headShape(new THREE.Vector3(0, 0.42, -0.9).normalize(), female, undefined, marcante)
-  const b = new THREE.Mesh(new THREE.SphereGeometry(covered ? 0.055 : 0.064, 24, 18), mat)
+  const b = new THREE.Mesh(new THREE.SphereGeometry(covered ? 0.052 : 0.06, 28, 20), mat)
   b.position.copy(p).add(new THREE.Vector3(0, 0.016, -0.04))
   b.scale.set(1, 0.9, 0.85)
   const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.011, 8, 24), mat)
@@ -281,7 +335,7 @@ function curls(female: boolean, mat: THREE.Material, leve = false, marcante = fa
   const r = rng(21)
   const n = leve ? 240 : 420
   // cachos como pequenas espirais (anéis torcidos), não esferas
-  const geo = new THREE.TorusGeometry(0.0095, 0.0048, 5, leve ? 9 : 13)
+  const geo = new THREE.TorusGeometry(0.0088, 0.0044, 5, leve ? 9 : 13)
   geo.scale(1, 1, 1.4)
   const inst = new THREE.InstancedMesh(geo, mat, n)
   const m4 = new THREE.Matrix4()
@@ -364,7 +418,7 @@ function beardLocks(female: boolean, leve = false, marcante = false) {
       pt.y -= 0.004 * i * smoothstep(-0.6, -1, d.y)
       pts.push(pt)
     }
-    geos.push(lockTube(pts, 0.0044, 0.0012, leve ? 6 : 8))
+    geos.push(ribbon(pts, 0.006, 0.0025, (pt) => pt.clone().normalize(), leve ? 6 : 8))
     k++
   }
   return mergeGeometries(geos)!

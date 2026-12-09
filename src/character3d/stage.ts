@@ -23,7 +23,7 @@ export function createRenderer(quality: Quality3D, canvas?: HTMLCanvasElement, p
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: preserve, powerPreference: quality === 'alta' ? 'high-performance' : 'low-power' })
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 0.96
+  renderer.toneMappingExposure = 1.0
   renderer.setClearColor(0x000000, 0)
   // Conferência de erros de shader: no desenvolvimento, sim (diagnóstico); em produção, não.
   // Ela chama getProgramInfoLog no primeiro uso de cada programa, o que espera a compilação
@@ -68,12 +68,12 @@ export function createScene(renderer: THREE.WebGLRenderer, quality: Quality3D) {
     ambientes.set(renderer, env)
   }
   scene.environment = env
-  scene.environmentIntensity = 0.42
+  scene.environmentIntensity = 0.38
 
   // luz de fim de tarde: principal quente e dourada (como no conceito), contraluz
   // âmbar recortando cabelo/ombros e preenchimento frio de céu para o rosto não achatar
-  const key = new THREE.DirectionalLight('#ffe3b8', 2.05)
-  key.position.set(2.3, 2.9, 2.1)
+  const key = new THREE.DirectionalLight('#ffe7c2', 2.15)
+  key.position.set(-2.2, 3.1, 2.4)
   if (quality === 'alta') {
     key.castShadow = true
     key.shadow.mapSize.set(1024, 1024)
@@ -83,9 +83,9 @@ export function createScene(renderer: THREE.WebGLRenderer, quality: Quality3D) {
     key.shadow.camera.bottom = -0.2
     key.shadow.bias = -0.0004
     key.shadow.normalBias = 0.02
-    key.shadow.radius = 8
+    key.shadow.radius = 6
   }
-  const rim = new THREE.DirectionalLight('#ffc38f', 1.7)
+  const rim = new THREE.DirectionalLight('#ffc38f', 1.45)
   rim.position.set(-2.4, 2.6, -2.4)
   const fill = new THREE.HemisphereLight('#eaf2ff', '#5a3d24', 0.55)
   const face = new THREE.DirectionalLight('#fff3e4', 0.45)

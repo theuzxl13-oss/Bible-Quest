@@ -2,6 +2,15 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
+## Passe de fidelidade visual com modelos 3D reais (GLB) — 09/12/2026 (versão 1.0.0, sem mudança de versão; aguardando conferência)
+
+- O proprietário corrigiu que o visual ainda não estava 100% igual à imagem-conceito e escolheu “Fazer com modelos 3D de verdade”, sem cenário pré-renderizado e sem embutir a imagem como asset. Sem aprovação final registrada.
+- Personagem: os quatro GLB modulares foram transformados por `tools/personagem/fidelidade/` para cabeça grande/corpo pequeno, faixa vinho, colete bege, tranças frontais, bolsa transversal e botas, preservando peças nomeadas, materiais, esqueleto, animações, morphs e personalização. Runtime carrega GLB em alta/leve com fallback procedural/2D.
+- Acampamento: novos GLB em `public/models/acampamento/` (tenda, mesa Biblioteca, quadro, baú, fogueira, pinheiro e barril), gerados por `tools/acampamento/`, carregados na qualidade alta com fallback procedural na leve/falha.
+- Central na composição da referência: navegação acima das ações, HUD/Missões/plaquinhas refinados e retrato com fallback 2D/enquadramento de rosto.
+- Validação: typecheck verde; 398 testes aprovados e 2 ignorados (34 arquivos); `build:previa` 17.795.750 bytes/118 arquivos; `build:site` 17.815.344 bytes/119 arquivos; capturas WebGL reais conferidas fora do repositório em `conceitos-visuais/fidelidade-conceito/`.
+- Limites: não iguala 100% o acabamento da imagem gerada; personagem é deformação do modelo modular e props são geometria por script. Binários GLB não vão por snapshot de texto do GitHub — exigem commit Git normal/upload binário ou regeneração pelos scripts; Cloudflare inclui os GLB no build.
+
 ## Site público de apresentação jogável — 09/12/2026 (versão 1.0.0, sem mudança de versão; modo `site`, aguardando deployment/conferência)
 
 - Novo modo de build `site` (`npm run build:site`, constante `__SITE__`): só nele a raiz abre a página pública de apresentação em pt-BR, no visual pergaminho/madeira do redesign, com hero e personagem 3D procedural reaproveitado (personagem salvo ou preset original), botão **Jogar agora** para o fluxo atual do jogo, seções dos modos História e Quiz, como funciona/personagem personalizável, galeria com imagens existentes, aviso de app Android em breve sem link falso de loja, contato `questbible01@gmail.com`, rodapé Kzann Tech e link para a Política de Privacidade existente. Metadados Open Graph/Twitter básicos só no HTML do modo `site`.

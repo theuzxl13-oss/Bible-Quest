@@ -12,7 +12,7 @@ import { arquivoLeve } from '../character3d/heroi'
 
 interface Gltf {
   meshes: { name?: string; primitives: { attributes: Record<string, number>; indices: number; material?: number }[]; extras?: { targetNames?: string[] } }[]
-  materials: { name: string; pbrMetallicRoughness?: { baseColorTexture?: { index: number } } }[]
+  materials: { name: string; pbrMetallicRoughness?: { baseColorTexture?: { index: number }; baseColorFactor?: number[] } }[]
   accessors: { count: number; min?: number[]; max?: number[] }[]
   textures: { source?: number; extensions?: Record<string, { source: number }> }[]
   images: unknown[]
@@ -104,10 +104,11 @@ describe('personagens: rodada de refinamento', () => {
       const t = trisPorPeca(j)
       expect(t.Tunica_cima).toBeGreaterThan(4000)
       expect(t.Tunica_cima).toBeLessThan(12000)
-      // a saia longa desce mais que a curta; as duas começam na cintura
+      // a saia longa desce mais que a curta (bainha na canela desde a fidelidade
+      // ao conceito, para as botas aparecerem); as duas começam na cintura
       const longa = caixa(j, 'Tunica_saia')
       const curta = caixa(j, 'Tunica_saia_curta')
-      expect(longa.tam[1]).toBeGreaterThan(curta.tam[1] * 1.5)
+      expect(longa.tam[1]).toBeGreaterThan(curta.tam[1] * 1.2)
       expect(Math.abs(longa.max[1] - curta.max[1])).toBeLessThan(longa.tam[1] * 0.02)
     })
 
@@ -189,4 +190,81 @@ describe('acabamento final das roupas', () => {
       expect(gola.max[1]).toBeGreaterThan(cima.max[1] - cima.tam[1] * 0.1)
     })
   }
+})
+
+describe('fidelidade ao conceito (GLB chibi)', () => {
+  it('colete e faixa são peças do GLB, com as exceções estruturais do conceito', async () => {
+    const { pecasVisiveis, PECAS_DO_MODELO } = await import('../character3d/heroi')
+    const { newAppearance } = await import('../data/character/bases')
+    const { equipItem } = await import('../services/game/items')
+    expect(PECAS_DO_MODELO).toContain('Colete')
+    expect(PECAS_DO_MODELO).toContain('Faixa_cabeca')
+    const a = newAppearance('feminino', 'Lia')
+    expect(pecasVisiveis(a)).toContain('Colete')
+    expect(pecasVisiveis(a)).toContain('Faixa_cabeca')
+    // manto substitui o colete; lenço e capuz escondem a faixa
+    expect(pecasVisiveis(equipItem(a, 'manto-azul'))).not.toContain('Colete')
+    expect(pecasVisiveis(equipItem(a, 'lenco'))).not.toContain('Faixa_cabeca')
+    expect(pecasVisiveis(equipItem(a, 'manto-capuz'))).not.toContain('Faixa_cabeca')
+    for (const corpo of CORPOS) {
+      for (const sufixo of ['', '-leve']) {
+        const j = ler(`public/models/personagem/heroi-${corpo}${sufixo}.glb`)
+        expect(j.scenes[0].extras?.estilo, corpo + sufixo).toBe('modular')
+        const t = trisPorPeca(j)
+        expect(t.Colete, corpo + sufixo).toBeGreaterThan(500)
+        expect(t.Faixa_cabeca, corpo + sufixo).toBeGreaterThan(200)
+        expect(t.Colete).toBeLessThan(3000)
+        expect(t.Faixa_cabeca).toBeLessThan(1000)
+      }
+    }
+  })
+
+  it('o runtime carrega o GLB real (procedural só como reserva)', async () => {
+    const { modeloEmUso } = await import('../character3d/runtime')
+    expect(modeloEmUso).toBe('glb')
+  })
+
+  it('polimento chibi-2: faixa vinho no GLB, tranças frontais e bolsa com alça', () => {
+    for (const corpo of CORPOS) {
+      for (const sufixo of ['', '-leve']) {
+        const j = ler(`public/models/personagem/heroi-${corpo}${sufixo}.glb`) as Gltf & {
+          materials: { name: string; pbrMetallicRoughness?: { baseColorFactor?: number[] } }[]
+          scenes: { extras?: { fidelidade?: string } }[]
+        }
+        expect(j.scenes[0].extras?.fidelidade, corpo + sufixo).toBe('chibi-2')
+        // faixa vinho já no material (não depende de tingimento pelo cinto)
+        const faixa = j.materials.find((m) => m.name === 'FaixaTecida__Faixa_cabeca')
+        const [r, g, b] = faixa?.pbrMetallicRoughness?.baseColorFactor ?? []
+        expect(r, corpo + sufixo).toBeGreaterThan(0.4)
+        expect(r).toBeGreaterThan(g * 2)
+        expect(b).toBeGreaterThan(g)
+        const t = trisPorPeca(j)
+        // tranças frontais somadas à peça (antes ~7,9k/3,9k tris) e bolsa
+        // com alça larga + aba (antes ~1,27k tris)
+        expect(t.Cabelo_tranca, corpo + sufixo).toBeGreaterThan(sufixo ? 4200 : 8200)
+        expect(t.Bolsa, corpo + sufixo).toBeGreaterThan(1400)
+        expect(j.animations.map((a) => a.name)).toEqual(
+          expect.arrayContaining(['Idle', 'Walk', 'Run', 'Victory', 'Greeting', 'Discovery']))
+      }
+    }
+  })
+
+  it('retrato do HUD enquadra o rosto, não o corpo inteiro', async () => {
+    const THREE = await import('three')
+    const { enquadramentoFoto } = await import('../character3d/runtime')
+    const { clarearPele } = await import('../character3d/heroi')
+    const root = new THREE.Group()
+    const head = new THREE.Object3D()
+    head.name = 'head'
+    head.position.y = 1.11
+    root.add(head)
+    const retrato = enquadramentoFoto(root, 'retrato')
+    expect(retrato.height).toBeLessThan(0.7)
+    expect(retrato.target.y).toBeGreaterThan(1.05)
+    expect(enquadramentoFoto(root, 'rosto').height).toBeLessThan(retrato.height)
+    // pele clareada preserva a ordem dos tons
+    const lum = (hex: string) => new THREE.Color(hex).r + new THREE.Color(hex).g + new THREE.Color(hex).b
+    expect(lum(clarearPele('#c98e62'))).toBeGreaterThan(lum('#c98e62'))
+    expect(lum(clarearPele('#5a3520'))).toBeLessThan(lum(clarearPele('#f3d2b3')))
+  })
 })

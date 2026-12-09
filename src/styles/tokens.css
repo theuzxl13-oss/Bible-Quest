@@ -541,3 +541,20 @@ html[data-contrast='alto'] {
   --janela-modo-vivo: var(--ouro-300);
   --janela-modo-profundo: var(--ouro-300);
 }
+
+/* ---------- Central, rodada 2: pergaminho quente do HUD ----------
+   A placa do jogador e a faixa de missões usam um pergaminho mais quente e
+   saturado que o de leitura (como na referência), para o nome dourado não
+   ficar pálido sobre fundo quase branco. Alto contraste achata. */
+:root {
+  --pergaminho-quente-claro: #F2D8A7;
+  --pergaminho-quente: #E7C88F;
+  --pergaminho-quente-escuro: #D9AF6E;
+  --superficie-pergaminho-quente:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 248, 225, 0.5), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(122, 82, 52, 0.05) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, var(--pergaminho-quente-claro), var(--pergaminho-quente) 55%, var(--pergaminho-quente-escuro));
+}
+html[data-contrast='alto'] {
+  --superficie-pergaminho-quente: var(--pergaminho);
+}

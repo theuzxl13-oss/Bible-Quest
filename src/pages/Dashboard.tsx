@@ -8,6 +8,7 @@ import { continueExperience } from '../services/game/progression'
 import { visibleStreak } from '../services/game/streak'
 import { useGame } from '../state/GameContext'
 import { PlayerCharacter } from '../components/character/PlayerCharacter'
+import { Character2D } from '../components/character/Character2D'
 import { weakTopics } from '../services/game/review'
 import { phaseNumber } from '../services/game/journeyMap'
 import { quizAvatarNode, quizCompletion } from '../services/game/quizMap'
@@ -19,6 +20,7 @@ import type { AlvoAcampamento } from '../character3d/acampamento'
 import type { Progress } from '../types'
 import { PainelMissoes, type ItemMissao } from '../components/camp/PainelMissoes'
 import { AcoesAcampamento } from '../components/camp/AcoesAcampamento'
+import { NavegacaoGlobal } from '../components/layout/NavegacaoGlobal'
 
 export const MODE_LABEL = { historia: 'Modo História', livre: 'Modo Quiz · treino', quiz: 'Modo Quiz', diario: 'Desafio diário', revisao: 'Revisão', 'demo-multiplayer': 'Multiplayer (demo)' } as const
 
@@ -98,7 +100,13 @@ export default function Dashboard() {
 
         <header className="camp-hud">
           <Link to="/perfil" className="hud-player" aria-label={`Perfil de ${profile!.nickname}`}>
-            <span className="hud-portrait"><PlayerCharacter size={96} portrait pose="still" /></span>
+            {/* retrato sempre visível: o 2D (mesma aparência, desenho imediato)
+                fica atrás e só some quando a imagem 3D do PlayerCharacter
+                realmente chega; se o snapshot atrasar ou falhar, nada fica em branco */}
+            <span className="hud-portrait">
+              <span className="retrato-fallback" aria-hidden="true"><Character2D appearance={character} size={96} portrait pose="still" /></span>
+              <span className="retrato-snapshot"><PlayerCharacter size={96} portrait pose="still" /></span>
+            </span>
             <span className="hud-player-info">
               <span className="hud-name">
                 <h1 id="home-name">{character.name}</h1>
@@ -125,13 +133,19 @@ export default function Dashboard() {
 
         <PainelMissoes itens={missoes} pendentes={pendentes} />
 
+      </section>
+
+      {/* convés de madeira: navegação principal acima das ações, como na
+          imagem-conceito; a ordem no DOM é a ordem visual e a de foco */}
+      <div className="camp-conves">
+        <NavegacaoGlobal />
         <AcoesAcampamento
           proxima={cont}
           historia={{ feitas: overall.story, total: STORY_SEQUENCE.length }}
           quiz={{ feitos: overall.quiz.done, total: overall.quiz.total }}
           onGesto={(m) => cena.current?.gesto(m === 'historia' ? 'celebrate' : 'react', 2.4)}
         />
-      </section>
+      </div>
     </div>
   )
 }

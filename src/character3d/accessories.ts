@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { AccessoryItem } from '../data/character/items'
 import { HEAD_H, headShape } from './anatomy'
 import { TUNIC_X, TUNIC_Z, tunicRadius } from './clothing'
-import { deform, noise3, rng, smoothstep, table } from './math'
+import { deform, noise3, ribbon, rng, roundedBox, smoothstep, table } from './math'
 import { fabricTexture, leatherTexture, weaveBump, wickerTexture, woodTexture } from './textures'
 
 /*
@@ -113,49 +113,69 @@ export function buildAccessories(items: AccessoryItem[], female: boolean, qualit
       }
       case 'bolsa':
       case 'odre': {
-        const leather = std({ map: leatherTexture(it.kind === 'bolsa' ? '#6b4423' : '#7a5232'), roughness: 0.65 })
+        const leather = std({ map: leatherTexture(it.kind === 'bolsa' ? '#7d5230' : '#7a5232'), roughness: 0.62 })
+        const leatherDark = std({ map: leatherTexture('#5f3d22'), roughness: 0.66 })
         const g = new THREE.Group()
-        const bag = new THREE.SphereGeometry(1, leve ? 18 : 28, leve ? 12 : 20)
+        // bolsa no quadril direito (lado esquerdo de quem olha), alça diagonal
+        // do ombro esquerdo, como na referência
+        const hy = 0.57
+        const r = tunicRadius(hy, female)
+        const bagPos = new THREE.Vector3(-(r * TUNIC_X * 0.86), hy, r * TUNIC_Z * 0.55 + 0.04)
         if (it.kind === 'bolsa') {
-          deform(bag, (p) => {
-            p.set(p.x * 0.085, p.y * 0.075 * (p.y < 0 ? 1 : 0.9), p.z * 0.035)
-            if (p.y < -0.04) p.y = -0.04 - (p.y + 0.04) * 0.4
-          })
+          const corpo = new THREE.Mesh(roundedBox(0.046, 0.045, 0.017, leve ? 18 : 28, leve ? 12 : 20), leather)
+          corpo.position.copy(bagPos)
+          corpo.rotation.y = -0.55
+          corpo.rotation.z = 0.04
+          g.add(corpo)
+          // aba que fecha a bolsa, com fecho de metal
+          const flap = new THREE.Mesh(roundedBox(0.048, 0.021, 0.019, leve ? 16 : 24, leve ? 10 : 16), leatherDark)
+          flap.position.copy(bagPos).add(new THREE.Vector3(-0.002, 0.034, 0.002))
+          flap.rotation.y = -0.55
+          g.add(flap)
+          const clasp = new THREE.Mesh(roundedBox(0.011, 0.013, 0.006, 12, 10), std({ color: '#c9a24a', metalness: 0.7, roughness: 0.35 }))
+          clasp.position.copy(bagPos).add(new THREE.Vector3(-0.011, 0.013, 0.017))
+          clasp.rotation.y = -0.55
+          g.add(clasp)
+          // pesponto na borda inferior
+          const stitchPts: THREE.Vector3[] = []
+          for (let i = 0; i <= 10; i++) {
+            const a = (i / 10 - 0.5) * 1.7
+            stitchPts.push(new THREE.Vector3(bagPos.x + Math.sin(a) * 0.04, hy - 0.035 + Math.cos(a) * 0.006, bagPos.z + Math.cos(a) * 0.018))
+          }
+          g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(stitchPts), 20, 0.0016, 4), std({ color: '#e2bf6e', roughness: 0.7 })))
         } else {
+          const bag = new THREE.SphereGeometry(1, leve ? 18 : 28, leve ? 12 : 20)
           deform(bag, (p) => {
             const t = 1 - 0.35 * smoothstep(0, 1, p.y)
             p.set(p.x * 0.06 * t, p.y * 0.11, p.z * 0.045 * t)
           })
+          const bagM = new THREE.Mesh(bag, leather)
+          bagM.position.copy(bagPos)
+          bagM.rotation.y = -0.7
+          g.add(bagM)
+          const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, 0.035, 12), leatherDark)
+          neck.position.copy(bagPos).add(new THREE.Vector3(0, 0.115, 0))
+          g.add(neck)
         }
-        const bagM = new THREE.Mesh(bag, leather)
-        const hy = 0.6
-        const r = tunicRadius(hy, female)
-        bagM.position.set(r * TUNIC_X * 0.86, hy, r * TUNIC_Z * 0.6 + 0.05)
-        bagM.rotation.y = 0.7
-        g.add(bagM)
-        if (it.kind === 'bolsa') {
-          const flap = new THREE.Mesh(new THREE.SphereGeometry(1, leve ? 14 : 20, leve ? 8 : 12, 0, Math.PI * 2, 0, 1.3), leather)
-          flap.scale.set(0.088, 0.05, 0.04)
-          flap.position.copy(bagM.position).add(new THREE.Vector3(0, 0.03, 0))
-          flap.rotation.y = 0.7
-          g.add(flap)
-        }
-        // alça a tiracolo: do ombro direito, pela frente e pelas costas
-        const shoulder = new THREE.Vector3(-0.135, 0.92, 0)
+        // alça a tiracolo achatada: do ombro esquerdo, pela frente e pelas costas
+        const shoulder = new THREE.Vector3(0.135, 0.92, 0)
         const front: THREE.Vector3[] = []
         const back: THREE.Vector3[] = []
         for (let i = 0; i <= 12; i++) {
           const t = i / 12
-          const y = THREE.MathUtils.lerp(shoulder.y, hy + 0.05, t)
-          const x = THREE.MathUtils.lerp(shoulder.x, bagM.position.x, t)
+          const y = THREE.MathUtils.lerp(shoulder.y, hy + 0.055, t)
+          const x = THREE.MathUtils.lerp(shoulder.x, bagPos.x, t)
           const rr = tunicRadius(y, female)
-          const zf = Math.sqrt(Math.max(0, 1 - (x / (rr * TUNIC_X + 0.012)) ** 2)) * (rr * TUNIC_Z + 0.012)
+          const zf = Math.sqrt(Math.max(0, 1 - (x / (rr * TUNIC_X + 0.02)) ** 2)) * (rr * TUNIC_Z + 0.02)
           front.push(new THREE.Vector3(x, y, zf))
           back.push(new THREE.Vector3(x, y, -zf))
         }
-        const path = [...back.reverse(), new THREE.Vector3(-0.155, 0.945, 0), ...front]
-        const strap = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path), leve ? 64 : 100, 0.009, 6), leather)
-        strap.scale.set(1, 1, 1)
+        const path = [...back.reverse(), new THREE.Vector3(0.155, 0.945, 0), ...front]
+        const strapMat = std({ map: leatherTexture('#7a5a38'), roughness: 0.64, side: THREE.DoubleSide })
+        const strap = new THREE.Mesh(
+          ribbon(path, 0.0155, 0.0155, (pt) => new THREE.Vector3(pt.x, 0, pt.z).normalize(), leve ? 48 : 80),
+          strapMat,
+        )
         g.add(strap)
         out.body = g
         break

@@ -5,6 +5,7 @@ import { GameIcon } from '../GameIcon'
 import { Avatar } from '../ui'
 import { levelFromXp } from '../../services/game/levels'
 import { PlayerCharacter } from '../character/PlayerCharacter'
+import { Character2D } from '../character/Character2D'
 import { ItemReward } from '../character/ItemReward'
 import { NavegacaoGlobal } from './NavegacaoGlobal'
 import { VERSAO } from '../../versao'
@@ -80,7 +81,10 @@ export function Layout() {
               <Link to="/perfil" className="topbar-profile" aria-label={`Perfil de ${profile.nickname}, nível ${levelFromXp(progress.xp)}`}>
                 <span className="topbar-level">Nv {levelFromXp(progress.xp)}</span>
                 {profile.character ? (
-                  <span className="topbar-portrait"><PlayerCharacter size={36} portrait pose="still" /></span>
+                  <span className="topbar-portrait">
+                    <span className="retrato-fallback" aria-hidden="true"><Character2D appearance={profile.character} size={36} portrait pose="still" /></span>
+                    <span className="retrato-snapshot"><PlayerCharacter size={36} portrait pose="still" /></span>
+                  </span>
                 ) : (
                   <Avatar id={profile.avatar} size={34} />
                 )}
@@ -121,7 +125,9 @@ export function Layout() {
         </footer>
       )}
 
-      {showTabs && <NavegacaoGlobal />}
+      {/* Na Central a navegação mora no convés da própria tela, acima das
+          ações (como na referência), para a ordem de foco seguir a visual. */}
+      {showTabs && !camp && <NavegacaoGlobal />}
     </div>
   )
 }

@@ -3,10 +3,13 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import type { CharacterAppearance } from '../types'
 import { appearanceKey } from '../data/character/look'
 import { buildCharacter, soCores, type Pose3D, type Quality3D, type Rig } from './rig'
+import { arquivoLeve, buildHero, loadHero, modeloDe } from './heroi'
 import { createRenderer, createScene, enquadrar, fitDistance, FRAMES, liberarCena, type Framing } from './stage'
 
 /*
  * PONTO DE ENTRADA 3D (carregado sob demanda, fora do pacote inicial)
+ * - personagem: modelo GLB real (heroi-<corpo>.glb, ou -leve na qualidade
+ *   leve), com o procedural de reserva se o GLB falhar ao carregar;
  * - createViewer: personagem ao vivo, com rotação 360°, zoom e vistas.
  * - snapshot: imagem do MESMO modelo, para miniaturas (mapa, topo, cartões),
  *   usando um único renderizador compartilhado. Assim o jogo não abre dezenas
@@ -15,15 +18,44 @@ import { createRenderer, createScene, enquadrar, fitDistance, FRAMES, liberarCen
 
 export type View = 'frente' | 'lado' | 'costas'
 
-/** Fonte do modelo em uso: o personagem procedural novo, em todas as qualidades. */
-export const modeloEmUso: 'procedural' = 'procedural'
+/**
+ * Enquadramento de retrato/rosto/busto medido na junta da cabeça do GLB.
+ * O enquadramento genérico (stage) deriva a altura da cabeça da caixa das
+ * malhas visíveis, que nas malhas esqueletizadas pode vir inflada antes do
+ * primeiro render — o retrato do HUD mostrava o corpo inteiro minúsculo.
+ * Aqui o rosto manda: retrato é cabeça e ombros, com o rosto grande.
+ * Sem junta `head` (personagem procedural), usa o enquadramento do palco.
+ */
+export function enquadramentoFoto(root: THREE.Object3D, framing: Framing): { target: THREE.Vector3; height: number } {
+  if (framing === 'corpo') return enquadrar(root, framing)
+  root.updateMatrixWorld(true)
+  const cabeca = root.getObjectByName('head')
+  if (!cabeca) return enquadrar(root, framing)
+  const y = cabeca.getWorldPosition(new THREE.Vector3()).y
+  if (framing === 'rosto') return { target: new THREE.Vector3(0, y + 0.10, 0), height: 0.50 }
+  if (framing === 'retrato') return { target: new THREE.Vector3(0, y + 0.03, 0), height: 0.64 }
+  return { target: new THREE.Vector3(0, y - 0.16, 0), height: 0.98 }
+}
+
+/** Fonte do modelo em uso: GLB real (procedural só como reserva de falha). */
+export const modeloEmUso: 'glb' = 'glb'
 
 /**
- * Monta o personagem procedural novo (sem carregar GLB, em alta ou leve).
- * A assinatura continua assíncrona para Central/viewer/snapshot não mudarem.
+ * Monta o personagem a partir do GLB real da qualidade pedida (alta ou leve).
+ * Se o arquivo falhar (rede, cache antigo), cai para o personagem procedural;
+ * sem WebGL, quem chama já usa o desenho 2D. Central, viewer e snapshot
+ * compartilham esta montagem, então todos mostram o mesmo modelo.
  */
 export async function montar(a: CharacterAppearance, quality: Quality3D): Promise<Rig> {
-  return buildCharacter(a, quality)
+  try {
+    const modelo = modeloDe(a)
+    const gltf = await loadHero(quality === 'leve' ? arquivoLeve(modelo) : modelo)
+    const rig = buildHero(gltf, a, quality)
+    await rig.ready
+    return rig
+  } catch {
+    return buildCharacter(a, quality)
+  }
 }
 
 export interface ViewerOptions {
@@ -91,7 +123,7 @@ export function createViewer(container: HTMLElement, appearance: CharacterAppear
       if (!enquadrado) {
         // primeiro personagem: o enquadramento passa a ser medido nele (altura e cabeça reais)
         enquadrado = true
-        frame = enquadrar(rig.root, opts.framing)
+        frame = enquadramentoFoto(rig.root, opts.framing)
         controls.target.copy(frame.target)
         baseDist = 0
         resize()
@@ -129,7 +161,7 @@ export function createViewer(container: HTMLElement, appearance: CharacterAppear
     camera.updateProjectionMatrix()
     const d = fitDistance(camera, frame.height)
     if (!baseDist) {
-      camera.position.copy(frame.target).add(new THREE.Vector3(0.3, 0.06, 1).setLength(d))
+      camera.position.copy(frame.target).add(new THREE.Vector3(0.14, 0.06, 1).setLength(d))
     } else {
       const off = camera.position.clone().sub(controls.target)
       camera.position.copy(controls.target).add(off.setLength((off.length() * d) / baseDist))
@@ -212,7 +244,7 @@ export function createViewer(container: HTMLElement, appearance: CharacterAppear
       controls.dispose()
       if (rig) {
         scene.remove(rig.root)
-        // liberar o rig procedural não afeta a Central nem as fotos (recursos compartilhados ficam)
+        // liberar o rig não afeta a Central nem as fotos (o GLB em cache fica)
         rig.dispose()
       }
       liberarCena(scene)
@@ -246,7 +278,7 @@ export interface SnapshotOptions {
 }
 
 export function snapshotKey(a: CharacterAppearance, o: SnapshotOptions) {
-  return `${appearanceKey(a)}|${o.quality}|${o.pose}|${o.framing}|${o.width}x${o.height}|${o.time ?? 0}|${o.azimuth ?? 0.3}`
+  return `${appearanceKey(a)}|${o.quality}|${o.pose}|${o.framing}|${o.width}x${o.height}|${o.time ?? 0}|${o.azimuth ?? 0.14}`
 }
 
 export function cachedSnapshot(a: CharacterAppearance, o: SnapshotOptions) {
@@ -298,9 +330,9 @@ export function snapshot(a: CharacterAppearance, o: SnapshotOptions): Promise<st
           renderer.setSize(o.width, o.height, false)
           camera.aspect = o.width / o.height
           camera.updateProjectionMatrix()
-          const f = enquadrar(rig.root, o.framing)
+          const f = enquadramentoFoto(rig.root, o.framing)
           const d = fitDistance(camera, f.height)
-          const az = o.azimuth ?? 0.3
+          const az = o.azimuth ?? 0.14
           camera.position.set(Math.sin(az) * d, f.target.y + d * 0.06, Math.cos(az) * d)
           camera.lookAt(f.target)
           renderer.render(scene, camera)

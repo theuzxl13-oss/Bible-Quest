@@ -68,11 +68,22 @@ export function skinTexture(skin: string, opts: { freckles: boolean; female: boo
     const P = (x: number, y: number) => sph(x, y, w, h)
     // bochechas rosadas e sombra sob os olhos
     for (const s of [-1, 1]) {
-      const [cx, cy] = P(0.5 * s, -0.2)
-      blob(g, cx, cy, 58, 32, '#e07864', opts.female ? 0.2 : 0.12)
-      const [ex, ey] = P(0.32 * s, -0.17)
-      blob(g, ex, ey, 26, 7, hexShade(skin, -0.08), 0.12)
+      const [cx, cy] = P(0.5 * s, -0.21)
+      blob(g, cx, cy, 72, 40, '#e07864', opts.female ? 0.3 : 0.14)
+      blob(g, cx, cy, 38, 21, '#e88a72', opts.female ? 0.24 : 0.1)
+      const [ex, ey] = P(0.31 * s, -0.18)
+      blob(g, ex, ey, 28, 7, hexShade(skin, -0.08), 0.1)
+      // sombra suave ao lado do nariz e sob a maçã do rosto
+      const [nx, ny] = P(0.13 * s, -0.17)
+      blob(g, nx, ny, 9, 26, hexShade(skin, -0.09), 0.14)
+      const [jx, jy] = P(0.42 * s, -0.48)
+      blob(g, jx, jy, 44, 20, hexShade(skin, -0.07), 0.1)
     }
+    // luz no dorso do nariz e no queixo
+    const [nbx, nby] = P(0, -0.13)
+    blob(g, nbx, nby, 10, 30, '#ffffff', 0.07)
+    const [chx, chy] = P(0, -0.62)
+    blob(g, chx, chy, 30, 16, '#ffffff', 0.05)
     // brilho suave na testa e no nariz (pele viva, sem achatar)
     const [fx, fy] = P(0, 0.42)
     blob(g, fx, fy, 60, 34, '#ffffff', 0.05)
@@ -93,32 +104,34 @@ export function skinTexture(skin: string, opts: { freckles: boolean; female: boo
     const lip = new THREE.Color(skin).lerp(new THREE.Color(opts.female ? '#b45a5a' : '#9a5a4a'), opts.female ? 0.5 : 0.35)
     const lipHex = `#${lip.getHexString()}`
     const [ux, uy] = P(0, -0.382)
-    blob(g, ux, uy, 34, 8, lipHex, 0.9)
+    blob(g, ux, uy, 30, 7, lipHex, 0.55)
     const [lx, ly] = P(0, -0.445)
-    blob(g, lx, ly, 31, 10, hexShade(lipHex, 0.05), 0.9)
+    blob(g, lx, ly, 27, 9, hexShade(lipHex, 0.05), 0.55)
     const [mx, my] = P(0, -0.415)
     g.strokeStyle = hexShade(lipHex, -0.25)
     g.lineWidth = 2
-    g.globalAlpha = 0.85
+    g.globalAlpha = 0.6
     g.beginPath()
-    g.moveTo(mx - 30, my + 2)
-    g.quadraticCurveTo(mx, my - 3, mx + 30, my + 2)
+    g.moveTo(mx - 26, my + 2)
+    g.quadraticCurveTo(mx, my - 3, mx + 26, my + 2)
     g.stroke()
     g.globalAlpha = 1
     // narinas
     for (const s of [-1, 1]) {
       const [nx, ny] = P(0.065 * s, -0.245)
-      blob(g, nx, ny, 5, 3, hexShade(skin, -0.3), 0.7)
+      blob(g, nx, ny, 6.5, 3.6, hexShade(skin, -0.34), 0.85)
     }
-    if (opts.freckles) {
-      for (let i = 0; i < 130; i++) {
-        const x = (r() - 0.5) * 1.05
-        const y = -0.06 - r() * 0.26
+    if (opts.freckles || opts.female) {
+      // sardas sutis e naturais: concentradas no nariz e nas maçãs, como na referência
+      for (let i = 0; i < (opts.freckles ? 190 : 70); i++) {
+        const centro = r() < 0.45
+        const x = centro ? (r() - 0.5) * 0.34 : (r() < 0.5 ? -1 : 1) * (0.18 + r() * 0.42)
+        const y = -0.13 - r() * 0.17 - Math.abs(x) * 0.08
         const [fx, fy] = P(x, y)
-        g.fillStyle = hexShade(skin, -0.2)
-        g.globalAlpha = 0.45 + r() * 0.3
+        g.fillStyle = hexShade(skin, -0.22)
+        g.globalAlpha = (opts.freckles ? 0.3 : 0.13) + r() * 0.3
         g.beginPath()
-        g.arc(fx, fy, 1.2 + r() * 1.3, 0, Math.PI * 2)
+        g.arc(fx, fy, 0.9 + r() * 1.1, 0, Math.PI * 2)
         g.fill()
       }
       g.globalAlpha = 1
@@ -127,7 +140,7 @@ export function skinTexture(skin: string, opts: { freckles: boolean; female: boo
 }
 
 export function eyeTexture(iris: string) {
-  return make(`eye3|${iris}`, 256, 128, (g, w, h) => {
+  return make(`eye4|${iris}`, 256, 128, (g, w, h) => {
     const cx = w / 2, cy = h / 2
     // branco do olho com sombra suave nas bordas (não "colado")
     const sc = g.createRadialGradient(cx, cy, 10, cx, cy, 72)
@@ -137,20 +150,20 @@ export function eyeTexture(iris: string) {
     g.fillStyle = sc
     g.fillRect(0, 0, w, h)
     // íris grande e escura, como na referência
-    const R = 48
+    const R = 54
     const grd = g.createRadialGradient(cx, cy, 2, cx, cy, R)
-    grd.addColorStop(0, hexShade(iris, 0.3))
-    grd.addColorStop(0.45, hexShade(iris, 0.16))
+    grd.addColorStop(0, hexShade(iris, 0.13))
+    grd.addColorStop(0.45, hexShade(iris, 0.05))
     grd.addColorStop(0.78, iris)
-    grd.addColorStop(0.94, hexShade(iris, -0.18))
+    grd.addColorStop(0.94, hexShade(iris, -0.26))
     grd.addColorStop(1, '#160d08')
     g.fillStyle = grd
     g.beginPath()
     g.arc(cx, cy, R, 0, Math.PI * 2)
     g.fill()
     const r = rng(3)
-    g.strokeStyle = hexShade(iris, 0.34)
-    g.globalAlpha = 0.5
+    g.strokeStyle = hexShade(iris, 0.2)
+    g.globalAlpha = 0.42
     g.lineWidth = 1.6
     for (let i = 0; i < 48; i++) {
       const a = r() * Math.PI * 2
@@ -168,16 +181,28 @@ export function eyeTexture(iris: string) {
     g.stroke()
     g.fillStyle = '#0b0807'
     g.beginPath()
-    g.arc(cx, cy, 17, 0, Math.PI * 2)
+    g.arc(cx, cy, 21, 0, Math.PI * 2)
     g.fill()
     // brilhos especulares: o principal e um reflexo menor embaixo
+    // sombra da pálpebra sobre o topo da íris
+    const lidSh = g.createLinearGradient(0, cy - R, 0, cy - R * 0.25)
+    lidSh.addColorStop(0, 'rgba(30,16,10,0.34)')
+    lidSh.addColorStop(1, 'rgba(30,16,10,0)')
+    g.fillStyle = lidSh
+    g.beginPath()
+    g.arc(cx, cy, R, 0, Math.PI * 2)
+    g.fill()
     g.fillStyle = 'rgba(255,255,255,1)'
     g.beginPath()
-    g.arc(cx - 15, cy - 17, 10, 0, Math.PI * 2)
+    g.arc(cx - 15, cy - 17, 9, 0, Math.PI * 2)
     g.fill()
-    g.fillStyle = 'rgba(255,255,255,0.75)'
+    g.fillStyle = 'rgba(255,255,255,0.8)'
     g.beginPath()
-    g.arc(cx + 13, cy + 15, 5, 0, Math.PI * 2)
+    g.arc(cx + 14, cy + 16, 5.5, 0, Math.PI * 2)
+    g.fill()
+    g.fillStyle = 'rgba(255,255,255,0.55)'
+    g.beginPath()
+    g.arc(cx + 20, cy - 8, 3, 0, Math.PI * 2)
     g.fill()
   })
 }
@@ -205,25 +230,52 @@ export function fabricTexture(color: string, opts: { stripes?: string; trim?: st
         g.fillRect(x + 16, 0, 3, h)
       }
     }
+    // dobras verticais muito suaves do caimento
+    for (let x = 0; x < w; x += 4) {
+      const f = Math.sin((x / w) * Math.PI * 18 + 0.7) + 0.5 * Math.sin((x / w) * Math.PI * 34 + 2.1)
+      g.fillStyle = f > 0 ? '#ffffff' : '#000000'
+      g.globalAlpha = Math.abs(f) * 0.045
+      g.fillRect(x, 0, 4, h)
+    }
+    g.globalAlpha = 1
     if (opts.trim) {
-      // barra bordada dourada: faixa, losangos e folhinhas, como no conceito
-      g.fillStyle = hexShade(opts.trim, -0.12)
-      g.fillRect(0, h - 44, w, 30)
-      g.fillStyle = opts.trim
-      g.fillRect(0, h - 48, w, 4)
-      g.fillRect(0, h - 10, w, 5)
-      g.fillStyle = hexShade(opts.trim, 0.3)
+      // barra bordada delicada: fio dourado sobre o tecido, losangos e
+      // folhinhas pequenos entre duas linhas finas, como na referência
+      const ouro = hexShade(opts.trim, 0.04)
+      const ouroClaro = hexShade(opts.trim, 0.26)
+      g.fillStyle = hexShade(color, -0.05)
+      g.fillRect(0, h - 40, w, 32)
+      g.fillStyle = ouro
+      g.fillRect(0, h - 42, w, 2.6)
+      g.fillRect(0, h - 11, w, 3)
+      g.globalAlpha = 0.75
+      g.fillRect(0, h - 37, w, 1.4)
+      g.globalAlpha = 1
       for (let x = 12; x < w; x += 24) {
+        g.strokeStyle = ouroClaro
+        g.lineWidth = 1.7
         g.beginPath()
-        g.moveTo(x, h - 40)
-        g.lineTo(x + 7, h - 29)
-        g.lineTo(x, h - 18)
-        g.lineTo(x - 7, h - 29)
+        g.moveTo(x, h - 34)
+        g.lineTo(x + 6, h - 25)
+        g.lineTo(x, h - 16)
+        g.lineTo(x - 6, h - 25)
         g.closePath()
+        g.stroke()
+        g.fillStyle = ouroClaro
+        g.beginPath()
+        g.arc(x, h - 25, 1.9, 0, Math.PI * 2)
         g.fill()
         g.beginPath()
-        g.arc(x + 12, h - 29, 2.4, 0, Math.PI * 2)
+        g.arc(x + 12, h - 25, 1.4, 0, Math.PI * 2)
         g.fill()
+        // folhinha entre os losangos
+        g.save()
+        g.translate(x + 12, h - 19)
+        g.rotate(0.6)
+        g.beginPath()
+        g.ellipse(0, 0, 2.6, 1.3, 0, 0, Math.PI * 2)
+        g.fill()
+        g.restore()
       }
       if (opts.edges) {
         g.fillStyle = opts.trim
@@ -257,18 +309,27 @@ export function hairTexture(color: string) {
     g.fillStyle = color
     g.fillRect(0, 0, w, h)
     const r = rng(5)
-    for (let i = 0; i < 850; i++) {
+    for (let i = 0; i < 1200; i++) {
       const x = r() * w
       const luz = r()
-      g.strokeStyle = luz > 0.9 ? hexShade(color, 0.12 + r() * 0.05) : luz > 0.45 ? hexShade(color, 0.04 + r() * 0.03) : hexShade(color, -0.05)
-      g.globalAlpha = luz > 0.9 ? 0.3 : 0.2
-      g.lineWidth = 1.4 + r() * 2.6
+      g.strokeStyle = luz > 0.88 ? hexShade(color, 0.17 + r() * 0.06) : luz > 0.45 ? hexShade(color, 0.06 + r() * 0.04) : hexShade(color, -0.05)
+      g.globalAlpha = luz > 0.88 ? 0.46 : 0.26
+      g.lineWidth = 0.9 + r() * 1.9
       g.beginPath()
       g.moveTo(x, 0)
       g.bezierCurveTo(x + (r() - 0.5) * 20, h * 0.33, x + (r() - 0.5) * 20, h * 0.66, x + (r() - 0.5) * 10, h)
       g.stroke()
     }
     g.globalAlpha = 1
+    // faixa de brilho larga e suave, como cabelo liso bem cuidado
+    const sheen = g.createLinearGradient(0, 0, w, 0)
+    sheen.addColorStop(0, 'rgba(255,255,255,0)')
+    sheen.addColorStop(0.32, 'rgba(255,255,255,0.07)')
+    sheen.addColorStop(0.5, 'rgba(255,255,255,0.19)')
+    sheen.addColorStop(0.68, 'rgba(255,255,255,0.07)')
+    sheen.addColorStop(1, 'rgba(255,255,255,0)')
+    g.fillStyle = sheen
+    g.fillRect(0, 0, w, h)
   })
 }
 
@@ -369,17 +430,18 @@ export function faixaTecidaTexture(fundo = '#6e2430', fio = '#e8c877') {
     }
     g.globalAlpha = 1
     g.strokeStyle = fio
+    g.globalAlpha = 0.9
     g.lineWidth = 4
-    for (const y0 of [h / 2 - 15, h / 2 + 15]) {
+    for (const y0 of [h / 2 - 20, h / 2 + 20]) {
       g.beginPath()
       g.moveTo(0, y0)
       g.lineTo(w, y0)
       g.stroke()
     }
-    g.lineWidth = 3.4
+    g.lineWidth = 3.6
     g.beginPath()
     for (let x = 0; x <= w; x += 16) {
-      const y = (x / 16) % 2 === 0 ? h / 2 - 9 : h / 2 + 9
+      const y = (x / 16) % 2 === 0 ? h / 2 - 12 : h / 2 + 12
       if (x === 0) g.moveTo(x, y)
       else g.lineTo(x, y)
     }
