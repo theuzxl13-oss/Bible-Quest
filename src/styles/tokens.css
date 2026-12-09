@@ -424,3 +424,120 @@ html[data-contrast='alto'] {
   --sombra-tatil: none;
   --sombra-pergaminho: none;
 }
+
+/* ---------- Redesign visual 1.0 — sistema global (todas as telas) ----------
+   Mesma direção da Central: animação 3D limpa, céu e colinas, pergaminho
+   claro com moldura grossa de madeira, sombras internas e de apoio (ledge),
+   botões grandes e cores vivas por modo — História verde, Quiz azul e
+   Continuar laranja. Só tokens novos; o alto contraste achata tudo. */
+:root {
+  --ceu-vivo-2: #5FA8E6;
+  --colina-clara: #8FC45E;
+  --colina: #5E9E46;
+  --colina-profunda: #3E7A34;
+  --historia-clara: #57A05F;
+  --historia-borda: #1E4A2A;
+  --quiz-claro: #4A8FC7;
+  --quiz-borda: #173A5E;
+  --continuar-claro: #FFB84D;
+  --continuar: #F08C1E;
+  --continuar-profundo: #C96A0E;
+  --continuar-borda: #7A3E06;
+  --madeira-borda: #3B2414;
+  --pergaminho-inset: #FFF9E8;
+  --vermelho-vivo: #C0452F;
+  --vermelho-profundo: #8E2F1E;
+  --roxo-vivo: #7A5AA0;
+  --roxo-profundo: #4E3570;
+
+  /* superfícies táteis: fibra leve no pergaminho, tábuas na madeira */
+  --superficie-pergaminho-tatil:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(160, 106, 56, 0.045) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, var(--pergaminho-claro), var(--pergaminho) 55%, var(--pergaminho-escuro));
+  --superficie-madeira-tatil:
+    repeating-linear-gradient(0deg, rgba(43, 29, 16, 0.16) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(90deg, rgba(255, 226, 178, 0.05) 0 2px, transparent 2px 54px),
+    linear-gradient(180deg, var(--madeira-clara), var(--madeira-media) 55%, var(--madeira-profunda));
+  --superficie-inset: linear-gradient(180deg, var(--pergaminho-inset), var(--pergaminho-claro));
+  --superficie-continuar: linear-gradient(180deg, var(--continuar-claro), var(--continuar) 58%, var(--continuar-profundo));
+  --superficie-historia-viva: linear-gradient(180deg, var(--historia-clara), var(--historia-viva) 58%, var(--historia-profunda));
+  --superficie-quiz-viva: linear-gradient(180deg, var(--quiz-claro), var(--quiz-vivo) 58%, var(--quiz-profundo));
+  --superficie-ceu: linear-gradient(180deg, var(--ceu-vivo-2), var(--ceu-vivo) 42%, var(--ceu-claro) 72%, var(--pergaminho-claro));
+  --superficie-colina: linear-gradient(180deg, var(--colina-clara), var(--colina) 55%, var(--colina-profunda));
+
+  --raio-cartao: 26px;
+  --raio-placa: 20px;
+  --borda-grossa: 5px;
+  --borda-media: 3px;
+  --sombra-ledge: 0 6px 0 var(--madeira-borda), 0 16px 30px rgba(43, 29, 16, 0.3);
+  --sombra-ledge-p: 0 4px 0 var(--madeira-borda), 0 10px 20px rgba(43, 29, 16, 0.26);
+  --brilho-topo: inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  --anel-interno: inset 0 0 0 3px rgba(255, 250, 230, 0.65);
+  --sombra-inset: inset 0 3px 6px rgba(90, 58, 28, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.6);
+}
+html[data-contrast='alto'] {
+  --superficie-pergaminho-tatil: var(--pergaminho);
+  --superficie-madeira-tatil: var(--terra-900);
+  --superficie-inset: var(--pergaminho);
+  --superficie-continuar: var(--ouro-300);
+  --superficie-historia-viva: var(--terra-900);
+  --superficie-quiz-viva: var(--terra-900);
+  --superficie-ceu: var(--terra-900);
+  --superficie-colina: var(--terra-900);
+  --sombra-ledge: none;
+  --sombra-ledge-p: none;
+  --brilho-topo: none;
+  --anel-interno: none;
+  --sombra-inset: none;
+}
+
+/* Ação/painel por ambiente: global.css lê estes tokens; só tokens.css seleciona o ambiente. */
+:root {
+  --acao-modo-superficie: var(--superficie-continuar);
+  --acao-modo-borda: var(--continuar-borda);
+  --acao-modo-texto: var(--tinta);
+  --acao-modo-sombra: rgba(122, 62, 6, 0.45);
+  --acao-modo-sombra-texto: none;
+  --painel-modo-superficie: var(--superficie-madeira-tatil);
+  --painel-modo-borda: var(--madeira-borda);
+  --janela-modo-claro: var(--continuar-claro);
+  --janela-modo-vivo: var(--continuar);
+  --janela-modo-profundo: var(--continuar-profundo);
+}
+[data-ambiente='historia'] {
+  --acao-modo-superficie: var(--superficie-historia-viva);
+  --acao-modo-borda: var(--historia-borda);
+  --acao-modo-texto: var(--pergaminho-inset);
+  --acao-modo-sombra: rgba(30, 74, 42, 0.45);
+  --acao-modo-sombra-texto: 0 2px 0 rgba(30, 74, 42, 0.65);
+  --painel-modo-superficie: var(--superficie-historia-viva);
+  --painel-modo-borda: var(--historia-borda);
+  --janela-modo-claro: var(--colina-clara);
+  --janela-modo-vivo: var(--historia-viva);
+  --janela-modo-profundo: var(--historia-profunda);
+}
+[data-ambiente='quiz'] {
+  --acao-modo-superficie: var(--superficie-quiz-viva);
+  --acao-modo-borda: var(--quiz-borda);
+  --acao-modo-texto: var(--pergaminho-inset);
+  --acao-modo-sombra: rgba(23, 58, 94, 0.45);
+  --acao-modo-sombra-texto: 0 2px 0 rgba(23, 58, 94, 0.65);
+  --painel-modo-superficie: var(--superficie-quiz-viva);
+  --painel-modo-borda: var(--quiz-borda);
+  --janela-modo-claro: var(--ceu-claro);
+  --janela-modo-vivo: var(--quiz-claro);
+  --janela-modo-profundo: var(--quiz-profundo);
+}
+html[data-contrast='alto'] {
+  --acao-modo-superficie: var(--ouro-300);
+  --acao-modo-borda: var(--tinta);
+  --acao-modo-texto: var(--tinta);
+  --acao-modo-sombra: transparent;
+  --acao-modo-sombra-texto: none;
+  --painel-modo-superficie: var(--terra-900);
+  --painel-modo-borda: var(--ouro-300);
+  --janela-modo-claro: var(--ouro-300);
+  --janela-modo-vivo: var(--ouro-300);
+  --janela-modo-profundo: var(--ouro-300);
+}

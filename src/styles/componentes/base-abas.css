@@ -8,3 +8,9 @@
 .bq-aba[aria-selected='true'] { color: var(--texto-sobre-acao); background: linear-gradient(180deg, var(--ouro-300), var(--ouro-500)); }
 .bq-aba:focus-visible { outline: var(--foco-espessura) solid var(--foco-sobre-escuro); outline-offset: var(--foco-afastamento); }
 html[data-contrast='alto'] .bq-abas { background: var(--terra-900); border-color: var(--marfim); }
+/* redesign 1.0: abas em placa de madeira, escolhida laranja */
+.bq-abas { gap: var(--esp-2); padding: var(--esp-2); border-radius: var(--raio-placa); background: var(--superficie-madeira-tatil); border: var(--borda-media) solid var(--madeira-borda); box-shadow: var(--anel-interno), var(--sombra-ledge-p); }
+.bq-aba { min-height: 48px; padding: var(--esp-2) var(--esp-5); border-radius: 15px; border: 2px solid transparent; font-weight: var(--peso-destaque); color: var(--pergaminho); }
+.bq-aba:hover { background: rgba(255, 246, 222, 0.14); }
+.bq-aba[aria-selected='true'] { color: var(--tinta); background: var(--superficie-continuar); border-color: var(--continuar-borda); box-shadow: var(--brilho-topo), 0 4px 0 var(--continuar-borda); }
+html[data-contrast='alto'] .bq-abas { background: var(--terra-900); border-color: var(--marfim); box-shadow: none; }

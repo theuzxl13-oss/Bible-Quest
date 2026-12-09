@@ -72,11 +72,11 @@ export function buildCharacter(a: CharacterAppearance, quality: Quality3D): Rig 
   const lash = new THREE.MeshStandardMaterial({ color: '#1a120d', roughness: 0.8 })
   const mouth = new THREE.MeshStandardMaterial({ color: '#4a1f1a', roughness: 0.7 })
   const teeth = new THREE.MeshStandardMaterial({ color: '#f1ead8', roughness: 0.4 })
-  const hairMat = M({ map: hairTexture(look.hair), bumpMap: hairBump(), bumpScale: 1.4, roughness: 0.5, sheen: 0.5, sheenColor: new THREE.Color(hexShade(look.hair, 0.18)), sheenRoughness: 0.35, side: THREE.DoubleSide })
+  const hairMat = M({ map: hairTexture(look.hair), bumpMap: hairBump(), bumpScale: 1.4, roughness: 0.44, sheen: 0.5, sheenColor: new THREE.Color(hexShade(look.hair, 0.18)), sheenRoughness: 0.35, side: THREE.DoubleSide })
   const cloth = (color: string, opt: { stripes?: string; trim?: string; edges?: boolean }) =>
-    M({ map: fabricTexture(color, opt), bumpMap: weaveBump(), bumpScale: 0.5, roughness: 0.92, sheen: 0.7, sheenColor: new THREE.Color(hexShade(color, 0.15)), sheenRoughness: 0.7, side: THREE.DoubleSide })
+    M({ map: fabricTexture(color, opt), bumpMap: weaveBump(), bumpScale: 0.5, roughness: 0.86, sheen: 0.7, sheenColor: new THREE.Color(hexShade(color, 0.15)), sheenRoughness: 0.7, side: THREE.DoubleSide })
   const tunicMat = cloth(look.tunic.color, { stripes: look.tunic.stripes, trim: look.tunic.trim })
-  const leather = (c: string) => new THREE.MeshStandardMaterial({ map: leatherTexture(c), roughness: 0.68 })
+  const leather = (c: string) => new THREE.MeshStandardMaterial({ map: leatherTexture(c), roughness: 0.56 })
   const metal = new THREE.MeshStandardMaterial({ color: '#c08a3e', metalness: 0.85, roughness: 0.32 })
 
   const root = new THREE.Group()

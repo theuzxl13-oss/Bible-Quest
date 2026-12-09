@@ -9,6 +9,7 @@ import { ITEMS, PLACE_LABEL, type CharacterItem, type ItemSlot } from '../../dat
 import { equipItem, isEquipped, isItemUnlocked, requirementLabel, unequipItem } from '../../services/game/items'
 import { useGame } from '../../state/GameContext'
 import { StepBar } from './StepBar'
+import { FaixaBordada } from './moldura'
 import { SeletorDeCor } from '../../components/character/editor/SeletorDeCor'
 import { EXPRESSOES, REGIOES_COR, definirCor, definirExpressao, restaurarOriginal } from '../../services/game/aparencia'
 import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
@@ -70,7 +71,7 @@ function DyePicker({ slot, draft, onChange }: { slot: 'tunica' | 'manto'; draft:
           <span className="sr-only">Cor original</span>
         </label>
         {DYES.map((d, i) => (
-          <label key={d.label} className={`swatch ${cur === i ? 'is-on' : ''}`} style={{ background: d.color }} title={d.label}>
+          <label key={d.label} className={`swatch ${cur === i ? 'is-on' : ''}`} style={{ background: d.color, boxShadow: 'inset 0 3px 5px rgba(255,250,230,.55), inset 0 -4px 6px rgba(59,36,20,.4)' }} title={d.label}>
             <input type="radio" name={`dye-${slot}`} checked={cur === i} onChange={() => onChange(i)} />
             <span className="sr-only">{d.label}</span>
           </label>
@@ -84,10 +85,11 @@ function DyePicker({ slot, draft, onChange }: { slot: 'tunica' | 'manto'; draft:
 function Opcao({ name, label, checked, onChange, preview, portrait = true, rosto = false, help }: { name: string; label: string; checked: boolean; onChange: () => void; preview: CharacterAppearance; portrait?: boolean; rosto?: boolean; help?: string }) {
   return (
     <label className={`option-card ${checked ? 'is-on' : ''}`}>
-      <input type="radio" name={name} checked={checked} onChange={onChange} />
-      <span className="option-preview"><Character appearance={preview} size={portrait ? 76 : 64} portrait={portrait} closeup={rosto} pose="still" /></span>
+      <input type="radio" name={name} checked={checked} onChange={onChange} aria-label={label} />
+      <span className="option-preview"><Character appearance={preview} size={portrait ? 86 : 72} portrait={portrait} closeup={rosto} pose="still" /></span>
       <strong>{label}</strong>
       {help && <span className="small muted">{help}</span>}
+      {checked && <span className="chip is-on" aria-hidden="true">Escolhido</span>}
     </label>
   )
 }
@@ -181,10 +183,11 @@ export default function Wardrobe({ mode }: { mode: 'criar' | 'editar' }) {
         </header>
 
         <div className="wardrobe-grid">
-          <div className="wardrobe-preview panel">
+          <div className="wardrobe-preview panel" style={{ borderRadius: 22 }}>
+            <FaixaBordada style={{ width: '78%', marginBottom: 6, position: 'relative', zIndex: 1 }} />
             <div className="creator-glow" aria-hidden="true" />
             <div className="wardrobe-stage">
-              <Character ref={viewer} live controls autoRotate={spin} appearance={draft} size={330} pose="idle" title={`Prévia de ${draft.name || 'seu personagem'}. Arraste para girar.`} />
+              <Character ref={viewer} live controls autoRotate={spin} appearance={draft} size={352} pose="idle" title={`Prévia de ${draft.name || 'seu personagem'}. Arraste para girar.`} />
             </div>
             <div className="view-controls" role="group" aria-label="Visualização do personagem">
               <button type="button" className="chip" onClick={() => viewer.current?.setView('frente')}>Frente</button>
@@ -194,6 +197,7 @@ export default function Wardrobe({ mode }: { mode: 'criar' | 'editar' }) {
               <button type="button" className="chip" aria-label="Aproximar" onClick={() => viewer.current?.zoom(0.8)}>+</button>
               <button type="button" className="chip" aria-label="Afastar" onClick={() => viewer.current?.zoom(1.25)}>−</button>
             </div>
+            <FaixaBordada style={{ width: 150, height: 8, marginTop: 4 }} />
             <p className="creator-name">{draft.name || 'Sem nome'}</p>
             <ul className="equipped-list small" aria-label="Itens equipados">
               {[draft.equipped.tunica, draft.equipped.manto, draft.equipped.calcado, draft.equipped.cinto, ...draft.equipped.acessorios]
@@ -287,7 +291,7 @@ export default function Wardrobe({ mode }: { mode: 'criar' | 'editar' }) {
                     {HAIR_COLORS.map((c, i) => (
                       <label key={c} className={`option-card ${draft.hairColor === i ? 'is-on' : ''}`}>
                         <input type="radio" name="hairColor" checked={draft.hairColor === i} onChange={() => update({ ...draft, hairColor: i })} />
-                        <span className="option-preview"><Character appearance={{ ...draft, hairColor: i }} size={76} portrait pose="still" /></span>
+                        <span className="option-preview"><Character appearance={{ ...draft, hairColor: i }} size={86} portrait pose="still" /></span>
                         <strong><span className="color-dot" style={{ background: c }} aria-hidden="true" /> {HAIR_COLOR_LABEL[i]}</strong>
                       </label>
                     ))}
@@ -333,7 +337,7 @@ export default function Wardrobe({ mode }: { mode: 'criar' | 'editar' }) {
                             onClick={() => toggleItem(item)}
                           >
                             <span className="item-preview">
-                              <Character appearance={equipItem(draft, item.id)} size={72} pose="still" portrait={item.slot === 'acessorio' && (item.place === 'cabeca' || item.place === 'pescoco')} />
+                              <Character appearance={equipItem(draft, item.id)} size={82} pose="still" portrait={item.slot === 'acessorio' && (item.place === 'cabeca' || item.place === 'pescoco')} />
                               {!unlocked && <span className="item-lock"><Icon name="lock" size={18} /></span>}
                               {on && <span className="item-check"><Icon name="check" size={14} /></span>}
                             </span>

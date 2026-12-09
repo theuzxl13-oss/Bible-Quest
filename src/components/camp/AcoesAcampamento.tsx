@@ -5,7 +5,7 @@ import { phaseNumber } from '../../services/game/journeyMap'
 import { useGame } from '../../state/GameContext'
 
 /**
- * Ações da Central (Etapa 2): a ação principal "Continuar" (próxima fase do
+ * Ações da Central (redesign 1.0, convés de madeira): a ação principal "Continuar" (próxima fase do
  * Modo História) entre as placas dos dois modos. "Continuar" faz o mesmo que
  * "Começar fase" na janela do mapa: marca a fase como visitada (libera as
  * fichas da Biblioteca) e abre a cena narrativa.
@@ -33,7 +33,7 @@ export function AcoesAcampamento({
   return (
     <nav className="camp-acoes" aria-label="Modos de jogo">
       <Link to="/historia" className="camp-modo" data-modo="historia" aria-label={`Modo História: Explore as Escrituras. ${historia.feitas} de ${historia.total} fases`} onMouseEnter={() => onGesto('historia')} onFocus={() => onGesto('historia')}>
-        <span className="camp-modo-icone" aria-hidden="true"><GameIcon name="map" size={30} /></span>
+        <span className="camp-modo-icone" aria-hidden="true"><GameIcon name="map" size={46} /></span>
         <span className="camp-modo-texto">
           <strong><span className="sr-only">Modo </span>História</strong>
           <small>Explore as Escrituras</small>
@@ -47,7 +47,7 @@ export function AcoesAcampamento({
         </span>
       </button>
       <Link to="/quiz" className="camp-modo" data-modo="quiz" aria-label={`Modo Quiz: Teste seu conhecimento. ${quiz.feitos} de ${quiz.total} desafios`} onMouseEnter={() => onGesto('quiz')} onFocus={() => onGesto('quiz')}>
-        <span className="camp-modo-icone" aria-hidden="true"><GameIcon name="cerebro" size={30} /></span>
+        <span className="camp-modo-icone" aria-hidden="true"><GameIcon name="cerebro" size={46} /></span>
         <span className="camp-modo-texto">
           <strong><span className="sr-only">Modo </span>Quiz</strong>
           <small>Teste seu conhecimento</small>

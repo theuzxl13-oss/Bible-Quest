@@ -1,81 +1,112 @@
-/* Placas: rótulos clicáveis presos aos objetos da cena, placas dos modos e a
-   ação principal ("Continuar"). Madeira com moldura de ouro envelhecido. */
+/* Placas da Central (redesign 1.0): plaquinhas de madeira penduradas nos
+   objetos da cena (Biblioteca, Desafio diário, Recompensas, Personagem) e o
+   convés de madeira inferior com as ações grandes História/Continuar/Quiz,
+   como na imagem-conceito. */
 .camp-labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .camp-label {
   position: absolute; left: 0; top: 0; pointer-events: auto; will-change: transform;
-  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 3px 12px 3px 4px;
-  border-radius: var(--raio-pilula); border: 1.5px solid var(--bronze-claro);
-  background: var(--superficie-madeira-viva); color: var(--texto-sobre-escuro);
-  font-weight: 700; font-size: var(--fonte-12); letter-spacing: 0.01em; white-space: nowrap; cursor: pointer;
-  box-shadow: var(--sombra-tatil);
-  opacity: 0.96;
-  transition: opacity var(--dur-estado) ease, background var(--dur-estado) ease, border-color var(--dur-estado) ease;
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 16px 4px 7px;
+  border-radius: 13px; border: 2.5px solid var(--terra-900);
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 226, 178, 0.06) 0 2px, transparent 2px 13px),
+    linear-gradient(180deg, var(--madeira-clara), var(--madeira-media) 55%, var(--madeira-profunda));
+  color: var(--texto-sobre-escuro);
+  font-family: var(--font-display); font-weight: 700; font-size: var(--fonte-14); letter-spacing: 0.02em;
+  white-space: nowrap; cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255, 240, 210, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.32), 0 4px 0 rgba(43, 29, 16, 0.55), 0 10px 18px rgba(43, 29, 16, 0.3);
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.55);
+  opacity: 0.98;
+  transition: opacity var(--dur-estado) ease, filter var(--dur-estado) ease;
 }
-/* área de toque de 44 px, maior que a placa visível (que fica discreta) */
-.camp-label::before { content: ''; position: absolute; inset: -6px -5px; } /* 34 + 2 × 6 = 46 px de área de toque */
-.camp-label::after { content: ''; position: absolute; left: 50%; bottom: -5px; translate: -50% 0; border: 4px solid transparent; border-top-color: var(--bronze-claro); border-bottom: 0; }
-.camp-label:hover, .camp-label:focus-visible { opacity: 1; filter: brightness(1.1); border-color: var(--ouro-300); }
+/* área de toque maior que a placa visível */
+.camp-label::before { content: ''; position: absolute; inset: -6px -5px; }
+/* cordões da plaquinha pendurada */
+.camp-label::after {
+  content: ''; position: absolute; left: 16px; right: 16px; top: -11px; height: 11px;
+  border-left: 2.5px solid rgba(74, 47, 28, 0.85); border-right: 2.5px solid rgba(74, 47, 28, 0.85);
+  pointer-events: none;
+}
+.camp-label:hover, .camp-label:focus-visible { opacity: 1; filter: brightness(1.12); }
 /* 0.17.6 (autorizado): anel duplo como o do botão Missões — tinta por fora, marfim por dentro */
 .camp-label:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; box-shadow: 0 0 0 3px var(--marfim), 0 2px 8px rgba(0, 0, 0, 0.25); }
 .camp-label[data-visivel='nao'] { opacity: 0; pointer-events: none; }
-.camp-label-icon { display: grid; place-items: center; width: 26px; height: 26px; margin: -2px 0; border-radius: 50%; background: rgba(255, 240, 210, 0.18); }
-.camp-label-icon .game-icon { width: 20px; height: 20px; }
+.camp-label-icon { display: grid; place-items: center; width: 30px; height: 30px; margin: -3px 0; border-radius: 50%; background: rgba(255, 240, 210, 0.2); box-shadow: inset 0 1px 0 rgba(255, 248, 225, 0.5); }
+.camp-label-icon .game-icon { width: 23px; height: 23px; }
+/* Personagem: placa em couro/madeira no canto inferior, como na referência */
+.camp-label-tenda { border-radius: var(--raio-pilula); padding-right: 20px; }
 .camp-badge {
-  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px;
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px;
   /* 0.17.6 (autorizado): vermelho mais escuro, marfim sobre ele 5,6:1 (antes 4,05:1) */
   border-radius: var(--raio-pilula); background: var(--feedback-selo); color: var(--marfim);
-  font-size: var(--fonte-12); font-weight: 800; box-shadow: 0 0 0 2px var(--terra-900);
+  font-size: var(--fonte-12); font-weight: 850; box-shadow: 0 0 0 2.5px var(--terra-900), 0 3px 6px rgba(0, 0, 0, 0.35);
   animation: unlock-pop var(--dur-janela) var(--curva-mola) both;
 }
-.camp-label .camp-badge { position: absolute; top: -8px; right: -8px; min-width: 18px; height: 18px; font-size: 0.68rem; }
+.camp-label .camp-badge { position: absolute; top: -11px; right: -11px; min-width: 26px; height: 26px; font-size: 0.82rem; }
 
-/* ações da Central: [História] [Continuar] [Quiz] */
+/* convés inferior de madeira: [História] [Continuar] [Quiz] grandes e táteis,
+   colado na navegação global, formando um bloco só */
 .camp-acoes {
-  position: absolute; z-index: 4; left: 50%; translate: -50% 0; bottom: clamp(12px, 2.4vh, 26px);
-  width: min(820px, calc(100% - 24px));
-  display: grid; grid-template-columns: 1fr minmax(0, 1.15fr) 1fr; gap: var(--esp-3); align-items: stretch;
+  position: absolute; z-index: 4; left: 0; right: 0; bottom: 0;
+  display: grid; grid-template-columns: 1fr minmax(0, 1.25fr) 1fr; gap: clamp(8px, 2vw, 16px);
+  padding: 12px max(clamp(10px, 2.6vw, 26px), env(safe-area-inset-right)) 14px max(clamp(10px, 2.6vw, 26px), env(safe-area-inset-left));
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 2px, transparent 2px 92px),
+    repeating-linear-gradient(0deg, rgba(255, 226, 178, 0.05) 0 2px, transparent 2px 26px),
+    linear-gradient(180deg, var(--madeira-media), var(--madeira-profunda) 70%);
+  border-top: 3px solid var(--terra-900);
+  box-shadow: inset 0 2px 0 rgba(255, 240, 210, 0.35), 0 -10px 24px rgba(43, 29, 16, 0.3);
 }
 .camp-modo, .camp-continuar {
-  position: relative; display: flex; align-items: center; gap: var(--esp-3); min-height: 68px; min-width: 0;
-  padding: 9px 16px; border-radius: var(--raio-acao); text-decoration: none;
+  position: relative; display: flex; align-items: center; justify-content: center; gap: var(--esp-3);
+  min-height: 84px; min-width: 0; padding: 10px 16px; border-radius: 22px; text-decoration: none;
+  border: 3px solid var(--terra-900);
+  box-shadow: inset 0 3px 0 rgba(255, 248, 225, 0.5), inset 0 -5px 0 rgba(0, 0, 0, 0.28), 0 5px 0 rgba(43, 29, 16, 0.6), 0 12px 20px rgba(0, 0, 0, 0.3);
   transition: transform var(--dur-toque) var(--curva-saida), filter var(--dur-toque) ease;
 }
-.camp-modo {
-  color: var(--texto-sobre-escuro);
-  background: var(--superficie-historia);
-  border: 2px solid var(--bronze-claro);
-  box-shadow: var(--sombra-tatil);
-}
-.camp-modo-texto, .camp-continuar-texto { display: grid; gap: 1px; min-width: 0; line-height: 1.15; }
-.camp-modo-texto strong { font-family: var(--font-display); font-weight: 700; font-size: var(--fonte-18); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.camp-modo { color: var(--texto-sobre-escuro); background: var(--superficie-historia); }
 .camp-modo[data-modo='quiz'] { background: var(--superficie-quiz); }
+.camp-modo-texto, .camp-continuar-texto { display: grid; gap: 1px; min-width: 0; line-height: 1.12; }
+.camp-modo-texto strong {
+  font-family: var(--font-display); font-weight: 700; font-size: var(--fonte-22);
+  letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.45);
+}
 .camp-modo-texto small { font-size: var(--fonte-12); color: var(--marfim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.camp-modo-progresso { font-size: var(--fonte-12); font-weight: 750; color: var(--destaque); font-variant-numeric: tabular-nums; }
-.camp-modo-icone { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 16px; background: rgba(255, 246, 222, 0.2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.camp-modo-progresso { font-size: var(--fonte-12); font-weight: 800; color: var(--destaque); font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.camp-modo-icone { flex-shrink: 0; display: grid; place-items: center; width: 52px; height: 52px; }
 .camp-continuar {
-  justify-content: center; text-align: center; color: var(--texto-sobre-acao);
-  background: var(--acao-principal); border: 2px solid var(--fogueira-borda);
-  box-shadow: var(--sombra-tatil);
+  text-align: center; color: var(--texto-sobre-acao);
+  background: var(--acao-principal);
   font: inherit; cursor: pointer;
 }
-.camp-continuar-texto strong { font-size: var(--fonte-18); font-weight: 800; }
-.camp-continuar-texto small { font-size: var(--fonte-12); font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.camp-modo:hover, .camp-continuar:hover { filter: brightness(1.08); transform: translateY(-2px); }
-.camp-modo:active, .camp-continuar:active { transform: translateY(2px); }
+.camp-continuar-texto strong {
+  font-family: var(--font-display); font-size: clamp(1.35rem, 3.4vw, 1.9rem); font-weight: 700; line-height: 1.05;
+  text-shadow: 0 1px 0 rgba(255, 248, 225, 0.7);
+}
+.camp-continuar-texto small { font-size: var(--fonte-14); font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.camp-modo:hover, .camp-continuar:hover { filter: brightness(1.09); transform: translateY(-2px); }
+.camp-modo:active, .camp-continuar:active { transform: translateY(3px); box-shadow: inset 0 3px 0 rgba(255, 248, 225, 0.4), inset 0 -3px 0 rgba(0, 0, 0, 0.28), 0 2px 0 rgba(43, 29, 16, 0.6); }
 /* 0.17.6 (autorizado): anel duplo; as sombras originais continuam por trás */
 .camp-modo:focus-visible, .camp-continuar:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
 .camp-modo:focus-visible { box-shadow: 0 0 0 3px var(--marfim), var(--sombra-tatil); }
 .camp-continuar:focus-visible { box-shadow: 0 0 0 3px var(--marfim), var(--sombra-tatil); }
 
 @media (max-width: 599px) {
-  .camp-acoes { gap: var(--esp-2); grid-template-columns: 1fr minmax(0, 1.2fr) 1fr; }
-  .camp-modo { flex-direction: column; justify-content: center; text-align: center; gap: 2px; padding: 7px 6px; min-height: 66px; }
-  .camp-modo-icone { width: 34px; height: 34px; border-radius: 12px; }
-  .camp-modo-texto strong { font-size: var(--fonte-14); }
-  .camp-modo-texto small, .camp-modo-progresso { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .camp-continuar { padding: 7px 8px; min-height: 66px; }
-  .camp-continuar-texto strong { font-size: var(--fonte-16); }
-  .camp-label { min-height: 32px; padding: 2px 10px 2px 3px; }
-  .camp-label::before { inset: -7px -5px; } /* 32 + 2 × 7 = 46 px de área de toque */
+  .camp-acoes { gap: 8px; grid-template-columns: 1fr minmax(0, 1.3fr) 1fr; padding-top: 10px; padding-bottom: 12px; }
+  .camp-modo { flex-direction: column; text-align: center; gap: 1px; padding: 8px 4px 7px; min-height: 92px; border-radius: 20px; }
+  .camp-modo-icone { width: 40px; height: 40px; }
+  .camp-modo-texto { justify-items: center; }
+  .camp-modo-texto strong { font-size: var(--fonte-16); }
+  .camp-modo-texto small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .camp-modo-progresso { font-size: 0.68rem; }
+  .camp-continuar { padding: 8px 6px; min-height: 92px; border-radius: 20px; }
+  .camp-continuar-texto strong { font-size: 1.22rem; letter-spacing: 0; }
+  .camp-continuar-texto small { font-size: var(--fonte-12); }
+  .camp-label { min-height: 38px; padding: 3px 13px 3px 5px; font-size: var(--fonte-12); }
+  .camp-label::before { inset: -7px -5px; }
+  .camp-label-icon { width: 27px; height: 27px; }
+  .camp-label-icon .game-icon { width: 21px; height: 21px; }
 }
 html[data-contrast='alto'] .camp-label, html[data-contrast='alto'] .camp-modo { background: var(--terra-900); border-color: var(--marfim); }
+html[data-contrast='alto'] .camp-acoes { background: var(--terra-900); border-top-color: var(--marfim); box-shadow: none; }
+html[data-contrast='alto'] .camp-continuar { background: var(--pergaminho); border-color: var(--marfim); }

@@ -1,6 +1,6 @@
-# Redesign visual 1.0 — plano por partes
+# Redesign visual 1.0 — alteração completa para prévia
 
-**Estado:** primeira fatia implementada na branch local `redesign-visual-1-0`, aguardando aprovação do proprietário. Nada foi publicado, enviado aos testadores ou alterado na Play Console.
+**Estado:** alteração completa implementada localmente para a prévia `/previa/`, aguardando visualização/aprovação do proprietário. Nada foi publicado no site oficial, enviado aos testadores ou alterado na Play Console. A primeira fatia (base visual + Central) chegou a ir para a prévia; o proprietário achou que parecia a mesma coisa e pediu a alteração toda de uma vez, igual à imagem-conceito da Central.
 
 ## Direção aprovada
 
@@ -9,42 +9,26 @@
 - Luz de dia, céu claro, cores vivas, pergaminho claro, madeira tátil, botões grandes e arredondados e leitura imediata.
 - As imagens-conceito são referência de direção, **não assets finais**: não entram no jogo como telas nem como personagens, porque não permitem personalização, não têm consistência de animação e exigiriam revisão da declaração de recursos de IA da Play.
 
-## Primeira fatia entregue para aprovação
+## O que a alteração completa fez
 
-1. **Sistema visual base:** novos tokens de céu, folha, História, Quiz, pergaminho vivo e madeira viva; sombras táteis; raios maiores em botões, cartões e painéis base; barra de progresso mais quente.
-2. **Central do Jogador:** HUD do jogador em pergaminho claro, recursos e configurações em madeira, placa de Missões como pergaminho enrolado, painel de missões mais arredondado, rótulos dos objetos em madeira legível, ações História/Continuar/Quiz maiores e táteis e navegação inferior em madeira com item ativo laranja.
-3. **Cena atual, sem trocar o modelo:** céu, névoa, chão e iluminação do acampamento mais claros e vivos; exposição do palco do personagem levemente maior. O personagem 3D atual e todas as personalizações continuam os mesmos.
-4. **Preservado:** conteúdo bíblico, regras, progresso, ids, permissões, anúncios/compras/conta, destinos, foco visível, áreas de toque, alto contraste e redução de movimento.
+1. **Central na composição da referência:** câmera diurna com horizonte no terço superior e personagem em destaque; acampamento procedural detalhado — tenda listrada com mastros/cordas/abertura, fogueira com pedras/troncos/brasas (luz, partículas e fumaça condicionadas à qualidade e à redução de movimento), mesa da Biblioteca com livros/pergaminhos/lamparina, placa do Desafio diário com bilhetes, baú de Recompensas com cintas/fechadura, pinheiros, colinas, montanhas com neve, caminho de terra, grama e flores instanciadas. HUD grande em pergaminho, Missões em pergaminho enrolado, rótulos em plaquinhas de madeira, ações História/Continuar/Quiz grandes e navegação inferior em madeira. O cenário 2D de reserva (sem WebGL) segue a mesma composição.
+2. **Personagem:** palco com luz dourada, contraluz e enquadramento mais próximo; materiais/cores mais ricos (cabelo, pele, couro, metal, barra bordada com fio dourado); bordado central de videira na túnica via shader; faixa tecida de testa procedural presa ao osso da cabeça; versão 2D refeita no mesmo estilo (olhos grandes, bochechas, tranças, bordado, colete). Personalização, itens, animações e versões leve/2D preservados.
+3. **Jogo todo no mesmo sistema:** boas-vindas, identificação, criação e guarda-roupa; mapas de História e Quiz (cenário, medalhões, janela da fase); fase, cena, perguntas, resultado e recompensas; Biblioteca, Perfil, Conquistas, Diário, Estatísticas, Ranking, Revisão, configurações e telas de apoio — pergaminho/madeira tátil, História verde, Quiz azul, Continuar laranja, botões grandes com apoio inferior.
+4. **Preservado:** conteúdo bíblico, regras, progresso, ids/armazenamento, rotas/destinos, permissões, offline, foco visível, áreas de toque de pelo menos 44 px, alto contraste (tokens achatados + camada própria por último) e redução de movimento. Nenhum arquivo binário, biblioteca ou textura grande novos: só código, CSS, SVG existente e geometria/materiais procedurais.
 
-## Ordem recomendada das próximas etapas
+## Limites reais do modelo atual (evidência)
 
-| Etapa | Telas/sistemas | Tipo de trabalho | Critério para avançar |
-| --- | --- | --- | --- |
-| 1 | Base visual + Central | CSS/tokens + iluminação da cena atual | Aprovação visual no celular e no computador |
-| 2 | Boas-vindas, criação e guarda-roupa do personagem | CSS/UI + apresentação do modelo atual; avaliar proporções, rosto, cabelo e roupas | Personagem continua personalizável e reconhecível em todas as telas |
-| 3 | Mapas de História e Quiz | CSS/SVG/cenários 2D existentes, medalhões, trilhas e cartões | Leitura do caminho e estados sem depender só de cor |
-| 4 | Fase, perguntas, resultado e recompensas | CSS/UI, cartões de leitura, feedback e celebração | Texto bíblico legível e foco/teclado preservados |
-| 5 | Biblioteca, Perfil, Conquistas, configurações e telas de apoio | CSS/UI por ambiente | Mesmo sistema visual, sem telas antigas destoando |
-| 6 | Personagens e acampamento em novo acabamento 3D | Novos modelos/animacões somente se a etapa 2 mostrar necessidade | Orçamento de peso/performance aprovado antes de produzir |
-| 7 | Ícone, destaque e capturas da loja | Capturas reais do jogo final; arte da loja separada | Só depois do visual aprovado e congelado |
-
-## O que é CSS/UI e o que exige 3D novo
-
-**CSS/UI e assets existentes:** tokens, HUD, navegação, botões, cartões, painéis, mapas 2D, perguntas, Biblioteca, Perfil, Conquistas, configurações, iluminação, enquadramento e cores dos materiais atuais.
-
-**Exige modelo/asset 3D novo:** mudar proporções do corpo/rosto, cabelos e roupas com silhueta nova, novos personagens-base, animações novas, objetos do acampamento com modelagem diferente e qualquer cena que precise de geometria nova. Isso deve ser feito com modelos próprios/licenciados, mantendo esqueleto, itens do guarda-roupa, expressões e versões leve/alta/2D.
+Os quatro GLB (`heroi-feminino`, `heroi-masculino` e versões leves) foram inspecionados: 1 skin, animações Idle/Walk/Run/Victory/Greeting/Discovery, corpo inteiro numa única peça (`Pele__Corpo`), olhos/lábios/cílios pintados na textura (sem malha de olhos) e morphs apenas Piscar/Sorriso/Surpresa/Alegria. Não há peça de colete nem de faixa de testa (só `Lenco`, que esconde o cabelo); a faixa foi criada proceduralmente e o colete existe só no 2D. Sem modelo 3D novo não dá para mudar proporções, tamanho da cabeça/olhos, silhueta do rosto nem da túnica — é o que ainda separa o personagem da imagem-conceito. Bolsa e botas continuam dependendo dos itens equipados, sem forçar equipamento.
 
 ## Riscos de performance e peso
 
-- Os GLB atuais observados ficam aproximadamente entre 1,7 MB e 2,7 MB por modelo; trocar modelos sem orçamento pode aumentar download, memória e tempo de abertura.
-- Texturas grandes e muitos materiais aumentam custo de GPU em aparelhos modestos; preferir cores/materiais reaproveitados, texturas pequenas e compressão quando houver asset novo.
-- Sombras, partículas e pós-processamento devem continuar condicionados à qualidade gráfica; a primeira fatia não adiciona luzes nem efeitos novos.
-- Cada etapa deve medir abertura da Central, fluidez, tamanho do build/AAB e comportamento em qualidade alta, leve e 2D.
-- Nenhum asset novo foi adicionado nesta fatia; portanto não há nova origem/licença/peso a declarar.
+- Geometria procedural leve e reaproveitada (instâncias para árvores/grama/flores); sombras só na qualidade alta; partículas sem aumento. Qualidade gráfica e fallback 2D preservados.
+- Os GLB atuais ficam aproximadamente entre 1,7 MB e 2,7 MB por modelo; trocar modelos sem orçamento pode aumentar download, memória e tempo de abertura.
+- Texturas grandes e muitos materiais aumentam custo de GPU em aparelhos modestos; preferir cores/materiais reaproveitados e texturas pequenas.
+- Medir abertura da Central, fluidez e tamanho do build/AAB em qualidade alta, leve e 2D antes de congelar o visual.
 
-## Validação de cada etapa
+## Validação
 
-- Typecheck, testes relevantes e suíte completa quando viável; build web.
-- Capturas reais em viewport mobile e desktop, conferindo sobreposição, rolagem lateral e texto cortado.
-- Teclado/foco, alto contraste, redução de movimento e áreas de toque de pelo menos 44 px.
-- Aprovação do proprietário antes de expandir para a etapa seguinte, gerar novo AAB ou retomar testadores.
+- Typecheck, suíte completa e build de prévia (`npm run build:previa`) verdes.
+- Capturas reais mobile e desktop de Central, guarda-roupa, mapas de História e Quiz, pergunta e Biblioteca, conferindo sobreposição, rolagem lateral e texto cortado; capturas sem WebGL caem no cenário 2D e não provam a iluminação 3D.
+- Aprovação do proprietário no link da prévia antes de publicar no site oficial, gerar novo AAB ou retomar testadores. Depois do visual aprovado e congelado: ícone, destaque e capturas da loja com capturas reais do jogo final.

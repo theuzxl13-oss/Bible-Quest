@@ -2,6 +2,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { Icon } from '../../components/Icon'
 import { useGame } from '../../state/GameContext'
 import { StepBar } from './StepBar'
+import { FaixaBordada } from './moldura'
 import { PlayerCharacter } from '../../components/character/PlayerCharacter'
 import { CenarioFundo } from '../../components/map/aventura/CenarioFundo'
 import { CENARIO_PAGINAS } from '../../data/mapas/cenarios'
@@ -25,13 +26,15 @@ export default function Welcome() {
           <p className="av-brasao-selo">Kzann Tech apresenta</p>
           <h1 className="av-brasao-titulo">Bible Quest</h1>
           <p className="av-brasao-lema">Uma jornada pelas Escrituras.</p>
+          <FaixaBordada style={{ width: '72%', marginTop: 8 }} />
         </div>
         {profile?.character && (
           <div className="welcome-char">
-            <PlayerCharacter live size={170} pose="idle" title={`${profile.character.name}, pronto para a jornada`} />
+            <PlayerCharacter live size={198} pose="idle" title={`${profile.character.name}, pronto para a jornada`} />
           </div>
         )}
-        <div className="panel av-abertura-painel stack">
+        <div className="panel av-abertura-painel stack" style={{ borderRadius: 20, padding: '20px 22px' }}>
+          <FaixaBordada style={{ width: '56%', justifySelf: 'center' }} />
           <p>Prepare-se para explorar as Escrituras, conhecer grandes histórias e iniciar sua própria jornada.</p>
           <Link to={next} className="btn btn-gold btn-lg btn-block">
             {profile?.character ? 'Continuar jornada' : 'Começar jornada'} <Icon name="arrowRight" />

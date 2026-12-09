@@ -7,8 +7,12 @@ import { createRenderer } from './stage'
 import type { Pose3D, Quality3D, Rig } from './rig'
 
 /*
- * CENA 3D DO ACAMPAMENTO (Central do Jogador; v0.10, refeita na Etapa 2 / v0.17)
- * - Acampamento de aventura em meio à natureza, ao entardecer. Tudo é geometria
+ * CENA 3D DO ACAMPAMENTO (Central do Jogador; redesign visual 1.0)
+ * - Composição da imagem-conceito aprovada: luz de dia, tenda listrada à
+ *   esquerda, mesa da Biblioteca e fogueira à frente dela, personagem em
+ *   destaque no centro-direita, placa do Desafio diário e baú de Recompensas
+ *   à direita, colinas, pinheiros e montanhas ao fundo. Tudo procedural.
+ * - Acampamento de aventura em meio à natureza, de dia. Tudo é geometria
  *   e textura geradas aqui (sem arquivos extras para baixar): céu, cordilheiras
  *   com névoa, florestas, rochas, caminho, tendas, fogueira, baú, quadro de
  *   missões, mesa de estudos e os elementos que o jogador libera com o progresso
@@ -195,7 +199,7 @@ function construirCeu() {
     side: THREE.BackSide,
     depthWrite: false,
     fog: false,
-    uniforms: { topo: { value: new THREE.Color('#4f96c8') }, meio: { value: new THREE.Color('#b9dff2') }, horizonte: { value: new THREE.Color('#ffe3ae') } },
+    uniforms: { topo: { value: new THREE.Color('#3d8fd1') }, meio: { value: new THREE.Color('#a5dcf6') }, horizonte: { value: new THREE.Color('#eaf6e3') } },
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader:
       'uniform vec3 topo; uniform vec3 meio; uniform vec3 horizonte; varying vec3 vP; void main(){ float h = clamp(vP.y, -0.1, 1.0); vec3 c = mix(horizonte, meio, smoothstep(0.0, 0.18, h)); c = mix(c, topo, smoothstep(0.18, 0.75, h)); gl_FragColor = vec4(c, 1.0); }',
@@ -207,21 +211,23 @@ function construirCeu() {
 
 function construirNuvens(m: Mats) {
   const g = new THREE.Group()
-  const mat = new THREE.MeshStandardMaterial({ color: '#fff1df', roughness: 1, emissive: '#ffd9ae', emissiveIntensity: 0.45, fog: false, flatShading: false, transparent: true, opacity: 0.9 })
+  const mat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, emissive: '#eaf4ff', emissiveIntensity: 0.55, fog: false, flatShading: false, transparent: true, opacity: 0.95 })
   m.cache.set('nuvem', mat)
   const geo = new THREE.IcosahedronGeometry(1, 1)
   const nuvens: [number, number, number, number][] = [
-    [-70, 58, -170, 8],
-    [-15, 66, -190, 6],
-    [45, 62, -180, 9],
-    [100, 54, -160, 7],
+    [-72, 52, -170, 8],
+    [-28, 62, -190, 6],
+    [18, 56, -185, 7],
+    [58, 64, -180, 9],
+    [104, 50, -160, 7],
+    [-112, 44, -150, 6],
   ]
   for (const [x, y, z, s] of nuvens) {
     const n = new THREE.Group()
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       const b = new THREE.Mesh(geo, mat)
-      b.position.set((i - 2) * s * 0.75, Math.sin(i * 1.7) * s * 0.25, Math.cos(i) * s * 0.3)
-      b.scale.set(s * (1 - Math.abs(i - 2) * 0.18), s * 0.32, s * 0.5)
+      b.position.set((i - 2.5) * s * 0.72, Math.sin(i * 1.7) * s * 0.28 + (i % 2) * s * 0.18, Math.cos(i) * s * 0.3)
+      b.scale.set(s * (1 - Math.abs(i - 2.5) * 0.16), s * 0.34, s * 0.5)
       n.add(b)
     }
     n.position.set(x, y, z)
@@ -242,10 +248,10 @@ function construirChao() {
   geo.rotateX(-Math.PI / 2)
   const pos = geo.attributes.position
   const cores: number[] = []
-  const terra = new THREE.Color('#c69d68')
-  const caminho = new THREE.Color('#b58d5d')
-  const grama = new THREE.Color('#7fa653')
-  const gramaLonge = new THREE.Color('#5d7f42')
+  const terra = new THREE.Color('#c99a63')
+  const caminho = new THREE.Color('#bd9260')
+  const grama = new THREE.Color('#79b34e')
+  const gramaLonge = new THREE.Color('#4e7f3a')
   const c = new THREE.Color()
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i)
@@ -253,11 +259,13 @@ function construirChao() {
     pos.setY(i, alturaTerreno(x, z))
     const d = Math.hypot(x, z * 1.2)
     const ruido = Math.sin(x * 1.3) * Math.cos(z * 1.1) * 0.5 + 0.5
-    if (d < 4.2) c.copy(terra)
-    else if (d < 7) c.copy(terra).lerp(grama, (d - 4.2) / 2.8)
-    else c.copy(grama).lerp(gramaLonge, Math.min(1, (d - 7) / 25))
-    // caminho para o fundo
-    if (z < 0 && Math.abs(x + Math.sin(z * 0.25) * 1.2) < 1.1 + Math.max(0, -z) * 0.02) c.lerp(caminho, 0.85)
+    if (d < 4.6) c.copy(terra)
+    else if (d < 7.5) c.copy(terra).lerp(grama, (d - 4.6) / 2.9)
+    else c.copy(grama).lerp(gramaLonge, Math.min(1, (d - 7.5) / 25))
+    // caminho de terra: vem da frente da câmera, passa ao lado do personagem
+    // e some entre a tenda e a placa, como na referência
+    const eixo = 0.55 + Math.sin(z * 0.22) * 0.9 - Math.max(0, z) * 0.12
+    if (Math.abs(x - eixo) < 0.95 + Math.max(0, -z) * 0.025) c.lerp(caminho, 0.8)
     c.offsetHSL(0, 0, (ruido - 0.5) * 0.05)
     cores.push(c.r, c.g, c.b)
   }
@@ -295,9 +303,9 @@ function texturaChao() {
 function construirPedrasDoCaminho(m: Mats) {
   const g = new THREE.Group()
   const geo = new THREE.CylinderGeometry(1, 1, 0.06, 7)
-  for (let i = 0; i < 26; i++) {
-    const z = -1.6 - i * 0.62
-    const x = -Math.sin(z * 0.25) * 1.2 + (i % 2 ? 0.35 : -0.35) + Math.sin(i * 7.3) * 0.12
+  for (let i = 0; i < 30; i++) {
+    const z = 2.6 - i * 0.62
+    const x = 0.55 + Math.sin(z * 0.22) * 0.9 - Math.max(0, z) * 0.12 + (i % 2 ? 0.34 : -0.34) + Math.sin(i * 7.3) * 0.12
     const p = malha(geo, m.std(i % 3 ? '#a59a8a' : '#968a78'), x, alturaTerreno(x, z) + 0.02, z)
     const s = 0.22 + (Math.sin(i * 3.1) * 0.5 + 0.5) * 0.14
     p.scale.set(s, 1, s * 0.8)
@@ -320,11 +328,11 @@ function construirMontanhas(m: Mats) {
     [150, -140, 30, 24],
   ]
   picos.forEach(([x, z, r, h], i) => {
-    const monte = malha(new THREE.ConeGeometry(r, h, 10), m.std(i % 2 ? '#71849b' : '#64778f'), x, h / 2 - 2, z)
+    const monte = malha(new THREE.ConeGeometry(r, h, 10), m.std(i % 2 ? '#7d97b4' : '#6b87a6'), x, h / 2 - 2, z)
     monte.rotation.y = i
     monte.castShadow = false
     g.add(monte)
-    const neve = malha(new THREE.ConeGeometry(r * 0.24, h * 0.24, 10), m.std('#eadfcf'), x, h - 2 - h * 0.12 + 0.2, z)
+    const neve = malha(new THREE.ConeGeometry(r * 0.24, h * 0.24, 10), m.std('#f4f8fb'), x, h - 2 - h * 0.12 + 0.2, z)
     neve.rotation.y = i
     neve.castShadow = false
     g.add(neve)
@@ -336,13 +344,13 @@ function construirMontanhas(m: Mats) {
 function construirCordilheira(m: Mats) {
   const g = new THREE.Group()
   const morros: [number, number, number, number, string][] = [
-    [-70, -95, 26, 16, '#5d6e45'],
-    [-35, -88, 22, 13, '#56683f'],
-    [0, -100, 30, 18, '#617349'],
-    [34, -86, 24, 14, '#5a6b43'],
-    [72, -96, 28, 17, '#56683f'],
-    [-105, -80, 22, 12, '#5d6e45'],
-    [108, -78, 22, 12, '#5a6b43'],
+    [-70, -95, 26, 16, '#6f9a4e'],
+    [-35, -88, 22, 13, '#639146'],
+    [0, -100, 30, 18, '#77a454'],
+    [34, -86, 24, 14, '#67964a'],
+    [72, -96, 28, 17, '#639146'],
+    [-105, -80, 22, 12, '#6f9a4e'],
+    [108, -78, 22, 12, '#67964a'],
   ]
   morros.forEach(([x, z, r, h, cor], i) => {
     const morro = malha(new THREE.SphereGeometry(r, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), m.std(cor), x, -1, z)
@@ -365,17 +373,18 @@ function construirFlorestas(m: Mats, quality: Quality3D) {
   for (let i = 0; i < total * 3 && pontos.length < total; i++) {
     const x = (aleatorio() * 2 - 1) * 46
     const z = -6 - aleatorio() * 52
-    const corredor = Math.abs(x + Math.sin(z * 0.25) * 1.2) < 3.2 + Math.max(0, -z) * 0.05
+    const corredor = Math.abs(x - (0.55 + Math.sin(z * 0.22) * 0.9)) < 3.4 + Math.max(0, -z) * 0.05
     if (corredor || Math.hypot(x, z) < 9) continue
     pontos.push([x, z, 0.8 + aleatorio() * 0.9])
   }
   const tronco = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.14, 0.7, 5), m.std('#4e3420'), pontos.length)
   const ciprestes = pontos.filter((_, i) => i % 3 !== 0)
   const redondas = pontos.filter((_, i) => i % 3 === 0)
-  const copaC = new THREE.InstancedMesh(new THREE.ConeGeometry(0.55, 2.8, 7), m.std('#2f5233'), ciprestes.length)
-  // segunda camada, mais clara e menor, na ponta: dá volume sem malha nova
-  const copaC2 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.4, 1.5, 7), m.std('#46703f'), ciprestes.length)
-  const copaR = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.9, 0), m.std('#4b6a35'), redondas.length)
+  const copaC = new THREE.InstancedMesh(new THREE.ConeGeometry(0.62, 1.7, 7), m.std('#2e5d33'), ciprestes.length)
+  // camadas do pinheiro (base larga, meio e ponta), cada uma uma instância só
+  const copaC2 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.48, 1.45, 7), m.std('#38703c'), ciprestes.length)
+  const copaC3 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.32, 1.2, 7), m.std('#468548'), ciprestes.length)
+  const copaR = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.9, 0), m.std('#55803c'), redondas.length)
   const mt = new THREE.Matrix4()
   const q = new THREE.Quaternion()
   const esc = new THREE.Vector3()
@@ -387,14 +396,15 @@ function construirFlorestas(m: Mats, quality: Quality3D) {
   ciprestes.forEach(([x, z, s], i) => {
     const y = alturaTerreno(x, z)
     const alto = 0.9 + (i % 4) * 0.08
-    copaC.setMatrixAt(i, mt.compose(pos.set(x, y + 1.7 * s, z), q.setFromAxisAngle(pos.clone().set(0, 1, 0), x), esc.set(s, s * alto, s)))
-    copaC2.setMatrixAt(i, mt.compose(pos.set(x + 0.08 * s, y + (1.7 + 0.85 * alto) * s, z + 0.08 * s), q.setFromAxisAngle(pos.clone().set(0, 1, 0), x + 1), esc.set(s, s * alto, s)))
+    copaC.setMatrixAt(i, mt.compose(pos.set(x, y + 1.15 * s, z), q.setFromAxisAngle(pos.clone().set(0, 1, 0), x), esc.set(s, s * alto, s)))
+    copaC2.setMatrixAt(i, mt.compose(pos.set(x, y + (1.15 + 0.72 * alto) * s, z), q.setFromAxisAngle(pos.clone().set(0, 1, 0), x + 1), esc.set(s, s * alto, s)))
+    copaC3.setMatrixAt(i, mt.compose(pos.set(x, y + (1.15 + 1.38 * alto) * s, z), q.setFromAxisAngle(pos.clone().set(0, 1, 0), x + 2), esc.set(s, s * alto, s)))
   })
   redondas.forEach(([x, z, s], i) => {
     const y = alturaTerreno(x, z)
     copaR.setMatrixAt(i, mt.compose(pos.set(x, y + 1.25 * s, z), q.setFromAxisAngle(pos.clone().set(0, 1, 0), z), esc.set(s * 1.1, s * 0.85, s * 1.1)))
   })
-  for (const im of [tronco, copaC, copaC2, copaR]) {
+  for (const im of [tronco, copaC, copaC2, copaC3, copaR]) {
     im.castShadow = false
     im.receiveShadow = true
     im.instanceMatrix.needsUpdate = true
@@ -407,9 +417,9 @@ function construirFlorestas(m: Mats, quality: Quality3D) {
 function construirTufos(m: Mats, quality: Quality3D) {
   let semente = 19
   const aleatorio = () => ((semente = (semente * 16807) % 2147483647) / 2147483647)
-  const total = quality === 'leve' ? 60 : 140
-  const geo = new THREE.ConeGeometry(0.09, 0.32, 4)
-  const tufos = new THREE.InstancedMesh(geo, m.std('#6d8a3e'), total)
+  const total = quality === 'leve' ? 70 : 170
+  const geo = new THREE.ConeGeometry(0.1, 0.36, 4)
+  const tufos = new THREE.InstancedMesh(geo, m.std('#5f9a3e'), total)
   const mt = new THREE.Matrix4()
   const q = new THREE.Quaternion()
   const pos = new THREE.Vector3()
@@ -420,7 +430,7 @@ function construirTufos(m: Mats, quality: Quality3D) {
     const r = 3.6 + aleatorio() * 7
     const x = Math.cos(a) * r
     const z = Math.sin(a) * r * 0.9 - 1.5
-    if (z > 0.6 || Math.abs(x + Math.sin(z * 0.25) * 1.2) < 1.3) continue
+    if (z > 1.6 || Math.abs(x - (0.55 + Math.sin(z * 0.22) * 0.9)) < 1.15) continue
     const k = 0.55 + aleatorio() * 0.6
     tufos.setMatrixAt(n++, mt.compose(pos.set(x, alturaTerreno(x, z) + 0.12 * k, z), q.setFromAxisAngle(esc.set(0, 1, 0), a), esc.set(k, k, k)))
   }
@@ -428,7 +438,29 @@ function construirTufos(m: Mats, quality: Quality3D) {
   tufos.castShadow = false
   tufos.receiveShadow = true
   tufos.instanceMatrix.needsUpdate = true
-  return tufos
+  // flores do campo: uma instância só, cor por instância
+  const grupo = new THREE.Group()
+  grupo.add(tufos)
+  const nFlores = quality === 'leve' ? 24 : 56
+  const flores = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.045, 0), new THREE.MeshStandardMaterial({ roughness: 0.8 }), nFlores)
+  const coresFlor = ['#f6e27a', '#ffffff', '#f2a7c3', '#c9a7eb'].map((c) => new THREE.Color(c))
+  let nf = 0
+  for (let i = 0; i < nFlores * 4 && nf < nFlores; i++) {
+    const a = aleatorio() * Math.PI * 2
+    const r = 3.4 + aleatorio() * 6.5
+    const x = Math.cos(a) * r
+    const z = Math.sin(a) * r * 0.9 - 1.2
+    if (z > 1.4 || Math.abs(x - (0.55 + Math.sin(z * 0.22) * 0.9)) < 1.2) continue
+    flores.setMatrixAt(nf, mt.compose(pos.set(x, alturaTerreno(x, z) + 0.16, z), q.identity(), esc.set(1, 0.8, 1)))
+    flores.setColorAt(nf, coresFlor[nf % coresFlor.length])
+    nf++
+  }
+  flores.count = nf
+  flores.castShadow = false
+  flores.instanceMatrix.needsUpdate = true
+  if (flores.instanceColor) flores.instanceColor.needsUpdate = true
+  grupo.add(flores)
+  return grupo
 }
 
 /** Formações rochosas nas laterais (emolduram o acampamento). */
@@ -453,15 +485,19 @@ function construirRochedos(m: Mats) {
 
 function cipreste(m: Mats, x: number, z: number, s: number) {
   const g = new THREE.Group()
-  g.add(malha(new THREE.CylinderGeometry(0.08, 0.1, 0.5, 5), m.std('#5a3d24'), 0, 0.25, 0))
-  const copa = malha(new THREE.ConeGeometry(0.5, 2.6, 7), m.std('#3f6a35'), 0, 1.6, 0)
-  g.add(copa)
+  g.add(malha(new THREE.CylinderGeometry(0.09, 0.13, 0.7, 6), m.std('#5a3d24'), 0, 0.35, 0))
+  const camadas: [number, number, number, string][] = [
+    [0.66, 1.5, 1.15, '#2e5d33'],
+    [0.52, 1.3, 1.85, '#38703c'],
+    [0.36, 1.1, 2.5, '#468548'],
+  ]
+  for (const [r, h, y, cor] of camadas) g.add(malha(new THREE.ConeGeometry(r, h, 8), m.std(cor), 0, y, 0))
   g.position.set(x, alturaTerreno(x, z), z)
   g.scale.setScalar(s)
   return g
 }
 
-function arbusto(m: Mats, x: number, z: number, s: number, cor = '#5f8f3f') {
+function arbusto(m: Mats, x: number, z: number, s: number, cor = '#5da244') {
   const b = malha(new THREE.IcosahedronGeometry(0.4, 0), m.std(cor), x, 0.22 * s + alturaTerreno(x, z), z)
   b.scale.set(s, s * 0.7, s)
   return b
@@ -497,41 +533,103 @@ function construirTenda(m: Mats, largura: number, fundo: number, altura: number,
   geo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3))
   geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
   geo.computeVertexNormals()
-  const tex = texturaListrada(base, listra)
+  const tex = texturaListrada(base, listra, 7)
   tex.repeat.set(2, 1)
   const tecido = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, side: THREE.DoubleSide })
   m.cache.set(`tenda-${base}-${listra}-${largura}`, tecido)
   g.add(malha(geo, tecido))
-  // entrada escura e abas abertas
+  // entrada escura com brilho quente no fundo e abas abertas amarradas
   const porta = new THREE.BufferGeometry()
-  porta.setAttribute('position', new THREE.Float32BufferAttribute([-w * 0.55, 0, d - 0.02, w * 0.55, 0, d - 0.02, 0, h * 0.82, d - 0.02], 3))
+  porta.setAttribute('position', new THREE.Float32BufferAttribute([-w * 0.52, 0, d - 0.02, w * 0.52, 0, d - 0.02, 0, h * 0.8, d - 0.02], 3))
   porta.computeVertexNormals()
-  g.add(malha(porta, m.std('#2b1a10', { side: THREE.DoubleSide })))
+  g.add(malha(porta, m.std('#33200f', { side: THREE.DoubleSide })))
+  const brilhoPorta = new THREE.Mesh(
+    new THREE.PlaneGeometry(w * 0.5, h * 0.34),
+    new THREE.MeshBasicMaterial({ map: texturaMancha('255,176,92'), transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending }),
+  )
+  brilhoPorta.position.set(0, h * 0.2, d + 0.01)
+  g.add(brilhoPorta)
   for (const lado of [-1, 1]) {
     const aba = new THREE.BufferGeometry()
-    aba.setAttribute('position', new THREE.Float32BufferAttribute([0, h, d, lado * w * 0.62, 0, d, lado * w * 1.05, 0, d + 0.35], 3))
+    aba.setAttribute('position', new THREE.Float32BufferAttribute([0, h, d, lado * w * 0.6, 0, d, lado * w * 1.08, 0, d + 0.42], 3))
     aba.setAttribute('uv', new THREE.Float32BufferAttribute([0.5, 1, 0, 0, 1, 0], 2))
     aba.computeVertexNormals()
     g.add(malha(aba, tecido))
+    // laço que segura a aba aberta
+    const laco = malha(new THREE.TorusGeometry(0.055, 0.018, 5, 10), m.std('#8e4a2a'), lado * w * 0.78, h * 0.34, d + 0.24)
+    laco.rotation.y = lado * 0.6
+    g.add(laco)
   }
-  // mastros
-  const mastro = new THREE.CylinderGeometry(0.035, 0.035, h + 0.35, 6)
-  g.add(malha(mastro, m.std('#6b4a2b'), 0, (h + 0.35) / 2, d + 0.02))
-  g.add(malha(mastro, m.std('#6b4a2b'), 0, (h + 0.35) / 2, -d - 0.02))
+  // mastros da frente e do fundo, cumeeira e ponteiras
+  const madeira = m.std('#6b4a2b')
+  const mastro = new THREE.CylinderGeometry(0.04, 0.045, h + 0.42, 7)
+  g.add(malha(mastro, madeira, 0, (h + 0.42) / 2, d + 0.05))
+  g.add(malha(mastro, madeira, 0, (h + 0.42) / 2, -d - 0.05))
+  const cumeeira = malha(new THREE.CylinderGeometry(0.035, 0.035, fundo + 0.34, 7), madeira, 0, h + 0.03, 0)
+  cumeeira.rotation.x = Math.PI / 2
+  g.add(cumeeira)
+  const ponteira = new THREE.SphereGeometry(0.06, 8, 6)
+  g.add(malha(ponteira, madeira, 0, h + 0.44, d + 0.05), malha(ponteira, madeira, 0, h + 0.44, -d - 0.05))
+  // cordas de sustentação com estacas nos quatro cantos
+  const cordaMat = m.std('#a8895c')
+  const estacaGeo = new THREE.CylinderGeometry(0.02, 0.03, 0.3, 5)
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) {
+      const topo = new THREE.Vector3(sx * w * 0.92, h * 0.42, sz * d * 0.96)
+      const chao = new THREE.Vector3(sx * (w + 0.55), 0.05, sz * (d + 0.4))
+      const meio = topo.clone().add(chao).multiplyScalar(0.5)
+      const corda = malha(new THREE.CylinderGeometry(0.012, 0.012, topo.distanceTo(chao), 4), cordaMat, meio.x, meio.y, meio.z)
+      corda.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), chao.clone().sub(topo).normalize())
+      corda.castShadow = false
+      g.add(corda)
+      const estaca = malha(estacaGeo, madeira, chao.x, 0.1, chao.z)
+      estaca.rotation.z = sx * 0.35
+      g.add(estaca)
+    }
+  }
+  // tapete na entrada
+  const tapete = malha(new THREE.BoxGeometry(w * 1.15, 0.025, 0.72), m.std('#9c4a34'), 0, 0.015, d + 0.42)
+  tapete.castShadow = false
+  g.add(tapete)
+  const faixa = malha(new THREE.BoxGeometry(w * 1.15, 0.028, 0.1), m.std('#d9a441'), 0, 0.016, d + 0.68)
+  faixa.castShadow = false
+  g.add(faixa)
   return g
 }
 
 function construirFogueira(m: Mats, quality: Quality3D) {
   const g = new THREE.Group()
-  for (let i = 0; i < 10; i++) {
-    const a = (i / 10) * Math.PI * 2
-    g.add(pedra(m, Math.cos(a) * 0.48, Math.sin(a) * 0.48, 0.32, i))
+  // cinzas no centro e anel de pedras de tamanhos variados
+  const cinza = malha(new THREE.CircleGeometry(0.46, 14), m.std('#6e6257'), 0, 0.012, 0)
+  cinza.rotation.x = -Math.PI / 2
+  cinza.castShadow = false
+  g.add(cinza)
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2 + Math.sin(i * 3.7) * 0.08
+    const s = 0.3 + (Math.sin(i * 5.3) * 0.5 + 0.5) * 0.16
+    g.add(pedra(m, Math.cos(a) * 0.52, Math.sin(a) * 0.52, s, i))
   }
-  const tora = new THREE.CylinderGeometry(0.06, 0.07, 0.75, 6)
-  for (let i = 0; i < 3; i++) {
-    const t = malha(tora, m.std('#5a3a20'), 0, 0.1, 0)
-    t.rotation.set(Math.PI / 2 - 0.35, (i / 3) * Math.PI * 2, 0, 'YXZ')
+  // troncos cruzados com pontas claras de corte
+  const tora = new THREE.CylinderGeometry(0.055, 0.07, 0.8, 7)
+  const ponta = new THREE.CylinderGeometry(0.056, 0.056, 0.02, 7)
+  for (let i = 0; i < 4; i++) {
+    const t = malha(tora, m.std(i % 2 ? '#5a3a20' : '#4a2f1a'), 0, 0.09 + (i % 2) * 0.05, 0)
+    t.rotation.set(Math.PI / 2 - 0.3, (i / 4) * Math.PI * 2 + 0.4, 0, 'YXZ')
     g.add(t)
+    const corte = malha(ponta, m.std('#c9a06a'), Math.sin((i / 4) * Math.PI * 2 + 0.4) * 0.36, 0.2, Math.cos((i / 4) * Math.PI * 2 + 0.4) * 0.36)
+    corte.rotation.copy(t.rotation)
+    g.add(corte)
+  }
+  // brasas acesas entre os troncos
+  const brasaGeo = new THREE.IcosahedronGeometry(0.045, 0)
+  const brasaMat = new THREE.MeshBasicMaterial({ color: '#ff7a26' })
+  m.cache.set('brasa-viva', brasaMat)
+  for (let i = 0; i < 7; i++) {
+    const a = i * 2.4
+    const b = new THREE.Mesh(brasaGeo, brasaMat)
+    b.position.set(Math.cos(a) * 0.16, 0.05, Math.sin(a) * 0.16)
+    b.scale.y = 0.6
+    g.add(b)
   }
   const brasa = malha(new THREE.CircleGeometry(0.32, 10), new THREE.MeshBasicMaterial({ color: '#ff6a1c' }), 0, 0.02, 0)
   brasa.rotation.x = -Math.PI / 2
@@ -542,9 +640,9 @@ function construirFogueira(m: Mats, quality: Quality3D) {
     const mat = new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: 0.92 - i * 0.1, depthWrite: false })
     m.cache.set(`chama-${i}`, mat)
     for (let j = 0; j < (i === 2 ? 1 : 3); j++) {
-      const c = new THREE.Mesh(new THREE.ConeGeometry(0.17 - i * 0.04, 0.65 - i * 0.15, 6), mat)
+      const c = new THREE.Mesh(new THREE.ConeGeometry(0.19 - i * 0.045, 0.85 - i * 0.2, 6), mat)
       const a = (j / 3) * Math.PI * 2 + i
-      c.position.set(i === 2 ? 0 : Math.cos(a) * 0.08, 0.32 - i * 0.05, i === 2 ? 0 : Math.sin(a) * 0.08)
+      c.position.set(i === 2 ? 0 : Math.cos(a) * 0.09, 0.42 - i * 0.06, i === 2 ? 0 : Math.sin(a) * 0.09)
       c.userData.fase = i * 1.7 + j * 2.3
       chamas.push(c)
       g.add(c)
@@ -601,39 +699,85 @@ function construirFogueira(m: Mats, quality: Quality3D) {
 
 function construirBau(m: Mats, pronto: boolean) {
   const g = new THREE.Group()
-  const madeira = m.std('#8a5a2b')
+  const madeira = m.std('#96622f')
+  const madeiraEscura = m.std('#7a4c22')
+  const metal = m.std('#8d939c', { metalness: 0.65, roughness: 0.38, flatShading: false })
   const ouro = m.std('#e0b44c', { metalness: 0.6, roughness: 0.35, flatShading: false })
-  // suporte
-  g.add(malha(new THREE.BoxGeometry(0.95, 0.32, 0.62), m.std('#6b4a2b'), 0, 0.16, 0))
+  // pés curtos: o baú apoia no chão, como na referência
+  for (const [x, z] of [[-0.32, -0.18], [0.32, -0.18], [-0.32, 0.18], [0.32, 0.18]])
+    g.add(malha(new THREE.BoxGeometry(0.1, 0.09, 0.1), madeiraEscura, x, 0.045, z))
   const corpo = new THREE.Group()
-  corpo.position.y = 0.32
-  corpo.add(malha(new THREE.BoxGeometry(0.72, 0.38, 0.46), madeira, 0, 0.19, 0))
-  for (const x of [-0.27, 0.27]) corpo.add(malha(new THREE.BoxGeometry(0.06, 0.4, 0.48), ouro, x, 0.19, 0))
-  corpo.add(malha(new THREE.BoxGeometry(0.1, 0.12, 0.04), ouro, 0, 0.3, 0.24))
-  // tampa com dobradiça atrás
+  corpo.position.y = 0.09
+  corpo.add(malha(new THREE.BoxGeometry(0.78, 0.42, 0.5), madeira, 0, 0.21, 0))
+  // tábuas da frente e das laterais (frisos finos)
+  for (const y of [0.1, 0.24, 0.37]) {
+    corpo.add(malha(new THREE.BoxGeometry(0.79, 0.018, 0.012), madeiraEscura, 0, y, 0.252))
+    corpo.add(malha(new THREE.BoxGeometry(0.012, 0.018, 0.51), madeiraEscura, -0.392, y, 0))
+    corpo.add(malha(new THREE.BoxGeometry(0.012, 0.018, 0.51), madeiraEscura, 0.392, y, 0))
+  }
+  // cintas de metal verticais com rebites
+  const rebite = new THREE.SphereGeometry(0.016, 6, 5)
+  for (const x of [-0.3, 0.3]) {
+    corpo.add(malha(new THREE.BoxGeometry(0.07, 0.44, 0.52), metal, x, 0.21, 0))
+    for (const y of [0.06, 0.21, 0.36]) corpo.add(malha(rebite, metal, x, y, 0.265))
+  }
+  corpo.add(malha(new THREE.BoxGeometry(0.8, 0.05, 0.52), madeiraEscura, 0, 0.025, 0))
+  // fechadura: placa, argola e buraco da chave
+  corpo.add(malha(new THREE.BoxGeometry(0.13, 0.16, 0.035), metal, 0, 0.36, 0.26))
+  const argola = malha(new THREE.TorusGeometry(0.045, 0.012, 6, 14), metal, 0, 0.3, 0.285)
+  corpo.add(argola)
+  const buraco = malha(new THREE.CircleGeometry(0.02, 10), m.std('#1d130b'), 0, 0.39, 0.28)
+  corpo.add(buraco)
+  corpo.add(malha(new THREE.BoxGeometry(0.016, 0.035, 0.01), m.std('#1d130b'), 0, 0.365, 0.28))
+  // alças laterais
+  for (const lado of [-1, 1]) {
+    const alca = malha(new THREE.TorusGeometry(0.075, 0.016, 6, 14, Math.PI), metal, lado * 0.4, 0.24, 0)
+    alca.rotation.set(0, Math.PI / 2, Math.PI)
+    corpo.add(alca)
+    corpo.add(malha(new THREE.BoxGeometry(0.03, 0.09, 0.16), metal, lado * 0.395, 0.27, 0))
+  }
+  // tampa arqueada com dobradiça atrás, tábuas e cintas
   const tampa = new THREE.Group()
-  tampa.position.set(0, 0.38, -0.23)
-  const arco = malha(new THREE.CylinderGeometry(0.23, 0.23, 0.72, 12, 1, false, 0, Math.PI), madeira, 0, 0, 0.23)
+  tampa.position.set(0, 0.42, -0.25)
+  const arco = malha(new THREE.CylinderGeometry(0.26, 0.26, 0.78, 14, 1, false, 0, Math.PI), madeira, 0, 0, 0.25)
   arco.rotation.z = Math.PI / 2
   tampa.add(arco)
-  for (const x of [-0.27, 0.27]) {
-    const fita = malha(new THREE.CylinderGeometry(0.24, 0.24, 0.06, 12, 1, false, 0, Math.PI), ouro, x, 0, 0.23)
+  for (const x of [-0.3, 0.3]) {
+    const fita = malha(new THREE.CylinderGeometry(0.27, 0.27, 0.07, 14, 1, false, 0, Math.PI), metal, x, 0, 0.25)
     fita.rotation.z = Math.PI / 2
     tampa.add(fita)
+  }
+  const cintaCentral = malha(new THREE.CylinderGeometry(0.268, 0.268, 0.09, 14, 1, false, 0, Math.PI), madeiraEscura, 0, 0, 0.25)
+  cintaCentral.rotation.z = Math.PI / 2
+  tampa.add(cintaCentral)
+  // tampas laterais do arco
+  for (const lado of [-1, 1]) {
+    const lateral = malha(new THREE.CircleGeometry(0.26, 14, 0, Math.PI), madeiraEscura, lado * 0.39, 0, 0.25)
+    lateral.rotation.y = lado * Math.PI / 2
+    tampa.add(lateral)
   }
   corpo.add(tampa)
   g.add(corpo)
   let animar = (_t: number) => {}
   if (pronto) {
     const brilho = new THREE.PointLight('#ffd166', 4, 2.5, 1.5)
-    brilho.position.set(0, 0.85, 0)
+    brilho.position.set(0, 0.95, 0)
     g.add(brilho)
-    const luzInterna = malha(new THREE.PlaneGeometry(0.6, 0.38), new THREE.MeshBasicMaterial({ color: '#ffe7a0' }), 0, 0.7, 0)
+    const luzInterna = malha(new THREE.PlaneGeometry(0.64, 0.42), new THREE.MeshBasicMaterial({ color: '#ffe7a0' }), 0, 0.53, 0)
     luzInterna.rotation.x = -Math.PI / 2
     g.add(luzInterna)
+    // moedas e uma gema espreitando da abertura
+    const moeda = new THREE.CylinderGeometry(0.045, 0.045, 0.012, 10)
+    for (let i = 0; i < 8; i++) {
+      const a = i * 2.2
+      const mo = malha(moeda, ouro, Math.cos(a) * 0.22, 0.55 + (i % 3) * 0.015, Math.sin(a) * 0.13)
+      mo.rotation.set(Math.sin(i) * 0.4, i, Math.cos(i) * 0.4)
+      g.add(mo)
+    }
+    g.add(malha(new THREE.OctahedronGeometry(0.055), m.std('#b8456e', { roughness: 0.25 }), 0.12, 0.6, 0.05))
     const tex = texturaMancha('255,214,120')
     const aura = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }))
-    aura.position.set(0, 0.95, 0)
+    aura.position.set(0, 1.0, 0)
     aura.scale.setScalar(1.4)
     g.add(aura)
     const estrela = new THREE.OctahedronGeometry(0.05)
@@ -649,7 +793,7 @@ function construirBau(m: Mats, pronto: boolean) {
       for (const b of brilhos) {
         const k = (t * 0.4 + (b.userData.fase as number) / 6) % 1
         const a = (b.userData.fase as number) * 1.05
-        b.position.set(Math.cos(a) * 0.3, 0.75 + k * 0.7, Math.sin(a) * 0.2)
+        b.position.set(Math.cos(a) * 0.3, 0.8 + k * 0.7, Math.sin(a) * 0.2)
         b.scale.setScalar(Math.sin(k * Math.PI))
         b.rotation.y = t * 3
       }
@@ -713,45 +857,112 @@ function texturaQuadro() {
 
 function construirQuadro(m: Mats) {
   const g = new THREE.Group()
-  const madeira = m.std('#6b4a2b')
-  for (const x of [-0.72, 0.72]) g.add(malha(new THREE.CylinderGeometry(0.05, 0.06, 2, 6), madeira, x, 1, 0))
-  g.add(malha(new THREE.BoxGeometry(1.36, 1.0, 0.07), m.std('#7d5733'), 0, 1.35, 0))
+  const madeira = m.std('#7a4c22')
+  const madeiraClara = m.std('#96622f')
+  // postes grossos com ponteiras e pés
+  for (const x of [-0.78, 0.78]) {
+    g.add(malha(new THREE.BoxGeometry(0.11, 2.15, 0.11), madeira, x, 1.07, 0))
+    g.add(malha(new THREE.BoxGeometry(0.17, 0.09, 0.17), madeiraClara, x, 2.18, 0))
+    g.add(malha(new THREE.BoxGeometry(0.2, 0.12, 0.2), madeira, x, 0.06, 0))
+  }
+  // travessas horizontais (topo e base da placa)
+  g.add(malha(new THREE.BoxGeometry(1.78, 0.13, 0.14), madeira, 0, 2.06, 0.01))
+  g.add(malha(new THREE.BoxGeometry(1.7, 0.11, 0.12), madeira, 0, 0.82, 0.01))
+  // painel de tábuas com pergaminho por cima
+  g.add(malha(new THREE.BoxGeometry(1.52, 1.14, 0.07), madeiraClara, 0, 1.44, 0))
+  for (const y of [1.15, 1.44, 1.73]) g.add(malha(new THREE.BoxGeometry(1.53, 0.02, 0.012), madeira, 0, y, 0.038))
   const papel = new THREE.MeshStandardMaterial({ map: texturaQuadro(), roughness: 1 })
   m.cache.set('quadro-papel', papel)
-  g.add(malha(new THREE.PlaneGeometry(1.18, 0.86), papel, 0, 1.35, 0.04))
-  const telhado = malha(new THREE.BoxGeometry(1.6, 0.06, 0.32), madeira, 0, 1.92, 0.04)
-  telhado.rotation.x = 0.25
-  g.add(telhado)
+  g.add(malha(new THREE.PlaneGeometry(1.34, 0.98), papel, 0, 1.44, 0.045))
+  // bilhetes soltos sobre o pergaminho, presos por alfinetes (sem texto: o
+  // nome "Desafio diário" é o botão HTML sobre a placa)
+  const bilhete = new THREE.PlaneGeometry(0.3, 0.4)
+  const papelSolto = m.std('#fbf3df', { side: THREE.DoubleSide })
+  const alfinete = new THREE.SphereGeometry(0.022, 8, 6)
+  ;[[-0.42, 1.22, -0.05], [0, 1.26, 0.03], [0.42, 1.21, -0.02]].forEach(([x, y, r]) => {
+    const b = malha(bilhete, papelSolto, x, y, 0.06)
+    b.rotation.z = r
+    b.castShadow = false
+    g.add(b)
+    g.add(malha(alfinete, m.std('#b03a2a'), x, y + 0.17, 0.075))
+    for (let i = 0; i < 3; i++) {
+      const linha = malha(new THREE.BoxGeometry(0.2 - (i % 2) * 0.06, 0.014, 0.004), m.std('#9a8266'), x, y + 0.06 - i * 0.09, 0.065)
+      linha.rotation.z = r
+      linha.castShadow = false
+      g.add(linha)
+    }
+  })
   return g
 }
 
 function construirMesa(m: Mats) {
   const g = new THREE.Group()
-  const madeira = m.std('#7a5230')
-  g.add(malha(new THREE.BoxGeometry(1.1, 0.06, 0.62), madeira, 0, 0.72, 0))
-  for (const [x, z] of [[-0.48, -0.25], [0.48, -0.25], [-0.48, 0.25], [0.48, 0.25]]) g.add(malha(new THREE.BoxGeometry(0.06, 0.72, 0.06), madeira, x, 0.36, z))
-  // livro aberto
-  const pagina = m.std('#f3ead2')
+  const madeira = m.std('#8a5a2e')
+  const madeiraEscura = m.std('#6e4423')
+  // tampo de três tábuas grossas
+  for (let i = 0; i < 3; i++) g.add(malha(new THREE.BoxGeometry(1.24, 0.07, 0.23), i % 2 ? madeiraEscura : madeira, 0, 0.74, -0.24 + i * 0.24))
+  for (const [x, z] of [[-0.54, -0.28], [0.54, -0.28], [-0.54, 0.28], [0.54, 0.28]])
+    g.add(malha(new THREE.BoxGeometry(0.09, 0.74, 0.09), madeiraEscura, x, 0.37, z))
+  // travessas entre as pernas
+  g.add(malha(new THREE.BoxGeometry(1.08, 0.06, 0.05), madeiraEscura, 0, 0.18, 0.28))
+  g.add(malha(new THREE.BoxGeometry(1.08, 0.06, 0.05), madeiraEscura, 0, 0.18, -0.28))
+  g.add(malha(new THREE.BoxGeometry(0.05, 0.06, 0.56), madeiraEscura, -0.54, 0.18, 0))
+  g.add(malha(new THREE.BoxGeometry(0.05, 0.06, 0.56), madeiraEscura, 0.54, 0.18, 0))
+  // plaquinha de madeira no canto (o nome "Biblioteca" é o botão HTML sobre ela)
+  const poste = malha(new THREE.CylinderGeometry(0.025, 0.03, 0.42, 6), madeiraEscura, -0.5, 0.98, -0.24)
+  g.add(poste)
+  const plaquinha = malha(new THREE.BoxGeometry(0.52, 0.2, 0.035), madeira, -0.34, 1.14, -0.24)
+  plaquinha.rotation.z = -0.03
+  g.add(plaquinha)
+  g.add(malha(new THREE.BoxGeometry(0.54, 0.035, 0.045), madeiraEscura, -0.34, 1.25, -0.24))
+  // livro aberto com capa e páginas
+  const pagina = m.std('#f7efda')
+  g.add(malha(new THREE.BoxGeometry(0.52, 0.025, 0.36), m.std('#7a2e22'), -0.05, 0.79, 0.08))
   for (const lado of [-1, 1]) {
-    const p = malha(new THREE.BoxGeometry(0.22, 0.02, 0.3), pagina, lado * 0.11, 0.77, 0.05)
-    p.rotation.z = -lado * 0.12
+    const p = malha(new THREE.BoxGeometry(0.24, 0.02, 0.33), pagina, -0.05 + lado * 0.12, 0.815, 0.08)
+    p.rotation.z = -lado * 0.1
     g.add(p)
+    for (let i = 0; i < 3; i++) {
+      const linha = malha(new THREE.BoxGeometry(0.16, 0.004, 0.016), m.std('#a68d64'), -0.05 + lado * 0.12, 0.828, 0.0 + i * 0.08)
+      linha.rotation.z = -lado * 0.1
+      linha.castShadow = false
+      g.add(linha)
+    }
   }
-  g.add(malha(new THREE.BoxGeometry(0.47, 0.015, 0.32), m.std('#6e2b20'), 0, 0.755, 0.05))
-  // pilha de livros
-  const cores = ['#2f4766', '#8e3328', '#5c7046']
+  // pilha de livros fechados, com páginas claras e lombada colorida
+  const cores = ['#31527e', '#a03a2c', '#4d7a44']
   cores.forEach((c, i) => {
-    const l = malha(new THREE.BoxGeometry(0.26, 0.06, 0.2), m.std(c), 0.36, 0.78 + i * 0.06, -0.12)
-    l.rotation.y = i * 0.25
-    g.add(l)
+    const livro = new THREE.Group()
+    livro.add(malha(new THREE.BoxGeometry(0.3, 0.055, 0.22), m.std(c), 0, 0, 0))
+    livro.add(malha(new THREE.BoxGeometry(0.285, 0.04, 0.205), pagina, 0.012, 0, 0))
+    livro.position.set(0.42, 0.805 + i * 0.058, -0.14)
+    livro.rotation.y = i * 0.28 - 0.15
+    g.add(livro)
   })
-  // pergaminhos
+  // pergaminhos enrolados com pontas e fita
   for (let i = 0; i < 2; i++) {
-    const r = malha(new THREE.CylinderGeometry(0.04, 0.04, 0.36, 8), m.std('#e9d9b0'), -0.33, 0.79, -0.1 + i * 0.12)
-    r.rotation.z = Math.PI / 2
-    r.rotation.y = 0.3 * i
-    g.add(r)
+    const rolo = new THREE.Group()
+    const tubo = malha(new THREE.CylinderGeometry(0.042, 0.042, 0.4, 10), m.std('#ecd9ac'), 0, 0, 0)
+    tubo.rotation.z = Math.PI / 2
+    rolo.add(tubo)
+    for (const lado of [-1, 1]) {
+      const tampaRolo = malha(new THREE.CylinderGeometry(0.046, 0.046, 0.02, 10), m.std('#d9bd82'), lado * 0.2, 0, 0)
+      tampaRolo.rotation.z = Math.PI / 2
+      rolo.add(tampaRolo)
+    }
+    const fita = malha(new THREE.TorusGeometry(0.045, 0.012, 5, 12), m.std('#a03a2c'), 0.05, 0, 0)
+    fita.rotation.y = Math.PI / 2
+    rolo.add(fita)
+    rolo.position.set(-0.38, 0.82, 0.12 + i * 0.13)
+    rolo.rotation.y = 0.25 * i - 0.1
+    g.add(rolo)
   }
+  // lamparina acesa no canto da mesa
+  g.add(malha(new THREE.CylinderGeometry(0.07, 0.09, 0.03, 10), m.std('#8c6a2a', { metalness: 0.5, roughness: 0.4 }), 0.5, 0.79, 0.22))
+  const chamaLamparina = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.09, 8), new THREE.MeshBasicMaterial({ color: '#ffb02e' }))
+  chamaLamparina.position.set(0.5, 0.87, 0.22)
+  m.cache.set('chama-lamparina', chamaLamparina.material as THREE.Material)
+  g.add(chamaLamparina)
   return g
 }
 
@@ -894,7 +1105,7 @@ function jardim(m: Mats) {
   for (let i = 0; i < 26; i++) {
     const lado = i % 2 ? 1 : -1
     const z = -1.4 - (i >> 1) * 0.9
-    const x = -Math.sin(z * 0.25) * 1.2 + lado * (1.25 + Math.sin(i * 5.1) * 0.2)
+    const x = 0.55 + Math.sin(z * 0.22) * 0.9 + lado * (1.25 + Math.sin(i * 5.1) * 0.2)
     g.add(malha(new THREE.CylinderGeometry(0.012, 0.012, 0.22, 3), caule, x, 0.11, z))
     g.add(malha(new THREE.IcosahedronGeometry(0.05, 0), m.std(cores[i % 4]), x, 0.24, z))
     if (i % 3 === 0) g.add(arbusto(m, x + lado * 0.3, z + 0.2, 0.55, '#6b9a44'))
@@ -917,19 +1128,22 @@ function jardim(m: Mats) {
  *   à direita, aparecendo acima dos objetos da frente.
  */
 const POSICOES: Record<string, [number, number, number, number, number?]> = {
-  tenda: [-3.3, -2.3, -1.75, -6.6, 0.85],
-  fogueira: [-1.6, 0.25, -0.7, -1.0, 0.72],
-  mesa: [-3.05, -0.35, -1.1, -3.1, 0.8],
-  quadro: [1.7, -3.4, 1.5, -6.6, 0.95],
-  bau: [0.9, -0.6, 0.76, -0.9, 0.72],
-  barris: [-4.9, -1.9, -2.1, -4.6, 0.85],
-  jarros: [-2.2, -1.5, 0.82, -2.1, 0.8],
-  palmeiras: [3.3, -7.4, 1.3, -10.0],
-  lanternas: [2.0, -1.0, 1.7, -4.3],
-  'tenda-grande': [-5.2, -6.8, -3.0, -11.5],
-  estandarte: [-1.0, -3.6, -0.65, -7.5],
-  poco: [3.9, -5.4, 1.15, -3.5, 0.75],
-  ovelhas: [4.8, -9.0, 2.4, -12.5],
+  // tela larga | tela estreita (celular em pé, composição da referência):
+  // tenda à esquerda ao fundo, mesa e fogueira à frente dela, personagem no
+  // centro-direita, placa à direita ao fundo e baú à frente dela
+  tenda: [-3.6, -3.0, -1.25, -3.4, 0.82],
+  fogueira: [-1.35, 0.55, -0.45, 0.5, 0.68],
+  mesa: [-2.9, -0.7, -0.88, -1.2, 0.85],
+  quadro: [2.6, -3.6, 1.12, -3.0, 0.8],
+  bau: [1.55, -0.7, 0.82, -0.75, 0.82],
+  barris: [-4.7, -1.3, -1.7, -2.6, 0.8],
+  jarros: [-2.1, -1.9, -1.35, -2.2, 0.75],
+  palmeiras: [4.2, -7.6, 2.2, -10.5],
+  lanternas: [2.1, -1.6, 1.55, -4.6],
+  'tenda-grande': [-5.6, -7.0, -2.6, -11.5],
+  estandarte: [-1.4, -4.2, -0.9, -7.0],
+  poco: [4.1, -5.6, 1.7, -5.2, 0.75],
+  ovelhas: [5.0, -9.2, 2.6, -12.5],
 }
 
 /**
@@ -940,9 +1154,11 @@ const POSICOES: Record<string, [number, number, number, number, number?]> = {
  */
 const E_MEIO = 0.64
 const MEIO: Record<string, [number, number]> = {
-  poco: [1.2, -4.0],
-  barris: [-2.2, -3.8],
-  'tenda-grande': [-2.2, -12.5],
+  poco: [2.2, -5.4],
+  barris: [-2.6, -2.2],
+  'tenda-grande': [-3.2, -10.5],
+  quadro: [1.7, -3.4],
+  tenda: [-2.4, -3.4],
 }
 
 export function createCamp(container0: HTMLElement, appearance: CharacterAppearance, opts: CampOptions): CentralHandle {
@@ -955,21 +1171,21 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
   opts = { ...opts, rotulos: new Map(), onSelect: () => undefined, onReady: undefined }
   const { quality, reduced } = opts
   const renderer = createRenderer(quality)
-  renderer.setClearColor('#b9dff2', 1)
-  renderer.toneMappingExposure = 1.08
+  renderer.setClearColor('#a5dcf6', 1)
+  renderer.toneMappingExposure = 1.12
   const canvas = renderer.domElement
   canvas.className = 'camp-canvas'
   container0.appendChild(canvas)
 
   const scene = new THREE.Scene()
-  // névoa quente de fim de tarde: dá profundidade às cordilheiras
-  scene.fog = new THREE.Fog('#d9e8cf', 26, 360)
+  // névoa clara de dia: dá profundidade às colinas e montanhas
+  scene.fog = new THREE.Fog('#d7ecd9', 30, 340)
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 400)
   const m = criarMateriais(quality)
   const animacoes: ((t: number) => void)[] = []
 
   // luz de fim de tarde
-  const sol = new THREE.DirectionalLight('#ffe0ae', 2.9)
+  const sol = new THREE.DirectionalLight('#fff1d6', 3.1)
   sol.position.set(7, 9, 5)
   if (quality === 'alta') {
     sol.castShadow = true
@@ -983,13 +1199,15 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
   frente.position.set(-1, 3, 8)
   // (sem luz extra de contorno: custava cerca de 10% dos quadros em aparelhos
   // sem placa de vídeo; o céu mais frio da luz hemisférica faz esse papel)
-  scene.add(sol, sol.target, frente, new THREE.HemisphereLight('#d9ecff', '#7a5a35', 1.35))
+  scene.add(sol, sol.target, frente, new THREE.HemisphereLight('#cfeaff', '#6d8a4a', 1.45))
 
   scene.add(construirCeu(), construirNuvens(m), construirChao(), construirPedrasDoCaminho(m), construirMontanhas(m))
   scene.add(construirCordilheira(m), construirFlorestas(m, quality), construirRochedos(m), construirTufos(m, quality))
   for (const [x, z, s] of [[-7, -6, 1.1], [-8.5, -3, 0.9], [7.5, -7, 1.2], [9, -4, 0.9], [-10, -9, 1.3], [11, -10, 1.1], [-5, -10, 1], [6, -12, 1.2], [-13, -6, 1], [13, -6, 1.2]]) scene.add(cipreste(m, x, z, s))
-  for (const [x, z, s] of [[-5, 1.6, 0.9], [4.4, 1.8, 0.8], [-6.5, -1.2, 1.1], [6.4, -2.2, 1], [3.4, 2.6, 0.7]]) scene.add(arbusto(m, x, z, s))
-  for (const [x, z, s] of [[3.7, 1.2, 0.8], [-4.4, 2.2, 0.7], [5.4, 0.2, 1.1], [-2.6, 2.6, 0.5]]) scene.add(pedra(m, x, z, s, x))
+  // pinheiros grandes emoldurando as bordas, como na referência
+  for (const [x, z, s] of [[-5.6, -4.5, 1.9], [5.9, -4.8, 2.0], [-7.2, -1.5, 1.5], [7.6, -1.8, 1.6]]) scene.add(cipreste(m, x, z, s))
+  for (const [x, z, s] of [[-5, 1.6, 0.9], [4.4, 1.8, 0.8], [-6.5, -1.2, 1.1], [6.4, -2.2, 1], [3.4, 2.6, 0.7], [-2.9, 1.9, 0.65], [2.8, 2.2, 0.6]]) scene.add(arbusto(m, x, z, s))
+  for (const [x, z, s] of [[3.7, 1.2, 0.8], [-4.4, 2.2, 0.7], [5.4, 0.2, 1.1], [-2.6, 2.6, 0.5], [2.2, 1.5, 0.45], [-1.9, 2.4, 0.4]]) scene.add(pedra(m, x, z, s, x))
 
   // objetos com posição adaptável
   const posicionaveis = new Map<string, THREE.Object3D>()
@@ -999,14 +1217,14 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     scene.add(o)
     return o
   }
-  const tenda = colocar('tenda', construirTenda(m, 2.4, 2.6, 1.9, '#e9dcc0', '#b06a3a'), 0.45)
+  const tenda = colocar('tenda', construirTenda(m, 2.5, 2.7, 2.0, '#f0e3c8', '#a97e56'), 0.42)
   const fogo = construirFogueira(m, quality)
   colocar('fogueira', fogo.grupo)
   if (!reduced) animacoes.push(fogo.animar)
-  const mesa = colocar('mesa', construirMesa(m), 0.6)
-  const quadro = colocar('quadro', construirQuadro(m), -0.45)
+  const mesa = colocar('mesa', construirMesa(m), 0.32)
+  const quadro = colocar('quadro', construirQuadro(m), -0.28)
   const bau = construirBau(m, opts.bauPronto)
-  colocar('bau', bau.grupo, -0.35)
+  colocar('bau', bau.grupo, -0.22)
   if (!reduced) animacoes.push(bau.animar)
   else bau.animar(0)
   const barris = new THREE.Group()
@@ -1025,7 +1243,7 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     l.add(lanterna(m), lanterna(m).translateX(-2.6).translateZ(-1.4))
     colocar('lanternas', l)
   }
-  if (tem.has('tenda-grande')) colocar('tenda-grande', construirTenda(m, 3.2, 3.4, 2.5, '#d9c7a2', '#6e4426'), 0.6)
+  if (tem.has('tenda-grande')) colocar('tenda-grande', construirTenda(m, 3.2, 3.4, 2.5, '#e6d5b4', '#8a5f3a'), 0.55)
   if (tem.has('estandarte')) {
     const e = estandarte(m)
     colocar('estandarte', e.grupo)
@@ -1044,6 +1262,9 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
   sombra.rotation.x = -Math.PI / 2
   sombra.position.y = 0.01
   scene.add(sombra)
+  // no celular o personagem fica no centro-direita; a personalização não muda,
+  // só a posição da raiz do modelo na cena (ajustada em resize)
+  let personagemX = 0
   let rig: Rig | null = null
   let chave = ''
   let ultima: CharacterAppearance | null = null
@@ -1072,6 +1293,7 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
         rig.dispose()
       }
       rig = novo
+      rig.root.position.x = personagemX
       rig.root.traverse((o) => {
         if ((o as THREE.Mesh).isMesh) o.castShadow = true
       })
@@ -1094,11 +1316,17 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
 
   // ---------- alvos clicáveis ----------
   const alvos: { id: AlvoAcampamento; obj: THREE.Object3D; ancora: () => THREE.Vector3 }[] = [
-    { id: 'tenda', obj: tenda, ancora: () => tenda.localToWorld(new THREE.Vector3(0, lerp(2.25, 1.75, estreita), 0)) },
-    { id: 'mesa', obj: mesa, ancora: () => mesa.localToWorld(new THREE.Vector3(0, lerp(1.15, 0.8, estreita), 0)) },
-    { id: 'quadro', obj: quadro, ancora: () => quadro.localToWorld(new THREE.Vector3(0, 2.05, 0)) },
-    { id: 'bau', obj: bau.grupo, ancora: () => bau.grupo.localToWorld(new THREE.Vector3(0, 0.85, 0)) },
-    { id: 'personagem', obj: sombra, ancora: () => new THREE.Vector3(0, 1.95, 0) },
+    {
+      id: 'tenda',
+      obj: tenda,
+      // "Personagem": sobre a tenda na tela larga; no celular, a plaquinha
+      // desce para o canto inferior esquerdo, acima das ações (referência)
+      ancora: () => tenda.localToWorld(new THREE.Vector3(0, 2.4, 0)).lerp(new THREE.Vector3(-1.05, 0.1, 0.95), estreita * estreita),
+    },
+    { id: 'mesa', obj: mesa, ancora: () => mesa.localToWorld(new THREE.Vector3(-0.34, 1.34, -0.24)) },
+    { id: 'quadro', obj: quadro, ancora: () => quadro.localToWorld(new THREE.Vector3(0, 2.3, 0)) },
+    { id: 'bau', obj: bau.grupo, ancora: () => bau.grupo.localToWorld(new THREE.Vector3(0, 0.4, 0.32)) },
+    { id: 'personagem', obj: sombra, ancora: () => new THREE.Vector3(personagemX, 1.95, 0) },
   ]
   const raycaster = new THREE.Raycaster()
   const ponteiro = new THREE.Vector2()
@@ -1138,14 +1366,17 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
   // áreas da interface que os rótulos não podem cobrir nem encostar (HUD, placa
   // "Missões"): atualizadas a cada segundo, em coordenadas do palco da cena
   let evitar: { e: number; t: number; d: number; b: number }[] = []
+  let evitarBaixo: { e: number; t: number; d: number; b: number }[] = []
   const medirInterface = () => {
     const palco = container?.closest('.camp-stage')
     if (!palco || !container) return
     const base = container.getBoundingClientRect()
-    evitar = Array.from(palco.querySelectorAll('.camp-hud > *, .camp-missoes-botao')).map((el) => {
+    const medirEl = (el: Element) => {
       const r = el.getBoundingClientRect()
       return { e: r.left - base.left, t: r.top - base.top, d: r.right - base.left, b: r.bottom - base.top }
-    })
+    }
+    evitar = Array.from(palco.querySelectorAll('.camp-hud > *, .camp-missoes-botao')).map(medirEl)
+    evitarBaixo = Array.from(palco.querySelectorAll('.camp-acoes')).map(medirEl)
   }
 
   // ---------- câmera e disposição ----------
@@ -1171,7 +1402,7 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     camera.aspect = aspect
     estreita = THREE.MathUtils.clamp((1.25 - aspect) / 0.7, 0, 1)
     container.dataset.estreita = estreita.toFixed(2)
-    camera.fov = lerp(32, 44, estreita)
+    camera.fov = lerp(33, 46, estreita)
     camera.updateProjectionMatrix()
     for (const [id, o] of posicionaveis) {
       const p = POSICOES[id]
@@ -1182,15 +1413,15 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
       else o.position.set(lerp(p[0], p[2], estreita), 0, lerp(p[1], p[3], estreita))
       o.scale.setScalar(lerp(1, p[4] ?? 1, estreita))
     }
-    // Etapa 2: câmera mais próxima, para o personagem ocupar cerca de 40–45% da
-    // altura da cena; no computador ele fica um pouco à direita do centro.
-    // Câmera quase nivelada: o horizonte fica perto do meio da tela e a paisagem
-    // (céu, cordilheiras, florestas) aparece atrás do personagem.
-    const lado = lerp(-0.85, 0, estreita)
-    // nas telas estreitas a câmera sobe um pouco e olha levemente para baixo:
-    // os objetos do fundo aparecem acima dos da frente, em vez de atrás deles
-    alvoCamera.set(lado, lerp(1.12, 0.92, estreita), lerp(-0.4, -0.5, estreita))
-    posCamera.set(lado, lerp(1.2, 1.95, estreita), lerp(6.4, 4.6, estreita))
+    // Redesign 1.0: câmera na altura do personagem, horizonte no terço
+    // superior (céu, montanhas e colinas atrás), personagem ocupando cerca de
+    // 45% da altura da cena e deslocado para o centro-direita no celular.
+    const lado = lerp(-0.8, 0.02, estreita)
+    personagemX = lerp(0, 0.2, estreita)
+    if (rig) rig.root.position.x = personagemX
+    sombra.position.x = personagemX
+    alvoCamera.set(lado, lerp(1.08, 1.12, estreita), -0.45)
+    posCamera.set(lado, lerp(1.35, 1.78, estreita), lerp(6.6, 4.7, estreita))
     camera.position.copy(posCamera)
     camera.lookAt(alvoCamera)
   }
@@ -1240,6 +1471,10 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
       for (const r of postos) {
         if (x + meia > r.e - ENTRE && x - meia < r.d + ENTRE && y > r.t - ENTRE && y - alto < r.b + ENTRE) y = r.b + ENTRE + alto
       }
+      // nunca por cima da barra de ações: a plaquinha sobe para logo acima dela
+      for (const r of evitarBaixo) {
+        if (x + meia > r.e && x - meia < r.d && y > r.t - 8) y = r.t - 8
+      }
       if (dentro) postos.push({ e: x - meia, t: y - alto, d: x + meia, b: y })
       el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
       el.dataset.visivel = dentro ? 'sim' : 'nao'
@@ -1255,7 +1490,7 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     const cabeca = rig.root.getObjectByName('head')
     rig.root.updateWorldMatrix(true, true)
     const topoY = cabeca ? cabeca.getWorldPosition(canto).y + 0.16 : 1.75
-    const pts = [[0, 0], [0, topoY], [-0.32, topoY * 0.6], [0.32, topoY * 0.6]].map(([x, y]) => {
+    const pts = [[personagemX, 0], [personagemX, topoY], [personagemX - 0.32, topoY * 0.6], [personagemX + 0.32, topoY * 0.6]].map(([x, y]) => {
       canto.set(x, y, 0).project(camera)
       return [(canto.x + 1) / 2, (1 - canto.y) / 2]
     })
@@ -1326,6 +1561,7 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     aoSelecionar = () => undefined
     aoPronto = undefined
     evitar = []
+    evitarBaixo = []
     inicio = null
   }
   const pararTudo = () => {

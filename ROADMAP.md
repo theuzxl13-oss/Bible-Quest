@@ -1,8 +1,8 @@
 # Bible Quest — Roadmap
 
-## Redesign visual 1.0 (em avaliação, por partes)
+## Redesign visual 1.0 (alteração completa na prévia, aguardando visualização)
 
-- Em 09/12/2026, o proprietário pausou o envio aos testadores para redesenhar antes do teste fechado. Primeira fatia na branch local `redesign-visual-1-0`: base visual + Central, sem novos assets/modelos. Plano e critérios em `docs/planos/REDESIGN_VISUAL_1_0.md`; expansão, novo AAB e testadores só após aprovação.
+- Em 09/12/2026, o proprietário pausou o envio aos testadores para redesenhar antes do teste fechado. A primeira fatia (base visual + Central) foi publicada na prévia, ele achou que parecia a mesma coisa e pediu a alteração toda igual à imagem-conceito da Central. A alteração completa — Central/acampamento procedural, apresentação do personagem e sistema visual em todas as telas, sem assets binários novos — foi preparada para a prévia `/previa/`; plano, limites do modelo atual e critérios em `docs/planos/REDESIGN_VISUAL_1_0.md`. Site oficial, novo AAB e testadores só após a aprovação dele.
 
 ## Fase 1 — Versão estática (concluída)
 

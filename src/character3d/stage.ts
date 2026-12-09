@@ -23,7 +23,7 @@ export function createRenderer(quality: Quality3D, canvas?: HTMLCanvasElement, p
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: preserve, powerPreference: quality === 'alta' ? 'high-performance' : 'low-power' })
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 0.98
+  renderer.toneMappingExposure = 1.04
   renderer.setClearColor(0x000000, 0)
   // Conferência de erros de shader: no desenvolvimento, sim (diagnóstico); em produção, não.
   // Ela chama getProgramInfoLog no primeiro uso de cada programa, o que espera a compilação
@@ -31,7 +31,7 @@ export function createRenderer(quality: Quality3D, canvas?: HTMLCanvasElement, p
   renderer.debug.checkShaderErrors = import.meta.env.DEV
   if (quality === 'alta') {
     renderer.shadowMap.enabled = true
-    renderer.shadowMap.type = THREE.PCFShadowMap
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap
   }
   return renderer
 }
@@ -68,10 +68,12 @@ export function createScene(renderer: THREE.WebGLRenderer, quality: Quality3D) {
     ambientes.set(renderer, env)
   }
   scene.environment = env
-  scene.environmentIntensity = 0.45
+  scene.environmentIntensity = 0.58
 
-  const key = new THREE.DirectionalLight('#ffe8c8', 2.0)
-  key.position.set(2.3, 2.7, 1.9)
+  // luz de fim de tarde: principal quente e dourada (como no conceito), contraluz
+  // âmbar recortando cabelo/ombros e preenchimento frio de céu para o rosto não achatar
+  const key = new THREE.DirectionalLight('#ffdfae', 2.45)
+  key.position.set(2.3, 2.9, 2.1)
   if (quality === 'alta') {
     key.castShadow = true
     key.shadow.mapSize.set(1024, 1024)
@@ -81,19 +83,21 @@ export function createScene(renderer: THREE.WebGLRenderer, quality: Quality3D) {
     key.shadow.camera.bottom = -0.2
     key.shadow.bias = -0.0004
     key.shadow.normalBias = 0.02
-    key.shadow.radius = 6
+    key.shadow.radius = 8
   }
-  const rim = new THREE.DirectionalLight('#ffd2a1', 2.0)
-  rim.position.set(-2.2, 2.4, -2.4)
-  const fill = new THREE.HemisphereLight('#fff6e8', '#4a3524', 0.8)
-  scene.add(key, key.target, rim, fill)
+  const rim = new THREE.DirectionalLight('#ffb877', 2.5)
+  rim.position.set(-2.4, 2.6, -2.4)
+  const fill = new THREE.HemisphereLight('#eaf2ff', '#5a3d24', 0.72)
+  const face = new THREE.DirectionalLight('#fff1dc', 0.55)
+  face.position.set(-1.4, 1.7, 3)
+  scene.add(key, key.target, rim, fill, face)
 
-  const contact = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8), new THREE.MeshBasicMaterial({ map: contactShadow().clone(), transparent: true, depthWrite: false }))
+  const contact = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.95), new THREE.MeshBasicMaterial({ map: contactShadow().clone(), transparent: true, depthWrite: false }))
   contact.rotation.x = -Math.PI / 2
   contact.position.y = 0.002
   scene.add(contact)
   if (quality === 'alta') {
-    const catcher = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.ShadowMaterial({ opacity: 0.28 }))
+    const catcher = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.ShadowMaterial({ opacity: 0.34 }))
     catcher.rotation.x = -Math.PI / 2
     catcher.receiveShadow = true
     scene.add(catcher)
@@ -126,14 +130,14 @@ export function enquadrar(root: THREE.Object3D, framing: Framing): { target: THR
   const k = Math.max(0.6, Math.min(1.6, (topo - nuca) / 0.21))
   // rosto: enquadramento fechado (olhos, sobrancelhas e boca legíveis nas miniaturas pequenas)
   if (framing === 'rosto') return { target: new THREE.Vector3(0, nuca + (topo - nuca) * 0.2, 0), height: 0.21 * k }
-  if (framing === 'retrato') return { target: new THREE.Vector3(0, nuca + (topo - nuca) * 0.48, 0), height: 0.42 * k }
-  if (framing === 'busto') return { target: new THREE.Vector3(0, nuca - 0.12 * k, 0), height: 0.95 * k }
-  return { target: new THREE.Vector3(0, topo * 0.53, 0), height: topo * 1.165 }
+  if (framing === 'retrato') return { target: new THREE.Vector3(0, nuca + (topo - nuca) * 0.46, 0), height: 0.4 * k }
+  if (framing === 'busto') return { target: new THREE.Vector3(0, nuca - 0.1 * k, 0), height: 0.9 * k }
+  return { target: new THREE.Vector3(0, topo * 0.52, 0), height: topo * 1.1 }
 }
 
 export function fitDistance(camera: THREE.PerspectiveCamera, height: number) {
   const fov = THREE.MathUtils.degToRad(camera.fov)
   const byH = height / 2 / Math.tan(fov / 2)
   const byW = height * 0.5 / 2 / (Math.tan(fov / 2) * camera.aspect)
-  return Math.max(byH, byW) * 1.06
+  return Math.max(byH, byW) * 1.03
 }

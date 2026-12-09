@@ -5,6 +5,7 @@ import { Icon } from '../../components/Icon'
 import { BASES, newAppearance } from '../../data/character/bases'
 import { useGame } from '../../state/GameContext'
 import { StepBar } from './StepBar'
+import { FaixaBordada } from './moldura'
 import { PaginaAventura } from '../../components/map/aventura/PaginaAventura'
 import { CENARIO_PAGINAS } from '../../data/mapas/cenarios'
 
@@ -28,6 +29,7 @@ export default function CharacterBase() {
             histórias e aprendendo sobre as Escrituras. No próximo passo você escolhe cabelo, barba, rosto, roupas e acessórios.
           </p>
         </header>
+        <FaixaBordada style={{ justifySelf: 'center' }} />
         <fieldset className="base-grid-wrap">
           <legend className="sr-only">Personagem-base</legend>
           <div className="base-grid">
@@ -37,6 +39,7 @@ export default function CharacterBase() {
                 <span className="base-stage"><Character appearance={newAppearance(b.id, name)} size={200} pose={base === b.id ? 'idle' : 'still'} /></span>
                 <strong>{b.label}</strong>
                 <span className="small muted">{b.description}</span>
+                {base === b.id && <span className="chip is-on">Escolhido</span>}
               </label>
             ))}
           </div>

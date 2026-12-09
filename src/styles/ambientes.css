@@ -36,19 +36,19 @@ html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] {
 
 /* cartões de leitura: pergaminho liso com moldura de ouro */
 html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina :is(.page-header, .medal-card, .ach-card) {
-  background: var(--amb-leitura);
-  border-color: var(--amb-moldura);
+  background: var(--superficie-pergaminho-tatil);
+  border-color: var(--madeira-borda);
   color: var(--tinta);
 }
 html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina :is(.page-header-lead, .muted, .small.muted) { color: var(--tinta-suave); }
 html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .eyebrow { color: var(--tinta-suave); }
-html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina section > p.small { background: var(--amb-leitura); color: var(--tinta-suave); }
+html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina section > p.small { background: var(--superficie-pergaminho-tatil); color: var(--tinta-suave); }
 
 /* faixas de título: placa de veludo com letras de ouro */
 html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .section-title {
-  background: var(--amb-base);
-  border-color: var(--amb-moldura);
-  color: var(--amb-acento-texto);
+  background: var(--superficie-pergaminho-tatil);
+  border-color: var(--continuar-borda);
+  color: var(--madeira-profunda);
   text-shadow: none;
 }
 
@@ -58,23 +58,23 @@ html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .me
 
 /* obtidas: troféu em exposição, placa de veludo com moldura de ouro */
 html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .ach-card.is-on {
-  background: var(--amb-base);
-  border-color: var(--amb-acento);
-  color: var(--marfim);
+  background: linear-gradient(180deg, var(--pergaminho-claro), var(--areia));
+  border-color: var(--continuar-borda);
+  color: var(--tinta);
 }
-html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .ach-card.is-on strong { color: var(--amb-acento-texto); }
-html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .ach-card.is-on :is(p, .small, .muted, .small.muted) { color: var(--marfim); }
+html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .ach-card.is-on strong { color: var(--madeira-profunda); }
+html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .ach-card.is-on :is(p, .small, .muted, .small.muted) { color: var(--tinta-suave); }
 html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .ach-card.is-on .ach-icon {
-  background: var(--amb-leitura);
-  border-color: var(--amb-acento);
+  background: var(--superficie-continuar);
+  border-color: var(--continuar-borda);
 }
 
 /* medalhas de livro obtidas: placa de veludo, louro e moldura na cor do metal */
 html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .medal-card:is(.medal-bronze, .medal-prata, .medal-ouro) {
-  background: var(--amb-base);
-  color: var(--marfim);
+  background: linear-gradient(180deg, var(--pergaminho-claro), var(--areia));
+  color: var(--tinta);
 }
-html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .medal-card:is(.medal-bronze, .medal-prata, .medal-ouro) :is(strong, .small) { color: var(--marfim); }
+html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .medal-card:is(.medal-bronze, .medal-prata, .medal-ouro) :is(strong, .small) { color: var(--tinta); }
 html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .medal-card.medal-bronze { border-color: var(--bronze); }
 html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .medal-card.medal-prata { border-color: var(--prata); }
 html:not([data-contrast='alto']) .app[data-ambiente='conquistas'] .av-pagina .medal-card.medal-ouro { border-color: var(--amb-acento); }
@@ -103,29 +103,29 @@ html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] {
 
 /* página de aventura (/biblioteca): fichas em papel, abas em couro */
 html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] .av-pagina :is(.page-header, .panel, .lib-card, .lib-book, .lib-event) {
-  background: var(--amb-leitura);
-  border-color: var(--amb-moldura);
+  background: var(--superficie-pergaminho-tatil);
+  border-color: var(--madeira-borda);
   color: var(--tinta);
 }
 html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] .av-pagina :is(.page-header-lead, .muted, .small.muted, .eyebrow) { color: var(--tinta-suave); }
 html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] .av-pagina :is(.lib-card, .lib-book, .lib-event).is-locked { opacity: 1; filter: none; }
 html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] .av-pagina .tabs {
-  background: var(--amb-base);
-  border-color: var(--amb-moldura);
+  background: var(--superficie-madeira-tatil);
+  border-color: var(--madeira-borda);
 }
-html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] .av-pagina .tab:not(.is-on) { color: var(--marfim); }
-html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] .av-pagina .tabs a:not(.is-on) { color: var(--amb-acento-texto); }
+html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] .av-pagina .tab:not(.is-on) { color: var(--pergaminho); }
+html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] .av-pagina .tabs a:not(.is-on) { color: var(--pergaminho); }
 
 /* fichas e linha do tempo (telas com barra superior) */
 html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] .section-title {
-  background: var(--amb-base);
-  border-color: var(--amb-moldura);
-  color: var(--amb-acento-texto);
+  background: var(--superficie-pergaminho-tatil);
+  border-color: var(--madeira-borda);
+  color: var(--madeira-profunda);
   text-shadow: none;
 }
 html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] :is(.tab.is-on, .chip.is-on) {
-  background: var(--amb-acento);
-  border-color: var(--amb-acento);
+  background: var(--superficie-continuar);
+  border-color: var(--continuar-borda);
   color: var(--tinta);
   text-shadow: none;
 }
@@ -134,7 +134,6 @@ html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] :is(.tab.is-on
 html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] :is(.sheet-head .lead, main > .page-header .page-header-lead, .page-header > .page-header-lead) { color: var(--marfim); }
 /* (regra separada: dentro de um :is, ela aumentaria a especificidade e venceria a da página de aventura) */
 html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] .narrow.center > .muted { color: var(--marfim); }
-/* etiquetas do tipo de data: placa de couro, para ficarem legíveis sobre o céu e sobre os painéis */
-html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] .dating { background: var(--amb-base); }
+/* etiquetas do tipo de data: as cores vivas do sistema global (global.css) */
 /* barras de progresso: lamparina */
-html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] .progress-fill { background: var(--amb-progresso); }
+html:not([data-contrast='alto']) .app[data-ambiente='biblioteca'] .progress-fill { background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 45%), var(--superficie-continuar); }

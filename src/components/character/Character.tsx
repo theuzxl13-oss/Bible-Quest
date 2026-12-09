@@ -108,12 +108,12 @@ const CharacterLive = forwardRef<CharacterViewApi, CharacterProps & { quality: '
   useEffect(() => handle.current?.setAppearance(appearance), [appearance, state])
   useEffect(() => handle.current?.setPose(pose), [pose, state])
 
-  if (state === 'error') return <Character2D appearance={appearance} size={size} pose={pose} portrait={portrait} className={className} title={title} />
+  if (state === 'error') return <Character2D appearance={appearance} size={size} pose={pose} portrait={portrait} closeup={closeup} className={className} title={title} />
   return (
     <div
       ref={box}
       className={`character char3d is-live pose-${pose} ${portrait ? 'is-portrait' : ''} ${controls ? 'has-controls' : ''} ${state === 'loading' ? 'is-loading' : ''} ${className ?? ''}`}
-      style={boxSize(size, portrait)}
+      style={{ ...boxSize(size, portrait), filter: size >= 100 ? 'drop-shadow(0 10px 10px rgba(59,36,20,.28))' : undefined }}
       role={title ? 'img' : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
@@ -161,7 +161,7 @@ function CharacterImage({ appearance, size = 120, pose = 'idle', portrait, close
   return (
     <span
       className={`character char3d is-image pose-${pose} ${portrait ? 'is-portrait' : ''} ${src ? '' : 'is-loading'} ${className ?? ''}`}
-      style={{ width, height }}
+      style={{ width, height, filter: size >= 100 ? 'drop-shadow(0 10px 10px rgba(59,36,20,.28))' : undefined }}
       role={title ? 'img' : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}

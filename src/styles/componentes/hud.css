@@ -1,63 +1,121 @@
-/* HUD do jogador: retrato, nome, nível, XP, estrelas, sequência e configurações. */
+/* HUD do jogador (redesign 1.0): placa grande de pergaminho com retrato,
+   nome em destaque, nível em faixa escura e barra de XP de ponta a ponta;
+   à direita, engrenagem redonda e recursos em placas de madeira empilhadas,
+   como na imagem-conceito da Central. */
 .camp-hud {
   position: absolute; z-index: 4; top: 0; left: 0; right: 0;
   display: flex; justify-content: space-between; align-items: flex-start; gap: var(--esp-3);
-  padding: max(12px, env(safe-area-inset-top)) max(clamp(12px, 3vw, 28px), env(safe-area-inset-right)) 0 max(clamp(12px, 3vw, 28px), env(safe-area-inset-left));
+  padding: max(10px, env(safe-area-inset-top)) max(clamp(10px, 2.6vw, 26px), env(safe-area-inset-right)) 0 max(clamp(10px, 2.6vw, 26px), env(safe-area-inset-left));
   pointer-events: none;
 }
 .camp-hud > * { pointer-events: auto; }
 .hud-player {
-  display: flex; align-items: center; gap: var(--esp-3); min-width: 0;
-  padding: 6px 18px 6px 6px; border-radius: var(--raio-acao); text-decoration: none;
-  color: var(--texto-sobre-leitura); background: var(--superficie-pergaminho-vivo);
-  border: 2px solid var(--terra-500); box-shadow: var(--sombra-pergaminho);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+  column-gap: var(--esp-3); row-gap: 7px; min-width: 0;
+  width: min(430px, 56vw); padding: 10px 16px 12px 10px;
+  border-radius: 26px; text-decoration: none; color: var(--texto-sobre-leitura);
+  background:
+    radial-gradient(circle at 15px 15px, var(--bronze-claro) 0 3px, rgba(74, 47, 28, 0.55) 4px, transparent 5px),
+    radial-gradient(circle at calc(100% - 15px) 15px, var(--bronze-claro) 0 3px, rgba(74, 47, 28, 0.55) 4px, transparent 5px),
+    radial-gradient(circle at 15px calc(100% - 15px), var(--bronze-claro) 0 3px, rgba(74, 47, 28, 0.55) 4px, transparent 5px),
+    radial-gradient(circle at calc(100% - 15px) calc(100% - 15px), var(--bronze-claro) 0 3px, rgba(74, 47, 28, 0.55) 4px, transparent 5px),
+    var(--superficie-pergaminho-vivo);
+  border: 3px solid var(--terra-600);
+  box-shadow: inset 0 0 0 2px rgba(255, 250, 235, 0.55), inset 0 -8px 14px rgba(122, 82, 52, 0.2), var(--sombra-pergaminho);
 }
 /* 0.17.6 (autorizado): anel duplo como o do botão Missões */
 .hud-player:focus-visible, .hud-settings:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; box-shadow: 0 0 0 3px var(--marfim), var(--elevacao-2); }
 .hud-portrait {
-  flex-shrink: 0; display: grid; place-items: center; width: 60px; height: 60px; overflow: hidden;
-  border-radius: 18px; border: 2px solid var(--bronze-claro);
-  background: radial-gradient(circle at 50% 28%, var(--ceu-claro), var(--areia) 62%, var(--terra-500));
+  flex-shrink: 0; display: grid; place-items: end center; width: 88px; height: 88px; overflow: hidden;
+  border-radius: 20px; border: 3px solid var(--terra-500);
+  background: radial-gradient(circle at 50% 22%, var(--ceu-claro), var(--areia) 66%, var(--terra-500));
+  box-shadow: inset 0 3px 8px rgba(43, 29, 16, 0.35), inset 0 -2px 0 rgba(255, 250, 235, 0.5);
 }
-.hud-player-info { display: grid; gap: 2px; min-width: 0; }
+.hud-portrait .character { max-width: 100%; }
+.hud-player-info { display: grid; gap: 5px; min-width: 0; max-width: 100%; justify-items: start; }
+.hud-name { min-width: 0; max-width: 100%; }
 .hud-name h1 {
-  margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fonte-18); line-height: 1.15;
-  color: var(--texto-sobre-leitura); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  margin: 0; font-family: var(--font-display); font-weight: 700; line-height: 1.02;
+  font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: 0.03em; text-transform: uppercase;
+  color: var(--ouro-700);
+  text-shadow: 0 1px 0 var(--pergaminho-claro), 0 2px 0 rgba(122, 82, 52, 0.45);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
 }
-.hud-level { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: var(--fonte-14); font-weight: 800; color: var(--fogueira-borda); white-space: nowrap; }
+.hud-level {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%;
+  padding: 3px 14px 3px 7px; border-radius: var(--raio-pilula);
+  background: linear-gradient(180deg, var(--terra-600), var(--terra-800));
+  border: 1.5px solid var(--terra-900);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.35), 0 2px 0 rgba(43, 29, 16, 0.4);
+  font-size: var(--fonte-14); font-weight: 800; color: var(--marfim); white-space: nowrap;
+}
 .hud-level-texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.hud-level .game-icon { filter: none; }
-.hud-xp { position: relative; display: block; width: clamp(150px, 22vw, 230px); }
-.hud-xp .progress { height: 16px; border-radius: var(--raio-pilula); background: var(--terra-700); border: 1px solid var(--terra-900); box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.5); }
-.hud-xp .progress-fill { background: linear-gradient(180deg, var(--ouro-300), var(--ouro-500)); border-radius: var(--raio-pilula); }
-.hud-xp-text { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--fonte-12); font-weight: 800; color: var(--marfim); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); font-variant-numeric: tabular-nums; }
-.hud-resources { display: flex; align-items: center; gap: var(--esp-2); }
+.hud-level .game-icon { filter: none; flex-shrink: 0; }
+.hud-xp { position: relative; display: block; grid-column: 1 / -1; width: 100%; }
+.hud-xp .progress {
+  height: 24px; border-radius: var(--raio-pilula); background: linear-gradient(180deg, var(--terra-800), var(--terra-700));
+  border: 2px solid var(--terra-900); box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 240, 210, 0.25);
+}
+.hud-xp .progress-fill { background: linear-gradient(180deg, var(--ouro-300), var(--fogueira-500) 70%, var(--fogueira-700)); border-radius: var(--raio-pilula); box-shadow: inset 0 2px 0 rgba(255, 248, 225, 0.65); }
+.hud-xp-text {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: var(--fonte-14); font-weight: 850; letter-spacing: 0.04em;
+  color: var(--marfim); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+/* recursos: engrenagem à esquerda, estrelas e sequência empilhadas à direita */
+.hud-resources {
+  display: grid; gap: 8px; align-items: center;
+  grid-template-columns: auto auto;
+  grid-template-areas: 'config estrela' '. chama';
+}
 .hud-res {
-  display: inline-flex; align-items: center; gap: 4px; height: 42px; padding: 0 14px 0 4px;
-  border-radius: var(--raio-pilula); font-weight: 800; font-size: var(--fonte-18); font-variant-numeric: tabular-nums;
-  color: var(--texto-sobre-escuro); background: var(--superficie-madeira-viva); border: 2px solid var(--bronze-claro); box-shadow: var(--sombra-tatil);
+  display: inline-flex; align-items: center; justify-content: flex-start; gap: 6px;
+  min-width: 104px; height: 50px; padding: 0 18px 0 8px;
+  border-radius: var(--raio-pilula); font-weight: 850; font-size: var(--fonte-22);
+  font-variant-numeric: tabular-nums; color: var(--texto-sobre-escuro);
+  background: var(--superficie-madeira-viva); border: 3px solid var(--terra-900);
+  box-shadow: inset 0 2px 0 rgba(255, 240, 210, 0.4), inset 0 -4px 0 rgba(0, 0, 0, 0.3), var(--sombra-tatil);
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.55);
 }
-.hud-res-icon { display: grid; place-items: center; width: 34px; height: 34px; margin: -4px 0; }
+.hud-res:first-child { grid-area: estrela; }
+.hud-res:nth-child(2) { grid-area: chama; }
+.hud-res-icon { display: grid; place-items: center; width: 38px; height: 38px; margin: -4px 0; }
 .hud-settings {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-  background: var(--superficie-madeira-viva); border: 2px solid var(--bronze-claro); box-shadow: var(--sombra-tatil);
+  grid-area: config;
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--madeira-clara), var(--madeira-media) 58%, var(--madeira-profunda));
+  border: 3px solid var(--terra-900);
+  box-shadow: inset 0 2px 0 rgba(255, 240, 210, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.35), var(--sombra-tatil);
 }
-.hud-settings .game-icon { width: 30px; height: 30px; }
+.hud-settings .game-icon { width: 34px; height: 34px; }
 
 @media (max-width: 599px) {
-  .hud-player { padding: 4px 12px 4px 4px; gap: var(--esp-2); }
-  .hud-portrait { width: 46px; height: 46px; }
-  .hud-name h1 { font-size: var(--fonte-16); max-width: 36vw; }
-  .hud-level { font-size: var(--fonte-12); }
-  .hud-xp { width: 36vw; }
-  .hud-xp .progress { height: 14px; }
-  .hud-resources { flex-wrap: wrap; justify-content: flex-end; max-width: 112px; gap: 6px; }
-  .hud-res { height: 36px; font-size: var(--fonte-16); padding-right: 10px; }
-  .hud-res-icon { width: 28px; height: 28px; }
-  .hud-settings { width: 44px; height: 44px; order: -1; }
+  .camp-hud { gap: var(--esp-2); }
+  .hud-player { width: calc(100% - 142px); min-width: 0; padding: 8px 12px 10px 8px; column-gap: var(--esp-2); border-radius: 22px; }
+  .hud-portrait { width: 56px; height: 56px; border-radius: 16px; }
+  .hud-name h1 { font-size: 1.12rem; letter-spacing: 0.01em; }
+  .hud-level { font-size: 0.72rem; padding: 2px 9px 2px 4px; gap: 4px; }
+  .hud-level .game-icon { width: 18px; height: 18px; }
+  .hud-xp .progress { height: 21px; }
+  .hud-xp-text { font-size: var(--fonte-12); }
+  .hud-resources { gap: 7px; }
+  .hud-res { min-width: 78px; height: 44px; font-size: var(--fonte-18); padding: 0 14px 0 5px; border-width: 2.5px; }
+  .hud-res-icon { width: 32px; height: 32px; }
+  .hud-settings { width: 46px; height: 46px; }
+  .hud-settings .game-icon { width: 30px; height: 30px; }
+}
+@media (max-width: 380px) {
+  .hud-player { width: calc(100% - 138px); }
+  .hud-portrait { width: 48px; height: 48px; }
+  .hud-name h1 { font-size: 1rem; }
+  .hud-res { min-width: 72px; }
+  .hud-level { font-size: 0.68rem; }
+  .hud-settings { width: 44px; height: 44px; }
 }
 html[data-contrast='alto'] .hud-player, html[data-contrast='alto'] .hud-res, html[data-contrast='alto'] .hud-settings { background: var(--terra-900); border-color: var(--marfim); box-shadow: none; }
-html[data-contrast='alto'] .hud-name h1 { color: var(--marfim); }
-html[data-contrast='alto'] .hud-level { color: var(--ouro-300); }
+html[data-contrast='alto'] .hud-name h1 { color: var(--marfim); text-shadow: none; }
+html[data-contrast='alto'] .hud-level { background: var(--terra-900); border-color: var(--marfim); color: var(--ouro-300); }
+html[data-contrast='alto'] .hud-portrait { background: var(--pergaminho); border-color: var(--marfim); }
 /* 0.17.7 (passo 1.6): no alto contraste, o "box-shadow: none" acima apagava o anel marfim do foco; ele volta só com foco */
 html[data-contrast='alto'] :is(.hud-player, .hud-settings):focus-visible { box-shadow: 0 0 0 3px var(--marfim); }

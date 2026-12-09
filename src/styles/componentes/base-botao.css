@@ -27,3 +27,11 @@
 .bq-botao--largo { width: 100%; }
 
 html[data-contrast='alto'] .bq-botao--secundario, html[data-contrast='alto'] .bq-botao--perigo { background: var(--terra-900); border-color: var(--marfim); box-shadow: none; }
+/* redesign 1.0: botão grande, borda grossa e apoio inferior */
+.bq-botao { min-height: 54px; padding: var(--esp-3) var(--esp-5); border-radius: var(--raio-acao); border-width: var(--borda-media); font-weight: var(--peso-destaque); box-shadow: var(--brilho-topo), inset 0 -3px 0 rgba(43, 29, 16, 0.22), 0 5px 0 var(--madeira-borda), 0 12px 20px rgba(43, 29, 16, 0.26); }
+.bq-botao--principal { background: var(--superficie-continuar); border-color: var(--continuar-borda); box-shadow: var(--brilho-topo), inset 0 -3px 0 rgba(122, 62, 6, 0.35), 0 5px 0 var(--continuar-borda), 0 12px 20px rgba(43, 29, 16, 0.26); }
+.bq-botao--secundario { color: var(--madeira-profunda); background: var(--superficie-pergaminho-tatil); border-color: var(--madeira-borda); }
+.bq-botao--grande { min-height: 62px; border-radius: 26px; }
+.bq-botao--pequeno { min-height: var(--toque-min); padding: var(--esp-2) var(--esp-4); }
+.bq-botao--pequeno::before { content: none; }
+html[data-contrast='alto'] .bq-botao { box-shadow: none; }

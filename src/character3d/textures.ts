@@ -187,8 +187,16 @@ export function fabricTexture(color: string, opts: { stripes?: string; trim?: st
       g.fillStyle = opts.trim
       g.fillRect(0, h - 26, w, 14)
       g.fillRect(0, h - 8, w, 4)
-      g.fillStyle = hexShade(opts.trim, -0.2)
-      for (let x = 0; x < w; x += 16) g.fillRect(x + 4, h - 22, 6, 6)
+      g.fillStyle = hexShade(opts.trim, 0.28)
+      for (let x = 8; x < w; x += 24) {
+        g.beginPath()
+        g.moveTo(x, h - 24)
+        g.lineTo(x + 6, h - 18)
+        g.lineTo(x, h - 12)
+        g.lineTo(x - 6, h - 18)
+        g.closePath()
+        g.fill()
+      }
       if (opts.edges) {
         g.fillStyle = opts.trim
         g.fillRect(0, 0, 14, h)
@@ -221,11 +229,12 @@ export function hairTexture(color: string) {
     g.fillStyle = color
     g.fillRect(0, 0, w, h)
     const r = rng(5)
-    for (let i = 0; i < 1400; i++) {
+    for (let i = 0; i < 1700; i++) {
       const x = r() * w
-      g.strokeStyle = r() > 0.6 ? hexShade(color, 0.08 + r() * 0.06) : hexShade(color, -0.07)
-      g.globalAlpha = 0.3
-      g.lineWidth = 1 + r() * 1.5
+      const luz = r()
+      g.strokeStyle = luz > 0.82 ? hexShade(color, 0.2 + r() * 0.1) : luz > 0.45 ? hexShade(color, 0.08 + r() * 0.06) : hexShade(color, -0.09)
+      g.globalAlpha = luz > 0.82 ? 0.42 : 0.3
+      g.lineWidth = 1 + r() * 2.2
       g.beginPath()
       g.moveTo(x, 0)
       g.bezierCurveTo(x + (r() - 0.5) * 20, h * 0.33, x + (r() - 0.5) * 20, h * 0.66, x + (r() - 0.5) * 10, h)
@@ -307,10 +316,55 @@ export function wickerTexture() {
 export function contactShadow() {
   return make('contact', 128, 128, (g, w, h) => {
     const grd = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2)
-    grd.addColorStop(0, 'rgba(0,0,0,0.55)')
-    grd.addColorStop(0.55, 'rgba(0,0,0,0.25)')
+    grd.addColorStop(0, 'rgba(43,24,12,0.6)')
+    grd.addColorStop(0.5, 'rgba(43,24,12,0.3)')
+    grd.addColorStop(0.78, 'rgba(43,24,12,0.1)')
     grd.addColorStop(1, 'rgba(0,0,0,0)')
     g.fillStyle = grd
     g.fillRect(0, 0, w, h)
   })
+}
+
+/**
+ * Faixa tecida da testa (personagem modular): fundo vinho com fio dourado em
+ * zigue-zague de tear, como a faixa trançada do conceito. Repete ao redor da cabeça.
+ */
+export function faixaTecidaTexture(fundo = '#7e2f35', fio = '#e2bf6e') {
+  return make(`faixa|${fundo}|${fio}`, 256, 64, (g, w, h) => {
+    g.fillStyle = fundo
+    g.fillRect(0, 0, w, h)
+    const r = rng(23)
+    for (let i = 0; i < 900; i++) {
+      g.fillStyle = r() > 0.5 ? hexShade(fundo, 0.05) : hexShade(fundo, -0.06)
+      g.globalAlpha = 0.25
+      g.fillRect(r() * w, r() * h, 3, 1.4)
+    }
+    g.globalAlpha = 1
+    g.strokeStyle = fio
+    g.lineWidth = 3
+    for (const y0 of [10, h - 10]) {
+      g.beginPath()
+      g.moveTo(0, y0)
+      g.lineTo(w, y0)
+      g.stroke()
+    }
+    g.lineWidth = 2.4
+    g.beginPath()
+    for (let x = 0; x <= w; x += 16) {
+      const y = (x / 16) % 2 === 0 ? 20 : h - 20
+      if (x === 0) g.moveTo(x, y)
+      else g.lineTo(x, y)
+    }
+    g.stroke()
+    g.fillStyle = fio
+    for (let x = 8; x < w; x += 32) {
+      g.beginPath()
+      g.moveTo(x, h / 2 - 6)
+      g.lineTo(x + 5, h / 2)
+      g.lineTo(x, h / 2 + 6)
+      g.lineTo(x - 5, h / 2)
+      g.closePath()
+      g.fill()
+    }
+  }, true, [6, 1])
 }

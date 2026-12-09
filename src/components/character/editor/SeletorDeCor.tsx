@@ -15,7 +15,7 @@ export function SeletorDeCor({ label, paleta, valor, onChange }: { label: string
           <span className="sr-only">Cor original</span>
         </label>
         {paleta.map((c) => (
-          <label key={c} className={`swatch ${valor === c ? 'is-on' : ''}`} style={{ background: c }} title={c}>
+          <label key={c} className={`swatch ${valor === c ? 'is-on' : ''}`} style={{ background: c, boxShadow: 'inset 0 3px 5px rgba(255,250,230,.55), inset 0 -4px 6px rgba(59,36,20,.4)' }} title={c}>
             <input type="radio" name={id} checked={valor === c} onChange={() => onChange(c)} />
             <span className="sr-only">{`${label}: cor ${c}`}</span>
           </label>

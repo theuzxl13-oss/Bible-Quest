@@ -102,3 +102,43 @@
 :root[data-motion='reduzido'] .tr-brilho, :root[data-motion='reduzido'] .av-no.tr-no.just-unlocked .tr-estandarte { animation: none; }
 @media (prefers-reduced-motion: reduce) { .tr-brilho, .av-no.tr-no.just-unlocked .tr-estandarte { animation: none; } }
 .tr-botao:focus-visible { outline: 4px solid var(--mapa-foco); outline-offset: 2px; }
+
+/* ---------- redesign 1.0: estandartes nas cores dos modos ----------
+   História verde, fase atual laranja, concluída dourada, bloqueada pedra;
+   Quiz azul. Contorno e placas mais grossos, como os botões do sistema. */
+.tr-pintada { background: var(--colina); }
+.av-trecho:has(.tr-pintada) { background: var(--colina); }
+.tr-estandarte {
+  --pano: var(--historia-viva); --pano-esc: var(--historia-borda);
+  --barra: var(--bronze-claro); --num: var(--pergaminho-inset); --contorno: var(--madeira-borda);
+  filter: drop-shadow(0 5px 3px rgba(43, 29, 16, 0.45));
+}
+.tr-contorno { stroke-width: 2.6; }
+.tr-costura { stroke-width: 2; }
+.tr-num { text-shadow: 0 2px 0 rgba(43, 29, 16, 0.55); }
+.tr-selo {
+  width: 26px; height: 26px; top: 2px; right: -6px;
+  background: radial-gradient(circle at 40% 32%, var(--continuar-claro), var(--continuar-profundo));
+  color: var(--pergaminho-inset); border: 2px solid var(--continuar-borda);
+  box-shadow: 0 3px 0 rgba(43, 29, 16, 0.5);
+}
+.tr-tipo {
+  width: 30px; height: 30px; top: 0; left: -10px;
+  background: var(--superficie-pergaminho-tatil); border: 2px solid var(--madeira-borda);
+  box-shadow: 0 3px 0 rgba(43, 29, 16, 0.45);
+}
+.tr-estrelas {
+  padding: 2px 7px 3px; border-radius: 12px;
+  background: rgba(59, 36, 20, 0.92); border: 2px solid var(--bronze-claro);
+  box-shadow: 0 3px 0 rgba(43, 29, 16, 0.5);
+}
+.tr-estandarte.is-disponivel { --pano: var(--historia-viva); --pano-esc: var(--historia-borda); --barra: var(--bronze-claro); }
+.tr-estandarte.is-atual { --pano: var(--continuar); --pano-esc: var(--continuar-borda); --barra: var(--pergaminho-claro); }
+.tr-estandarte.is-concluida { --pano: var(--continuar-claro); --pano-esc: var(--continuar-borda); --barra: var(--pergaminho-inset); --num: var(--tinta); }
+.tr-estandarte.is-bloqueada { --pano: var(--prata); --pano-esc: var(--bloqueado); --barra: var(--pergaminho); --num: var(--pergaminho-inset); }
+.tr-quiz .tr-estandarte.is-disponivel { --pano: var(--quiz-vivo); --pano-esc: var(--quiz-borda); --barra: var(--bronze-claro); }
+.tr-quiz .tr-estandarte.is-atual { --pano: var(--quiz-claro); --pano-esc: var(--quiz-borda); --barra: var(--pergaminho-claro); }
+.tr-quiz .tr-estandarte.is-concluida { --pano: var(--continuar-claro); --pano-esc: var(--continuar-borda); --num: var(--tinta); }
+.tr-clareira { background: radial-gradient(ellipse, rgba(255, 246, 222, 0.95), rgba(232, 213, 168, 0.6) 60%, rgba(232, 213, 168, 0) 72%); }
+.tr-bau.is-disponivel .tr-clareira { background: radial-gradient(ellipse, rgba(255, 232, 150, 0.98), rgba(240, 140, 30, 0.5) 55%, rgba(240, 140, 30, 0) 74%); }
+:root[data-contrast='alto'] .tr-estrelas { background: var(--terra-900); border-color: var(--marfim); }

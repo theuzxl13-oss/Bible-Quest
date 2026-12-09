@@ -5,3 +5,7 @@
 }
 .bq-voltar:hover { text-decoration: underline; text-underline-offset: 3px; }
 .bq-voltar:focus-visible { outline: var(--foco-espessura) solid var(--foco-atual, var(--foco-sobre-escuro)); outline-offset: var(--foco-afastamento); border-radius: var(--raio-p); }
+/* redesign 1.0: voltar em etiqueta de pergaminho */
+.bq-voltar { padding: 6px 16px; border-radius: var(--raio-pilula); color: var(--madeira-profunda); font-weight: var(--peso-destaque); background: var(--superficie-pergaminho-tatil); border: var(--borda-media) solid var(--madeira-borda); box-shadow: var(--sombra-ledge-p); text-decoration: none; }
+.bq-voltar:hover { text-decoration: none; filter: brightness(1.04); }
+html[data-contrast='alto'] .bq-voltar { background: var(--terra-900); color: var(--marfim); border-color: var(--marfim); box-shadow: none; }

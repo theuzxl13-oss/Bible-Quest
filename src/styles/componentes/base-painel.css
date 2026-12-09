@@ -11,3 +11,11 @@
 .bq-painel--placa .bq-painel__titulo { color: var(--amb-acento-texto); }
 html[data-contrast='alto'] .bq-painel--leitura { background: var(--pergaminho); box-shadow: none; border-color: var(--tinta); }
 html[data-contrast='alto'] .bq-painel--placa { background: var(--terra-900); box-shadow: none; border-color: var(--marfim); }
+/* redesign 1.0: painel com moldura grossa e apoio inferior */
+.bq-painel { border-radius: var(--raio-cartao); padding: var(--esp-5); border: var(--borda-grossa) solid var(--madeira-borda); }
+.bq-painel--leitura { background: var(--superficie-pergaminho-tatil); box-shadow: var(--anel-interno), var(--sombra-ledge); }
+.bq-painel--placa { color: var(--pergaminho-claro); background: var(--superficie-madeira-tatil); box-shadow: var(--anel-interno), var(--sombra-ledge); }
+.bq-painel--leitura .bq-painel__titulo { color: var(--madeira-profunda); }
+.bq-painel--placa .bq-painel__titulo { color: var(--bronze-claro); text-shadow: 0 2px 0 rgba(43, 29, 16, 0.6); }
+html[data-contrast='alto'] .bq-painel--leitura { background: var(--pergaminho); box-shadow: none; border-color: var(--tinta); }
+html[data-contrast='alto'] .bq-painel--placa { background: var(--terra-900); box-shadow: none; border-color: var(--marfim); }

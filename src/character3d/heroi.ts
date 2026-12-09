@@ -5,6 +5,7 @@ import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js
 import type { CharacterAppearance } from '../types'
 import { bodyOf, resolveLook } from '../data/character/look'
 import { hexShade } from './math'
+import { faixaTecidaTexture } from './textures'
 import type { Pose3D, Quality3D, Rig } from './rig'
 
 /*
@@ -110,6 +111,15 @@ const EXPRESSAO: Partial<Record<Pose3D, Record<string, number>>> = {
   walk: { Sorriso: 0.35 },
 }
 
+/** Cor escolhida com saturação e luz levemente reforçadas, sem trocar o matiz. */
+function rica(cor: string, saturacao = 0.04, luz = 0.01) {
+  const c = new THREE.Color(cor)
+  const hsl = { h: 0, s: 0, l: 0 }
+  c.getHSL(hsl)
+  c.setHSL(hsl.h, Math.min(1, hsl.s + saturacao), Math.min(1, Math.max(0, hsl.l + luz)))
+  return c
+}
+
 /** Tinge a textura pela luminância (cabelo, barba, sobrancelhas): mantém os fios e troca a cor. */
 function tingirPorLuminancia(m: THREE.MeshStandardMaterial, cor: string, ganho = 1.9) {
   m.color.set(cor)
@@ -201,10 +211,12 @@ function bordado(m: THREE.MeshStandardMaterial, fundo: string, fio: string) {
   m.customProgramCacheKey = () => 'bordado'
 }
 
-interface Faixas { listra?: string; barra?: string; bainha: number; bordas?: boolean }
+interface Faixas { listra?: string; barra?: string; bainha: number; bordas?: boolean; bordadoCentral?: string }
 
 /** Tecido com listras e barra bordada desenhadas no shader (pela posição de repouso). */
-function tecidoComFaixas(m: THREE.MeshStandardMaterial, f: Faixas) {
+function tecidoComFaixas(m: THREE.MeshStandardMaterial, f: Faixas, limites?: THREE.Box3 | null) {
+  // limites da peça na posição de repouso: normalizam o desenho (a posição crua do GLB
+  // quantizado não está em metros, por isso a barra antiga por altura absoluta não aparecia)
   const u = {
     uListra: { value: new THREE.Color(f.listra ?? '#000') },
     uListraOn: { value: f.listra ? 1 : 0 },
@@ -212,6 +224,10 @@ function tecidoComFaixas(m: THREE.MeshStandardMaterial, f: Faixas) {
     uBarraOn: { value: f.barra ? 1 : 0 },
     uBainha: { value: f.bainha },
     uBordas: { value: f.bordas ? 1 : 0 },
+    uFio: { value: new THREE.Color(f.bordadoCentral ?? '#000') },
+    uFioOn: { value: f.bordadoCentral ? 1 : 0 },
+    uMin: { value: limites?.min.clone() ?? new THREE.Vector3() },
+    uMax: { value: limites?.max.clone() ?? new THREE.Vector3(1, 1, 1) },
   }
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u)
@@ -219,7 +235,7 @@ function tecidoComFaixas(m: THREE.MeshStandardMaterial, f: Faixas) {
       .replace('#include <common>', '#include <common>\nvarying vec3 vRepouso;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRepouso = position;')
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vRepouso;\nuniform vec3 uListra; uniform float uListraOn; uniform vec3 uBarra; uniform float uBarraOn; uniform float uBainha; uniform float uBordas;')
+      .replace('#include <common>', '#include <common>\nvarying vec3 vRepouso;\nuniform vec3 uListra; uniform float uListraOn; uniform vec3 uBarra; uniform float uBarraOn; uniform float uBainha; uniform float uBordas; uniform vec3 uFio; uniform float uFioOn; uniform vec3 uMin; uniform vec3 uMax;')
       .replace(
         '#include <map_fragment>',
         `#include <map_fragment>
@@ -228,17 +244,29 @@ function tecidoComFaixas(m: THREE.MeshStandardMaterial, f: Faixas) {
           float s = fract( ang * 3.8197 );
           if ( s < 0.12 || ( s > 0.2 && s < 0.24 ) ) diffuseColor.rgb = uListra * ( diffuseColor.rgb / max( vec3(0.001), diffuseColor.rgb ) ) * 0.95;
         }
+        vec3 pn = ( vRepouso - uMin ) / max( uMax - uMin, vec3( 0.0001 ) );
         if ( uBarraOn > 0.5 ) {
-          float h = vRepouso.y - uBainha;
-          bool barra = h > 0.012 && h < 0.05;
+          bool barra = pn.y > 0.012 && pn.y < 0.075;
           #ifdef USE_MAP
           if ( uBordas > 0.5 && ( vMapUv.x < 0.035 || vMapUv.x > 1.965 ) ) barra = true;
           #endif
           if ( barra ) diffuseColor.rgb = uBarra * 0.95;
+        }
+        if ( uFioOn > 0.5 ) {
+          // bordado de videira no centro da frente (losangos e caule em fio dourado),
+          // como a túnica bordada do conceito; só na face da frente, longe da gola e da barra
+          float frente = smoothstep( 0.66, 0.86, pn.z );
+          float centro = 1.0 - smoothstep( 0.04, 0.085, abs( pn.x - 0.5 ) );
+          float fase = fract( pn.y * 7.0 );
+          float losango = 1.0 - smoothstep( 0.1, 0.17, abs( fase - 0.5 ) + abs( pn.x - 0.5 ) * 3.4 );
+          float caule = 1.0 - smoothstep( 0.006, 0.015, abs( pn.x - 0.5 ) );
+          float motivo = max( losango * 0.92, caule * 0.55 ) * frente * centro;
+          motivo *= smoothstep( 0.03, 0.1, pn.y ) * ( 1.0 - smoothstep( 0.93, 0.99, pn.y ) );
+          diffuseColor.rgb = mix( diffuseColor.rgb, uFio * ( 0.8 + 0.35 * diffuseColor.r ), clamp( motivo, 0.0, 1.0 ) * 0.9 );
         }`,
       )
   }
-  m.customProgramCacheKey = () => `faixas-${f.listra ? 1 : 0}${f.barra ? 1 : 0}${f.bordas ? 1 : 0}`
+  m.customProgramCacheKey = () => `faixas-${f.listra ? 1 : 0}${f.barra ? 1 : 0}${f.bordas ? 1 : 0}${f.bordadoCentral ? 1 : 0}`
 }
 
 /**
@@ -444,14 +472,16 @@ export function buildHero(gltf: GLTF, a: CharacterAppearance, quality: Quality3D
       const n = m.name.split('__')[0].replace(/\.\d+$/, '')
       if (modular && (n.startsWith('Cabelo') || n === 'Barba')) {
         // cabelo e barba esculpidos (sólidos): a textura em cinza dá os fios e a cor vem do jogador
-        tingirPorLuminancia(m, hairHex, 1.16)
-        m.roughness = 0.5
+        tingirPorLuminancia(m, hairHex, 1.3)
+        m.roughness = 0.42
+        m.envMapIntensity = 1.2
       } else if (modular && n === 'Pele') {
         // pele: só os texels com cor de pele mudam de tom (olhos, lábios e cílios pintados ficam)
         const base = (m.userData as { base?: string }).base ?? '#dd9375'
         tingirRegiao(m, base, look.skin, saturacaoPele(look.skin))
         ;(m.userData.regiao as { uExp: { value: number } }).uExp.value = 0.5
-        m.roughness = 0.62
+        m.roughness = 0.54
+        m.envMapIntensity = 1.05
       } else if (n === 'Sardas') {
         m.color.set('#6a3018')
         m.transparent = true
@@ -468,6 +498,7 @@ export function buildHero(gltf: GLTF, a: CharacterAppearance, quality: Quality3D
         // sobrancelhas marcantes (peça própria no modelo modular): mais escuras que o cabelo
         const marcante = look.face === 'marcante' || mesh.userData.peca === 'Sobrancelhas_marcantes'
         tingirPorLuminancia(m, hexShade(hairHex, marcante ? -0.3 : -0.04), marcante ? 0.6 : 0.95)
+        m.roughness = 0.68
       } else if (n === 'Barba') {
         tingirPorLuminancia(m, hairHex, 1.1)
         m.vertexColors = true
@@ -476,45 +507,135 @@ export function buildHero(gltf: GLTF, a: CharacterAppearance, quality: Quality3D
       } else if (n === 'Cilios') {
         m.color.set('#1a120d')
       } else if (n === 'Tunica') {
-        m.color.set(look.tunic.color)
+        m.color.copy(rica(look.tunic.color))
+        m.roughness = 0.84
+        m.envMapIntensity = 0.8
         const nome = mesh.userData.peca as string
-        // no modelo modular a barra é uma peça costurada (Tunica_barra); o shader só faz as listras
-        tecidoComFaixas(m, { listra: look.tunic.stripes, barra: modular ? undefined : look.tunic.trim, bainha: modular ? -1 : BAINHA[nome] ?? -1 })
+        if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
+        // no modelo modular a barra é uma peça costurada (Tunica_barra); o shader faz as
+        // listras e o bordado central da frente (peça listrada mantém só as listras)
+        tecidoComFaixas(m, {
+          listra: look.tunic.stripes, barra: modular ? undefined : look.tunic.trim, bainha: modular ? -1 : BAINHA[nome] ?? -1,
+          bordadoCentral: modular && !look.tunic.stripes ? coresDaBarra(look.tunic.color, look.tunic.trim)[1] : undefined,
+        }, mesh.geometry.boundingBox)
       } else if (n === 'Barra') {
         // faixa bordada da gola, dos punhos e da barra: cor da barra do item (ou um tom profundo da
         // túnica com ocre) e fio do bordado em ouro claro
         const [fundo, fio] = coresDaBarra(look.tunic.color, look.tunic.trim)
         bordado(m, fundo, fio)
-        m.roughness = 0.75
+        m.roughness = 0.56
+        m.envMapIntensity = 1.1
+        m.emissive.set(fio)
+        m.emissiveIntensity = 0.07
       } else if (n === 'Costura') {
         m.color.set(corDaCostura(look.tunic.color))
+        m.roughness = 0.8
         m.alphaTest = 0.5
         m.transparent = false
       } else if (n === 'Metal') {
-        m.color.set(look.belt?.buckle ?? '#b08840')
-        m.metalness = 0.7
-        m.roughness = 0.35
+        m.color.copy(rica(look.belt?.buckle ?? '#b08840', 0.1, 0.02))
+        m.metalness = 0.88
+        m.roughness = 0.26
+        m.envMapIntensity = 1.35
+        m.emissive.set(look.belt?.buckle ?? '#b08840')
+        m.emissiveIntensity = 0.05
       } else if (n === 'Manto' && look.mantle) {
-        m.color.set(look.mantle.color)
+        m.color.copy(rica(look.mantle.color, 0.06))
+        m.roughness = 0.88
+        m.envMapIntensity = 0.75
         const nome = mesh.userData.peca as string
-        tecidoComFaixas(m, { listra: look.mantle.stripes, barra: look.mantle.trim, bainha: BAINHA[nome] ?? -1, bordas: true })
+        if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
+        tecidoComFaixas(m, {
+          listra: look.mantle.stripes, barra: look.mantle.trim, bainha: BAINHA[nome] ?? -1, bordas: true,
+          bordadoCentral: look.mantle.trim,
+        }, mesh.geometry.boundingBox)
       } else if (n === 'Couro') {
         const peca = mesh.userData.peca as string
-        m.color.set(look.belt && peca.startsWith('Cinto') ? look.belt.color : look.foot.color)
-        if (peca === 'Bolsa' || peca === 'Odre') m.color.set('#6b4423')
+        m.color.copy(rica(look.belt && peca.startsWith('Cinto') ? look.belt.color : look.foot.color, 0.08, 0.015))
+        if (peca === 'Bolsa' || peca === 'Odre') m.color.set('#7a4a26')
+        m.roughness = peca === 'Botas' ? 0.44 : 0.5
+        m.envMapIntensity = 0.95
       } else if (n === 'Corda' && look.belt) {
-        m.color.set(look.belt.color)
+        m.color.copy(rica(look.belt.color, 0.05))
+        m.roughness = 0.8
       } else if (n === 'Faixa' && look.belt) {
-        m.color.set(look.belt.color)
+        m.color.copy(rica(look.belt.color, 0.09))
+        m.roughness = 0.76
       } else if (n === 'Lenco') {
-        m.color.set(look.accessories.find((x) => x.kind === 'lenco')?.color ?? '#d9c7a0')
+        const cor = look.accessories.find((x) => x.kind === 'lenco')?.color ?? '#d9c7a0'
+        m.color.copy(rica(cor, 0.05))
+        m.roughness = 0.82
+        if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
+        tecidoComFaixas(m, { listra: hexShade(cor, -0.28), bainha: -1 }, mesh.geometry.boundingBox)
+      } else if (n === 'Folhas') {
+        m.color.set('#5f7d3a')
+        m.roughness = 0.55
+        m.envMapIntensity = 0.9
+      } else if (n === 'Madeira') {
+        m.color.set('#e0bd90')
+        m.roughness = 0.62
+        m.envMapIntensity = 0.85
+      } else if (n === 'Vime') {
+        m.color.set('#eccd96')
+        m.roughness = 0.8
+      } else if (n === 'Barro') {
+        m.color.copy(rica('#a8643a', 0.1, 0.02))
+        m.roughness = 0.8
+      } else if (n === 'Pergaminho') {
+        m.color.set('#f3e5bd')
+        m.roughness = 0.78
+      } else if (n === 'Contas') {
+        m.color.set('#a85a38')
+        m.roughness = 0.3
+        m.metalness = 0.15
+        m.envMapIntensity = 1.25
       } else if (n === 'Pele') {
         m.roughness = 0.55
         if ('sheen' in m) Object.assign(m, { sheen: 0.25 })
       }
-      if (quality === 'leve') m.envMapIntensity = 0.8
+      if (quality === 'leve') m.envMapIntensity *= 0.75
     }
   })
+
+  // Faixa tecida da testa, como no conceito: o GLB modular não tem essa peça (só o
+  // lenço, que esconde o cabelo), então ela é geometria procedural presa ao osso
+  // `head`, medida na caixa do cabelo visível. Some com lenço, capuz ou louros.
+  if (modular && !acess.includes('lenco') && !acess.includes('louros') && look.mantle?.style !== 'capuz') {
+    const cabeca = root.getObjectByName('head')
+    const cabelo = meshes.get(CABELO[look.hairStyle] ?? 'Cabelo_curto') ?? []
+    if (cabeca && cabelo.length) {
+      root.updateMatrixWorld(true)
+      const caixa = new THREE.Box3()
+      for (const m of cabelo) caixa.expandByObject(m, false)
+      if (!caixa.isEmpty()) {
+        const centro = caixa.getCenter(new THREE.Vector3())
+        const tamanho = caixa.getSize(new THREE.Vector3())
+        const recuo: Record<string, number> = { raspado: 0.062, coque: 0.088, cacheado: 0.09 }
+        const fio = coresDaBarra(look.tunic.color, look.tunic.trim)[1]
+        const mapa = faixaTecidaTexture('#7e2f35', fio).clone()
+        mapa.needsUpdate = true
+        proprias.set(mapa, mapa) // textura própria: liberada com o personagem
+        const faixa = new THREE.Mesh(
+          new THREE.TorusGeometry(1, 0.17, quality === 'alta' ? 12 : 8, quality === 'alta' ? 64 : 40),
+          new THREE.MeshStandardMaterial({ map: mapa, roughness: 0.78, envMapIntensity: quality === 'leve' ? 0.6 : 0.85 }),
+        )
+        faixa.name = 'Faixa_cabeca'
+        faixa.userData.peca = 'Faixa_cabeca'
+        faixa.castShadow = quality === 'alta'
+        faixa.scale.set(
+          THREE.MathUtils.clamp((tamanho.x / 2) * 0.74, 0.07, 0.094),
+          THREE.MathUtils.clamp((tamanho.z / 2) * 0.82, 0.068, 0.098),
+          0.13,
+        )
+        const alvo = new THREE.Vector3(centro.x, caixa.max.y - (recuo[look.hairStyle] ?? 0.045), centro.z + 0.018)
+        faixa.position.copy(cabeca.worldToLocal(alvo.clone()))
+        const giroMundo = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2 + 0.16, 0, 0.035))
+        const giroCabeca = cabeca.getWorldQuaternion(new THREE.Quaternion())
+        faixa.quaternion.copy(giroCabeca.invert().multiply(giroMundo))
+        cabeca.add(faixa)
+      }
+    }
+  }
 
   // pele: textura conforme o tom (clara, média ou escura) e ajuste fino de cor
   const tom = a.skin

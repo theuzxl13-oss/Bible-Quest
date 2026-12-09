@@ -12,3 +12,7 @@
 .bq-campo__erro { font-size: var(--fonte-14); font-weight: var(--peso-forte); color: var(--erro-atual, var(--feedback-erro-sobre-escuro)); }
 .bq-painel--leitura .bq-campo, .bq-janela .bq-campo { --rotulo-atual: var(--texto-sobre-leitura); --ajuda-atual: var(--texto-suave-sobre-leitura); --erro-atual: var(--feedback-erro-texto); }
 html[data-contrast='alto'] .bq-campo__entrada { box-shadow: none; border-color: var(--tinta); }
+/* redesign 1.0: campo escavado no pergaminho */
+.bq-campo__rotulo { font-weight: var(--peso-destaque); color: var(--rotulo-atual, var(--madeira-profunda)); }
+.bq-campo__entrada { min-height: 54px; padding: var(--esp-3) var(--esp-4); border-radius: 16px; background: var(--superficie-inset); border: var(--borda-media) solid var(--madeira-media); box-shadow: var(--sombra-inset); }
+html[data-contrast='alto'] .bq-campo__entrada { box-shadow: none; border-color: var(--tinta); }

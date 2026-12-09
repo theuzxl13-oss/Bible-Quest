@@ -25,3 +25,8 @@
   .bq-janela--folha { width: auto; max-height: 80vh; border-radius: var(--janela-raio) var(--janela-raio) 0 0; border-bottom: 0; }
 }
 html[data-contrast='alto'] .bq-janela { background: var(--pergaminho); border-color: var(--tinta); box-shadow: none; }
+/* redesign 1.0: janela de pergaminho com moldura grossa e fechar vermelho */
+.bq-janela { padding: var(--esp-5); background: var(--superficie-pergaminho-tatil); border: var(--borda-grossa) solid var(--madeira-borda); border-radius: 30px; box-shadow: var(--anel-interno), 0 10px 0 var(--madeira-borda), 0 26px 50px rgba(43, 29, 16, 0.45); }
+.bq-janela__titulo { color: var(--madeira-profunda); }
+.bq-janela__fechar { top: var(--esp-3); right: var(--esp-3); color: var(--pergaminho-inset); background: linear-gradient(180deg, var(--vermelho-vivo), var(--vermelho-profundo)); border: var(--borda-media) solid var(--vermelho-profundo); box-shadow: var(--brilho-topo), 0 4px 0 var(--vermelho-profundo); }
+html[data-contrast='alto'] .bq-janela { background: var(--pergaminho); border-color: var(--tinta); box-shadow: none; }

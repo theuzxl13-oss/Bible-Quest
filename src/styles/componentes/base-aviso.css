@@ -18,3 +18,7 @@
 .bq-aviso--alerta .bq-aviso__icone { color: var(--feedback-erro-texto); }
 .bq-aviso--demo { border-left-color: var(--ouro-700); }
 html[data-contrast='alto'] .bq-aviso { background: var(--pergaminho); border-color: var(--tinta); }
+/* redesign 1.0: aviso em pergaminho com moldura grossa */
+.bq-aviso { padding: var(--esp-4) var(--esp-5); background: var(--superficie-pergaminho-tatil); border: var(--borda-media) solid var(--madeira-borda); border-left-width: 8px; border-radius: var(--raio-placa); box-shadow: var(--anel-interno), var(--sombra-ledge-p); }
+.bq-aviso__titulo { font-weight: var(--peso-destaque); color: var(--madeira-profunda); }
+html[data-contrast='alto'] .bq-aviso { background: var(--pergaminho); border-color: var(--tinta); box-shadow: none; }

@@ -112,12 +112,14 @@ export const CenaAcampamento = forwardRef<CenaApi, Props>(function CenaAcampamen
       {em2d ? (
         <div className="camp-paint" aria-hidden="true">
           <span className="camp-paint-sun" />
+          <span className="camp-paint-clouds" />
           <span className="camp-paint-mountains" />
           <span className="camp-paint-ridge" />
           <span className="camp-paint-forest is-left" />
           <span className="camp-paint-forest is-right" />
           <span className="camp-paint-hills" />
           <span className="camp-paint-ground" />
+          <span className="camp-paint-path" />
           <span className="camp-paint-rocks" />
           <span className="camp-paint-glow" />
           <span className="camp-paint-tent" />
@@ -125,6 +127,7 @@ export const CenaAcampamento = forwardRef<CenaApi, Props>(function CenaAcampamen
           <span className="camp-paint-table" />
           <span className="camp-paint-board" />
           <span className={`camp-paint-chest ${bauPronto ? 'is-open' : ''}`} />
+          <span className="camp-paint-grass" />
           <span className="camp-paint-vignette" />
         </div>
       ) : (
@@ -153,7 +156,7 @@ export const CenaAcampamento = forwardRef<CenaApi, Props>(function CenaAcampamen
             onClick={() => onSelect(r.id)}
             aria-label={r.detalhe ? `${r.label}: ${r.detalhe}` : r.label}
           >
-            <span className="camp-label-icon" aria-hidden="true"><GameIcon name={r.icon} size={24} /></span>
+            <span className="camp-label-icon" aria-hidden="true"><GameIcon name={r.icon} size={26} /></span>
             <span className="camp-label-text">{r.label}</span>
             {r.badge ? <span className="camp-badge" aria-hidden="true">{r.badge}</span> : null}
           </button>

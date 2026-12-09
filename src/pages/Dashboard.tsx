@@ -98,28 +98,28 @@ export default function Dashboard() {
 
         <header className="camp-hud">
           <Link to="/perfil" className="hud-player" aria-label={`Perfil de ${profile!.nickname}`}>
-            <span className="hud-portrait"><PlayerCharacter size={56} portrait pose="still" /></span>
+            <span className="hud-portrait"><PlayerCharacter size={88} portrait pose="still" /></span>
             <span className="hud-player-info">
               <span className="hud-name">
                 <h1 id="home-name">{character.name}</h1>
               </span>
-              <span className="hud-level"><GameIcon name="shield" size={18} /> <span className="hud-level-texto">Nível {lp.level} · {levelTitle(lp.level)}</span></span>
-              <span className="hud-xp">
-                <ProgressBar value={lp.current} max={lp.needed} label="Progresso para o próximo nível" />
-                <span className="hud-xp-text">{lp.current} / {lp.needed} XP</span>
-              </span>
+              <span className="hud-level"><GameIcon name="shield" size={20} /> <span className="hud-level-texto">Nível {lp.level} · {levelTitle(lp.level)}</span></span>
+            </span>
+            <span className="hud-xp">
+              <ProgressBar value={lp.current} max={lp.needed} label="Progresso para o próximo nível" />
+              <span className="hud-xp-text">{lp.current} / {lp.needed} XP</span>
             </span>
           </Link>
           <div className="hud-resources">
             <span className="hud-res" aria-label={`${stars} estrelas conquistadas`} title="Estrelas das fases e desafios">
-              <span className="hud-res-icon" aria-hidden="true"><GameIcon name="star" size={30} /></span>
+              <span className="hud-res-icon" aria-hidden="true"><GameIcon name="star" size={36} /></span>
               {stars}
             </span>
             <span className="hud-res" aria-label={`Sequência de ${streak} ${streak === 1 ? 'dia' : 'dias'}`} title="Dias seguidos jogando">
-              <span className="hud-res-icon" aria-hidden="true"><GameIcon name="flame" size={30} /></span>
+              <span className="hud-res-icon" aria-hidden="true"><GameIcon name="flame" size={36} /></span>
               {streak}
             </span>
-            <Link to="/configuracoes" className="hud-settings" aria-label="Configurações"><GameIcon name="settings" size={30} /></Link>
+            <Link to="/configuracoes" className="hud-settings" aria-label="Configurações"><GameIcon name="settings" size={34} /></Link>
           </div>
         </header>
 

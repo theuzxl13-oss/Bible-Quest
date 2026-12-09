@@ -8,3 +8,9 @@
   font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: var(--fonte-18);
   color: var(--amb-texto-sobre-base); background: var(--amb-base); border: 1px solid var(--amb-moldura); border-radius: var(--raio-p);
 }
+/* redesign 1.0: sobretítulo em etiqueta e título de seção em pergaminho enrolado */
+.bq-cabecalho__sobretitulo { justify-self: start; padding: 3px 12px; border-radius: var(--raio-pilula); color: var(--madeira-profunda); background: var(--superficie-inset); border: 2px solid var(--madeira-clara); box-shadow: 0 2px 0 rgba(74, 44, 21, 0.45); }
+.bq-cabecalho__titulo { color: var(--madeira-profunda); text-shadow: 0 1px 0 rgba(255, 250, 230, 0.7); }
+.bq-cabecalho__apoio { color: var(--tinta-suave); }
+.bq-titulo-secao { padding: var(--esp-2) var(--esp-5); min-height: 48px; color: var(--madeira-profunda); background: var(--superficie-pergaminho-tatil); border: var(--borda-media) solid var(--madeira-borda); border-radius: 16px; box-shadow: var(--anel-interno), var(--sombra-ledge-p); }
+html[data-contrast='alto'] .bq-titulo-secao { background: var(--terra-900); color: var(--marfim); border-color: var(--marfim); box-shadow: none; }

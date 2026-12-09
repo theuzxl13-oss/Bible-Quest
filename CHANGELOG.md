@@ -2,11 +2,13 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
-## Redesign visual 1.0 — primeira fatia em avaliação — 09/12/2026 (versão 1.0.0, sem mudança de versão; prévia em /previa/)
+## Redesign visual 1.0 — alteração completa para prévia — 09/12/2026 (versão 1.0.0, sem mudança de versão; prévia em /previa/)
 
-- Plano por partes em `docs/planos/REDESIGN_VISUAL_1_0.md`: ordem das telas, riscos de performance/peso e separação entre CSS/UI e novos modelos 3D.
-- Sistema visual base com luz de dia, pergaminho claro, madeira tátil e cores vivas de História/Quiz; Central redesenhada (HUD, Missões, rótulos, ações e navegação) e iluminação do acampamento mais clara, sem trocar o personagem 3D nem adicionar assets.
-- Conteúdo, regras, progresso, ids e permissões inalterados. Aguardando aprovação antes de expandir, publicar no site oficial ou retomar testadores.
+- Depois de ver a primeira fatia e achar que parecia a mesma coisa, o proprietário pediu a alteração toda de uma vez, igual à imagem-conceito da Central, para visualizar no link da prévia. Esta entrada registra essa alteração completa; ela aguarda a visualização/aprovação dele e não foi publicada no site oficial nem enviada aos testadores.
+- Central recomposta na referência: câmera diurna com horizonte alto, personagem em destaque, tenda listrada, fogueira, mesa da Biblioteca com livros/pergaminhos, placa do Desafio diário, baú de Recompensas, pinheiros, colinas, montanhas, caminho e grama — tudo em geometria/materiais procedurais, sem asset binário novo e sem usar a imagem-conceito como tela. HUD grande em pergaminho, Missões em pergaminho enrolado, rótulos em plaquinhas de madeira, ações História/Continuar/Quiz grandes e navegação inferior em madeira; o cenário 2D de reserva segue a mesma composição.
+- Personagem: iluminação/enquadramento mais próximos e quentes, materiais e cores mais ricos, bordado central dourado na túnica, faixa tecida de testa procedural e versão 2D refeita no mesmo estilo, preservando personalização, itens, animações e versões leve/2D. Limite registrado no plano: rosto, olhos e proporções são do GLB atual (olhos pintados na textura, corpo em peça única); igualar o rosto da imagem-conceito exige modelo 3D novo.
+- Jogo todo no mesmo sistema: boas-vindas/identificação/criação/guarda-roupa, mapas de História e Quiz, fase/cena/perguntas/resultado/recompensas, Biblioteca, Perfil, Conquistas, Diário, Estatísticas, configurações e telas de apoio em pergaminho/madeira tátil, História verde, Quiz azul e Continuar laranja.
+- Conteúdo bíblico, regras, progresso, ids, rotas, permissões, offline, foco, alto contraste, redução de movimento e áreas de toque preservados. Nenhuma biblioteca ou textura grande nova.
 
 ## Contexto completo do projeto — 07/12/2026 (versão 1.0.0, sem mudança de versão)
 
