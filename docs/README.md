@@ -23,7 +23,7 @@ Planos, auditorias e relatórios das etapas anteriores. A pasta `relatorios/` gu
 | --- | --- |
 | [`planos/PLANO-v0.4.md`](planos/PLANO-v0.4.md) | Plano da v0.4: personagem por itens, mapas e progressão |
 | [`planos/PROXIMOS-PASSOS-3D.md`](planos/PROXIMOS-PASSOS-3D.md) | Caminho gratuito para o estilo de filme de animação 3D |
-| [`planos/REDESIGN_VISUAL_1_0.md`](planos/REDESIGN_VISUAL_1_0.md) | Redesign visual 1.0 por partes: plano, primeira fatia (base + Central) e critérios de aprovação |
+| [`planos/REDESIGN_VISUAL_1_0.md`](planos/REDESIGN_VISUAL_1_0.md) | Redesign visual 1.0 por partes: plano, alteração completa, personagem procedural, site público de apresentação (modo `site`/Cloudflare Pages) e critérios de aprovação |
 | [`planos/ETAPA_2_DECISOES_OFICIAIS.md`](planos/ETAPA_2_DECISOES_OFICIAIS.md) | Etapa 2: decisões oficiais depois do diagnóstico (nomes da navegação, personalidade de cada área, páginas do livro e da fase, mapas em 2D, Central intocada) |
 | [`planos/PUBLICACAO-E-BACKUP.md`](planos/PUBLICACAO-E-BACKUP.md) | Etapa 1: ponto de retorno (tag `v0.16.1`), estratégia de publicação pelo `main`, histórico da falha e limitações |
 | [`planos/EDITOR-3D-PLANO.md`](planos/EDITOR-3D-PLANO.md) | Editor de personagens modular: análise, arquitetura e modelos necessários |

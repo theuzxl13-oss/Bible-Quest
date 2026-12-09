@@ -154,6 +154,8 @@ npm run dev
 | `npm run build` | Gera a versão de produção em `dist/` |
 | `npm run preview` | Serve a versão de produção localmente |
 | `npm run build:android` | Gera a versão do aplicativo Android em `dist/` (modo `android`) |
+| `npm run build:site` | Gera o site público de apresentação jogável em `dist/` (modo `site`, para a Cloudflare Pages) |
+| `npm run build:previa` | Gera a prévia de desenvolvimento em `dist/` (modo `previa`) |
 | `npm run android:sync` | Gera a versão do aplicativo e copia para o projeto Android (`npx cap sync android`) |
 
 ## Organização das pastas
@@ -270,6 +272,10 @@ Configuração do GitHub:
 - Em **Settings → Environments → github-pages → Deployment branches and tags**, o ramo `main` precisa estar liberado. Recomendado: deixar só o `main`.
 
 O build usa `base: './'` e `HashRouter`, então funciona em qualquer subpasta.
+
+## Site público de apresentação (Cloudflare Pages)
+
+O modo `site` (`npm run build:site`) gera em `dist/` a página pública de apresentação do Bible Quest no mesmo código do jogo: a raiz abre a apresentação (hero com o personagem 3D, modos História e Quiz, como funciona, galeria com artes existentes, aviso de Android em breve sem link de loja, contato `questbible01@gmail.com`, rodapé Kzann Tech e link para a Política de Privacidade) e o botão **Jogar agora** entra no fluxo atual do jogo no navegador. Projeto Cloudflare Pages `bible-quest` (`https://bible-quest-8ja.pages.dev/`), aguardando o primeiro deployment e a conferência do proprietário — sem aprovação final registrada. Configuração para a Cloudflare Pages: comando de build `npm run build:site`, diretório de saída `dist`. Os builds padrão, de prévia e Android mantêm a entrada atual do jogo (sem a apresentação) e não incluem o chunk do site.
 
 ## Aplicativo Android
 

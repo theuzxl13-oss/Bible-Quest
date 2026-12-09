@@ -1,0 +1,442 @@
+/* Site público de apresentação (build `site` / Cloudflare Pages).
+   Mesma linguagem do jogo: céu claro, pergaminho, madeira tátil e botões
+   grandes. Só tokens de cor; o alto contraste achata as superfícies. */
+
+.site-home {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--terra-900);
+  color: var(--texto-sobre-escuro);
+}
+
+.site-home .container { max-width: 1180px; }
+.site-home h1, .site-home h2, .site-home h3 { text-wrap: balance; }
+.site-home p { text-wrap: pretty; }
+
+/* ---------- topo ---------- */
+.site-topo {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topo);
+  background: var(--superficie-madeira);
+  border-bottom: 3px solid var(--borda-madeira);
+  box-shadow: var(--elevacao-1);
+}
+.site-topo-inner {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+}
+.site-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: var(--marfim);
+  font-family: var(--legado-font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-marca-selo {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--ouro-300);
+  background: var(--terra-900);
+  border: 2px solid var(--ouro-500);
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: var(--raio-pilula);
+  color: var(--marfim);
+  font-weight: 700;
+  text-decoration: none;
+}
+.site-nav a:hover { background: rgba(244, 234, 210, 0.14); }
+.site-topo-jogar { min-height: 48px; white-space: nowrap; }
+
+/* ---------- hero ---------- */
+.site-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(34px, 6vw, 72px) 0 clamp(42px, 7vw, 84px);
+}
+.site-hero .av-fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.site-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+.site-hero-texto {
+  padding: clamp(24px, 4vw, 42px);
+  border: 3px solid var(--borda-leitura);
+  border-radius: 26px;
+  background: var(--superficie-leitura);
+  color: var(--texto-sobre-leitura);
+  box-shadow: var(--elevacao-3), var(--brilho-interno);
+}
+.site-selo, .site-eyebrow {
+  margin: 0 0 10px;
+  color: var(--ouro-700);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.site-hero h1 {
+  margin: 0;
+  color: var(--terra-800);
+  font-family: var(--legado-font-display);
+  font-size: clamp(3.2rem, 8vw, 6.4rem);
+  line-height: 0.95;
+}
+.site-chamada {
+  margin: 16px 0 0;
+  color: var(--terra-700);
+  font-family: var(--legado-font-serif);
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.site-lead {
+  max-width: 62ch;
+  margin: 18px 0 0;
+  color: var(--texto-suave-sobre-leitura);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+.site-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.site-cta { min-height: 58px; padding-inline: 28px; font-size: 1.08rem; }
+.site-btn-claro {
+  min-height: 58px;
+  color: var(--terra-800);
+  background: var(--marfim);
+  border: 2px solid var(--borda-leitura);
+  box-shadow: 0 4px 0 var(--ouro-700);
+}
+.site-btn-claro:hover { color: var(--terra-900); filter: brightness(1.04); }
+.site-selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.site-selos li {
+  padding: 7px 12px;
+  border: 1px solid var(--borda-leitura);
+  border-radius: var(--raio-pilula);
+  background: rgba(255, 248, 220, 0.58);
+  color: var(--terra-700);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.site-hero-cena {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 0;
+}
+.site-hero-cena .character { max-width: 100%; }
+.site-placa-personagem {
+  display: grid;
+  gap: 2px;
+  max-width: 100%;
+  margin-bottom: -12px;
+  padding: 10px 18px;
+  border: 2px solid var(--ouro-500);
+  border-radius: 14px;
+  background: var(--superficie-madeira);
+  color: var(--marfim);
+  text-align: center;
+  box-shadow: var(--elevacao-2);
+  transform: rotate(-1.5deg);
+}
+.site-placa-personagem span {
+  color: var(--ouro-300);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.site-placa-personagem strong { font-family: var(--legado-font-display); }
+
+/* ---------- seções ---------- */
+.site-secao { padding: clamp(52px, 8vw, 92px) 0; }
+.site-secao h2, .site-final h2 {
+  margin: 0 0 28px;
+  font-family: var(--legado-font-display);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.05;
+}
+.site-secao .site-eyebrow, .site-final .site-eyebrow { color: var(--ouro-300); }
+.site-modos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.site-modo {
+  padding: clamp(24px, 4vw, 38px);
+  border: 3px solid var(--ouro-500);
+  border-radius: 24px;
+  background: var(--superficie-leitura);
+  color: var(--texto-sobre-leitura);
+  box-shadow: var(--elevacao-2), var(--brilho-interno);
+}
+.site-modo-historia { border-top: 14px solid var(--floresta-500); }
+.site-modo-quiz { border-top: 14px solid var(--azul-500); }
+.site-modo-icone {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 18px;
+  border: 2px solid var(--borda-leitura);
+  border-radius: 20px;
+  background: var(--marfim);
+}
+.site-modo-etiqueta {
+  margin: 0 0 6px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.site-modo-historia .site-modo-etiqueta { color: var(--floresta-700); }
+.site-modo-quiz .site-modo-etiqueta { color: var(--azul-700); }
+.site-modo h3 {
+  margin: 0 0 12px;
+  font-family: var(--legado-font-display);
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+}
+.site-modo p, .site-modo li { line-height: 1.65; }
+.site-modo p { color: var(--texto-suave-sobre-leitura); }
+.site-modo ul { margin: 18px 0 0; padding-left: 1.25rem; }
+.site-modo li + li { margin-top: 6px; }
+
+.site-secao-clara {
+  background: var(--superficie-leitura);
+  color: var(--texto-sobre-leitura);
+}
+.site-secao-clara .site-eyebrow { color: var(--ouro-700); }
+.site-como-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+  gap: clamp(28px, 6vw, 72px);
+  align-items: start;
+}
+.site-passos {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-passos li {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 20px;
+  border: 2px solid var(--borda-leitura);
+  border-radius: 20px;
+  background: rgba(255, 248, 220, 0.55);
+}
+.site-passos li > span {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 2px solid var(--ouro-300);
+  border-radius: 50%;
+  background: var(--superficie-madeira);
+  color: var(--marfim);
+  font-family: var(--legado-font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.site-passos h3 { margin: 2px 0 6px; font-size: 1.25rem; }
+.site-passos p { margin: 0; color: var(--texto-suave-sobre-leitura); line-height: 1.6; }
+.site-android {
+  padding: clamp(24px, 4vw, 36px);
+  border: 3px solid var(--ouro-500);
+  border-radius: 24px;
+  background: var(--superficie-madeira);
+  color: var(--marfim);
+  box-shadow: var(--elevacao-2);
+}
+.site-android-selo {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 6px 12px;
+  border-radius: var(--raio-pilula);
+  background: var(--ouro-300);
+  color: var(--terra-900);
+  font-weight: 800;
+}
+.site-android h3 {
+  margin: 0 0 12px;
+  font-family: var(--legado-font-display);
+  font-size: 1.8rem;
+}
+.site-android p { line-height: 1.65; }
+.site-android .site-cta { margin-top: 12px; }
+
+.site-galeria {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.site-galeria-item {
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid var(--borda-madeira);
+  border-radius: 22px;
+  background: var(--superficie-leitura);
+  color: var(--texto-sobre-leitura);
+  box-shadow: var(--elevacao-2);
+}
+.site-galeria-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.site-galeria-item figcaption { display: grid; gap: 6px; padding: 18px; }
+.site-galeria-item strong { font-family: var(--legado-font-display); font-size: 1.15rem; }
+.site-galeria-item span { color: var(--texto-suave-sobre-leitura); line-height: 1.55; }
+
+.site-final {
+  padding: clamp(48px, 7vw, 76px) 0;
+  background: var(--superficie-madeira);
+  border-top: 3px solid var(--borda-madeira);
+}
+.site-final-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.site-final h2 { margin-bottom: 12px; }
+.site-final p { max-width: 62ch; line-height: 1.65; }
+.site-final .site-cta { flex: 0 0 auto; }
+
+/* ---------- rodapé ---------- */
+.site-rodape {
+  padding: 34px 0 42px;
+  background: var(--terra-900);
+  border-top: 1px solid var(--borda-madeira);
+}
+.site-rodape-inner {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 28px;
+}
+.site-rodape p { margin: 6px 0 0; color: var(--marfim-suave); line-height: 1.55; }
+.site-rodape .site-rodape-marca {
+  margin: 0;
+  color: var(--ouro-300);
+  font-family: var(--legado-font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.site-rodape nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 18px;
+}
+.site-rodape nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  color: var(--marfim);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.site-rodape nav a:hover { color: var(--ouro-300); }
+
+/* ---------- responsivo ---------- */
+@media (max-width: 860px) {
+  .site-nav { display: none; }
+  .site-topo-jogar { margin-left: auto; }
+  .site-hero-grid, .site-como-grid { grid-template-columns: minmax(0, 1fr); }
+  .site-hero-cena { order: -1; }
+  .site-hero-cena .character { transform: scale(0.86); margin-block: -26px; }
+  .site-modos, .site-galeria { grid-template-columns: minmax(0, 1fr); }
+  .site-final-inner, .site-rodape-inner { flex-direction: column; align-items: stretch; }
+  .site-final .site-cta { align-self: flex-start; }
+  .site-rodape nav { justify-content: flex-start; }
+}
+@media (max-width: 480px) {
+  .site-topo-inner { gap: 10px; }
+  .site-marca { font-size: 1.05rem; }
+  .site-marca-selo { width: 38px; height: 38px; }
+  .site-topo-jogar { padding-inline: 14px; }
+  .site-hero { padding-top: 24px; }
+  .site-hero-texto { padding: 24px 20px; border-radius: 22px; }
+  .site-acoes { flex-direction: column; align-items: stretch; }
+  .site-acoes .btn { justify-content: center; width: 100%; }
+  .site-passos li { grid-template-columns: 46px minmax(0, 1fr); padding: 16px; }
+  .site-passos li > span { width: 46px; height: 46px; }
+  .site-final .site-cta { width: 100%; justify-content: center; }
+}
+
+/* ---------- alto contraste ---------- */
+html[data-contrast='alto'] .site-home,
+html[data-contrast='alto'] .site-rodape { background: var(--terra-900); }
+html[data-contrast='alto'] .site-topo,
+html[data-contrast='alto'] .site-final,
+html[data-contrast='alto'] .site-android,
+html[data-contrast='alto'] .site-placa-personagem {
+  background: var(--terra-900);
+  border-color: var(--marfim);
+  box-shadow: none;
+}
+html[data-contrast='alto'] .site-hero .av-fundo { display: none; }
+html[data-contrast='alto'] .site-hero { background: var(--terra-900); }
+html[data-contrast='alto'] .site-hero-texto,
+html[data-contrast='alto'] .site-modo,
+html[data-contrast='alto'] .site-secao-clara,
+html[data-contrast='alto'] .site-galeria-item {
+  background: var(--pergaminho);
+  border-color: var(--tinta);
+  box-shadow: none;
+}
+html[data-contrast='alto'] .site-passos li,
+html[data-contrast='alto'] .site-selos li,
+html[data-contrast='alto'] .site-modo-icone {
+  background: var(--pergaminho);
+  border-color: var(--tinta);
+}
+html[data-contrast='alto'] .site-home :is(.site-lead, .site-modo p, .site-passos p, .site-galeria-item span) {
+  color: var(--tinta);
+}
+html[data-contrast='alto'] .site-rodape p { color: var(--marfim); }

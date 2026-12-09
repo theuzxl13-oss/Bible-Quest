@@ -37,6 +37,9 @@ import { ANDROID } from './plataforma'
 // No aplicativo Android o painel administrativo (protótipo sem autenticação) não existe:
 // nem a rota nem o módulo entram no pacote.
 const Admin = __ANDROID__ ? () => null : lazy(() => import('./admin/AdminApp'))
+// Site público de apresentação: só entra no build `site` (Cloudflare Pages).
+// Na prévia, no Android e no build padrão, a raiz continua sendo o jogo.
+const SiteHome = __SITE__ ? lazy(() => import('./pages/SiteHome')) : () => null
 
 function RequireProfile({ children, character = true }: { children: React.ReactNode; character?: boolean }) {
   const { profile } = useGame()
@@ -82,8 +85,18 @@ export default function App() {
       <ScrollToTop />
       <VigiaCentral />
       <Routes>
+        {__SITE__ && (
+          <Route
+            index
+            element={
+              <Suspense fallback={<p className="container section">Carregando o Bible Quest…</p>}>
+                <SiteHome />
+              </Suspense>
+            }
+          />
+        )}
         <Route element={<Layout />}>
-          <Route index element={<Welcome />} />
+          {!__SITE__ && <Route index element={<Welcome />} />}
           <Route path="boas-vindas" element={<Welcome />} />
           <Route path="entrar" element={<Login />} />
           <Route path="personagem" element={<RequireProfile character={false}><CharacterBase /></RequireProfile>} />

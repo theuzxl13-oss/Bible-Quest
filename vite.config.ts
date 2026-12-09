@@ -50,18 +50,44 @@ function htmlDaPrevia(): Plugin {
   }
 }
 
+/**
+ * Site público de apresentação (`vite build --mode site`, Cloudflare Pages).
+ * A raiz abre a página de apresentação e "Jogar agora" entra no mesmo jogo;
+ * prévia, Android e build padrão mantêm a entrada atual. Só os metadados de
+ * apresentação/compartilhamento mudam no HTML.
+ */
+function htmlDoSite(): Plugin {
+  const descricao = 'Bible Quest — jogo bíblico educativo da Kzann Tech. Crie seu personagem, explore a História e desafie-se no Quiz, direto no navegador.'
+  return {
+    name: 'bible-quest-html-site',
+    transformIndexHtml: (html) =>
+      html
+        .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${descricao}" />`)
+        .replace(
+          '</head>',
+          `    <meta property="og:type" content="website" />\n    <meta property="og:title" content="Bible Quest — Uma jornada pelas Escrituras" />\n    <meta property="og:description" content="${descricao}" />\n    <meta name="twitter:card" content="summary" />\n  </head>`,
+        ),
+  }
+}
+
 // base './' faz o build funcionar em qualquer subdiretório (ex.: GitHub Pages
 // em https://<usuario>.github.io/Bible-Quest/) e também dentro de um WebView
 // Android (Capacitor). As rotas usam HashRouter, então não há 404 em links diretos.
 export default defineConfig(({ mode }) => {
   const android = mode === 'android'
   const previa = mode === 'previa'
+  const site = mode === 'site'
   return {
     base: './',
-    plugins: android ? [react(), htmlDoAplicativo()] : previa ? [react(), htmlDaPrevia()] : [react()],
-    // __ANDROID__ e __PREVIA__ são constantes de compilação: no build do site valem false e
-    // o código exclusivo do aplicativo (e o prefixo da prévia) sai do pacote.
-    define: { __VERSAO__: JSON.stringify(versao), __ANDROID__: JSON.stringify(android), __PREVIA__: JSON.stringify(previa) },
+    plugins: android ? [react(), htmlDoAplicativo()] : previa ? [react(), htmlDaPrevia()] : site ? [react(), htmlDoSite()] : [react()],
+    // __ANDROID__, __PREVIA__ e __SITE__ são constantes de compilação: fora dos
+    // respectivos modos valem false e o código exclusivo sai do pacote.
+    define: {
+      __VERSAO__: JSON.stringify(versao),
+      __ANDROID__: JSON.stringify(android),
+      __PREVIA__: JSON.stringify(previa),
+      __SITE__: JSON.stringify(site),
+    },
     build: {
       target: 'es2022',
       assetsInlineLimit: 2048,

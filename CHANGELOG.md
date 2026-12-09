@@ -2,6 +2,13 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
+## Site público de apresentação jogável — 09/12/2026 (versão 1.0.0, sem mudança de versão; modo `site`, aguardando deployment/conferência)
+
+- Novo modo de build `site` (`npm run build:site`, constante `__SITE__`): só nele a raiz abre a página pública de apresentação em pt-BR, no visual pergaminho/madeira do redesign, com hero e personagem 3D procedural reaproveitado (personagem salvo ou preset original), botão **Jogar agora** para o fluxo atual do jogo, seções dos modos História e Quiz, como funciona/personagem personalizável, galeria com imagens existentes, aviso de app Android em breve sem link falso de loja, contato `questbible01@gmail.com`, rodapé Kzann Tech e link para a Política de Privacidade existente. Metadados Open Graph/Twitter básicos só no HTML do modo `site`.
+- Arquitetura segura: builds padrão, prévia e Android mantêm a entrada atual do jogo e não incluem o chunk/CSS do site (conferido nos quatro builds); HashRouter, armazenamento, progresso, rotas, ids, conteúdo, acessibilidade, alto contraste e redução de movimento preservados. Nenhum binário novo e sem embutir a imagem-conceito.
+- Cloudflare Pages: projeto `bible-quest` (`https://bible-quest-8ja.pages.dev/`) aguardando o primeiro deployment; comando de build `npm run build:site`, saída `dist`. Sem aprovação final do proprietário registrada para o site.
+- Validação verde: typecheck; suíte completa com 394 testes aprovados e 2 ignorados (34 arquivos, incluindo `src/test/site.test.tsx`); builds `build`, `build:previa`, `build:android` e `build:site` verdes (aviso já conhecido de chunk acima de 700 kB). `dist` do site: 17.543.550 bytes (16,73 MiB), 112 arquivos. Capturas mobile (412×915) e desktop (1440×900) da página inicial e do clique em **Jogar agora** conferidas fora do repositório em `conceitos-visuais/site-apresentacao/` (personagem em WebGL, sem rolagem lateral).
+
 ## Redesign visual 1.0 — personagem novo procedural — 09/12/2026 (versão 1.0.0, sem mudança de versão; prévia em /previa/)
 
 - Fase seguinte à alteração completa abaixo: o personagem passa a ser **100% procedural** e é a fonte principal do visual. `montar()` sempre usa `buildCharacter` (qualidades alta/leve) e `modeloEmUso = 'procedural'`; **nenhum GLB é mais carregado em runtime**. Os arquivos GLB legados continuam no repositório e são copiados de `public/` para `dist/models/personagem/` a cada build — removê-los é decisão separada. Com isso cai o limite registrado na entrada abaixo (rosto/proporções presos ao GLB).

@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build",
     "build:android": "tsc -b && vite build --mode android",
     "build:previa": "tsc -b && vite build --mode previa",
+    "build:site": "tsc -b && vite build --mode site",
     "android:sync": "npm run build:android && cap sync android",
     "preview": "vite preview",
     "typecheck": "tsc -b",

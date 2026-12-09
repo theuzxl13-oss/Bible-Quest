@@ -53,7 +53,7 @@ export function Layout() {
       </a>
       <header className="topbar">
         <div className="topbar-inner container">
-          <Link to={profile ? '/painel' : '/'} className="brand" aria-label="Bible Quest — página inicial">
+          <Link to={__SITE__ ? '/' : profile ? '/painel' : '/'} className="brand" aria-label="Bible Quest — página inicial">
             <span className="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 4v24M9 11h14" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" strokeWidth="1.2" opacity=".55" /></svg>
             </span>
