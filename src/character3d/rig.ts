@@ -25,7 +25,7 @@ export type Quality3D = 'alta' | 'leve'
 
 const HIP = 0.6
 /** Escala da raiz: leva o corpo interno (≈1,31) à altura visual de ≈1,73. */
-const ESCALA = 1.22
+const ESCALA = 1.30
 
 interface Joints {
   body: THREE.Group
@@ -72,14 +72,14 @@ const tomPele = (hex: string) => {
   const c = new THREE.Color(hex)
   const hsl = c.getHSL({ h: 0, s: 0, l: 0 })
   // aquece e satura de leve; tons claros descem um ponto (sem estourar pálidos na luz)
-  c.offsetHSL(-0.004, hsl.s * 0.12 + 0.015, hsl.l > 0.55 ? -0.018 : -0.006)
+  c.offsetHSL(-0.004, hsl.s * 0.05, hsl.l > 0.55 ? 0.055 : 0.02)
   return `#${c.getHexString()}`
 }
 // Cabelo escuro no 3D: aprofunda os castanhos escuros (o padrão da referência
 // é quase preto, liso e com brilho); claros, ruivos e grisalhos ficam como estão.
 const tomCabelo = (hex: string) => {
   const hsl = new THREE.Color(hex).getHSL({ h: 0, s: 0, l: 0 })
-  return hsl.l < 0.36 ? hexShade(hex, 0.016, 0.045) : hex
+  return hsl.l < 0.36 ? hexShade(hex, 0.028, 0.055) : hex
 }
 
 export function buildCharacter(a: CharacterAppearance, quality: Quality3D): Rig {
@@ -106,12 +106,12 @@ export function buildCharacter(a: CharacterAppearance, quality: Quality3D): Rig 
   const skinFace = M({ map: skinTexture(look.skin, { freckles: look.face === 'sardas', female, beard: look.beard !== 'nenhuma', hair: look.hair }), ...sss })
   const skin = M({ color: look.skin, ...sss })
   const eye = M({ map: eyeTexture(irisDe(look, a)), roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05 })
-  const browMat = new THREE.MeshStandardMaterial({ color: hexShade(look.hair, -0.02), roughness: 0.9 })
+  const browMat = new THREE.MeshStandardMaterial({ color: hexShade(look.hair, -0.10), roughness: 0.9 })
   const lash = new THREE.MeshStandardMaterial({ color: '#1a120d', roughness: 0.8 })
   const mouth = new THREE.MeshStandardMaterial({ color: '#4a1f1a', roughness: 0.7 })
   const teeth = new THREE.MeshStandardMaterial({ color: '#f1ead8', roughness: 0.4 })
-  const blush = new THREE.MeshStandardMaterial({ color: '#dd7f6e', roughness: 0.9, transparent: true, opacity: female ? 0.26 : 0.12, depthWrite: false })
-  const hairMat = M({ map: hairTexture(look.hair), bumpMap: hairBump(), bumpScale: 0.18, roughness: 0.42, sheen: 0.7, sheenColor: new THREE.Color(hexShade(look.hair, 0.18)), sheenRoughness: 0.32, side: THREE.DoubleSide })
+  const blush = new THREE.MeshStandardMaterial({ color: '#dd7f6e', roughness: 0.9, transparent: true, opacity: female ? 0.40 : 0.22, depthWrite: false })
+  const hairMat = M({ map: hairTexture(look.hair), bumpMap: hairBump(), bumpScale: 0.05, roughness: 0.42, sheen: 0.7, sheenColor: new THREE.Color(hexShade(look.hair, 0.18)), sheenRoughness: 0.32, side: THREE.DoubleSide })
   const cloth = (color: string, opt: { stripes?: string; trim?: string; edges?: boolean }) => {
     // acabamento de animação: cor viva vira tom empoeirado (roxo → lilás)
     const suave = tomSuave(color)
@@ -199,8 +199,8 @@ export function buildCharacter(a: CharacterAppearance, quality: Quality3D): Rig 
   const nailMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(look.skin).lerp(new THREE.Color('#f3d9c8'), 0.55), roughness: 0.35 })
   const face: FaceParts = buildFace(
     female,
-    { skin: skinFace, eye, brow: browMat, lash, mouth, teeth, lip: lipMat, crease, blush, nose: skin },
-    marcante ? 0.0056 : female ? 0.0048 : 0.0046,
+    { skin, eye, brow: browMat, lash, mouth, teeth, lip: lipMat, crease, blush, nose: skin },
+    marcante ? 0.007 : female ? 0.0065 : 0.006,
     leve,
     marcante,
   )

@@ -58,3 +58,7 @@ O proprietário aprovou a direção com “ficou top”, mas corrigiu que ainda 
 - **Validação:** typecheck verde; suíte completa 398 aprovados, 2 ignorados, 34 arquivos; `build:previa` 17.795.750 bytes/118 arquivos; `build:site` 17.815.344 bytes/119 arquivos. Capturas WebGL reais (SwiftShader) em `conceitos-visuais/fidelidade-conceito/` fora do repositório.
 - **Limites honestos:** ainda não é 100% igual à imagem gerada. O personagem é deformação do modelo modular existente, não escultura nova: rosto/cabelo/colete seguem estilizados e menos refinados que a referência. Props são geometria gerada por script, não escultura de artista. Falta conferência do proprietário no aparelho e medição de performance; sem aprovação final, publicação oficial, novo AAB ou testadores.
 - **Publicação dos binários:** snapshot GitHub só aceita texto; os GLB precisam ir por commit Git normal/upload binário ou serem regenerados pelos scripts. O build da Cloudflare já inclui os GLB de `public/models/`.
+
+## Personagem refeito (feminino e masculino) — 09/12/2026
+
+Proprietário aprovou acampamento/UI e rejeitou só o personagem GLB, pedindo o da print nos dois corpos. Personagem de geometria própria refinado volta a ser a fonte (`modeloEmUso='procedural'`): olhos maiores/brilhantes, pele clara quente, cabelo liso volumoso, faixa larga, tranças grossas, bolsa maior. Capturas dos dois corpos em `conceitos-visuais/personagem-print/`. Sem aprovação final; não é 100% igual à imagem gerada.

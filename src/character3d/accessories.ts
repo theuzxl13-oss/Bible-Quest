@@ -122,13 +122,13 @@ export function buildAccessories(items: AccessoryItem[], female: boolean, qualit
         const r = tunicRadius(hy, female)
         const bagPos = new THREE.Vector3(-(r * TUNIC_X * 0.86), hy, r * TUNIC_Z * 0.55 + 0.04)
         if (it.kind === 'bolsa') {
-          const corpo = new THREE.Mesh(roundedBox(0.046, 0.045, 0.017, leve ? 18 : 28, leve ? 12 : 20), leather)
+          const corpo = new THREE.Mesh(roundedBox(0.062, 0.058, 0.024, leve ? 18 : 28, leve ? 12 : 20), leather)
           corpo.position.copy(bagPos)
           corpo.rotation.y = -0.55
           corpo.rotation.z = 0.04
           g.add(corpo)
           // aba que fecha a bolsa, com fecho de metal
-          const flap = new THREE.Mesh(roundedBox(0.048, 0.021, 0.019, leve ? 16 : 24, leve ? 10 : 16), leatherDark)
+          const flap = new THREE.Mesh(roundedBox(0.064, 0.027, 0.026, leve ? 16 : 24, leve ? 10 : 16), leatherDark)
           flap.position.copy(bagPos).add(new THREE.Vector3(-0.002, 0.034, 0.002))
           flap.rotation.y = -0.55
           g.add(flap)

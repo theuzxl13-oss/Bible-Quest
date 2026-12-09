@@ -18,7 +18,7 @@ export const HEAD_H = 0.235
 export function headShape(u: THREE.Vector3, female: boolean, out = new THREE.Vector3(), marcante = false) {
   const { x, y, z } = u
   // crânio largo e redondo; queixo curto e suave (sem mandíbula adulta)
-  let X = x * (female ? 0.88 : 0.84)
+  let X = x * (female ? 0.81 : 0.79)
   const Y = y * (female ? 0.94 : 0.97)
   let Z = z * 0.84
   const jaw = smoothstep(0.02, -0.95, y)
@@ -26,7 +26,7 @@ export function headShape(u: THREE.Vector3, female: boolean, out = new THREE.Vec
   X *= 1 - (marcante ? 0.14 : female ? 0.19 : 0.17) * jaw
   if (z > 0) Z += 0.026 * jaw * smoothstep(0.3, 1, z)
   // bochechas cheias e redondas, o traço principal do rosto da referência
-  X *= 1 + 0.12 * gauss(x, y, 0, -0.28, 2, 0.38)
+  X *= 1 + 0.07 * gauss(x, y, 0, -0.28, 2, 0.38)
   // testa ampla e lisa, sem saliência sobre as sobrancelhas
   if (z > 0) Z -= 0.012 * gauss(x, y, 0, 0.52, 0.55, 0.3) * smoothstep(0.2, 0.9, z)
   if (z < 0) Z *= 1 - 0.3 * smoothstep(-0.15, -0.95, y)
@@ -94,16 +94,16 @@ export function buildFace(
   const brows: THREE.Object3D[] = []
   // olhos grandes, amendoados e vivos, como na referência: íris larga com
   // brilho na textura, linha de cílios macia que afina nos cantos
-  const eyeR = female ? 0.048 : 0.045
+  const eyeR = female ? 0.052 : 0.050
   const seg = leve ? 22 : 34
   for (const s of [-1, 1]) {
-    const p = facePoint(0.32 * s, -0.02, female, marcante)
+    const p = facePoint(0.335 * s, 0.01, female, marcante)
     const eyeGroup = new THREE.Group()
     eyeGroup.position.set(p.x, p.y, p.z - 0.006)
     eyeGroup.rotation.y = s * 0.06
     eyeGroup.rotation.z = s * 0.02
     const ball = new THREE.Mesh(backSeamSphere(eyeR, seg, Math.round(seg * 0.72)), mats.eye)
-    ball.scale.set(0.95, 1.12, 0.62)
+    ball.scale.set(1.0, 1.12, 0.60)
     eyeGroup.add(ball)
     // pálpebra superior (gira para piscar): cobre só o topo do olho aberto
     const lidPivot = new THREE.Group()

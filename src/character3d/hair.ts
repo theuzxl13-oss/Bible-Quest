@@ -27,10 +27,10 @@ interface StyleSpec {
 
 const SPECS: Record<HairStyle, StyleSpec> = {
   raspado: { line: HAIRLINE_SHORT, thick: 0.022, ridges: 0 },
-  curto: { line: HAIRLINE_SHORT, thick: 0.18, ridges: 0.018 },
+  curto: { line: HAIRLINE_SHORT, thick: 0.165, ridges: 0.006 },
   ondulado: { line: HAIRLINE_LONG, thick: 0.205, ridges: 0.02 },
   longo: { line: HAIRLINE_LONG, thick: 0.2, ridges: 0.016 },
-  tranca: { line: HAIRLINE_TRANCA, thick: 0.19, ridges: 0.014 },
+  tranca: { line: HAIRLINE_TRANCA, thick: 0.165, ridges: 0.005 },
   coque: { line: HAIRLINE_BACK, thick: 0.17, ridges: 0.014 },
   cacheado: { line: HAIRLINE_SHORT, thick: 0.34, ridges: 0, lumpy: true },
 }
@@ -55,7 +55,7 @@ function shellAt(u: THREE.Vector3, style: HairStyle, thickMul: number) {
     t -= 0.055 * gauss(u.x, u.y, 0, 0.85, 0.055, 0.5) * topo
     t += 0.042 * (gauss(u.x, u.y, 0.42, 0.72, 0.3, 0.34) + gauss(u.x, u.y, -0.42, 0.72, 0.3, 0.34)) * topo
     // laterais que descem lisas junto ao rosto, emoldurando as bochechas
-    t += 0.055 * gauss(Math.abs(u.x), u.y, 0.92, -0.02, 0.18, 0.5)
+    t += 0.022 * gauss(Math.abs(u.x), u.y, 0.92, -0.02, 0.18, 0.5)
   }
   return { m, t: Math.max(0.012, t) * thickMul }
 }
@@ -84,7 +84,7 @@ export function buildHair(style: HairStyle, female: boolean, mat: THREE.Material
     })
   })
   g.add(new THREE.Mesh(geo, mat))
-  if (!opts.covered && style !== 'raspado' && style !== 'cacheado') {
+  if (!opts.covered && style !== 'raspado' && style !== 'cacheado' && style !== 'tranca' && style !== 'curto') {
     g.add(new THREE.Mesh(memoGeo(`mechas|${style}|${female}|${leve}|${marcante}`, () => capLocks(style, female, leve, marcante)), opts.lockMat ?? mat))
   }
   if (!opts.covered && (style === 'longo' || style === 'ondulado')) {
@@ -227,11 +227,11 @@ function braids(mat: THREE.Material, tieMat?: THREE.Material, leve = false) {
       new THREE.Vector3(side * 0.182, -0.08, 0.05),
       new THREE.Vector3(side * 0.174, -0.165, 0.1),
       new THREE.Vector3(side * 0.162, -0.25, 0.132),
-      new THREE.Vector3(side * 0.154, -0.33, 0.15),
+      new THREE.Vector3(side * 0.168, -0.42, 0.162),
     ])
     // núcleo para não abrir vãos entre as mechas
     const corePts = axis.getPoints(leve ? 10 : 16)
-    g.add(new THREE.Mesh(taperedTube(corePts, 0.027, 0.017, leve ? 12 : 20, leve ? 7 : 10), mat))
+    g.add(new THREE.Mesh(taperedTube(corePts, 0.032, 0.020, leve ? 12 : 20, leve ? 7 : 10), mat))
     const turns = 3.9
     for (let strand = 0; strand < 3; strand++) {
       const pts: THREE.Vector3[] = []
@@ -240,14 +240,14 @@ function braids(mat: THREE.Material, tieMat?: THREE.Material, leve = false) {
         const k = i / steps
         const c = axis.getPointAt(k)
         const a = k * turns * Math.PI * 2 + (strand * Math.PI * 2) / 3 + side * 0.4
-        const rr = 0.0205 * (1 - 0.36 * k)
+        const rr = 0.024 * (1 - 0.34 * k)
         pts.push(new THREE.Vector3(
           c.x + Math.cos(a) * rr,
           c.y + Math.sin(a) * rr * 0.34,
           c.z + Math.sin(a) * rr * 0.92,
         ))
       }
-      g.add(new THREE.Mesh(taperedTube(pts, 0.0195, 0.0125, leve ? 42 : 72, leve ? 6 : 8), mat))
+      g.add(new THREE.Mesh(taperedTube(pts, 0.023, 0.015, leve ? 42 : 72, leve ? 6 : 8), mat))
     }
     const end = axis.getPointAt(1)
     const tie = new THREE.Mesh(new THREE.TorusGeometry(0.0215, 0.0075, 6, leve ? 12 : 18), tieMat ?? mat)
@@ -276,10 +276,10 @@ export function buildHeadband(style: HairStyle, mat: THREE.Material, leve = fals
   // acompanha a elipse da cabeça sobre o cabelo, levemente inclinada
   const k = style === 'cacheado' ? 1.09 : style === 'raspado' ? 0.93 : 1.015
   const S = leve ? 40 : 64
-  const rx = 0.208 * k
-  const rz = 0.185 * k
-  const cy = 0.14
-  const half = 0.034 // meia-largura da faixa (banda larga tecida, como na referência)
+  const rx = 0.224 * k
+  const rz = 0.200 * k
+  const cy = 0.118
+  const half = 0.042 // meia-largura da faixa (banda larga tecida, como na referência)
   const pos: number[] = []
   const uv: number[] = []
   const idx: number[] = []
@@ -292,7 +292,7 @@ export function buildHeadband(style: HairStyle, mat: THREE.Material, leve = fals
       const x = Math.sin(a) * rx * scale
       const z = Math.cos(a) * rz * scale - 0.008
       // arco da referência: alta na testa, descendo pelas laterais até as orelhas
-      const y = cy + dy + 0.02 * Math.cos(a)
+      const y = cy + dy + 0.012 * Math.cos(a)
       pos.push(x, y, z)
       uv.push(i / S, j / (rings.length - 1))
     }

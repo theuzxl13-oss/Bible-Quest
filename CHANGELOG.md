@@ -2,6 +2,13 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
+## Personagem refeito no acabamento da print (feminino e masculino) — 09/12/2026 (aguardando conferência)
+
+- O proprietário aprovou o resto (“o resto está ótimo”) e rejeitou só o personagem do GLB; pediu o personagem igual ao da print, nos dois corpos. Acampamento/UI/site não foram alterados nesta fase.
+- `montar()` volta ao personagem de geometria própria refinado (`modeloEmUso='procedural'`): olhos bem maiores e brilhantes, pele mais clara/quente, cabelo liso volumoso sem mechas espetadas, faixa vinha larga sobre o cabelo, tranças grossas (feminino), colete bege, bolsa transversal maior e escala um pouco maior na Central. Masculino no mesmo acabamento (cabelo curto volumoso, faixa, roupa equivalente).
+- Personalização, animações do rig, piscar/expressões, qualidade leve e fallback 2D preservados. GLB do personagem não é mais carregado; GLB do acampamento segue na qualidade alta.
+- Validação: typecheck verde; 398 testes aprovados, 2 ignorados; capturas WebGL reais dos dois corpos (Central e sem HUD, 4 rodadas) em `conceitos-visuais/personagem-print/` fora do repositório. Sem aprovação final: ainda não iguala 100% a imagem gerada.
+
 ## Passe de fidelidade visual com modelos 3D reais (GLB) — 09/12/2026 (versão 1.0.0, sem mudança de versão; aguardando conferência)
 
 - O proprietário corrigiu que o visual ainda não estava 100% igual à imagem-conceito e escolheu “Fazer com modelos 3D de verdade”, sem cenário pré-renderizado e sem embutir a imagem como asset. Sem aprovação final registrada.

@@ -3,7 +3,6 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import type { CharacterAppearance } from '../types'
 import { appearanceKey } from '../data/character/look'
 import { buildCharacter, soCores, type Pose3D, type Quality3D, type Rig } from './rig'
-import { arquivoLeve, buildHero, loadHero, modeloDe } from './heroi'
 import { createRenderer, createScene, enquadrar, fitDistance, FRAMES, liberarCena, type Framing } from './stage'
 
 /*
@@ -38,7 +37,7 @@ export function enquadramentoFoto(root: THREE.Object3D, framing: Framing): { tar
 }
 
 /** Fonte do modelo em uso: GLB real (procedural só como reserva de falha). */
-export const modeloEmUso: 'glb' = 'glb'
+export const modeloEmUso: 'procedural' = 'procedural'
 
 /**
  * Monta o personagem a partir do GLB real da qualidade pedida (alta ou leve).
@@ -47,15 +46,10 @@ export const modeloEmUso: 'glb' = 'glb'
  * compartilham esta montagem, então todos mostram o mesmo modelo.
  */
 export async function montar(a: CharacterAppearance, quality: Quality3D): Promise<Rig> {
-  try {
-    const modelo = modeloDe(a)
-    const gltf = await loadHero(quality === 'leve' ? arquivoLeve(modelo) : modelo)
-    const rig = buildHero(gltf, a, quality)
-    await rig.ready
-    return rig
-  } catch {
-    return buildCharacter(a, quality)
-  }
+  // Personagem reconstruído em geometria própria (partes nomeadas/materiais
+  // separados) no acabamento da print: o GLB anterior tinha rosto/olhos
+  // rejeitados por Matheus. Personalização e animações vêm do rig.
+  return buildCharacter(a, quality)
 }
 
 export interface ViewerOptions {

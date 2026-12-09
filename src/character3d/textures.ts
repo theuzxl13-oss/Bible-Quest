@@ -150,7 +150,7 @@ export function eyeTexture(iris: string) {
     g.fillStyle = sc
     g.fillRect(0, 0, w, h)
     // íris grande e escura, como na referência
-    const R = 54
+    const R = 47
     const grd = g.createRadialGradient(cx, cy, 2, cx, cy, R)
     grd.addColorStop(0, hexShade(iris, 0.13))
     grd.addColorStop(0.45, hexShade(iris, 0.05))
@@ -181,7 +181,7 @@ export function eyeTexture(iris: string) {
     g.stroke()
     g.fillStyle = '#0b0807'
     g.beginPath()
-    g.arc(cx, cy, 21, 0, Math.PI * 2)
+    g.arc(cx, cy, 19, 0, Math.PI * 2)
     g.fill()
     // brilhos especulares: o principal e um reflexo menor embaixo
     // sombra da pálpebra sobre o topo da íris
@@ -194,7 +194,7 @@ export function eyeTexture(iris: string) {
     g.fill()
     g.fillStyle = 'rgba(255,255,255,1)'
     g.beginPath()
-    g.arc(cx - 15, cy - 17, 9, 0, Math.PI * 2)
+    g.arc(cx - 13, cy - 15, 10, 0, Math.PI * 2)
     g.fill()
     g.fillStyle = 'rgba(255,255,255,0.8)'
     g.beginPath()

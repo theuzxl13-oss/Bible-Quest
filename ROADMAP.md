@@ -1,6 +1,7 @@
 # Bible Quest — Roadmap
 
 ## Redesign visual 1.0 (alteração completa + personagem procedural na prévia e site público em modo `site`, aguardando conferência final)
+- Personagem refeito no acabamento da print (feminino e masculino, geometria própria refinada; acampamento GLB mantido) em 09/12/2026, aguardando conferência do proprietário; sem aprovação final.
 - Passe de fidelidade com GLB reais (personagem modular transformado + props do acampamento) implementado localmente em 09/12/2026, aguardando conferência do proprietário; não é 100% igual à imagem-conceito nem aprovação final. Detalhes em `docs/planos/REDESIGN_VISUAL_1_0.md`.
 
 - Em 09/12/2026, o proprietário pausou o envio aos testadores para redesenhar antes do teste fechado. A primeira fatia (base visual + Central) foi publicada na prévia, ele achou que parecia a mesma coisa e pediu a alteração toda igual à imagem-conceito da Central. A alteração completa — Central/acampamento procedural e sistema visual em todas as telas, sem assets binários novos — foi preparada para a prévia `/previa/`.
