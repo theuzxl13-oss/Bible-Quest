@@ -3244,3 +3244,65 @@ html[data-motion='reduzido'] .quiz-body .option:hover:not(:disabled) { transform
   .panel { padding: 18px; }
   .section-title { padding: 8px 22px; }
 }
+
+/* ---------- consistência do personagem 2D nas telas (redesign 1.0) ----------
+   Mesmo acabamento da Central: retrato legível em moldura de madeira com
+   céu/colina ao fundo, miniaturas sem estourar o cartão e personagem em
+   destaque no perfil, nas conquistas e na recompensa. Só apresentação:
+   foco, alto contraste (folha própria, depois desta) e movimento reduzido
+   continuam mandando; nenhum alvo de toque encolhe. */
+.topbar-portrait { width: 44px; height: 44px; border-radius: 14px; background: radial-gradient(circle at 50% 18%, rgba(255, 244, 190, 0.95), transparent 55%), linear-gradient(180deg, var(--ceu-vivo), var(--ceu-claro) 62%, var(--colina)); }
+.topbar-portrait .character { width: 100% !important; height: 100% !important; }
+.topbar-portrait .char3d { border-radius: 0; }
+
+/* criação: o personagem cabe no cartão em qualquer largura, sem distorcer */
+.av-pagina .base-stage .character { width: min(168px, 100%) !important; height: auto !important; aspect-ratio: 3 / 4; }
+
+/* guarda-roupa: prévias fechadas no rosto/corpo, sem vazar do cartão */
+.option-preview { width: min(92px, 100%); min-height: 92px; }
+.option-preview .character.is-portrait { width: 100% !important; height: auto !important; aspect-ratio: 1; }
+.option-preview .character:not(.is-portrait) { width: auto !important; height: 92px !important; aspect-ratio: 3 / 4; }
+.item-preview { width: 84px; height: 106px; overflow: hidden; }
+.item-preview .character { width: auto !important; height: 100% !important; aspect-ratio: 3 / 4; }
+.item-preview .character.is-portrait { aspect-ratio: 1; align-self: center; }
+.wardrobe-stage .character { width: min(352px, 100%) !important; height: auto !important; aspect-ratio: 3 / 4; }
+@media (max-width: 759px) {
+  /* no celular o palco fica grudado no topo: o 2D encolhe como o 3D já encolhia */
+  .wardrobe-preview .character { width: min(190px, 72vw) !important; }
+}
+
+/* perfil, conquistas e recompensa: personagem em moldura de madeira */
+.profile-head > .character,
+.ach-hero .character {
+  padding: 6px; border-radius: 22px;
+  border: var(--borda-media) solid var(--madeira-borda);
+  background: radial-gradient(circle at 50% 16%, rgba(255, 244, 190, 0.95), transparent 52%), linear-gradient(180deg, var(--ceu-vivo), var(--ceu-claro) 58%, var(--colina-clara) 59%, var(--colina));
+  box-shadow: 0 0 0 3px var(--bronze-claro), 0 6px 0 rgba(43, 29, 16, 0.45);
+}
+.profile-head > .character { width: 104px !important; height: auto !important; aspect-ratio: 3 / 4; }
+.ach-hero { margin-bottom: 4px; }
+.ach-hero .character { width: 118px !important; height: auto !important; aspect-ratio: 3 / 4; }
+.item-reward-stage {
+  width: min(232px, 72vw); min-height: 0; padding: 10px; border-radius: 26px;
+  border: var(--borda-media) solid var(--madeira-borda);
+  background: radial-gradient(circle at 50% 14%, rgba(255, 244, 190, 0.95), transparent 52%), linear-gradient(180deg, var(--ceu-vivo), var(--ceu-claro) 58%, var(--colina-clara) 59%, var(--colina));
+  box-shadow: 0 0 0 3px var(--bronze-claro), 0 7px 0 rgba(43, 29, 16, 0.45);
+}
+.item-reward-stage .character { width: min(172px, 58vw) !important; height: auto !important; aspect-ratio: 3 / 4; }
+.item-reward-burst { inset: -14px; }
+
+/* introdução da fase e do quiz: retrato/personagem na mesma moldura */
+.phase-guide .character {
+  width: 76px !important; height: 76px !important; border-radius: 20px;
+  border: var(--borda-media) solid var(--madeira-borda);
+  box-shadow: 0 0 0 3px var(--bronze-claro), 0 5px 0 rgba(43, 29, 16, 0.45);
+}
+.quiz-intro-char { width: 96px; height: 122px; padding: 6px; border-radius: 24px; overflow: hidden; }
+.quiz-intro-char .character { width: auto !important; height: 100% !important; aspect-ratio: 3 / 4; }
+
+/* mapa: sombra de chão sob o avatar da trilha, como na Central */
+.av-avatar::after {
+  content: ''; position: absolute; left: 50%; bottom: -7px; z-index: -1;
+  width: 66px; height: 15px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(43, 29, 16, 0.42), transparent 70%);
+}

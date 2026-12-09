@@ -2,9 +2,7 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import type { CharacterAppearance } from '../types'
 import { appearanceKey } from '../data/character/look'
-import { buildCharacter, type Pose3D, type Quality3D, type Rig } from './rig'
-import { arquivoLeve, buildHero, loadHero, modeloDe, soCores } from './heroi'
-import { bodyOf } from '../data/character/look'
+import { buildCharacter, soCores, type Pose3D, type Quality3D, type Rig } from './rig'
 import { createRenderer, createScene, enquadrar, fitDistance, FRAMES, liberarCena, type Framing } from './stage'
 
 /*
@@ -17,26 +15,15 @@ import { createRenderer, createScene, enquadrar, fitDistance, FRAMES, liberarCen
 
 export type View = 'frente' | 'lado' | 'costas'
 
-/** Fonte do modelo em uso: GLB (padrão) ou modelo procedural (só se o GLB falhar). */
-export let modeloEmUso: 'glb' | 'procedural' = 'glb'
+/** Fonte do modelo em uso: o personagem procedural novo, em todas as qualidades. */
+export const modeloEmUso: 'procedural' = 'procedural'
 
-/** Monta o personagem: modelo GLB; se não for possível carregá-lo, o modelo procedural. */
+/**
+ * Monta o personagem procedural novo (sem carregar GLB, em alta ou leve).
+ * A assinatura continua assíncrona para Central/viewer/snapshot não mudarem.
+ */
 export async function montar(a: CharacterAppearance, quality: Quality3D): Promise<Rig> {
-  try {
-    // modelo próprio da base; se ainda não existir ou falhar, o modelo do corpo
-    // modo leve: variante otimizada do mesmo modelo (heroi-<modelo>-leve.glb); se faltar, o completo
-    const modelo = modeloDe(a)
-    const gltf = await (quality === 'leve' ? loadHero(arquivoLeve(modelo)).catch(() => loadHero(modelo)) : loadHero(modelo))
-      .catch(() => loadHero(bodyOf(a)))
-    const rig = buildHero(gltf, a, quality)
-    await (rig as Rig & { ready?: Promise<void> }).ready
-    modeloEmUso = 'glb'
-    return rig
-  } catch (e) {
-    console.warn('Modelo GLB indisponível; usando o personagem procedural.', e)
-    modeloEmUso = 'procedural'
-    return buildCharacter(a, quality)
-  }
+  return buildCharacter(a, quality)
 }
 
 export interface ViewerOptions {
@@ -225,7 +212,7 @@ export function createViewer(container: HTMLElement, appearance: CharacterAppear
       controls.dispose()
       if (rig) {
         scene.remove(rig.root)
-        // personagem com geometrias e texturas próprias (heroi.ts): liberar não afeta a Central nem as fotos
+        // liberar o rig procedural não afeta a Central nem as fotos (recursos compartilhados ficam)
         rig.dispose()
       }
       liberarCena(scene)

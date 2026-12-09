@@ -68,11 +68,14 @@ export function skinTexture(skin: string, opts: { freckles: boolean; female: boo
     const P = (x: number, y: number) => sph(x, y, w, h)
     // bochechas rosadas e sombra sob os olhos
     for (const s of [-1, 1]) {
-      const [cx, cy] = P(0.4 * s, -0.12)
-      blob(g, cx, cy, 36, 22, '#d46a5c', opts.female ? 0.2 : 0.12)
-      const [ex, ey] = P(0.3 * s, 0.03)
-      blob(g, ex, ey, 18, 6, hexShade(skin, -0.1), 0.25)
+      const [cx, cy] = P(0.5 * s, -0.2)
+      blob(g, cx, cy, 58, 32, '#e07864', opts.female ? 0.2 : 0.12)
+      const [ex, ey] = P(0.32 * s, -0.17)
+      blob(g, ex, ey, 26, 7, hexShade(skin, -0.08), 0.12)
     }
+    // brilho suave na testa e no nariz (pele viva, sem achatar)
+    const [fx, fy] = P(0, 0.42)
+    blob(g, fx, fy, 60, 34, '#ffffff', 0.05)
     // barba rala (sombra)
     if (opts.beard) {
       for (let i = 0; i < 2600; i++) {
@@ -89,28 +92,28 @@ export function skinTexture(skin: string, opts: { freckles: boolean; female: boo
     // lábios
     const lip = new THREE.Color(skin).lerp(new THREE.Color(opts.female ? '#b45a5a' : '#9a5a4a'), opts.female ? 0.5 : 0.35)
     const lipHex = `#${lip.getHexString()}`
-    const [ux, uy] = P(0, -0.385)
-    blob(g, ux, uy, 26, 7, lipHex, 0.95)
-    const [lx, ly] = P(0, -0.45)
-    blob(g, lx, ly, 24, 9, hexShade(lipHex, 0.04), 0.95)
+    const [ux, uy] = P(0, -0.382)
+    blob(g, ux, uy, 34, 8, lipHex, 0.9)
+    const [lx, ly] = P(0, -0.445)
+    blob(g, lx, ly, 31, 10, hexShade(lipHex, 0.05), 0.9)
     const [mx, my] = P(0, -0.415)
     g.strokeStyle = hexShade(lipHex, -0.25)
     g.lineWidth = 2
     g.globalAlpha = 0.85
     g.beginPath()
-    g.moveTo(mx - 24, my + 1)
-    g.quadraticCurveTo(mx, my - 2, mx + 24, my + 1)
+    g.moveTo(mx - 30, my + 2)
+    g.quadraticCurveTo(mx, my - 3, mx + 30, my + 2)
     g.stroke()
     g.globalAlpha = 1
     // narinas
     for (const s of [-1, 1]) {
-      const [nx, ny] = P(0.07 * s, -0.235)
+      const [nx, ny] = P(0.065 * s, -0.245)
       blob(g, nx, ny, 5, 3, hexShade(skin, -0.3), 0.7)
     }
     if (opts.freckles) {
-      for (let i = 0; i < 90; i++) {
-        const x = (r() - 0.5) * 0.85
-        const y = -0.02 - r() * 0.26
+      for (let i = 0; i < 130; i++) {
+        const x = (r() - 0.5) * 1.05
+        const y = -0.06 - r() * 0.26
         const [fx, fy] = P(x, y)
         g.fillStyle = hexShade(skin, -0.2)
         g.globalAlpha = 0.45 + r() * 0.3
@@ -124,38 +127,57 @@ export function skinTexture(skin: string, opts: { freckles: boolean; female: boo
 }
 
 export function eyeTexture(iris: string) {
-  return make(`eye|${iris}`, 256, 128, (g, w, h) => {
+  return make(`eye3|${iris}`, 256, 128, (g, w, h) => {
     const cx = w / 2, cy = h / 2
     // branco do olho com sombra suave nas bordas (não "colado")
-    const sc = g.createRadialGradient(cx, cy, 10, cx, cy, 70)
-    sc.addColorStop(0, '#f1ebe3')
-    sc.addColorStop(0.6, '#e2d6cc')
-    sc.addColorStop(1, '#b89a8c')
+    const sc = g.createRadialGradient(cx, cy, 10, cx, cy, 72)
+    sc.addColorStop(0, '#fffaf2')
+    sc.addColorStop(0.6, '#f3e7d7')
+    sc.addColorStop(1, '#cbb09c')
     g.fillStyle = sc
     g.fillRect(0, 0, w, h)
-    const grd = g.createRadialGradient(cx, cy, 2, cx, cy, 24)
-    grd.addColorStop(0, hexShade(iris, -0.1))
-    grd.addColorStop(0.55, iris)
-    grd.addColorStop(0.92, hexShade(iris, -0.18))
-    grd.addColorStop(1, '#1d1410')
+    // íris grande e escura, como na referência
+    const R = 48
+    const grd = g.createRadialGradient(cx, cy, 2, cx, cy, R)
+    grd.addColorStop(0, hexShade(iris, 0.3))
+    grd.addColorStop(0.45, hexShade(iris, 0.16))
+    grd.addColorStop(0.78, iris)
+    grd.addColorStop(0.94, hexShade(iris, -0.18))
+    grd.addColorStop(1, '#160d08')
     g.fillStyle = grd
     g.beginPath()
-    g.arc(cx, cy, 24, 0, Math.PI * 2)
+    g.arc(cx, cy, R, 0, Math.PI * 2)
     g.fill()
     const r = rng(3)
-    g.strokeStyle = hexShade(iris, 0.18)
+    g.strokeStyle = hexShade(iris, 0.34)
     g.globalAlpha = 0.5
-    for (let i = 0; i < 40; i++) {
+    g.lineWidth = 1.6
+    for (let i = 0; i < 48; i++) {
       const a = r() * Math.PI * 2
       g.beginPath()
-      g.moveTo(cx + Math.cos(a) * 9, cy + Math.sin(a) * 9)
-      g.lineTo(cx + Math.cos(a) * 21, cy + Math.sin(a) * 21)
+      g.moveTo(cx + Math.cos(a) * 17, cy + Math.sin(a) * 17)
+      g.lineTo(cx + Math.cos(a) * (R - 4), cy + Math.sin(a) * (R - 4))
       g.stroke()
     }
     g.globalAlpha = 1
+    // anel limbal escuro
+    g.strokeStyle = 'rgba(20,12,8,0.85)'
+    g.lineWidth = 5
+    g.beginPath()
+    g.arc(cx, cy, R - 2, 0, Math.PI * 2)
+    g.stroke()
     g.fillStyle = '#0b0807'
     g.beginPath()
-    g.arc(cx, cy, 8.5, 0, Math.PI * 2)
+    g.arc(cx, cy, 17, 0, Math.PI * 2)
+    g.fill()
+    // brilhos especulares: o principal e um reflexo menor embaixo
+    g.fillStyle = 'rgba(255,255,255,1)'
+    g.beginPath()
+    g.arc(cx - 15, cy - 17, 10, 0, Math.PI * 2)
+    g.fill()
+    g.fillStyle = 'rgba(255,255,255,0.75)'
+    g.beginPath()
+    g.arc(cx + 13, cy + 15, 5, 0, Math.PI * 2)
     g.fill()
   })
 }
@@ -184,17 +206,23 @@ export function fabricTexture(color: string, opts: { stripes?: string; trim?: st
       }
     }
     if (opts.trim) {
+      // barra bordada dourada: faixa, losangos e folhinhas, como no conceito
+      g.fillStyle = hexShade(opts.trim, -0.12)
+      g.fillRect(0, h - 44, w, 30)
       g.fillStyle = opts.trim
-      g.fillRect(0, h - 26, w, 14)
-      g.fillRect(0, h - 8, w, 4)
-      g.fillStyle = hexShade(opts.trim, 0.28)
-      for (let x = 8; x < w; x += 24) {
+      g.fillRect(0, h - 48, w, 4)
+      g.fillRect(0, h - 10, w, 5)
+      g.fillStyle = hexShade(opts.trim, 0.3)
+      for (let x = 12; x < w; x += 24) {
         g.beginPath()
-        g.moveTo(x, h - 24)
-        g.lineTo(x + 6, h - 18)
-        g.lineTo(x, h - 12)
-        g.lineTo(x - 6, h - 18)
+        g.moveTo(x, h - 40)
+        g.lineTo(x + 7, h - 29)
+        g.lineTo(x, h - 18)
+        g.lineTo(x - 7, h - 29)
         g.closePath()
+        g.fill()
+        g.beginPath()
+        g.arc(x + 12, h - 29, 2.4, 0, Math.PI * 2)
         g.fill()
       }
       if (opts.edges) {
@@ -229,12 +257,12 @@ export function hairTexture(color: string) {
     g.fillStyle = color
     g.fillRect(0, 0, w, h)
     const r = rng(5)
-    for (let i = 0; i < 1700; i++) {
+    for (let i = 0; i < 850; i++) {
       const x = r() * w
       const luz = r()
-      g.strokeStyle = luz > 0.82 ? hexShade(color, 0.2 + r() * 0.1) : luz > 0.45 ? hexShade(color, 0.08 + r() * 0.06) : hexShade(color, -0.09)
-      g.globalAlpha = luz > 0.82 ? 0.42 : 0.3
-      g.lineWidth = 1 + r() * 2.2
+      g.strokeStyle = luz > 0.9 ? hexShade(color, 0.12 + r() * 0.05) : luz > 0.45 ? hexShade(color, 0.04 + r() * 0.03) : hexShade(color, -0.05)
+      g.globalAlpha = luz > 0.9 ? 0.3 : 0.2
+      g.lineWidth = 1.4 + r() * 2.6
       g.beginPath()
       g.moveTo(x, 0)
       g.bezierCurveTo(x + (r() - 0.5) * 20, h * 0.33, x + (r() - 0.5) * 20, h * 0.66, x + (r() - 0.5) * 10, h)
@@ -249,16 +277,16 @@ export function hairBump() {
     g.fillStyle = '#808080'
     g.fillRect(0, 0, w, h)
     const r = rng(9)
-    for (let i = 0; i < 700; i++) {
+    for (let i = 0; i < 260; i++) {
       const x = r() * w
-      g.strokeStyle = r() > 0.5 ? '#b0b0b0' : '#505050'
-      g.lineWidth = 1 + r() * 2
+      g.strokeStyle = r() > 0.5 ? '#949494' : '#6c6c6c'
+      g.lineWidth = 1.6 + r() * 2.4
       g.beginPath()
       g.moveTo(x, 0)
       g.lineTo(x + (r() - 0.5) * 6, h)
       g.stroke()
     }
-  }, false, [3, 1])
+  }, false, [2, 1])
 }
 
 export function leatherTexture(color: string) {
@@ -329,7 +357,7 @@ export function contactShadow() {
  * Faixa tecida da testa (personagem modular): fundo vinho com fio dourado em
  * zigue-zague de tear, como a faixa trançada do conceito. Repete ao redor da cabeça.
  */
-export function faixaTecidaTexture(fundo = '#7e2f35', fio = '#e2bf6e') {
+export function faixaTecidaTexture(fundo = '#6e2430', fio = '#e8c877') {
   return make(`faixa|${fundo}|${fio}`, 256, 64, (g, w, h) => {
     g.fillStyle = fundo
     g.fillRect(0, 0, w, h)
@@ -341,17 +369,17 @@ export function faixaTecidaTexture(fundo = '#7e2f35', fio = '#e2bf6e') {
     }
     g.globalAlpha = 1
     g.strokeStyle = fio
-    g.lineWidth = 3
-    for (const y0 of [10, h - 10]) {
+    g.lineWidth = 4
+    for (const y0 of [h / 2 - 15, h / 2 + 15]) {
       g.beginPath()
       g.moveTo(0, y0)
       g.lineTo(w, y0)
       g.stroke()
     }
-    g.lineWidth = 2.4
+    g.lineWidth = 3.4
     g.beginPath()
     for (let x = 0; x <= w; x += 16) {
-      const y = (x / 16) % 2 === 0 ? 20 : h - 20
+      const y = (x / 16) % 2 === 0 ? h / 2 - 9 : h / 2 + 9
       if (x === 0) g.moveTo(x, y)
       else g.lineTo(x, y)
     }
@@ -359,12 +387,12 @@ export function faixaTecidaTexture(fundo = '#7e2f35', fio = '#e2bf6e') {
     g.fillStyle = fio
     for (let x = 8; x < w; x += 32) {
       g.beginPath()
-      g.moveTo(x, h / 2 - 6)
-      g.lineTo(x + 5, h / 2)
-      g.lineTo(x, h / 2 + 6)
-      g.lineTo(x - 5, h / 2)
+      g.moveTo(x, h / 2 - 7)
+      g.lineTo(x + 6, h / 2)
+      g.lineTo(x, h / 2 + 7)
+      g.lineTo(x - 6, h / 2)
       g.closePath()
       g.fill()
     }
-  }, true, [6, 1])
+  }, true, [7, 1])
 }

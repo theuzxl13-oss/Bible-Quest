@@ -2,9 +2,8 @@ import * as THREE from 'three'
 import type { CharacterAppearance } from '../types'
 import { appearanceKey } from '../data/character/look'
 import { montar } from './runtime'
-import { soCores } from './heroi'
 import { createRenderer } from './stage'
-import type { Pose3D, Quality3D, Rig } from './rig'
+import { soCores, type Pose3D, type Quality3D, type Rig } from './rig'
 
 /*
  * CENA 3D DO ACAMPAMENTO (Central do Jogador; redesign visual 1.0)
@@ -635,28 +634,34 @@ function construirFogueira(m: Mats, quality: Quality3D) {
   brasa.rotation.x = -Math.PI / 2
   g.add(brasa)
   const chamas: THREE.Mesh[] = []
-  const cores = ['#ff7a1a', '#ffb02e', '#ffe08a']
+  // chamas em gota (perfil de torno), translúcidas e em camadas — não cones sólidos
+  const perfil = [[0, 0], [0.15, 0.04], [0.19, 0.2], [0.14, 0.45], [0.06, 0.7], [0.015, 0.88], [0, 0.95]].map(([x, y]) => new THREE.Vector2(x, y))
+  const geoChama = new THREE.LatheGeometry(perfil, quality === 'alta' ? 12 : 9)
+  const cores = ['#f26a12', '#ff9e2c', '#ffd76a']
   cores.forEach((cor, i) => {
-    const mat = new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: 0.92 - i * 0.1, depthWrite: false })
+    const mat = new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: 0.5 + i * 0.18, depthWrite: false })
     m.cache.set(`chama-${i}`, mat)
     for (let j = 0; j < (i === 2 ? 1 : 3); j++) {
-      const c = new THREE.Mesh(new THREE.ConeGeometry(0.19 - i * 0.045, 0.85 - i * 0.2, 6), mat)
+      const c = new THREE.Mesh(geoChama, mat)
       const a = (j / 3) * Math.PI * 2 + i
-      c.position.set(i === 2 ? 0 : Math.cos(a) * 0.09, 0.42 - i * 0.06, i === 2 ? 0 : Math.sin(a) * 0.09)
+      const esc = 1 - i * 0.24
+      c.scale.set(esc, esc * (0.92 + j * 0.07), esc)
+      c.position.set(i === 2 ? 0 : Math.cos(a) * 0.1, 0.06, i === 2 ? 0 : Math.sin(a) * 0.1)
       c.userData.fase = i * 1.7 + j * 2.3
+      c.userData.esc = esc
       chamas.push(c)
       g.add(c)
     }
   })
-  const luz = new THREE.PointLight('#ff9a3c', quality === 'alta' ? 9 : 6, 7, 1.6)
+  const luz = new THREE.PointLight('#ff9a3c', quality === 'alta' ? 7 : 5, 7, 1.6)
   luz.position.set(0, 0.7, 0)
   g.add(luz)
   const brilhoTex = texturaMancha('255,170,90')
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: brilhoTex, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }))
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: brilhoTex, transparent: true, opacity: 0.34, depthWrite: false, blending: THREE.AdditiveBlending }))
   halo.scale.set(2.2, 2.2, 1)
   halo.position.set(0, 0.55, 0)
   g.add(halo)
-  const chaoQuente = new THREE.Mesh(new THREE.CircleGeometry(1.7, 24), new THREE.MeshBasicMaterial({ map: brilhoTex, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending }))
+  const chaoQuente = new THREE.Mesh(new THREE.CircleGeometry(1.7, 24), new THREE.MeshBasicMaterial({ map: brilhoTex, transparent: true, opacity: 0.26, depthWrite: false, blending: THREE.AdditiveBlending }))
   chaoQuente.rotation.x = -Math.PI / 2
   chaoQuente.position.y = 0.015
   g.add(chaoQuente)
@@ -676,10 +681,12 @@ function construirFogueira(m: Mats, quality: Quality3D) {
   const animar = (t: number) => {
     for (const c of chamas) {
       const f = c.userData.fase as number
-      c.scale.set(1 + Math.sin(t * 9 + f) * 0.12, 1 + Math.sin(t * 13 + f * 2) * 0.22, 1 + Math.cos(t * 8 + f) * 0.12)
+      const esc = c.userData.esc as number
+      c.scale.set(esc * (1 + Math.sin(t * 9 + f) * 0.12), esc * (1 + Math.sin(t * 13 + f * 2) * 0.2), esc * (1 + Math.cos(t * 8 + f) * 0.12))
       c.rotation.y = t * 0.6 + f
+      c.rotation.z = Math.sin(t * 6 + f) * 0.09
     }
-    luz.intensity = (quality === 'alta' ? 9 : 6) * (0.85 + Math.sin(t * 17) * 0.08 + Math.sin(t * 7.3) * 0.07)
+    luz.intensity = (quality === 'alta' ? 7 : 5) * (0.85 + Math.sin(t * 17) * 0.08 + Math.sin(t * 7.3) * 0.07)
     for (const s of fumaca) {
       const k = (t * 0.12 + (s.userData.fase as number)) % 1
       s.position.set(Math.sin(k * 6 + (s.userData.fase as number) * 9) * 0.15, 0.8 + k * 2.2, 0)
@@ -1171,21 +1178,21 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
   opts = { ...opts, rotulos: new Map(), onSelect: () => undefined, onReady: undefined }
   const { quality, reduced } = opts
   const renderer = createRenderer(quality)
-  renderer.setClearColor('#a5dcf6', 1)
-  renderer.toneMappingExposure = 1.12
+  renderer.setClearColor('#8fd0f2', 1)
+  renderer.toneMappingExposure = 0.98
   const canvas = renderer.domElement
   canvas.className = 'camp-canvas'
   container0.appendChild(canvas)
 
   const scene = new THREE.Scene()
   // névoa clara de dia: dá profundidade às colinas e montanhas
-  scene.fog = new THREE.Fog('#d7ecd9', 30, 340)
+  scene.fog = new THREE.Fog('#cfe8d8', 30, 340)
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 400)
   const m = criarMateriais(quality)
   const animacoes: ((t: number) => void)[] = []
 
   // luz de fim de tarde
-  const sol = new THREE.DirectionalLight('#fff1d6', 3.1)
+  const sol = new THREE.DirectionalLight('#fff3dc', 2.55)
   sol.position.set(7, 9, 5)
   if (quality === 'alta') {
     sol.castShadow = true
@@ -1195,11 +1202,11 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     sol.shadow.normalBias = 0.03
   }
   // preenchimento vindo da câmera, para o rosto do personagem não ficar escuro
-  const frente = new THREE.DirectionalLight('#fff4e2', 1.05)
+  const frente = new THREE.DirectionalLight('#fff4e2', 0.8)
   frente.position.set(-1, 3, 8)
   // (sem luz extra de contorno: custava cerca de 10% dos quadros em aparelhos
   // sem placa de vídeo; o céu mais frio da luz hemisférica faz esse papel)
-  scene.add(sol, sol.target, frente, new THREE.HemisphereLight('#cfeaff', '#6d8a4a', 1.45))
+  scene.add(sol, sol.target, frente, new THREE.HemisphereLight('#d6efff', '#5f7f42', 1.05))
 
   scene.add(construirCeu(), construirNuvens(m), construirChao(), construirPedrasDoCaminho(m), construirMontanhas(m))
   scene.add(construirCordilheira(m), construirFlorestas(m, quality), construirRochedos(m), construirTufos(m, quality))
@@ -1258,7 +1265,7 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
   if (tem.has('jardim')) scene.add(jardim(m))
 
   // ---------- personagem ----------
-  const sombra = new THREE.Mesh(new THREE.CircleGeometry(0.42, 20), new THREE.MeshBasicMaterial({ map: texturaMancha('0,0,0'), transparent: true, opacity: 0.45, depthWrite: false }))
+  const sombra = new THREE.Mesh(new THREE.CircleGeometry(0.38, 20), new THREE.MeshBasicMaterial({ map: texturaMancha('0,0,0'), transparent: true, opacity: 0.45, depthWrite: false }))
   sombra.rotation.x = -Math.PI / 2
   sombra.position.y = 0.01
   scene.add(sombra)
@@ -1295,7 +1302,7 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
       rig = novo
       rig.root.position.x = personagemX
       rig.root.traverse((o) => {
-        if ((o as THREE.Mesh).isMesh) o.castShadow = true
+        if ((o as THREE.Mesh).isMesh) o.castShadow = quality === 'alta'
       })
       scene.add(rig.root)
       aoPronto?.()
@@ -1326,7 +1333,7 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     { id: 'mesa', obj: mesa, ancora: () => mesa.localToWorld(new THREE.Vector3(-0.34, 1.34, -0.24)) },
     { id: 'quadro', obj: quadro, ancora: () => quadro.localToWorld(new THREE.Vector3(0, 2.3, 0)) },
     { id: 'bau', obj: bau.grupo, ancora: () => bau.grupo.localToWorld(new THREE.Vector3(0, 0.4, 0.32)) },
-    { id: 'personagem', obj: sombra, ancora: () => new THREE.Vector3(personagemX, 1.95, 0) },
+    { id: 'personagem', obj: sombra, ancora: () => new THREE.Vector3(personagemX, 1.86, 0) },
   ]
   const raycaster = new THREE.Raycaster()
   const ponteiro = new THREE.Vector2()
@@ -1421,7 +1428,7 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     if (rig) rig.root.position.x = personagemX
     sombra.position.x = personagemX
     alvoCamera.set(lado, lerp(1.08, 1.12, estreita), -0.45)
-    posCamera.set(lado, lerp(1.35, 1.78, estreita), lerp(6.6, 4.7, estreita))
+    posCamera.set(lado, lerp(1.3, 1.62, estreita), lerp(6.15, 4.35, estreita))
     camera.position.copy(posCamera)
     camera.lookAt(alvoCamera)
   }
@@ -1487,9 +1494,9 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
   const canto = new THREE.Vector3()
   const medirPersonagem = () => {
     if (!rig || !container) return
-    const cabeca = rig.root.getObjectByName('head')
+    const cabeca = rig.root.getObjectByName('cranio') ?? rig.root.getObjectByName('head')
     rig.root.updateWorldMatrix(true, true)
-    const topoY = cabeca ? cabeca.getWorldPosition(canto).y + 0.16 : 1.75
+    const topoY = cabeca ? cabeca.getWorldPosition(canto).y + 0.35 : 1.73
     const pts = [[personagemX, 0], [personagemX, topoY], [personagemX - 0.32, topoY * 0.6], [personagemX + 0.32, topoY * 0.6]].map(([x, y]) => {
       canto.set(x, y, 0).project(camera)
       return [(canto.x + 1) / 2, (1 - canto.y) / 2]

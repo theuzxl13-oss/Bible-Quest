@@ -36,7 +36,7 @@ export default function CharacterBase() {
             {BASES.map((b) => (
               <label key={b.id} className={`base-card ${base === b.id ? 'is-on' : ''}`}>
                 <input type="radio" name="base" value={b.id} checked={base === b.id} onChange={() => setBase(b.id)} />
-                <span className="base-stage"><Character appearance={newAppearance(b.id, name)} size={200} pose={base === b.id ? 'idle' : 'still'} /></span>
+                <span className="base-stage"><Character appearance={newAppearance(b.id, name)} size={168} pose={base === b.id ? 'idle' : 'still'} /></span>
                 <strong>{b.label}</strong>
                 <span className="small muted">{b.description}</span>
                 {base === b.id && <span className="chip is-on">Escolhido</span>}

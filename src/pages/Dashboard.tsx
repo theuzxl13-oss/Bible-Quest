@@ -98,7 +98,7 @@ export default function Dashboard() {
 
         <header className="camp-hud">
           <Link to="/perfil" className="hud-player" aria-label={`Perfil de ${profile!.nickname}`}>
-            <span className="hud-portrait"><PlayerCharacter size={88} portrait pose="still" /></span>
+            <span className="hud-portrait"><PlayerCharacter size={96} portrait pose="still" /></span>
             <span className="hud-player-info">
               <span className="hud-name">
                 <h1 id="home-name">{character.name}</h1>

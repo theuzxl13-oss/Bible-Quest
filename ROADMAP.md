@@ -1,8 +1,11 @@
 # Bible Quest — Roadmap
 
-## Redesign visual 1.0 (alteração completa na prévia, aguardando visualização)
+## Redesign visual 1.0 (alteração completa + personagem procedural na prévia, aguardando conferência final)
 
-- Em 09/12/2026, o proprietário pausou o envio aos testadores para redesenhar antes do teste fechado. A primeira fatia (base visual + Central) foi publicada na prévia, ele achou que parecia a mesma coisa e pediu a alteração toda igual à imagem-conceito da Central. A alteração completa — Central/acampamento procedural, apresentação do personagem e sistema visual em todas as telas, sem assets binários novos — foi preparada para a prévia `/previa/`; plano, limites do modelo atual e critérios em `docs/planos/REDESIGN_VISUAL_1_0.md`. Site oficial, novo AAB e testadores só após a aprovação dele.
+- Em 09/12/2026, o proprietário pausou o envio aos testadores para redesenhar antes do teste fechado. A primeira fatia (base visual + Central) foi publicada na prévia, ele achou que parecia a mesma coisa e pediu a alteração toda igual à imagem-conceito da Central. A alteração completa — Central/acampamento procedural e sistema visual em todas as telas, sem assets binários novos — foi preparada para a prévia `/previa/`.
+- Na fase seguinte, o personagem virou **100% procedural** (cabeça grande ~32% da altura, olhos grandes com brilho/cílios, bochechas, tranças duplas, túnica bordada dourada, colete curto, faixa vinho/dourada, botas chunky, bolsa transversal quando equipada), com personalização completa preservada e `Character2D` chibi consistente. **GLB não é mais carregado em runtime** (`montar()` sempre usa `buildCharacter`, `modeloEmUso = 'procedural'`); os arquivos legados seguem no repositório e copiados para `dist/models/personagem/` via `public/`, até decisão de remoção.
+- Validação verde: typecheck, 391 testes aprovados e 2 ignorados (33 arquivos) e `build:previa` com `dist` de 17.523.949 bytes (16,71 MiB, 111 arquivos, aviso conhecido de chunk >700 kB); capturas mobile/desktop conferidas fora do repositório (`conceitos-visuais/personagem-novo/`).
+- Pendências honestas: acabamento procedural × imagem gerada de referência, custo da qualidade alta (~80–91 mil triângulos) em aparelho modesto e a conferência visual final do proprietário na prévia do aparelho — a aprovação da prévia anterior e o pedido "igual à imagem" não são aprovação final desta fase. Plano, limites e critérios em `docs/planos/REDESIGN_VISUAL_1_0.md`. Site oficial, novo AAB e testadores só após a aprovação dele.
 
 ## Fase 1 — Versão estática (concluída)
 

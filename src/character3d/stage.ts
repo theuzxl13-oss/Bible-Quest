@@ -12,18 +12,18 @@ import { contactShadow } from './textures'
 export type Framing = 'corpo' | 'retrato' | 'busto' | 'rosto'
 
 export const FRAMES: Record<Framing, { target: THREE.Vector3; height: number }> = {
-  corpo: { target: new THREE.Vector3(0, 0.9, 0), height: 1.98 },
-  busto: { target: new THREE.Vector3(0, 1.38, 0), height: 0.95 },
-  retrato: { target: new THREE.Vector3(0, 1.6, 0), height: 0.42 },
+  corpo: { target: new THREE.Vector3(0, 0.88, 0), height: 1.9 },
+  busto: { target: new THREE.Vector3(0, 1.12, 0), height: 1.12 },
+  retrato: { target: new THREE.Vector3(0, 1.34, 0), height: 0.8 },
   /** Só o rosto (miniaturas de rosto e expressão no guarda-roupa). */
-  rosto: { target: new THREE.Vector3(0, 1.57, 0), height: 0.25 },
+  rosto: { target: new THREE.Vector3(0, 1.42, 0), height: 0.58 },
 }
 
 export function createRenderer(quality: Quality3D, canvas?: HTMLCanvasElement, preserve = false) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: preserve, powerPreference: quality === 'alta' ? 'high-performance' : 'low-power' })
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.04
+  renderer.toneMappingExposure = 0.96
   renderer.setClearColor(0x000000, 0)
   // Conferência de erros de shader: no desenvolvimento, sim (diagnóstico); em produção, não.
   // Ela chama getProgramInfoLog no primeiro uso de cada programa, o que espera a compilação
@@ -68,11 +68,11 @@ export function createScene(renderer: THREE.WebGLRenderer, quality: Quality3D) {
     ambientes.set(renderer, env)
   }
   scene.environment = env
-  scene.environmentIntensity = 0.58
+  scene.environmentIntensity = 0.42
 
   // luz de fim de tarde: principal quente e dourada (como no conceito), contraluz
   // âmbar recortando cabelo/ombros e preenchimento frio de céu para o rosto não achatar
-  const key = new THREE.DirectionalLight('#ffdfae', 2.45)
+  const key = new THREE.DirectionalLight('#ffe3b8', 2.05)
   key.position.set(2.3, 2.9, 2.1)
   if (quality === 'alta') {
     key.castShadow = true
@@ -85,14 +85,14 @@ export function createScene(renderer: THREE.WebGLRenderer, quality: Quality3D) {
     key.shadow.normalBias = 0.02
     key.shadow.radius = 8
   }
-  const rim = new THREE.DirectionalLight('#ffb877', 2.5)
+  const rim = new THREE.DirectionalLight('#ffc38f', 1.7)
   rim.position.set(-2.4, 2.6, -2.4)
-  const fill = new THREE.HemisphereLight('#eaf2ff', '#5a3d24', 0.72)
-  const face = new THREE.DirectionalLight('#fff1dc', 0.55)
+  const fill = new THREE.HemisphereLight('#eaf2ff', '#5a3d24', 0.55)
+  const face = new THREE.DirectionalLight('#fff3e4', 0.45)
   face.position.set(-1.4, 1.7, 3)
   scene.add(key, key.target, rim, fill, face)
 
-  const contact = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.95), new THREE.MeshBasicMaterial({ map: contactShadow().clone(), transparent: true, depthWrite: false }))
+  const contact = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.8), new THREE.MeshBasicMaterial({ map: contactShadow().clone(), transparent: true, depthWrite: false }))
   contact.rotation.x = -Math.PI / 2
   contact.position.y = 0.002
   scene.add(contact)
@@ -105,18 +105,15 @@ export function createScene(renderer: THREE.WebGLRenderer, quality: Quality3D) {
   return scene
 }
 
-/** Distância da câmera para caber a altura desejada. */
 /**
- * Enquadramento medido no próprio personagem (reformulação visual): os corpos masculino e
- * feminino têm alturas diferentes, então o retrato, o busto e o corpo inteiro são calculados
- * pela altura real (malhas visíveis) e pela posição do osso da cabeça. Sem o osso, usa FRAMES.
+ * Enquadramento medido no próprio personagem procedural: pela altura real
+ * (malhas visíveis) e pelo centro da cabeça (grupo `cranio`). Sem ele, usa
+ * FRAMES. A cabeça grande pede retrato/rosto mais abertos que o modelo antigo.
  */
 export function enquadrar(root: THREE.Object3D, framing: Framing): { target: THREE.Vector3; height: number } {
   root.updateMatrixWorld(true)
-  let nuca: number | null = null
-  root.traverse((o) => {
-    if (nuca === null && (o as THREE.Bone).isBone && o.name === 'head') nuca = o.getWorldPosition(new THREE.Vector3()).y
-  })
+  const cranio = root.getObjectByName('cranio') ?? root.getObjectByName('head')
+  const centroCabeca = cranio ? cranio.getWorldPosition(new THREE.Vector3()).y : null
   const caixa = new THREE.Box3()
   root.traverse((o) => {
     const m = o as THREE.Mesh
@@ -125,14 +122,13 @@ export function enquadrar(root: THREE.Object3D, framing: Framing): { target: THR
     if (m.isMesh && visivel) caixa.expandByObject(m, false)
   })
   const base = FRAMES[framing]
-  if (nuca === null || caixa.isEmpty()) return base
+  if (centroCabeca === null || caixa.isEmpty()) return base
   const topo = caixa.max.y
-  const k = Math.max(0.6, Math.min(1.6, (topo - nuca) / 0.21))
-  // rosto: enquadramento fechado (olhos, sobrancelhas e boca legíveis nas miniaturas pequenas)
-  if (framing === 'rosto') return { target: new THREE.Vector3(0, nuca + (topo - nuca) * 0.2, 0), height: 0.21 * k }
-  if (framing === 'retrato') return { target: new THREE.Vector3(0, nuca + (topo - nuca) * 0.46, 0), height: 0.4 * k }
-  if (framing === 'busto') return { target: new THREE.Vector3(0, nuca - 0.1 * k, 0), height: 0.9 * k }
-  return { target: new THREE.Vector3(0, topo * 0.52, 0), height: topo * 1.1 }
+  const alturaCabeca = Math.max(0.3, (topo - centroCabeca) * 2)
+  if (framing === 'rosto') return { target: new THREE.Vector3(0, centroCabeca + alturaCabeca * 0.04, 0), height: alturaCabeca * 0.86 }
+  if (framing === 'retrato') return { target: new THREE.Vector3(0, centroCabeca - alturaCabeca * 0.1, 0), height: alturaCabeca * 1.22 }
+  if (framing === 'busto') return { target: new THREE.Vector3(0, centroCabeca - alturaCabeca * 0.45, 0), height: alturaCabeca * 1.72 }
+  return { target: new THREE.Vector3(0, topo * 0.51, 0), height: topo * 1.08 }
 }
 
 export function fitDistance(camera: THREE.PerspectiveCamera, height: number) {
