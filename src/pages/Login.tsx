@@ -7,7 +7,7 @@ import { Icon } from '../components/Icon'
 import { Notice } from '../components/ui'
 import { StepBar } from './onboarding/StepBar'
 import { useGame } from '../state/GameContext'
-import { ANDROID } from '../plataforma'
+import { PainelContaGoogle } from '../components/ContaGoogle'
 
 const AGES: { id: AgeRange; label: string }[] = [
   { id: 'ate12', label: 'Até 12 anos' },
@@ -16,7 +16,7 @@ const AGES: { id: AgeRange; label: string }[] = [
 ]
 
 export default function Login() {
-  const { profile, createProfile } = useGame()
+  const { profile, createProfile, cloud } = useGame()
   const navigate = useNavigate()
   const location = useLocation()
   const [nickname, setNickname] = useState('')
@@ -48,8 +48,8 @@ export default function Login() {
           <p className="eyebrow">Identificação</p>
           <h1>Crie seu perfil local</h1>
           <p className="muted">
-            Nesta versão não há conta online, e-mail ou senha. Pedimos apenas um apelido e a faixa etária, que ficam
-            guardados somente neste dispositivo.
+            Como convidado, pedimos apenas um apelido e a faixa etária, guardados somente neste dispositivo. Se
+            preferir, entre com Google para guardar seu progresso na nuvem e continuar em outro aparelho.
           </p>
 
           <div className="field">
@@ -78,7 +78,7 @@ export default function Login() {
               ))}
             </div>
             {ageRange === 'ate12' && (
-              <small className="muted">{ANDROID ? 'Recomendamos que um responsável acompanhe. O aplicativo não tem conversa, contas online nem anúncios.' : 'Recomendamos que um responsável acompanhe. Recursos online ficarão restritos a salas privadas com código.'}</small>
+              <small className="muted">Recomendamos que um responsável acompanhe. O jogo não tem conversa com outras pessoas nem anúncios; a conta Google é opcional e deve ser a do responsável.</small>
             )}
           </fieldset>
 
@@ -90,25 +90,16 @@ export default function Login() {
           )}
 
           <button type="submit" className="btn btn-gold btn-block btn-lg">
-            Continuar <Icon name="arrowRight" />
+            {cloud.user ? 'Criar perfil e sincronizar' : 'Continuar como convidado'} <Icon name="arrowRight" />
           </button>
         </form>
 
         <aside className="panel auth-aside">
-          {/* no aplicativo Android não há conta online nem servidor: o painel fala só do que existe */}
-          {!ANDROID && (
-            <>
-            <h2>Conta online</h2>
-            <p className="tag tag-demo">Em breve</p>
-            <p className="muted">
-              A sincronização entre dispositivos, o ranking global e o multiplayer real usarão Supabase Auth com login
-              seguro no servidor. Esta versão publicada no GitHub Pages é estática e não oferece autenticação segura.
-            </p>
-            </>
-          )}
+          <PainelContaGoogle variante="entrar" />
           <Notice tone="info" icon="shield" title="Privacidade por padrão">
-            Não coletamos e-mail, telefone, localização ou fotos. Você pode exportar ou apagar seus dados a qualquer
-            momento em Perfil.
+            Como convidado, nada sai deste aparelho. Com Google, guardamos só o necessário para sincronizar seu
+            progresso — sem anúncios, sem rastreamento e sem conversa com outras pessoas. Você pode exportar ou
+            apagar seus dados a qualquer momento em Perfil.
           </Notice>
         </aside>
       </div>

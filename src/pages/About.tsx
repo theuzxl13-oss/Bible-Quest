@@ -9,12 +9,14 @@ import { FREE_MODES } from '../services/game/freeModes'
 import { PRACTICE_DAILY_CAP } from '../services/game/scoring'
 import { QUESTIONS, QUESTION_TYPE_LABEL } from '../data/questions'
 import { PaginaAventura } from '../components/map/aventura/PaginaAventura'
+import { useGame } from '../state/GameContext'
 import { CENARIO_PAGINAS } from '../data/mapas/cenarios'
 
 /** Política de Privacidade publicada (public/privacidade/index.html, no GitHub Pages). */
 export const URL_POLITICA_PRIVACIDADE = 'https://theuzxl13-oss.github.io/Bible-Quest/privacidade/'
 
 export default function About() {
+  const { cloud } = useGame()
   return (
     <PaginaAventura titulo="Sobre" subtitulo="O jogo e os créditos" icone="scroll" cenario={CENARIO_PAGINAS.sobre} estreita>
       <PageHeader eyebrow="Sobre o jogo" title="Bible Quest">
@@ -47,7 +49,7 @@ export default function About() {
           Livre tem um limite de {PRACTICE_DAILY_CAP} XP por dia; e a recompensa do desafio diário vale uma vez por dia.
         </p>
         <p>
-          Hoje estão disponíveis {STORY_SEQUENCE.length} experiências (Gênesis e Êxodo) e {QUESTIONS.length} perguntas
+          Hoje estão disponíveis {STORY_SEQUENCE.length} experiências do Pentateuco completo (Gênesis, Êxodo, Levítico, Números e Deuteronômio) e {QUESTIONS.length} perguntas
           nas modalidades: {Object.values(QUESTION_TYPE_LABEL).join(', ')}.
         </p>
       </section>
@@ -69,28 +71,20 @@ export default function About() {
       <section className="panel stack" id="privacidade">
         <h2>Privacidade e segurança</h2>
         <ul className="bullets">
-          <li><strong>Dados mínimos:</strong> só apelido, selo e faixa etária. Sem e-mail, telefone, foto ou localização.</li>
-          {ANDROID ? (
-            <li><strong>Somente no dispositivo:</strong> tudo fica no armazenamento local do aplicativo e nada é enviado a servidores.</li>
+          <li><strong>Dados mínimos:</strong> apelido, selo e faixa etária. Sem telefone, foto ou localização. O e-mail só aparece se você entrar com Google.</li>
+          {cloud.user ? (
+            <li><strong>Conta Google:</strong> você está conectado{cloud.user.email ? ` como ${cloud.user.email}` : ''}; uma cópia do personagem e do progresso fica guardada na nuvem (Supabase) só para sincronizar entre aparelhos. Saia ou apague a conta em Perfil.</li>
           ) : (
-            <li><strong>Somente no dispositivo:</strong> tudo fica no armazenamento local do navegador e nada é enviado a servidores.</li>
+            <li><strong>Somente no dispositivo:</strong> como convidado, tudo fica no armazenamento local {ANDROID ? 'do aplicativo' : 'do navegador'} e nada é enviado a servidores. Entrar com Google é opcional e serve para sincronizar o progresso.</li>
           )}
           <li><strong>Controle:</strong> exporte ou apague seus dados a qualquer momento em Perfil (direitos previstos na LGPD).</li>
-          {ANDROID ? (
-            <li><strong>Menores de idade:</strong> recomendamos o acompanhamento de um responsável. O aplicativo não tem conversa com outras pessoas, contas online, compras nem anúncios.</li>
-          ) : (
-            <li><strong>Menores de idade:</strong> recomendamos o acompanhamento de um responsável. Na versão online, menores de 13 anos só poderão jogar em salas privadas, e o cadastro exigirá consentimento do responsável.</li>
-          )}
+          <li><strong>Menores de idade:</strong> recomendamos o acompanhamento de um responsável. O jogo não tem conversa com outras pessoas, compras nem anúncios; crianças só devem entrar com a conta Google de um responsável, com ele por perto.</li>
           {ANDROID ? (
             <li><strong>Sem conversa:</strong> não há chat nem contato com outros jogadores no aplicativo.</li>
           ) : (
             <li><strong>Sem chat aberto:</strong> o multiplayer usará apenas reações predefinidas, sem conversa livre entre desconhecidos.</li>
           )}
-          {ANDROID ? (
-            <li><strong>Versão estática:</strong> o perfil local não é uma autenticação segura.</li>
-          ) : (
-            <li><strong>Versão estática:</strong> o perfil local não é uma autenticação segura, e o módulo administrativo é apenas um protótipo.</li>
-          )}
+          <li><strong>Perfil local:</strong> o perfil de convidado não é uma autenticação segura — qualquer pessoa com acesso ao aparelho vê o progresso. A conta Google protege a cópia na nuvem.</li>
         </ul>
         <p>
           <a href={URL_POLITICA_PRIVACIDADE} target="_blank" rel="noopener noreferrer" className="link">

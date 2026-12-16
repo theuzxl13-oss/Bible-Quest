@@ -1,6 +1,4 @@
 import { useNavigate } from 'react-router-dom'
-import { ArtImage } from '../../ArtImage'
-import { GameIcon } from '../../GameIcon'
 import { Icon } from '../../Icon'
 import { getCharacter } from '../../../data/library/characters'
 import { QUIZ_REGIONS, type QuizNode } from '../../../data/quiz/regions'
@@ -32,12 +30,6 @@ export function JanelaFaseQuiz({ node, onFechar }: { node: QuizNode; onFechar: (
       numero={index}
       rotulo={`${region.title} · Desafio ${index} de ${region.nodes.length}`}
       onFechar={onFechar}
-      imagem={
-        <div className="av-janela-quiz-arte">
-          <ArtImage art={region.art} className="av-janela-arte" sizes="(min-width: 600px) 520px, 92vw" decorative />
-          {mode && <span className="av-janela-modo"><GameIcon name={mode.icon} size={54} /></span>}
-        </div>
-      }
       acoes={
         st === 'bloqueado' ? (
           <button type="button" className="btn btn-outline" onClick={onFechar} data-foco>Voltar ao mapa</button>

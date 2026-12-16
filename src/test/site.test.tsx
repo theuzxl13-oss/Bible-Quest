@@ -39,6 +39,9 @@ describe('site público de apresentação', () => {
     )
     expect(screen.getByRole('link', { name: /política de privacidade/i }).getAttribute('href')).toMatch(/^\.?\/?privacidade\/$/)
     expect(document.body.innerHTML).not.toContain('play.google.com')
+    // nesta versão o personagem é fixo: o site não promete troca de roupa/cabelo/cores
+    expect(screen.getByText(/escolha entre o personagem masculino e o feminino e dê um nome/i)).toBeInTheDocument()
+    expect(document.body.textContent).not.toMatch(/personalize cabelo|roupas e acessórios|guarda-roupa/i)
   })
 
   it('Jogar agora entra no fluxo atual do jogo', async () => {

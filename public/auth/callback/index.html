@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Entrando no Bible Quest…</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #22160d; color: #f3ead9;
+      font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; padding: 1rem; }
+    a { color: #f0c070; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Concluindo sua entrada…</h1>
+    <p id="msg">Um instante: estamos voltando para o Bible Quest.</p>
+    <p><a id="voltar" href="../../#/entrar">Voltar para o Bible Quest</a></p>
+  </main>
+  <script>
+    // Retorno do login com Google (Supabase Auth, fluxo PKCE).
+    // O jogo usa HashRouter, então esta página estática recebe o ?code=...
+    // do Supabase e repassa para a rota interna #/auth/callback, onde o
+    // código é trocado pela sessão. Nenhum dado é guardado aqui.
+    (function () {
+      var base = window.location.pathname.replace(/auth\/callback\/?$/, '');
+      var params = new URLSearchParams(window.location.search);
+      var hash = window.location.hash.replace(/^#/, '');
+      if (hash) {
+        var fromHash = new URLSearchParams(hash.indexOf('?') >= 0 ? hash.slice(hash.indexOf('?') + 1) : hash);
+        fromHash.forEach(function (value, key) { if (!params.has(key)) params.set(key, value); });
+      }
+      var pass = new URLSearchParams();
+      ['code', 'error', 'error_description'].forEach(function (key) {
+        if (params.get(key)) pass.set(key, params.get(key));
+      });
+      var target = base + '#/auth/callback' + (pass.toString() ? '?' + pass.toString() : '');
+      document.getElementById('voltar').href = target;
+      if (!pass.get('code') && !pass.get('error')) {
+        document.getElementById('msg').textContent =
+          'Este endereço é o retorno do login com Google e veio sem código. Volte ao jogo e toque em "Entrar com Google" de novo.';
+        return;
+      }
+      window.location.replace(target);
+    })();
+  </script>
+</body>
+</html>

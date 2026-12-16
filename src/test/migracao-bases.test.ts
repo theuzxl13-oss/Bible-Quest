@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { BASES, BASES_ANTIGAS, newAppearance } from '../data/character/bases'
-import { bodyOf, beardOf, converterParaBasesAtuais, desfazerConversao, resolveLook } from '../data/character/look'
+import { bodyOf, converterParaBasesAtuais, desfazerConversao } from '../data/character/look'
 import { equipItem } from '../services/game/items'
-import { definirCor, definirExpressao } from '../services/game/aparencia'
+import { definirCor, definirExpressao, identidadeFixa } from '../services/game/aparencia'
 import { MemoryStore } from '../services/storage/keyValueStore'
 import { BACKUP_BASES_KEY, STORAGE_PREFIX, emptyProgress } from '../services/storage/repositories'
 import { createLocalServices } from '../services'
@@ -30,7 +30,7 @@ describe('conversão das oito bases antigas para as duas atuais', () => {
   })
 
   for (const antiga of ['viajante', 'pastora', 'escriba', 'exploradora', 'mensageiro', 'guardia', 'peregrino', 'contadora']) {
-    it(`perfil "${antiga}": converte sem perder itens, cores, cabelo, pele, barba, expressão nem progresso`, () => {
+    it(`perfil "${antiga}": converte para o personagem fixo com o visual padrão, sem perder expressão nem progresso`, () => {
       const store = new MemoryStore()
       const s = createLocalServices(store)
       const p = s.auth.createLocalProfile({ nickname: 'Teste', avatar: 'lamp', ageRange: '18mais' })
@@ -48,16 +48,16 @@ describe('conversão das oito bases antigas para as duas atuais', () => {
       expect(c.base).toBe(corpo)
       expect(c.body).toBe(corpo)
       expect(c.baseOriginal).toBe(antiga)
-      expect(c.beard).toBe(beardOf(original))
-      // o que aparece no personagem é exatamente o mesmo (o rosto "barba" antigo vira "suave" com a barba explícita)
-      const semRosto = (x: CharacterAppearance) => ({ ...resolveLook(x), face: null })
-      expect(semRosto(c)).toEqual(semRosto(original))
-      expect(c.face).toBe(original.face === 'barba' ? 'suave' : original.face)
-      expect(c.equipped).toEqual(original.equipped)
-      expect(c.cores).toEqual(original.cores)
-      expect(c.dyes).toEqual(original.dyes)
-      expect(c.expressao).toBe('sorriso')
-      expect([c.skin, c.hairStyle, c.hairColor, c.name, c.id]).toEqual([original.skin, original.hairStyle, original.hairColor, original.name, original.id])
+      // identidade fixa: rosto/cabelo/pele/barba são os do personagem escolhido
+      const fixo = identidadeFixa(converterParaBasesAtuais(original))
+      expect(c).toEqual(fixo)
+      expect(c.beard).toBe('nenhuma')
+      // visual travado nesta versão: roupa/cores/tingimento antigos voltam ao padrão do personagem
+      expect(c.equipped).toEqual(BASES.find((b) => b.id === corpo)!.preset.equipped)
+      expect(c.cores).toBeUndefined()
+      expect(c.dyes).toBeUndefined()
+      expect(c.expressao).toBeUndefined() // rosto travado: expressão antiga não volta
+      expect([c.name, c.id]).toEqual([original.name, original.id])
       // a aparência anterior ("restaurar aparência anterior") também é convertida
       expect(de_novo.auth.current()!.previousCharacter!.baseOriginal).toBe(antiga)
       // progresso e itens intactos
@@ -69,7 +69,6 @@ describe('conversão das oito bases antigas para as duas atuais', () => {
       const volta = desfazerConversao(c)
       expect(volta.base).toBe(antiga)
       expect(volta.baseOriginal).toBeUndefined()
-      expect(semRosto(volta)).toEqual(semRosto(original))
     })
   }
 

@@ -11,7 +11,7 @@ Este documento explica **o que é o projeto, como o código está organizado, as
 **Bible Quest — Uma jornada pelas Escrituras** é um jogo bíblico educativo da **Kzann Tech**, para todas as idades, em português do Brasil.
 
 - O jogador cria um **personagem próprio em 3D** (que não representa ninguém da Bíblia) e tem uma **Central do Jogador** em forma de acampamento 3D.
-- **Modo História:** um caminho de fases na ordem dos livros da Bíblia (cânon de 66 livros, em 10 mundos). Hoje há conteúdo jogável em **Gênesis (20 fases)** e **Êxodo (4 fases)**. Cada fase tem introdução, trecho bíblico curto, pintura em domínio público e um desafio de perguntas.
+- **Modo História:** um caminho de fases na ordem dos livros da Bíblia (cânon de 66 livros, em 10 mundos). Hoje há conteúdo jogável no **Pentateuco completo, em 49 fases**: **Gênesis (20)**, **Êxodo (7)**, **Levítico (7)**, **Números (8)** e **Deuteronômio (7)**. Cada fase tem introdução, trecho bíblico curto, pintura em domínio público e um desafio de perguntas.
 - **Modo Quiz:** um mapa próprio ("Caminho dos Escribas"), com 4 regiões e 24 desafios, treino livre com 10 modalidades, desafio diário e multiplayer de **demonstração** (local, só no site).
 - **Biblioteca:** fichas de personagens, livros e lugares, liberadas conforme o jogador avança, além de linha do tempo e revisão inteligente.
 - **Progressão única** nos dois modos: XP, níveis, estrelas, conquistas, missões e itens de roupa desbloqueáveis.
@@ -84,7 +84,7 @@ src/
 │   ├── auth.ts, content.ts
 ├── data/                  CONTEÚDO
 │   ├── bible/canon.ts     os 66 livros
-│   ├── story/             fases do Modo História (genesis.ts com 20, exodo.ts com 4)
+│   ├── story/             fases do Modo História (Pentateuco completo: 49 fases)
 │   ├── questions/         banco de perguntas (criação, Noé, Abraão, José, Moisés, geral…)
 │   ├── quiz/regions.ts    regiões e desafios do mapa do Quiz
 │   ├── library/           fichas: personagens, livros e lugares
@@ -136,7 +136,7 @@ Todas usam `#/` (HashRouter). Rotas com `p(...)` exigem perfil criado.
 | `#/biblioteca` e as fichas | Biblioteca |
 | `#/linha-do-tempo`, `#/revisao`, `#/diario` | Linha do tempo, revisão e desafio diário |
 | `#/conquistas`, `#/perfil`, `#/estatisticas`, `#/ranking` | Progresso do jogador |
-| `#/guarda-roupa` | Guarda-roupa (roupas desbloqueadas) |
+| `#/guarda-roupa` | Personalizar (nome e expressão; visual fixo nesta versão) |
 | `#/configuracoes`, `#/sobre` | Configurações (texto, contraste, animações) e Sobre (créditos e link da privacidade) |
 | `#/admin/*` | Painel administrativo (só no site; no app não existe) |
 

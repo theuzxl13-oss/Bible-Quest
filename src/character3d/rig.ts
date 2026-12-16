@@ -6,7 +6,7 @@ import { buildEars, buildFace, buildFoot, buildHand, buildHeadMesh, buildNeck, b
 import { buildBelt, buildCollar, buildEmbroidery, buildFootwear, buildMantle, buildSleeves, buildTunic, buildVest } from './clothing'
 import { buildBeard, buildHair, buildHeadband } from './hair'
 import { hexShade, tomSuave } from './math'
-import { eyeTexture, fabricTexture, faixaTecidaTexture, hairBump, hairTexture, leatherTexture, skinTexture, weaveBump } from './textures'
+import { browTexture, eyeTexture, fabricTexture, faixaTecidaTexture, hairBump, hairTexture, leatherTexture, mouthTexture, skinTexture, weaveBump } from './textures'
 
 /*
  * MONTAGEM E ANIMAÇÃO DO PERSONAGEM 3D PROCEDURAL (fonte principal, sem GLB)
@@ -65,21 +65,21 @@ const g = (name: string, x = 0, y = 0, z = 0) => {
   return o
 }
 
-// Pele no 3D: só tira um pouco da saturação (proporcional ao tom, sem clarear
-// nem acinzentar peles escuras) — o reforço antigo de saturação + luz quente
-// deixava o rosto laranja comparado à referência rosada e suave.
+// Pele no 3D: clareia um pouco e neutraliza a saturação, mantendo o calor
+// rosado da referência. A versão anterior escurecia e saturava, e na luz
+// quente da Central o rosto lia alaranjado e sombreado demais. Peles
+// escuras quase não clareiam (só perdem um pouco de saturação).
 const tomPele = (hex: string) => {
   const c = new THREE.Color(hex)
   const hsl = c.getHSL({ h: 0, s: 0, l: 0 })
-  // aquece e satura de leve; tons claros descem um ponto (sem estourar pálidos na luz)
-  c.offsetHSL(-0.004, hsl.s * 0.05, hsl.l > 0.55 ? 0.055 : 0.02)
+  c.offsetHSL(-0.002, -0.02, hsl.l > 0.55 ? 0.004 : hsl.l > 0.35 ? 0.002 : 0)
   return `#${c.getHexString()}`
 }
 // Cabelo escuro no 3D: aprofunda os castanhos escuros (o padrão da referência
 // é quase preto, liso e com brilho); claros, ruivos e grisalhos ficam como estão.
 const tomCabelo = (hex: string) => {
   const hsl = new THREE.Color(hex).getHSL({ h: 0, s: 0, l: 0 })
-  return hsl.l < 0.36 ? hexShade(hex, 0.028, 0.055) : hex
+  return hsl.l < 0.36 ? hexShade(hex, -0.008, 0.06) : hex
 }
 
 export function buildCharacter(a: CharacterAppearance, quality: Quality3D): Rig {
@@ -98,35 +98,35 @@ export function buildCharacter(a: CharacterAppearance, quality: Quality3D): Rig 
   const leve = quality === 'leve'
   const marcante = look.face === 'marcante'
   // íris escura por padrão; cor livre dos olhos (cores.olhos) tem prioridade
-  const irisDe = (l: typeof look, ap: CharacterAppearance) => l.eyes ?? (ap.skin <= 1 && [2, 3, 4].includes(ap.hairColor) ? '#5b6a3c' : '#2e1a0e')
+  const irisDe = (l: typeof look, ap: CharacterAppearance) => l.eyes ?? (ap.skin <= 1 && [2, 3, 4].includes(ap.hairColor) ? '#5b6a3c' : '#4a2a14')
   const ouroDe = (l: typeof look) => l.tunic.trim ?? '#c9a24a'
 
   // pele: brilho avermelhado nas bordas imita a luz atravessando a pele (subsurface)
-  const sss = { roughness: 0.62, sheen: 0.22, sheenColor: new THREE.Color('#e8a08c'), sheenRoughness: 0.55, specularIntensity: 0.3 }
+  const sss = { roughness: 0.58, sheen: 0.18, sheenColor: new THREE.Color('#eab49c'), sheenRoughness: 0.55, specularIntensity: 0.3, envMapIntensity: 0.55 }
   const skinFace = M({ map: skinTexture(look.skin, { freckles: look.face === 'sardas', female, beard: look.beard !== 'nenhuma', hair: look.hair }), ...sss })
   const skin = M({ color: look.skin, ...sss })
-  const eye = M({ map: eyeTexture(irisDe(look, a)), roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05 })
-  const browMat = new THREE.MeshStandardMaterial({ color: hexShade(look.hair, -0.10), roughness: 0.9 })
-  const lash = new THREE.MeshStandardMaterial({ color: '#1a120d', roughness: 0.8 })
-  const mouth = new THREE.MeshStandardMaterial({ color: '#4a1f1a', roughness: 0.7 })
-  const teeth = new THREE.MeshStandardMaterial({ color: '#f1ead8', roughness: 0.4 })
-  const blush = new THREE.MeshStandardMaterial({ color: '#dd7f6e', roughness: 0.9, transparent: true, opacity: female ? 0.40 : 0.22, depthWrite: false })
-  const hairMat = M({ map: hairTexture(look.hair), bumpMap: hairBump(), bumpScale: 0.05, roughness: 0.42, sheen: 0.7, sheenColor: new THREE.Color(hexShade(look.hair, 0.18)), sheenRoughness: 0.32, side: THREE.DoubleSide })
+  // decalques pintados do rosto (olho/sobrancelha/boca): transparentes,
+  // com um leve brilho próprio para o olhar continuar vivo na sombra
+  const decal = (map: THREE.Texture, brilho = 0.32) =>
+    new THREE.MeshStandardMaterial({ map, transparent: true, depthWrite: false, roughness: 0.32, emissive: new THREE.Color('#ffffff'), emissiveMap: map, emissiveIntensity: brilho, polygonOffset: true, polygonOffsetFactor: -2 })
+  const eye = decal(eyeTexture(irisDe(look, a), look.skin, female), 0.26)
+  const browMat = decal(browTexture(look.hair, female), 0.16)
+  const hairMat = M({ map: hairTexture(look.hair), color: new THREE.Color('#e9d9cb'), bumpMap: hairBump(), bumpScale: 0.05, roughness: 0.36, envMapIntensity: 0.55, sheen: 0.7, sheenColor: new THREE.Color(hexShade(look.hair, 0.18)), sheenRoughness: 0.32, side: THREE.DoubleSide })
   const cloth = (color: string, opt: { stripes?: string; trim?: string; edges?: boolean }) => {
     // acabamento de animação: cor viva vira tom empoeirado (roxo → lilás)
-    const suave = tomSuave(color)
+    const suave = hexShade(tomSuave(color), -0.028)
     return M({ map: fabricTexture(suave, opt), bumpMap: weaveBump(), bumpScale: 0.35, roughness: 0.88, sheen: 0.55, sheenColor: new THREE.Color(hexShade(suave, 0.15)), sheenRoughness: 0.75, side: THREE.DoubleSide })
   }
   // bordado dourado da barra é estrutural: usa o trim do item ou o dourado padrão
   const tunicMat = cloth(look.tunic.color, { stripes: look.tunic.stripes, trim: ouroDe(look) })
   const leather = (c: string) => new THREE.MeshStandardMaterial({ map: leatherTexture(c), roughness: 0.56 })
   const metal = new THREE.MeshStandardMaterial({ color: '#c08a3e', metalness: 0.85, roughness: 0.32 })
-  const gold = new THREE.MeshStandardMaterial({ color: ouroDe(look), metalness: 0.35, roughness: 0.48 })
+  const gold = new THREE.MeshStandardMaterial({ color: hexShade(ouroDe(look), -0.07), metalness: 0.18, roughness: 0.55 })
   // colete bege de couro macio, como na referência; acompanha um pouco a cor
   // livre do couro sem deixar de ser bege
-  const corColete = (couro: string) => `#${new THREE.Color(couro).lerp(new THREE.Color('#a67c4e'), 0.72).getHexString()}`
+  const corColete = (couro: string) => `#${new THREE.Color(couro).lerp(new THREE.Color('#a8845c'), 0.76).getHexString()}`
   const vestMat = M({ map: leatherTexture(corColete(look.foot.color)), roughness: 0.84, sheen: 0.25, sheenColor: new THREE.Color('#c9a24a'), sheenRoughness: 0.85, side: THREE.DoubleSide })
-  const faixaMat = new THREE.MeshStandardMaterial({ map: faixaTecidaTexture('#7e2f35', ouroDe(look)), roughness: 0.72, side: THREE.DoubleSide })
+  const faixaMat = new THREE.MeshStandardMaterial({ map: faixaTecidaTexture('#65222c', ouroDe(look)), roughness: 0.78, side: THREE.DoubleSide })
 
   const root = new THREE.Group()
   root.name = 'personagem'
@@ -186,21 +186,30 @@ export function buildCharacter(a: CharacterAppearance, quality: Quality3D): Rig 
 
   // pescoço e cabeça grande
   J.neck.add(buildNeck(female, skin))
-  const headPivot = g('cranio', 0, 0.24, 0)
+  const headPivot = g('cranio', 0, 0.255, 0)
+  headPivot.scale.setScalar(1.09)
   J.head.add(headPivot)
   headPivot.add(buildHeadMesh(female, skinFace, leve, marcante))
   // cor dos lábios acompanha o tom de pele (mais escura em peles escuras)
   const lipDe = (skinHex: string) => {
     const dark = new THREE.Color(skinHex).getHSL({ h: 0, s: 0, l: 0 }).l < 0.4
-    return new THREE.Color(skinHex).lerp(new THREE.Color(dark ? '#5a2a26' : female ? '#b45a5a' : '#9a5a4a'), dark ? 0.35 : female ? 0.5 : 0.35)
+    return new THREE.Color(skinHex).lerp(new THREE.Color(dark ? '#5a2a26' : female ? '#b04a4a' : '#9a5a4a'), dark ? 0.4 : female ? 0.62 : 0.45)
   }
-  const lipMat = M({ color: lipDe(look.skin), roughness: 0.48, map: null })
+  const lipHex = `#${lipDe(look.skin).getHexString()}`
   const crease = new THREE.MeshStandardMaterial({ color: hexShade(look.skin, -0.14), roughness: 0.8 })
   const nailMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(look.skin).lerp(new THREE.Color('#f3d9c8'), 0.55), roughness: 0.35 })
   const face: FaceParts = buildFace(
     female,
-    { skin, eye, brow: browMat, lash, mouth, teeth, lip: lipMat, crease, blush, nose: skin },
-    marcante ? 0.007 : female ? 0.0065 : 0.006,
+    {
+      eye,
+      brow: browMat,
+      mouths: {
+        neutral: decal(mouthTexture('neutral', lipHex, female), 0.22),
+        smile: decal(mouthTexture('smile', lipHex, female), 0.22),
+        open: decal(mouthTexture('open', lipHex, female), 0.22),
+      },
+      nose: skin,
+    },
     leve,
     marcante,
   )
@@ -208,13 +217,13 @@ export function buildCharacter(a: CharacterAppearance, quality: Quality3D): Rig 
   headPivot.add(buildEars(female, skin, crease, leve, marcante))
 
   const acc = buildAccessories(look.accessories, female, quality, marcante)
-  const lockMat = M({ map: hairTexture(look.hair), roughness: 0.44, sheen: 0.7, sheenColor: new THREE.Color(hexShade(look.hair, 0.18)), sheenRoughness: 0.3, side: THREE.DoubleSide })
+  const lockMat = M({ map: hairTexture(look.hair), color: new THREE.Color('#e9d9cb'), roughness: 0.4, sheen: 0.7, sheenColor: new THREE.Color(hexShade(look.hair, 0.18)), sheenRoughness: 0.3, side: THREE.DoubleSide })
   headPivot.add(buildHair(look.hairStyle, female, hairMat, { covered: acc.coversHair, lockMat, mantle: Boolean(look.mantle), leve, marcante, tieMat: faixaMat }))
   const beard = buildBeard(look.beard, female, hairMat, leve, marcante)
   if (beard) headPivot.add(beard)
   // faixa tecida estrutural: some com lenço, louros ou capuz equipados
   const temFaixa = !acc.coversHair && !look.accessories.some((i) => i.kind === 'louros') && look.mantle?.style !== 'capuz'
-  if (temFaixa) headPivot.add(buildHeadband(look.hairStyle, faixaMat, leve))
+  if (temFaixa) headPivot.add(buildHeadband(look.hairStyle, faixaMat, leve, female))
   if (acc.head) headPivot.add(acc.head)
   if (acc.chest) J.neck.add(acc.chest)
   if (acc.body) dress.add(acc.body)
@@ -250,7 +259,7 @@ export function buildCharacter(a: CharacterAppearance, quality: Quality3D): Rig 
   }
 
   // pernas curtas e pés/botas proporcionais
-  const footMat = leather(look.foot.color)
+  const footMat = leather(hexShade(look.foot.color, 0.055))
   ;[0, 1].forEach((i) => {
     J.body.add(J.hip[i])
     J.hip[i].add(J.knee[i])
@@ -389,13 +398,13 @@ export function buildCharacter(a: CharacterAppearance, quality: Quality3D): Rig 
     face.mouths.neutral.visible = expression === 'neutral'
     face.mouths.smile.visible = expression === 'smile'
     face.mouths.open.visible = expression === 'open'
-    for (const b of face.brows) b.position.y = 0.007 * brows
+    for (const b of face.brows) b.position.y = (b.userData.baseY ?? 0) + 0.007 * brows
     let lid = 0
     if (!reduced && p !== 'still') {
       if (t > blinkAt + 0.16) blinkAt = t + 2.5 + ((t * 7.3) % 1) * 3
       if (t > blinkAt) lid = Math.sin(((t - blinkAt) / 0.16) * Math.PI)
     }
-    for (const l of face.lids) l.rotation.x = l.userData.open + lid * 1.3 - brows * 0.08
+    face.blink(Math.max(0, lid - brows * 0.12))
     // o cajado fica sempre na vertical, apoiado no chão
     if (holder && carry === 'cajado') {
       root.updateMatrixWorld(true)
@@ -421,25 +430,53 @@ export function buildCharacter(a: CharacterAppearance, quality: Quality3D): Rig 
     skinFace.needsUpdate = true
     skin.color.set(l.skin)
     crease.color.set(hexShade(l.skin, -0.14))
-    lipMat.color.copy(lipDe(l.skin))
-    eye.map = eyeTexture(irisDe(l, b))
-    eye.needsUpdate = true
+    // decalques do rosto: troca os mapas nos materiais clonados do rosto
+    const lipHex2 = `#${lipDe(l.skin).getHexString()}`
+    const mapasBoca = [mouthTexture('neutral', lipHex2, female), mouthTexture('smile', lipHex2, female), mouthTexture('open', lipHex2, female)]
+    let bocaIdx = 0
+    headPivot.traverse((o) => {
+      const mesh = o as THREE.Mesh
+      if (!mesh.isMesh) return
+      const m = mesh.material as THREE.MeshStandardMaterial
+      if (mesh.name === 'olho') {
+        const espelhado = (m.map?.repeat.x ?? 1) < 0
+        const offY = m.map?.offset.y ?? 2 / 3
+        m.map = eyeTexture(irisDe(l, b), l.skin, female).clone()
+        m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping
+        m.map.repeat.set(espelhado ? -1 : 1, 1 / 3)
+        m.map.offset.set(espelhado ? 1 : 0, offY)
+        m.emissiveMap = m.map
+        m.map.needsUpdate = true
+        m.needsUpdate = true
+      } else if (mesh.name === 'sobrancelha') {
+        const espelhado = (m.map?.repeat.x ?? 1) < 0
+        m.map = browTexture(l.hair, female).clone()
+        m.map.wrapS = THREE.RepeatWrapping
+        if (espelhado) { m.map.repeat.x = -1; m.map.offset.x = 1 }
+        m.emissiveMap = m.map
+        m.map.needsUpdate = true
+        m.needsUpdate = true
+      } else if (mesh.name === 'boca') {
+        m.map = mapasBoca[bocaIdx++ % 3]
+        m.emissiveMap = m.map
+        m.needsUpdate = true
+      }
+    })
     hairMat.map = hairTexture(l.hair)
     hairMat.needsUpdate = true
     lockMat.map = hairTexture(l.hair)
     lockMat.needsUpdate = true
-    browMat.color.set(hexShade(l.hair, -0.02))
     const mapaTunica = fabricTexture(tomSuave(l.tunic.color), { stripes: l.tunic.stripes, trim: ouroDe(l) })
     tunicMat.map = mapaTunica
     tunicMat.needsUpdate = true
     tunicBody.map = mapaTunica
     tunicBody.needsUpdate = true
-    gold.color.set(ouroDe(l))
+    gold.color.set(hexShade(ouroDe(l), -0.07))
     vestMat.map = leatherTexture(corColete(l.foot.color))
     vestMat.needsUpdate = true
-    faixaMat.map = faixaTecidaTexture('#7e2f35', ouroDe(l))
+    faixaMat.map = faixaTecidaTexture('#65222c', ouroDe(l))
     faixaMat.needsUpdate = true
-    footMat.map = leatherTexture(l.foot.color)
+    footMat.map = leatherTexture(hexShade(l.foot.color, 0.055))
     footMat.needsUpdate = true
     if (mantleMats && l.mantle) {
       mantleMats.outer.map = fabricTexture(tomSuave(l.mantle.color), { stripes: l.mantle.stripes, trim: l.mantle.trim, edges: true })

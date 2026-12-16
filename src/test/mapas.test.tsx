@@ -52,16 +52,16 @@ describe('cenários dos mapas', () => {
     expect(cenarioDaPartida({ experienceId: 'gn-noe' }).nome).toBe('Noé e o dilúvio')
     expect(cenarioDaPartida({ experienceId: 'gn-babel' }).nome).toBe('A torre de Babel')
     expect(cenarioDaPartida({ experienceId: 'gn-jose-egito' }).nome).toBe('José no Egito')
-    expect(cenarioDaPartida({ quizNodeId: 'vale-5' }).nome).toBe('Biblioteca antiga')
-    expect(cenarioDaPartida({}).nome).toBe('Biblioteca antiga')
+    expect(cenarioDaPartida({ quizNodeId: 'vale-5' }).nome).toBe('Colina das perguntas')
+    expect(cenarioDaPartida({}).nome).toBe('Colina das perguntas')
   })
 
-  it('Êxodo tem cenário próprio: o Nilo, Midiã, as pragas, o mar e o Sinai', () => {
+  it('Êxodo a Deuteronômio têm cenário próprio: do Nilo ao Nebo', () => {
     const exodo = worldSections().find((s) => s.world.id === 'mundo-exodo')!
     let f = 0
     const fasesDosNos = exodo.nodes.map((n) => (n.kind === 'phase' ? ++f : f))
     const zonas = zonasPorNo(CENARIO_MUNDO['mundo-exodo'], fasesDosNos)
-    expect(zonas.map((z) => z.nome)).toEqual(['O rio Nilo', 'O deserto de Midiã', 'As pragas no Egito', 'O mar e o monte Sinai'])
+    expect(zonas.map((z) => z.nome)).toEqual(['O rio Nilo', 'O deserto de Midiã', 'As pragas no Egito', 'O mar e o monte Sinai', 'A aliança ao pé do monte', 'Renovação da aliança', 'O tabernáculo no acampamento', 'As ofertas no altar', 'Consagração dos sacerdotes', 'Cuidado e pureza', 'Dia da Expiação', 'Santidade no acampamento', 'Festas e cabanas', 'Jubileu e liberdade', 'O acampamento organizado', 'Partida do Sinai', 'Cades e os espias', 'A vara que floresceu', 'Serpente de bronze', 'Planícies de Moabe', 'Nova geração', 'Diante do Jordão', 'Lembrar o caminho', 'Amar ao Senhor', 'Adoração e justiça', 'Liderança sob a lei', 'Vida em comunidade', 'Gerizim e Ebal', 'Monte Nebo'])
     expect(zonas[zonas.length - 1].ate).toBe(exodo.nodes.length - 1)
     expect(cenarioDaPartida({ experienceId: 'ex-sarca' }).nome).toBe('O deserto de Midiã')
     expect(cenarioDaPartida({ experienceId: 'ex-mar-sinai' }).marcos.map((m) => m.tipo)).toContain('monte-sinai')

@@ -219,9 +219,9 @@ describe('fidelidade ao conceito (GLB chibi)', () => {
     }
   })
 
-  it('o runtime carrega o GLB real (procedural só como reserva)', async () => {
+  it('o runtime usa o gerado em toda a personalização normal', async () => {
     const { modeloEmUso } = await import('../character3d/runtime')
-    expect(modeloEmUso).toBe('procedural')
+    expect(modeloEmUso).toBe('gerado-personalizacao-completa')
   })
 
   it('polimento chibi-2: faixa vinho no GLB, tranças frontais e bolsa com alça', () => {

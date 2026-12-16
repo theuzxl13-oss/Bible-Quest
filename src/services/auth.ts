@@ -2,11 +2,10 @@ import type { AgeRange, Profile } from '../types'
 import type { ProfileRepository } from './storage/repositories'
 
 /**
- * Contrato de autenticação. A versão estática usa apenas um perfil local,
- * sem senha e sem e-mail (minimização de dados). Não é um sistema seguro de
- * autenticação: qualquer pessoa com acesso ao dispositivo vê o perfil.
- * Futuro: SupabaseAuthService (e-mail/OTP, consentimento dos responsáveis
- * para menores) implementando a mesma interface.
+ * Perfil local do jogador (convidado): sem senha e sem e-mail, guardado só
+ * neste aparelho. Não é autenticação segura: qualquer pessoa com acesso ao
+ * dispositivo vê o perfil. A conta Google opcional vive em
+ * src/services/cloud/ e sincroniza uma cópia deste perfil/progresso.
  */
 export interface AuthService {
   readonly kind: 'local' | 'supabase'

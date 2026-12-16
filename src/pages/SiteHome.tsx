@@ -28,8 +28,8 @@ const GALERIA = [
   {
     src: `${BASE}images/art/moses-redsea.webp`,
     alt: 'O povo atravessando entre águas verdes e agitadas sob um céu noturno.',
-    titulo: 'Da criação ao Êxodo',
-    texto: 'Gênesis e Êxodo já têm fases, perguntas e referências para conferir.',
+    titulo: 'Da criação ao Monte Nebo',
+    texto: 'Os cinco primeiros livros da Bíblia já têm fases, perguntas e referências para conferir.',
   },
 ]
 
@@ -42,7 +42,7 @@ const GALERIA = [
 export default function SiteHome() {
   const { profile } = useGame()
   const destino = !profile ? '/boas-vindas' : !profile.character ? '/personagem' : '/painel'
-  const personagem = profile?.character ?? { ...newAppearance('feminino', 'Aventureira'), hairStyle: 'tranca' as const }
+  const personagem = profile?.character ?? newAppearance('feminino', 'Aventureira')
 
   return (
     <div className="site-home">
@@ -100,8 +100,8 @@ export default function SiteHome() {
                 </a>
               </div>
               <ul className="site-selos" aria-label="Características do jogo">
-                <li>Sem criar conta</li>
-                <li>Progresso neste aparelho</li>
+                <li>Conta Google opcional</li>
+                <li>Progresso salvo e sincronizável</li>
                 <li>Para todas as idades</li>
               </ul>
             </div>
@@ -109,7 +109,7 @@ export default function SiteHome() {
             <div className="site-hero-cena" aria-label="Personagem do Bible Quest no acampamento">
               <div className="site-placa-personagem">
                 <span>Seu aventureiro</span>
-                <strong>Personagem personalizável</strong>
+                <strong>Seu personagem na jornada</strong>
               </div>
               <Character
                 appearance={personagem}
@@ -133,8 +133,8 @@ export default function SiteHome() {
                 <p className="site-modo-etiqueta">Modo História</p>
                 <h3>Avance livro por livro</h3>
                 <p>
-                  Percorra mapas de fases, veja cenas narradas e responda desafios. Gênesis tem 20 fases e Êxodo,
-                  4 fases, com referências bíblicas para conferir cada história.
+                  O Pentateuco completo já está jogável: Gênesis, Êxodo, Levítico, Números e Deuteronômio, em 49
+                  fases, com referências bíblicas para conferir cada história.
                 </p>
                 <ul>
                   <li>Mapas e baús de recompensa</li>
@@ -171,14 +171,14 @@ export default function SiteHome() {
                   <span>1</span>
                   <div>
                     <h3>Crie seu personagem</h3>
-                    <p>Escolha base, pele, cabelo, rosto, roupas e acessórios. Ele acompanha você em todo o jogo.</p>
+                    <p>Escolha entre o personagem masculino e o feminino e dê um nome a ele. Ele acompanha você em todo o jogo.</p>
                   </div>
                 </li>
                 <li>
                   <span>2</span>
                   <div>
                     <h3>Chegue ao acampamento</h3>
-                    <p>Sua Central reúne missões, Biblioteca, guarda-roupa, recompensas e os dois modos.</p>
+                    <p>Sua Central reúne missões, Biblioteca, recompensas e os dois modos.</p>
                   </div>
                 </li>
                 <li>

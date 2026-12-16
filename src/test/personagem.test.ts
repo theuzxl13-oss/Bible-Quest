@@ -38,11 +38,13 @@ describe('itens do personagem', () => {
     expect(meetsRequirement({ kind: 'nivel', value: 2 }, { ...p, xp: 100000 })).toBe(true)
   })
 
-  it('desbloqueio registra o item uma vez e o marca para a tela de recompensa', () => {
+  it('desbloqueio registra o item uma vez, sem tela de recompensa nesta versão', () => {
     const p = { ...emptyProgress(), xp: 100000 }
     const first = syncUnlockedItems(p)
     expect(first.newItems).toContain('manto-azul')
-    expect(first.progress.items.unseen).toContain('manto-azul')
+    expect(first.progress.items.unlocked['manto-azul']).toBeTruthy()
+    // personagem travado sem troca de roupa: nada entra na fila da tela de recompensa
+    expect(first.progress.items.unseen).toEqual([])
     const again = syncUnlockedItems(first.progress)
     expect(again.newItems).toEqual([])
   })
@@ -60,12 +62,12 @@ describe('itens do personagem', () => {
 })
 
 describe('migração sem perder progresso', () => {
-  it('personagem da v0.3 vira aparência por itens, preservando pele, cabelo e acessório', () => {
+  it('personagem da v0.3 vira o personagem fixo, com o visual padrão', () => {
     const old: CharacterConfig = { name: 'Davi', archetype: 'pastora', skin: 3, hair: 'tranca', hairColor: 2, outfit: 'manto', outfitColor: 0, accessory: 'cajado' }
     const m = migrateCharacter(old)
     // as oito bases antigas viram as duas atuais (o id antigo fica guardado em baseOriginal)
-    expect(m).toMatchObject({ version: 2, name: 'Davi', base: 'feminino', body: 'feminino', baseOriginal: 'pastora', skin: 3, hairStyle: 'tranca', hairColor: 2 })
-    expect(m.equipped).toMatchObject({ manto: 'manto-marrom', acessorios: ['cajado'] })
+    expect(m).toMatchObject({ version: 2, name: 'Davi', base: 'feminino', body: 'feminino', baseOriginal: 'pastora', skin: 2, hairStyle: 'longo', hairColor: 1 })
+    expect(m.equipped).toEqual({ tunica: 'tunica-azul', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-corda', acessorios: ['bolsa'] })
     expect(migrateCharacter(m)).toBe(m)
   })
 
@@ -80,7 +82,7 @@ describe('migração sem perder progresso', () => {
     delete legacy.quiz
     store.set(`${STORAGE_PREFIX}progress`, JSON.stringify(legacy))
     const again = createLocalServices(store)
-    expect(again.auth.current()?.character).toMatchObject({ version: 2, name: 'Davi', equipped: { cinto: 'cinto-couro', acessorios: ['bolsa'] } })
+    expect(again.auth.current()?.character).toMatchObject({ version: 2, name: 'Davi', equipped: { tunica: 'tunica-terra', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-couro', acessorios: [] } })
     const prog = again.progress.load()
     expect(prog.xp).toBe(420)
     expect(prog.items).toEqual({ unlocked: {}, unseen: [] })

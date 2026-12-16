@@ -38,7 +38,7 @@ describe('mapa: mundos, fases e baús', () => {
     expect(sections[0].phases.map((p) => p.number)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1))
     expect(sections[1].phases[0].number).toBe(21)
     expect(sections[0].nodes.filter((n) => n.kind === 'chest')).toHaveLength(4)
-    expect(sections[1].nodes.filter((n) => n.kind === 'chest')).toHaveLength(1)
+    expect(sections[1].nodes.filter((n) => n.kind === 'chest')).toHaveLength(6) // Êxodo 7 + Levítico 7 + Números 8 + Deuteronômio 7 fases: baús após a 5ª, 10ª, 15ª, 20ª, 25ª e no fim
   })
 
   it('estados das fases e posição do avatar acompanham o progresso', () => {

@@ -7,6 +7,7 @@ import Welcome from './pages/onboarding/Welcome'
 import CharacterBase from './pages/onboarding/CharacterBase'
 import Wardrobe from './pages/onboarding/Wardrobe'
 import Login from './pages/Login'
+import AuthCallback from './pages/AuthCallback'
 import Dashboard from './pages/Dashboard'
 import StoryMap from './pages/story/StoryMap'
 import BooksIndex from './pages/story/BooksIndex'
@@ -99,6 +100,7 @@ export default function App() {
           {!__SITE__ && <Route index element={<Welcome />} />}
           <Route path="boas-vindas" element={<Welcome />} />
           <Route path="entrar" element={<Login />} />
+          <Route path="auth/callback" element={<AuthCallback />} />
           <Route path="personagem" element={<RequireProfile character={false}><CharacterBase /></RequireProfile>} />
           <Route path="personagem/personalizar" element={<RequireProfile character={false}><Wardrobe mode="criar" /></RequireProfile>} />
           <Route path="chegada" element={<Navigate to="/painel" replace />} />

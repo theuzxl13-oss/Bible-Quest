@@ -73,4 +73,4 @@ Depois preencha, copiando dos documentos prontos:
 
 ## Fora da versão 1.0.0
 
-Anúncios, compras e conta online ficam para depois (ver [`../../ROADMAP.md`](../../ROADMAP.md) e [`../relatorios/AUDITORIA_ANUNCIOS_RECOMPENSADOS.md`](../relatorios/AUDITORIA_ANUNCIOS_RECOMPENSADOS.md)). Incluí-los agora mudaria a política de privacidade e as respostas da Play Console.
+A conta Google opcional foi implementada localmente em 12/12/2026 (ver [`../../ROADMAP.md`](../../ROADMAP.md) e o guia [`../supabase/CONFIGURACAO_LOGIN_GOOGLE.md`](../supabase/CONFIGURACAO_LOGIN_GOOGLE.md)); antes de lançar com ela, configurar Supabase/Google, testar com conta real, publicar política + página de exclusão atualizadas e preencher as declarações da Play. Anúncios e compras ficam para depois.

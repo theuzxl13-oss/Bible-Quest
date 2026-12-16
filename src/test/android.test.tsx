@@ -19,11 +19,13 @@ vi.mock('../plataforma', () => ({ ANDROID: true }))
 const capacitor = vi.hoisted(() => ({
   exitApp: vi.fn(async () => {}),
   addListener: vi.fn(async () => ({ remove: async () => {} })),
+  getLaunchUrl: vi.fn(async () => undefined),
   open: vi.fn(async () => {}),
+  close: vi.fn(async () => {}),
   hide: vi.fn(async () => {}),
 }))
-vi.mock('@capacitor/app', () => ({ App: { exitApp: capacitor.exitApp, addListener: capacitor.addListener } }))
-vi.mock('@capacitor/browser', () => ({ Browser: { open: capacitor.open } }))
+vi.mock('@capacitor/app', () => ({ App: { exitApp: capacitor.exitApp, addListener: capacitor.addListener, getLaunchUrl: capacitor.getLaunchUrl } }))
+vi.mock('@capacitor/browser', () => ({ Browser: { open: capacitor.open, close: capacitor.close } }))
 vi.mock('@capacitor/splash-screen', () => ({ SplashScreen: { hide: capacitor.hide } }))
 
 const raiz = process.cwd()
@@ -214,9 +216,15 @@ describe('aplicativo Android: configuração do projeto', () => {
     expect(vite).toMatch(/viewport-fit=cover/)
   })
 
-  it('o aplicativo não declara nenhuma permissão (nem INTERNET): tudo vem dos arquivos locais', () => {
+  it('única permissão INTERNET (conta Google opcional) e deep link de retorno do login', () => {
     const manifesto = ler('android/app/src/main/AndroidManifest.xml')
-    expect(manifesto).not.toMatch(/<uses-permission/)
+    const permissoes = manifesto.match(/<uses-permission[^>]*>/g) ?? []
+    expect(permissoes).toEqual(['<uses-permission android:name="android.permission.INTERNET" />'])
+    expect(manifesto).toContain('android:scheme="com.kzanntech.biblequest"')
+    expect(manifesto).toContain('android:host="auth-callback"')
+    const nativo = ler('src/android/nativo.ts')
+    expect(nativo).toContain("App.addListener('appUrlOpen'")
+    expect(nativo).toContain('App.getLaunchUrl()')
   })
 
   it('nenhum SDK de anúncios ou de análise nas dependências', () => {
@@ -243,7 +251,7 @@ describe('aplicativo Android: dados do jogador (preparação da 1.0)', () => {
 })
 
 describe('aplicativo Android: textos fiéis ao que existe (preparação da 1.0)', () => {
-  it('a identificação não promete conta online nem cita serviços do site', async () => {
+  it('a identificação oferece Google opcional sem prometer o que não está configurado', async () => {
     render(
       <MemoryRouter initialEntries={['/entrar']}>
         <GameProvider services={createLocalServices(new MemoryStore())}>
@@ -252,8 +260,10 @@ describe('aplicativo Android: textos fiéis ao que existe (preparação da 1.0)'
       </MemoryRouter>,
     )
     expect(await screen.findByRole('heading', { name: /crie seu perfil local/i })).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: /conta online/i })).not.toBeInTheDocument()
-    expect(screen.queryByText(/^em breve$/i)).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /entrar com google/i })).toBeInTheDocument()
+    // sem as variáveis do Supabase neste build de teste, o botão fica indisponível e honesto
+    expect(screen.getByRole('button', { name: /entrar com google/i })).toBeDisabled()
+    expect(screen.getByText(/ainda não foi configurado nesta versão/i)).toBeInTheDocument()
     expect(screen.queryByText(/supabase|github pages/i)).not.toBeInTheDocument()
     expect(screen.getByText(/privacidade por padrão/i)).toBeInTheDocument()
   })

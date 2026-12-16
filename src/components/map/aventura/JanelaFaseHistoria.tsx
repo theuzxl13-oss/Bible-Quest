@@ -1,5 +1,4 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { ArtImage } from '../../ArtImage'
 import { Icon } from '../../Icon'
 import { getBook } from '../../../data/bible/canon'
 import { questionsForExperience } from '../../../data/questions'
@@ -32,7 +31,6 @@ export function JanelaFaseHistoria({ node, onFechar }: { node: PhaseNode; onFech
       numero={node.number}
       rotulo={`${book?.name ?? ''} · Fase ${node.number}`}
       onFechar={onFechar}
-      imagem={<ArtImage art={exp.image} className="av-janela-arte" sizes="(min-width: 600px) 520px, 92vw" decorative />}
       acoes={
         st === 'bloqueada' ? (
           <button type="button" className="btn btn-outline" onClick={onFechar} data-foco>Voltar ao mapa</button>

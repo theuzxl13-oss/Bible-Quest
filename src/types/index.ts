@@ -1,6 +1,6 @@
 // Tipos de domínio do Bible Quest.
-// Estes contratos são os mesmos que serão usados quando o armazenamento local
-// for substituído pelo Supabase (ver src/services e docs/supabase/schema.sql).
+// Os mesmos contratos valem para o save local e para a cópia sincronizada
+// na conta Google opcional (ver src/services/cloud e docs/supabase/login-google.sql).
 
 /** Testamento no cânon. */
 export type Testament = 'AT' | 'NT'
@@ -230,7 +230,7 @@ export interface Profile {
   avatar: string
   ageRange: AgeRange
   createdAt: string
-  /** Sempre 'local' nesta versão. Futuro: 'supabase'. */
+  /** O perfil mora neste aparelho; com Google, uma cópia sincroniza na nuvem. */
   storage: 'local'
   /** Personagem aventureiro. Ausente até a criação do personagem. */
   character?: CharacterAppearance

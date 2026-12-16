@@ -127,7 +127,10 @@ describe('progressão do Modo História', () => {
     expect(nextExperience(p)?.id).toBe('gn-criacao')
     expect(bookStatus(getBook('genesis')!, p)).toBe('disponivel')
     expect(bookStatus(getBook('exodo')!, p)).toBe('bloqueado')
-    expect(bookStatus(getBook('levitico')!, p)).toBe('em-preparacao')
+    expect(bookStatus(getBook('levitico')!, p)).toBe('bloqueado')
+    expect(bookStatus(getBook('numeros')!, p)).toBe('bloqueado')
+    expect(bookStatus(getBook('deuteronomio')!, p)).toBe('bloqueado')
+    expect(bookStatus(getBook('josue')!, p)).toBe('em-preparacao')
   })
 
   it('libera a próxima experiência e o próximo livro na ordem', () => {

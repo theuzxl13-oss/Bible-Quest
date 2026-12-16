@@ -24,7 +24,7 @@ export interface ElementoAcampamento {
 }
 
 export const ELEMENTOS_ACAMPAMENTO: ElementoAcampamento[] = [
-  { id: 'tenda', nome: 'Tenda do viajante', descricao: 'Onde você troca de roupa e acessórios.', condicao: { tipo: 'sempre' } },
+  { id: 'tenda', nome: 'Tenda do viajante', descricao: 'Onde você ajusta o nome e a expressão do personagem.', condicao: { tipo: 'sempre' } },
   { id: 'fogueira', nome: 'Fogueira', descricao: 'O coração do acampamento.', condicao: { tipo: 'sempre' } },
   { id: 'mesa', nome: 'Mesa de estudos', descricao: 'Pergaminhos e livros da Biblioteca.', condicao: { tipo: 'sempre' } },
   { id: 'quadro', nome: 'Quadro de missões', descricao: 'Desafio diário e objetivos.', condicao: { tipo: 'sempre' } },

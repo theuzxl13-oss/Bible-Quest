@@ -63,7 +63,9 @@ Planos, auditorias e relatórios das etapas anteriores. A pasta `relatorios/` gu
 | [`relatorios/ETAPA_2_CENTRAL_PLANO_TECNICO_FINAL.md`](relatorios/ETAPA_2_CENTRAL_PLANO_TECNICO_FINAL.md) | O mesmo plano da Central em texto (Markdown), para leitura em outras ferramentas |
 | [`relatorios/ETAPA_2_DIRECAO_ARTISTICA_E_PLANO.pdf`](relatorios/ETAPA_2_DIRECAO_ARTISTICA_E_PLANO.pdf) | Etapa 2: decisões G1–G8 aprovadas e plano técnico da Central do Jogador (plano aguardando aprovação), em PDF |
 | [`relatorios/ETAPA_2A_DIRECAO_ARTISTICA.pdf`](relatorios/ETAPA_2A_DIRECAO_ARTISTICA.pdf) | Etapa 2A: direção artística e identidade visual global (proposta aguardando aprovação), em PDF |
-| [`supabase/schema.sql`](supabase/schema.sql) | Esquema do banco e políticas de segurança (RLS) para a versão online |
+| [`supabase/CONFIGURACAO_LOGIN_GOOGLE.md`](supabase/CONFIGURACAO_LOGIN_GOOGLE.md) | Passo a passo gratuito para ligar o login com Google (Supabase + Google Cloud) |
+| [`supabase/login-google.sql`](supabase/login-google.sql) | SQL em uso da conta: save do jogador, RLS só do dono e apagar a própria conta |
+| [`supabase/schema.sql`](supabase/schema.sql) | Esquema amplo antigo (ranking/multiplayer), só referência futura — não rodar para o login |
 
 Outros documentos:
 

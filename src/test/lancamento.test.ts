@@ -11,12 +11,12 @@ import { emptyProgress } from '../services/storage/repositories'
  * todas as fases, nem fase sem perguntas.
  */
 describe('conteúdo da versão 1.0', () => {
-  it('66 livros; só Gênesis e Êxodo têm fases; os outros 64 seguem em preparação', () => {
+  it('66 livros; Pentateuco completo tem fases; os outros 61 seguem em preparação', () => {
     expect(BOOKS).toHaveLength(66)
     const comConteudo = BOOKS.filter((b) => experiencesOf(b.id).length > 0).map((b) => b.id)
-    expect(comConteudo).toEqual(['genesis', 'exodo'])
+    expect(comConteudo).toEqual(['genesis', 'exodo', 'levitico', 'numeros', 'deuteronomio'])
     const p = emptyProgress()
-    expect(BOOKS.filter((b) => bookStatus(b, p) === 'em-preparacao')).toHaveLength(64)
+    expect(BOOKS.filter((b) => bookStatus(b, p) === 'em-preparacao')).toHaveLength(61)
   })
 
   it('um livro só fica concluído quando TODAS as fases dele estão concluídas', () => {

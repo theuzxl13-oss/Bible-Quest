@@ -6,7 +6,9 @@
  * - botão voltar do Android: fecha a janela aberta; senão volta uma tela;
  *   na Central (ou na primeira tela do cadastro), sai do aplicativo;
  * - links externos (http/https de outro endereço) abrem no navegador do
- *   sistema, nunca dentro do aplicativo;
+ *   sistema, nunca dentro do aplicativo — inclusive a tela de entrada do
+ *   Google, cujo retorno chega pelo deep link
+ *   com.kzanntech.biblequest://auth-callback?code=... (appUrlOpen);
  * - tela de abertura: escondida quando a primeira tela do jogo já foi desenhada.
  */
 import { App } from '@capacitor/app'
@@ -81,8 +83,37 @@ function abrirLinksExternosNoNavegador(): void {
   )
 }
 
+// Mesmos nomes usados em src/state/GameContext.tsx (aqui sem importar o React).
+const EVENTO_RETORNO_LOGIN = 'bq:auth-callback'
+const CHAVE_RETORNO_PENDENTE = 'bq:auth-callback-pendente'
+
+/**
+ * Entrega o retorno do login com Google ao jogo. Guarda também em
+ * sessionStorage: se o aplicativo abriu pelo deep link, o jogo pode ainda
+ * não estar ouvindo o evento quando ele chega.
+ */
+export function entregarRetornoLogin(url: string): void {
+  if (!url.startsWith('com.kzanntech.biblequest://auth-callback')) return
+  try {
+    window.sessionStorage.setItem(CHAVE_RETORNO_PENDENTE, url)
+  } catch {
+    /* sem sessionStorage, o evento abaixo ainda entrega */
+  }
+  window.dispatchEvent(new CustomEvent(EVENTO_RETORNO_LOGIN, { detail: url }))
+  // fecha a aba do navegador do sistema, se ela ainda estiver aberta
+  void Browser.close().catch(() => {})
+}
+
+function ouvirRetornoLogin(): void {
+  void App.addListener('appUrlOpen', ({ url }) => entregarRetornoLogin(url))
+  void App.getLaunchUrl().then((launch) => {
+    if (launch?.url) entregarRetornoLogin(launch.url)
+  })
+}
+
 export function iniciarAplicativo(): void {
   abrirLinksExternosNoNavegador()
+  ouvirRetornoLogin()
   void App.addListener('backButton', () => {
     void voltar()
   })

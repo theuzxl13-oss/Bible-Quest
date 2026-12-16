@@ -2865,7 +2865,7 @@ a.book-tile:hover { transform: translateY(-3px); filter: brightness(1.04); borde
 .av-placa-num { color: var(--bronze-claro); }
 .av-dificuldade select {
   min-height: var(--toque-min); padding: 6px 34px 6px 14px; border-radius: 14px;
-  color: var(--bronze-claro); background-color: var(--quiz-borda);
+  color: var(--bronze-claro); background-color: var(--madeira-profunda);
   border: 2px solid var(--bronze-claro); box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.45);
 }
 .av-estrelas-total {

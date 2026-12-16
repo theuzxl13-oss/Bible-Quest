@@ -11,7 +11,7 @@ import { join } from 'node:path'
 const raiz = join(__dirname, '..', '..')
 const ler = (p: string) => readFileSync(join(raiz, p), 'utf8')
 const pagina = ler('public/privacidade/index.html')
-const EMAIL_SUPORTE = 'rmejssjemr@gmail.com'
+const EMAIL_SUPORTE = 'questbible01@gmail.com'
 const texto = pagina.replace(/<style[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
 describe('página da Política de Privacidade', () => {
@@ -36,9 +36,9 @@ describe('página da Política de Privacidade', () => {
   it('identifica o aplicativo, a versão, a vigência, o responsável e o único e-mail oficial de suporte', () => {
     expect(texto).toContain('Bible Quest para Android')
     expect(texto).toContain('1.0.0')
-    expect(texto).toContain('1º de dezembro de 2026')
+    expect(texto).toContain('12 de dezembro de 2026')
     expect(texto).toContain('Kzann Tech')
-    // só o e-mail de suporte informado pelo proprietário (01/12/2026); nenhum outro e nenhum endereço postal
+    // só o e-mail de suporte coerente com o site (questbible01@gmail.com); nenhum outro e nenhum endereço postal
     const emails = new Set(pagina.match(/[\w.+-]+@[\w-]+\.[\w.]+/g))
     expect([...emails]).toEqual([EMAIL_SUPORTE])
     expect(pagina).toContain(`<a href="mailto:${EMAIL_SUPORTE}">`)
@@ -47,20 +47,30 @@ describe('página da Política de Privacidade', () => {
     expect(ler('docs/lancamento/PAGINA_DA_LOJA.md')).toContain(`**E-mail de suporte:** ${EMAIL_SUPORTE}`)
   })
 
-  it('diferencia o que existe na 1.0.0 dos recursos futuros', () => {
+  it('conta Google opcional explicada e recursos futuros separados', () => {
+    expect(texto).toContain('Entrar com Google é opcional')
+    expect(texto).toContain('como convidado, sem conta e sem internet')
+    for (const r of ['Supabase', 'e-mail', 'foto de perfil', 'enquanto sua conta existir', 'Apagar minha conta e meus dados']) {
+      expect(texto).toContain(r)
+    }
     expect(texto).toContain('Recursos futuros (não disponíveis na versão 1.0.0)')
-    for (const r of ['conta online', 'multijogador', 'ranking online', 'leitura em voz alta']) expect(texto).toContain(r)
+    for (const r of ['multijogador', 'ranking online', 'loja de itens']) expect(texto).toContain(r)
     expect(texto).toContain('atualizaremos esta política antes')
+    // página pública de exclusão de conta (exigência da Play) com o mesmo suporte
+    const apagar = ler('public/apagar-conta/index.html')
+    expect(apagar).toContain('Apagar minha conta do Bible Quest')
+    expect(apagar).toContain(EMAIL_SUPORTE)
+    expect(pagina).toContain('href="../apagar-conta/"')
   })
 
   it('explica como ver, corrigir, exportar e apagar os dados, com os nomes reais dos botões', () => {
-    const perfil = ler('src/pages/Profile.tsx')
-    for (const rotulo of ['Exportar meus dados', 'Apagar perfil e progresso', 'Apagar definitivamente']) {
+    const perfil = ler('src/pages/Profile.tsx') + ler('src/components/ContaGoogle.tsx')
+    for (const rotulo of ['Exportar meus dados', 'Apagar perfil e progresso', 'Apagar definitivamente', 'Sair da conta', 'Apagar minha conta e meus dados']) {
       expect(perfil).toContain(rotulo)
       expect(texto).toContain(rotulo)
     }
     expect(texto).toContain('área de transferência')
-    expect(texto).toContain('As preferências de exibição')
+    expect(texto).toContain('inclusive preferências')
   })
 
   it('trata de crianças e da LGPD', () => {
@@ -71,9 +81,13 @@ describe('página da Política de Privacidade', () => {
 })
 
 describe('a política confere com o aplicativo Android', () => {
-  it('"sem nenhuma permissão": o manifesto não declara permissões', () => {
-    expect(ler('android/app/src/main/AndroidManifest.xml')).not.toContain('<uses-permission')
-    expect(texto).toContain('não pede nenhuma permissão')
+  it('"uma única permissão": o manifesto declara só INTERNET, para a conta opcional', () => {
+    const manifesto = ler('android/app/src/main/AndroidManifest.xml')
+    expect(manifesto.match(/<uses-permission[^>]*>/g)).toEqual([
+      '<uses-permission android:name="android.permission.INTERNET" />',
+    ])
+    expect(texto).toContain('uma única permissão')
+    expect(texto).toContain('acesso à internet')
   })
 
   it('"sem SDK de anúncios, análise ou rastreamento": dependências só de jogo, interface e Capacitor', () => {
@@ -85,7 +99,7 @@ describe('a política confere com o aplicativo Android', () => {
     ])
   })
 
-  it('"sem servidor": o aplicativo usa só os arquivos locais (sem server.url no Capacitor)', () => {
+  it('o aplicativo usa os arquivos locais (sem server.url no Capacitor); a nuvem é só a conta opcional', () => {
     const cap = ler('capacitor.config.ts')
     expect(cap).toContain("webDir: 'dist'")
     expect(cap).not.toMatch(/server:\s*\{[^}]*url/)

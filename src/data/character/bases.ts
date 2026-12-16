@@ -3,8 +3,9 @@ import type { CharacterAppearance } from '../../types'
 /*
  * PERSONAGENS-BASE
  * Desde a reformulação visual (entrega 1: personagens), o jogador escolhe entre
- * dois personagens com a mesma qualidade: masculino e feminino. Cabelo, barba,
- * rosto, expressão, roupas e acessórios são escolhidos no guarda-roupa.
+ * dois personagens com a mesma qualidade: masculino e feminino, cada um
+ * exatamente como é. Nesta versão só nome e expressão são escolhidos no
+ * Personalizar; o visual (cabelo, rosto, roupa, acessórios) é o preset.
  * Nenhum deles é um personagem bíblico. Todos usam apenas itens iniciais.
  * Reformulação visual geral: a base feminina começa com o cabelo longo (antes,
  * trança presa atrás), para ser reconhecível de frente como o masculino. Só vale
@@ -22,7 +23,7 @@ export const HAIR_COLORS = ['#2b1d14', '#5a3a22', '#8a5a2b', '#b9772f', '#d9cdb8
 export const HAIR_COLOR_LABEL = ['Castanho-escuro', 'Castanho', 'Castanho-claro', 'Ruivo', 'Grisalho', 'Preto']
 
 export const BASES: CharacterBase[] = [
-  { id: 'masculino', label: 'Masculino', description: 'Aventureiro de túnica e cajado.', preset: { body: 'masculino', beard: 'nenhuma', skin: 1, face: 'suave', hairStyle: 'curto', hairColor: 1, equipped: { tunica: 'tunica-terra', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-couro', acessorios: ['cajado'] } } },
+  { id: 'masculino', label: 'Masculino', description: 'Aventureiro de túnica e cajado.', preset: { body: 'masculino', beard: 'nenhuma', skin: 1, face: 'suave', hairStyle: 'curto', hairColor: 1, equipped: { tunica: 'tunica-terra', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-couro', acessorios: [] } } },
   { id: 'feminino', label: 'Feminino', description: 'Aventureira de túnica e bolsa de couro.', preset: { body: 'feminino', beard: 'nenhuma', skin: 2, face: 'suave', hairStyle: 'longo', hairColor: 1, equipped: { tunica: 'tunica-azul', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-corda', acessorios: ['bolsa'] } } },
 ]
 

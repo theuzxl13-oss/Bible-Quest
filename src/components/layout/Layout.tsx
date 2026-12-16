@@ -6,7 +6,6 @@ import { Avatar } from '../ui'
 import { levelFromXp } from '../../services/game/levels'
 import { PlayerCharacter } from '../character/PlayerCharacter'
 import { Character2D } from '../character/Character2D'
-import { ItemReward } from '../character/ItemReward'
 import { NavegacaoGlobal } from './NavegacaoGlobal'
 import { VERSAO } from '../../versao'
 import { ANDROID } from '../../plataforma'
@@ -22,7 +21,7 @@ const NAV: { to: string; label: string; short: string; icon: IconName }[] = [
 
 const SECONDARY: { to: string; label: string }[] = [
   { to: '/estatisticas', label: 'Estatísticas' },
-  { to: '/guarda-roupa', label: 'Guarda-roupa' },
+  { to: '/guarda-roupa', label: 'Personalizar' },
   { to: '/ranking', label: 'Ranking' },
   { to: '/diario', label: 'Desafio diário' },
   { to: '/revisao', label: 'Revisão' },
@@ -38,7 +37,7 @@ const SECONDARY: { to: string; label: string }[] = [
 const IMMERSIVE = [/^\/$/, /^\/historia$/, /^\/quiz$/, /^\/personagem/, /^\/entrar$/, /\/desafio$/, /^\/historia\/[^/]+\/[^/]+\/historia$/, /^\/quiz\/treino\/[^/]+$/, /^\/quiz\/desafio\/[^/]+$/, /^\/diario$/, /^\/boas-vindas$/, /^\/resultado$/]
 
 export function Layout() {
-  const { profile, progress, lastOutcome } = useGame()
+  const { profile, progress, lastOutcome, cloud } = useGame()
   const { pathname } = useLocation()
   const immersive = IMMERSIVE.some((r) => r.test(pathname))
   const showTabs = Boolean(profile) && !immersive
@@ -103,7 +102,9 @@ export function Layout() {
         <div key={pathname} className="route-fade">
           <Outlet />
         </div>
-        {profile && <ItemReward />}
+        {/* Sem tela de recompensa de item nesta versão: o personagem fica
+            travado como está, sem troca de roupa (volta em atualização futura;
+            os desbloqueios continuam registrados no progresso). */}
       </main>
 
       {!immersive && !camp && (
@@ -119,7 +120,7 @@ export function Layout() {
               ))}
             </nav>
             <p className="muted small">
-              Versão {VERSAO} · perfil local · Obras de arte em domínio público · Texto bíblico: Almeida RC 1911 (domínio público)
+              Versão {VERSAO} · {cloud.user ? 'conta Google' : 'perfil local'} · Obras de arte em domínio público · Texto bíblico: Almeida RC 1911 (domínio público)
             </p>
           </div>
         </footer>

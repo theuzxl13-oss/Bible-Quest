@@ -1,38 +1,26 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { GameIcon } from '../../components/GameIcon'
-import { CAMINHO_ESCRIBAS, CenaMapa, caminhoSuave, type Ponto } from '../../components/map/aventura/Cena'
 import { AjudaMapa, CabecalhoMapa, ContadorEstrelas } from '../../components/map/aventura/Interface'
 import { RegiaoTrilha, type Marco } from '../../components/map/trilha/Trilha'
 import { estadoDoMarco, rotuloDoEstado } from '../../services/game/marcos'
 import { JanelaFaseQuiz } from '../../components/map/aventura/JanelaFaseQuiz'
-import { CENARIO_QUIZ, CEU_ESCRIBAS, zonasPorNo } from '../../data/mapas/cenarios'
-import { QUIZ_REGIONS, type QuizNode, type QuizRegion } from '../../data/quiz/regions'
+import { ARTE_DILUVIO, ARTE_EDEN } from '../../data/mapas/artes'
+import { resolveQuality } from '../../character3d/quality'
+import { QUIZ_REGIONS, type QuizNode } from '../../data/quiz/regions'
 import { getFreeMode } from '../../services/game/freeModes'
 import { isQuizRegionUnlocked, quizAvatarNode, quizCompletion, quizNodeState } from '../../services/game/quizMap'
 import { useGame } from '../../state/GameContext'
 
 /*
- * MAPA DO MODO QUIZ — CAMINHO DOS ESCRIBAS: trilha própria de desafios
- * (independente do Modo História), com escolas antigas, torres de biblioteca,
- * cavernas com jarros de pergaminhos, estandartes azuis e lajes de pedra.
- * Cada dificuldade é uma região; o seletor troca a região mostrada.
- * Usa o mesmo motor de trilha do Modo História (marcos, estados, acessibilidade);
- * muda só a identidade visual (lajes azuladas, estandartes azuis, céu azul profundo) e o conteúdo.
+ * MAPA DO MODO QUIZ — mesma questão gráfica do Modo História (decisão do
+ * Matheus em 16/12/2026): regiões pintadas verdes do Éden/Dilúvio, mesmos
+ * estandartes, placas e cores. Muda só o conteúdo (desafios por dificuldade).
  */
 
-const W = 400
-const PASSO = 112
-const BASE = 150
-const TOPO = 270
 
 const NIVEL_DA_REGIAO: Record<string, string> = { vale: 'Iniciante', planicie: 'Intermediário', montanhas: 'Avançado', torre: 'Especialista' }
 
-function layout(region: QuizRegion) {
-  const H = BASE + TOPO + (region.nodes.length - 1) * PASSO
-  const pts: Ponto[] = region.nodes.map((n, i) => ({ id: n.id, x: W / 2 + (i % 2 === 0 ? -1 : 1) * (78 + (i % 3) * 18), y: H - BASE - i * PASSO }))
-  return { H, pts, d: caminhoSuave(pts, H + 10, -10) }
-}
 
 const ATALHOS = [
   { to: '/quiz/treino/contra-o-tempo', label: 'Desafio por tempo', icone: 'clock' },
@@ -42,7 +30,7 @@ const ATALHOS = [
 ] as const
 
 export default function QuizMap() {
-  const { progress } = useGame()
+  const { progress, settings } = useGame()
   const [toast, setToast] = useState('')
   const [ajuda, setAjuda] = useState(false)
   const [aberto, setAberto] = useState<QuizNode | null>(null)
@@ -52,8 +40,9 @@ export default function QuizMap() {
   const regiao = QUIZ_REGIONS.find((r) => r.id === regiaoId) ?? QUIZ_REGIONS[0]
   const ri = QUIZ_REGIONS.indexOf(regiao)
   const open = isQuizRegionUnlocked(regiao.id, progress)
-  const { H, pts, d } = layout(regiao)
-  const zonas = zonasPorNo(CENARIO_QUIZ[regiao.id] ?? CENARIO_QUIZ.vale, regiao.nodes.map((_, i) => i + 1))
+  const arte = ri % 2 === 0 ? ARTE_EDEN : ARTE_DILUVIO
+  const leve = resolveQuality(settings.graphics) !== 'alta'
+  const pts = regiao.nodes.map((n, i) => ({ id: n.id, x: arte.pontos[i].x * arte.largura, y: arte.pontos[i].y * arte.altura }))
   const feitos = regiao.nodes.filter((n) => quizNodeState(n.id, progress) === 'concluido').length
   const marcos: Marco[] = regiao.nodes.map((n, i) => {
     const estrelas = progress.quiz.nodes[n.id]?.bestStars ?? 0
@@ -75,7 +64,7 @@ export default function QuizMap() {
   }, [toast])
 
   return (
-    <div className="av-mapa av-quiz quiz-map">
+    <div className="av-mapa av-historia quiz-map">
       <CabecalhoMapa titulo="Modo Quiz" subtitulo="Caminho dos Escribas" icone="cerebro" onAjuda={() => setAjuda(true)}>
         <label className="av-placa av-dificuldade">
           <span className="av-placa-rotulo">Dificuldade</span>
@@ -92,14 +81,13 @@ export default function QuizMap() {
       <div className="av-coluna" role="region" aria-label="Mapa de desafios">
         <section id={regiao.id} className={`av-trecho ${open ? '' : 'is-locked'}`} aria-labelledby={`${regiao.id}-t`}>
           <RegiaoTrilha
-            W={W}
-            H={H}
+            W={arte.largura}
+            H={arte.altura}
+            arte={{ regiao: arte, leve }}
             atributo="data-qnode"
             pontos={pts}
             marcos={marcos}
             avatar={regiao.nodes.some((n) => n.id === avatar.id) ? { id: avatar.id } : null}
-            classe="tr-quiz"
-            fundo={<CenaMapa W={W} H={H} pts={pts} d={d} zonas={zonas} passo={PASSO} caminho={CAMINHO_ESCRIBAS} semente={`quiz-${regiao.id}`} horizonte={{ ceu: [CEU_ESCRIBAS[0], CEU_ESCRIBAS[2]], montanhas: '#4c6596' }} />}
           >
             <h2 id={`${regiao.id}-t`} className="av-fita-regiao"><span>{regiao.title}</span></h2>
             {!open && (

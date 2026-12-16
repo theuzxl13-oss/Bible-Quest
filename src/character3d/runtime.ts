@@ -3,12 +3,18 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import type { CharacterAppearance } from '../types'
 import { appearanceKey } from '../data/character/look'
 import { buildCharacter, soCores, type Pose3D, type Quality3D, type Rig } from './rig'
+import { montarGerado } from './gerado'
+import { usaModeloGerado } from '../data/character/modeloGerado'
 import { createRenderer, createScene, enquadrar, fitDistance, FRAMES, liberarCena, type Framing } from './stage'
 
 /*
  * PONTO DE ENTRADA 3D (carregado sob demanda, fora do pacote inicial)
- * - personagem: modelo GLB real (heroi-<corpo>.glb, ou -leve na qualidade
- *   leve), com o procedural de reserva se o GLB falhar ao carregar;
+ * - personagem: nas combinações cobertas (visual padrão e personalização
+ *   de cor/rosto/expressão e itens recoloríveis), o modelo gerado da
+ *   imagem-conceito (gerado-<corpo>.glb, ou -leve); o que muda a forma
+ *   (acessórios/barba/outros cabelos como objetos separados no rig;
+ *   matriz em data/character/modeloGerado.ts).
+ *   GLB/máscara que falham caem no procedural;
  * - createViewer: personagem ao vivo, com rotação 360°, zoom e vistas.
  * - snapshot: imagem do MESMO modelo, para miniaturas (mapa, topo, cartões),
  *   usando um único renderizador compartilhado. Assim o jogo não abre dezenas
@@ -28,6 +34,16 @@ export type View = 'frente' | 'lado' | 'costas'
 export function enquadramentoFoto(root: THREE.Object3D, framing: Framing): { target: THREE.Vector3; height: number } {
   if (framing === 'corpo') return enquadrar(root, framing)
   root.updateMatrixWorld(true)
+  // modelo gerado: marcador cranio no centro da cabeça (y≈1,44 de 1,70);
+  // o rosto é grande e o enquadramento genérico cortava o queixo nas
+  // miniaturas de Rosto/Expressão — abre um pouco e desce o alvo
+  const cranio = root.getObjectByName('cranio')
+  if (cranio && !root.getObjectByName('head')) {
+    const y = cranio.getWorldPosition(new THREE.Vector3()).y
+    if (framing === 'rosto') return { target: new THREE.Vector3(0, y - 0.03, 0), height: 0.64 }
+    if (framing === 'retrato') return { target: new THREE.Vector3(0, y - 0.08, 0), height: 0.82 }
+    return enquadrar(root, framing)
+  }
   const cabeca = root.getObjectByName('head')
   if (!cabeca) return enquadrar(root, framing)
   const y = cabeca.getWorldPosition(new THREE.Vector3()).y
@@ -36,19 +52,28 @@ export function enquadramentoFoto(root: THREE.Object3D, framing: Framing): { tar
   return { target: new THREE.Vector3(0, y - 0.16, 0), height: 0.98 }
 }
 
-/** Fonte do modelo em uso: GLB real (procedural só como reserva de falha). */
-export const modeloEmUso: 'procedural' = 'procedural'
+/** Fonte do modelo em uso: gerado nas combinações cobertas, procedural no resto/reserva. */
+export const modeloEmUso: 'gerado-personalizacao-completa' = 'gerado-personalizacao-completa'
 
 /**
- * Monta o personagem a partir do GLB real da qualidade pedida (alta ou leve).
- * Se o arquivo falhar (rede, cache antigo), cai para o personagem procedural;
- * sem WebGL, quem chama já usa o desenho 2D. Central, viewer e snapshot
- * compartilham esta montagem, então todos mostram o mesmo modelo.
+ * Monta o personagem da qualidade pedida (alta ou leve).
+ * Todas as opções normais (matriz em data/character/modeloGerado.ts):
+ * modelo gerado da imagem-conceito, cores repintadas por região e
+ * acessórios/barba/outros cabelos como objetos separados no rig.
+ * Se o GLB ou a máscara falharem
+ * (rede, arquivo ainda inexistente), cai para o procedural; sem WebGL,
+ * quem chama já usa o desenho 2D. Central, viewer e snapshot compartilham
+ * esta montagem, então todos mostram o mesmo modelo.
  */
 export async function montar(a: CharacterAppearance, quality: Quality3D): Promise<Rig> {
-  // Personagem reconstruído em geometria própria (partes nomeadas/materiais
-  // separados) no acabamento da print: o GLB anterior tinha rosto/olhos
-  // rejeitados por Matheus. Personalização e animações vêm do rig.
+  if (usaModeloGerado(a)) {
+    try {
+      return await montarGerado(a, quality)
+    } catch {
+      // reserva silenciosa só na falha de carregamento: o procedural padrão
+      // é o mesmo visual de antes desta integração
+    }
+  }
   return buildCharacter(a, quality)
 }
 
@@ -92,7 +117,8 @@ export function createViewer(container: HTMLElement, appearance: CharacterAppear
     if (k === key) return
     key = k
     // só mudou cor no mesmo modelo: troca ao vivo, sem remontar nem recarregar
-    if (rig?.recolorir && ultima && soCores(ultima, a)) {
+    // (cruzar gerado↔procedural remonta: ex. cor dos olhos, que é procedural)
+    if (rig?.recolorir && ultima && soCores(ultima, a) && usaModeloGerado(ultima) === usaModeloGerado(a)) {
       ultima = a
       rig.recolorir(a)
       return

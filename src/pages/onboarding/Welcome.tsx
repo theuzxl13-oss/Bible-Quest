@@ -39,7 +39,7 @@ export default function Welcome() {
           <Link to={next} className="btn btn-gold btn-lg btn-block">
             {profile?.character ? 'Continuar jornada' : 'Começar jornada'} <Icon name="arrowRight" />
           </Link>
-          <p className="small muted">Seu progresso fica salvo neste aparelho. Não pedimos e-mail, telefone nem data de nascimento.</p>
+          <p className="small muted">Seu progresso fica salvo neste aparelho; entrar com Google é opcional, para sincronizar entre aparelhos. Não pedimos telefone nem data de nascimento.</p>
         </div>
       </div>
     </section>

@@ -127,21 +127,20 @@ describe('fluxos de ponta a ponta', () => {
     const nameInput = screen.getByLabelText('Nome do personagem')
     await user.clear(nameInput)
     await user.type(nameInput, 'Rute Viajante')
-    await user.click(screen.getByRole('tab', { name: 'Cabelo' }))
-    await user.click(screen.getByLabelText('Longo'))
-    await user.click(screen.getByRole('tab', { name: 'Túnica' }))
-    await user.click(screen.getByRole('button', { name: /túnica de linho\./i }))
-    expect(preview()).toContain('tunica-linho')
-    await user.click(screen.getByRole('tab', { name: 'Manto' }))
-    expect(screen.getByRole("button", { name: /manto marrom\. toque para equipar/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /manto azul-escuro\. bloqueado: alcance o nível 2/i })).toBeInTheDocument()
-    await user.click(screen.getByRole('tab', { name: 'Acessórios' }))
-    await user.click(screen.getByRole('button', { name: /lamparina de barro \(na mão\)\. toque para equipar/i }))
-    expect(preview()).toContain('lamparina')
-    expect(preview()).not.toContain('cajado')
+    // identidade fixa e visual travado: sem abas de roupa/cores/acessórios nem de
+    // corpo/rosto/cabelo/barba/expressão no Personalizar — só o nome
+    for (const aba of ['Túnica', 'Manto', 'Cinto', 'Sandálias', 'Acessórios', 'Cores', 'Rosto', 'Cabelo', 'Cor do cabelo', 'Barba']) {
+      expect(screen.queryByRole('tab', { name: aba })).not.toBeInTheDocument()
+    }
+    for (const expr of ['Serena', 'Sorriso', 'Alegre', 'Curiosa']) {
+      expect(screen.queryByLabelText(expr)).not.toBeInTheDocument()
+    }
     await user.click(screen.getByRole('button', { name: /finalizar personagem/i }))
     const saved = services.auth.current()!.character!
-    expect(saved).toMatchObject({ name: 'Rute Viajante', base: 'feminino', body: 'feminino', hairStyle: 'longo', equipped: { tunica: 'tunica-linho', acessorios: ['bolsa', 'lamparina'] } })
+    expect(saved).toMatchObject({
+      name: 'Rute Viajante', base: 'feminino', body: 'feminino', hairStyle: 'longo',
+      equipped: { tunica: 'tunica-azul', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-corda', acessorios: ['bolsa'] },
+    })
 
     // a personalização leva direto à Central (sem a tela de chegada)
     expect(await screen.findByRole('heading', { name: 'Rute Viajante', level: 1 })).toBeInTheDocument()
@@ -455,19 +454,20 @@ describe('fluxos de ponta a ponta', () => {
     expect(screen.queryByRole('button', { name: /começar desafio/i })).not.toBeInTheDocument()
   })
 
-  it('tela de recompensa: item desbloqueado pode ser equipado e aparece no personagem', async () => {
+  it('sem tela de recompensa de item nesta versão: item desbloqueado não equipa nem aparece', async () => {
     const store = withProfile()
     const s = createLocalServices(store)
     const p = s.progress.load()
     s.progress.save({ ...p, xp: 5000, items: { unlocked: { 'manto-azul': '2026-11-11T00:00:00.000Z' }, unseen: ['manto-azul'] } })
-    const { user, services } = setup('/painel', store)
-    const dialog = await screen.findByRole('dialog', { name: 'Manto azul-escuro' })
-    expect(within(dialog).getByText(/motivo: alcance o nível 2/i)).toBeInTheDocument()
-    await user.click(within(dialog).getByRole('button', { name: 'Equipar' }))
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-    expect(services.auth.current()!.character!.equipped.manto).toBe('manto-azul')
-    expect(services.progress.load().items.unseen).toEqual([])
-    expect(document.querySelector('.home-char .character')!.getAttribute('data-appearance')).toContain('|manto-azul|')
+    const { services } = setup('/painel', store)
+    expect(await screen.findByRole('heading', { name: 'Tobias', level: 1 })).toBeInTheDocument()
+    // personagem travado como está: nenhuma janela de equipar, visual padrão do masculino
+    expect(screen.queryByRole('dialog', { name: 'Manto azul-escuro' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Equipar' })).not.toBeInTheDocument()
+    expect(services.auth.current()!.character!.equipped).toEqual({
+      tunica: 'tunica-terra', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-couro', acessorios: [],
+    })
+    expect(document.querySelector('.home-char .character')!.getAttribute('data-appearance')).not.toContain('manto-azul')
   })
 
   it('a mesma aparência aparece em todas as telas, inclusive depois de recarregar', async () => {
@@ -478,8 +478,9 @@ describe('fluxos de ponta a ponta', () => {
       unmount()
       return a
     })()
-    // perfil salvo com a base antiga "viajante": convertido para "masculino" sem perder nada
-    expect(expected).toBe('masculino|2|suave|cacheado|0|tunica-linho|manto-marrom|sandalias-simples|cinto-couro|cajado|masculino|nenhuma|-/-')
+    // perfil salvo com a base antiga "viajante" e roupa antiga: convertido para o
+    // masculino com o visual padrão (túnica de linho e manto antigos normalizados)
+    expect(expected).toBe('masculino|1|suave|curto|1|tunica-terra|-|sandalias-simples|cinto-couro||masculino|nenhuma|-/-')
     for (const path of ['/painel', '/historia', '/quiz', '/quiz/desafio/vale-1', '/historia/genesis/gn-criacao', '/perfil', '/guarda-roupa']) {
       const { unmount } = setup(path, store) // nova montagem = recarregar a página
       await waitFor(() => expect(document.querySelectorAll('.character[data-appearance]').length).toBeGreaterThan(0))
@@ -489,40 +490,65 @@ describe('fluxos de ponta a ponta', () => {
     }
   })
 
-  it('guarda-roupa: corpo, barba e tingimento são salvos e aparecem no personagem', async () => {
+  it('personalizar: identidade fixa, só o nome, troca só nas Configurações', async () => {
     const store = withProfile()
     const { user, services } = setup('/guarda-roupa', store)
-    await user.click(await screen.findByRole('tab', { name: 'Barba' }))
-    await user.click(screen.getByLabelText('Cheia'))
-    await user.click(screen.getByRole('tab', { name: 'Túnica' }))
-    await user.click(screen.getByLabelText('Índigo'))
+    // sem opções de roupa/cores/acessórios nem que descaracterizam: só o personagem escolhido
+    for (const aba of ['Túnica', 'Manto', 'Cinto', 'Sandálias', 'Acessórios', 'Cores', 'Rosto', 'Cabelo', 'Cor do cabelo', 'Barba']) {
+      expect(screen.queryByRole('tab', { name: aba })).not.toBeInTheDocument()
+    }
+    expect(screen.queryByLabelText('Feminino')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Remover acessórios' })).not.toBeInTheDocument()
+    // a roupa antiga salva já entra normalizada para o visual padrão
+    expect(document.querySelector('.wardrobe-preview .character')!.getAttribute('data-appearance'))
+      .toBe('masculino|1|suave|curto|1|tunica-terra|-|sandalias-simples|cinto-couro||masculino|nenhuma|-/-')
+    for (const expr of ['Serena', 'Sorriso', 'Alegre', 'Curiosa']) {
+      expect(screen.queryByLabelText(expr)).not.toBeInTheDocument()
+    }
+    const nome = screen.getByLabelText('Nome do personagem')
+    await user.clear(nome)
+    await user.type(nome, 'Tobias Novo')
     await user.click(screen.getByRole('button', { name: 'Salvar personagem' }))
     const c = services.auth.current()!.character!
-    expect(c).toMatchObject({ beard: 'cheia', dyes: { tunica: 4 } })
-    expect(document.querySelector('.wardrobe-preview .character')!.getAttribute('data-appearance')).toMatch(/\|masculino\|cheia\|4\/-$/)
-    // estrutura feminina remove a barba
-    await user.click(screen.getByRole('tab', { name: 'Rosto' }))
-    await user.click(screen.getByLabelText('Feminino'))
-    expect(screen.queryByRole('tab', { name: 'Barba' })).not.toBeInTheDocument()
-    // remover acessórios e voltar ao padrão
-    await user.click(screen.getByRole('button', { name: 'Remover acessórios' }))
-    expect(document.querySelector('.wardrobe-preview .character')!.getAttribute('data-appearance')).toMatch(/\|sandalias-simples\|cinto-couro\|\|/)
+    expect(c).toMatchObject({
+      base: 'masculino', body: 'masculino', beard: 'nenhuma', name: 'Tobias Novo',
+      equipped: { tunica: 'tunica-terra', manto: null, acessorios: [] },
+    })
+    expect(c.expressao).toBeUndefined() // rosto travado no original
+    expect(c.cores).toBeUndefined()
+    expect(c.dyes).toBeUndefined()
+    // restaurar a aparência original mantém o visual padrão
     await user.click(screen.getByRole('button', { name: 'Restaurar aparência original' }))
-    // com o corpo feminino escolhido, a aparência original é a da base feminina
-    expect(document.querySelector('.wardrobe-preview .character')!.getAttribute('data-appearance')).toMatch(/^feminino\|2\|suave\|longo/)
+    expect(document.querySelector('.wardrobe-preview .character')!.getAttribute('data-appearance'))
+      .toBe('masculino|1|suave|curto|1|tunica-terra|-|sandalias-simples|cinto-couro||masculino|nenhuma|-/-')
   })
 
-  it('editor: cores livres e expressão aparecem no personagem e são salvas', async () => {
+  it('configurações: trocar entre o masculino e o feminino mantém o nome, com o visual padrão de cada um', async () => {
+    const store = withProfile()
+    const { user, services } = setup('/configuracoes', store)
+    expect(await screen.findByRole('heading', { name: 'Personagem' })).toBeInTheDocument()
+    await user.click(screen.getByLabelText(/^Feminino/))
+    const c = services.auth.current()!.character!
+    expect(c).toMatchObject({ base: 'feminino', body: 'feminino', name: 'Tobias', hairStyle: 'longo', beard: 'nenhuma' })
+    expect(c.equipped).toEqual({ tunica: 'tunica-azul', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-corda', acessorios: ['bolsa'] })
+  })
+
+  it('editor: só o nome muda — sem expressão nem opções de cor (rosto travado)', async () => {
     const store = withProfile()
     const { user, services } = setup('/guarda-roupa', store)
-    await user.click(await screen.findByRole('tab', { name: 'Cores' }))
-    await user.click(screen.getByLabelText('Cabelo: cor #d8b26a'))
-    await user.click(screen.getByLabelText('Túnica: cor #2f4766'))
-    await user.click(screen.getByRole('tab', { name: 'Rosto' }))
-    await user.click(screen.getByLabelText('Sorriso'))
-    expect(document.querySelector('.wardrobe-preview .character')!.getAttribute('data-appearance')).toMatch(/cabelo=#d8b26a,tunica=#2f4766\|sorriso$/)
+    expect(screen.queryByRole('tab', { name: 'Cores' })).not.toBeInTheDocument()
+    expect(screen.queryByLabelText(/: cor #/)).not.toBeInTheDocument()
+    for (const expr of ['Serena', 'Sorriso', 'Alegre', 'Curiosa']) {
+      expect(screen.queryByLabelText(expr)).not.toBeInTheDocument()
+    }
+    const nome = screen.getByLabelText('Nome do personagem')
+    await user.clear(nome)
+    await user.type(nome, 'Tobias Editado')
     await user.click(screen.getByRole('button', { name: 'Salvar personagem' }))
-    expect(services.auth.current()!.character).toMatchObject({ cores: { cabelo: '#d8b26a', tunica: '#2f4766' }, expressao: 'sorriso' })
+    const c = services.auth.current()!.character!
+    expect(c.name).toBe('Tobias Editado')
+    expect(c.expressao).toBeUndefined()
+    expect(c.cores).toBeUndefined()
   })
 
   it('ficha de personagem traz o contexto histórico da linha do tempo', async () => {
@@ -538,7 +564,7 @@ describe('fluxos de ponta a ponta', () => {
   it('boas-vindas mostra o personagem de quem já começou a jornada', async () => {
     setup('/boas-vindas', withProfile())
     expect(await screen.findByRole('link', { name: /continuar jornada/i })).toBeInTheDocument()
-    expect(document.querySelector('.welcome-char .character')!.getAttribute('data-appearance')).toMatch(/^masculino\|2\|suave\|cacheado/)
+    expect(document.querySelector('.welcome-char .character')!.getAttribute('data-appearance')).toMatch(/^masculino\|1\|suave\|curto/)
   })
 
   it('página inexistente mostra mensagem amigável', async () => {

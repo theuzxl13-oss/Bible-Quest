@@ -32,6 +32,34 @@ export const CENARIO_MUNDO: Record<string, ZonaPorFase[]> = {
     { fases: [2, 2], nome: 'O deserto de Midiã', chao: ['#ecd496', '#c9a868'], marcos: [{ tipo: 'sarca', escala: 1.2 }, { tipo: 'ovelhas' }, { tipo: 'rocha-grande' }, { tipo: 'tenda' }], vegetacao: ['pedras', 'arbusto', 'palmeira'], densidade: 2.6 },
     { fases: [3, 3], nome: 'As pragas no Egito', chao: ['#f0d898', '#d6b06a'], marcos: [{ tipo: 'porta-pascoa' }, { tipo: 'obelisco' }, { tipo: 'casa-pedra' }, { tipo: 'piramide', onde: 'topo' }], vegetacao: ['palmeira', 'pedras'], densidade: 2.4 },
     { fases: [4, 4], nome: 'O mar e o monte Sinai', chao: ['#e2c98c', '#b99a62'], marcos: [{ tipo: 'mar-aberto', escala: 1.05 }, { tipo: 'monte-sinai', onde: 'topo' }, { tipo: 'tabuas' }, { tipo: 'coluna-fogo' }], agua: 'lago', vegetacao: ['pedras', 'palmeira', 'arbusto'], densidade: 2.4 },
+    { fases: [5, 5], nome: 'A aliança ao pé do monte', chao: ['#e8d29a', '#c2a468'], marcos: [{ tipo: 'monte-sinai', onde: 'topo' }, { tipo: 'pedra-inscricao' }, { tipo: 'altar' }, { tipo: 'pergaminhos' }], vegetacao: ['pedras', 'arbusto', 'palmeira'], densidade: 2.4 },
+    { fases: [6, 6], nome: 'Renovação da aliança', chao: ['#e2c98c', '#b99a62'], marcos: [{ tipo: 'monte-sinai', onde: 'topo' }, { tipo: 'tabuas' }, { tipo: 'braseiro' }, { tipo: 'tenda' }], vegetacao: ['pedras', 'arbusto'], densidade: 2.4 },
+    { fases: [7, 7], nome: 'O tabernáculo no acampamento', chao: ['#ecd496', '#c9a868'], marcos: [{ tipo: 'tenda', escala: 1.3 }, { tipo: 'altar' }, { tipo: 'braseiro' }, { tipo: 'coluna-fogo' }], vegetacao: ['palmeira', 'arbusto', 'pedras'], densidade: 2.6 },
+    // Levítico: o acampamento ao redor do tabernáculo
+    { fases: [8, 8], nome: 'As ofertas no altar', chao: ['#ecd496', '#c9a868'], marcos: [{ tipo: 'tenda', escala: 1.3 }, { tipo: 'altar' }, { tipo: 'braseiro' }, { tipo: 'ovelhas' }], vegetacao: ['palmeira', 'arbusto', 'pedras'], densidade: 2.6 },
+    { fases: [9, 9], nome: 'Consagração dos sacerdotes', chao: ['#e8d29a', '#c2a468'], marcos: [{ tipo: 'tenda', escala: 1.2 }, { tipo: 'braseiro' }, { tipo: 'pergaminhos' }, { tipo: 'coluna-fogo' }], vegetacao: ['arbusto', 'pedras', 'palmeira'], densidade: 2.4 },
+    { fases: [10, 10], nome: 'Cuidado e pureza', chao: ['#e2d8a0', '#b8ac6c'], marcos: [{ tipo: 'tenda' }, { tipo: 'tenda', escala: 0.85 }, { tipo: 'poco' }, { tipo: 'ovelhas' }], vegetacao: ['arbusto', 'flores', 'pedras'], densidade: 2.6 },
+    { fases: [11, 11], nome: 'Dia da Expiação', chao: ['#e2c98c', '#b99a62'], marcos: [{ tipo: 'tenda', escala: 1.3 }, { tipo: 'altar' }, { tipo: 'braseiro' }, { tipo: 'pedra-inscricao' }], vegetacao: ['pedras', 'arbusto'], densidade: 2.2 },
+    { fases: [12, 12], nome: 'Santidade no acampamento', chao: ['#dcd898', '#aeb468'], marcos: [{ tipo: 'tenda' }, { tipo: 'trigo' }, { tipo: 'oliveira', escala: 1.1 }, { tipo: 'ovelhas' }], vegetacao: ['trigo', 'arbusto', 'flores'], densidade: 2.8 },
+    { fases: [13, 13], nome: 'Festas e cabanas', chao: ['#e6d49a', '#c4ac66'], marcos: [{ tipo: 'tenda' }, { tipo: 'tenda', escala: 0.9 }, { tipo: 'palmeira' }, { tipo: 'braseiro' }], vegetacao: ['palmeira', 'flores', 'arbusto'], densidade: 2.8 },
+    { fases: [14, 14], nome: 'Jubileu e liberdade', chao: ['#d8dc96', '#a4b45e'], marcos: [{ tipo: 'trigo' }, { tipo: 'oliveira', escala: 1.2 }, { tipo: 'tenda' }, { tipo: 'pedra-inscricao' }], vegetacao: ['trigo', 'oliveira', 'flores', 'arbusto'], densidade: 3 },
+    // Números: do Sinai às planícies de Moabe
+    { fases: [15, 15], nome: 'O acampamento organizado', chao: ['#ecd496', '#c9a868'], marcos: [{ tipo: 'tenda', escala: 1.3 }, { tipo: 'tenda' }, { tipo: 'tenda', escala: 0.85 }, { tipo: 'coluna-fogo' }], vegetacao: ['palmeira', 'arbusto', 'pedras'], densidade: 2.8 },
+    { fases: [16, 16], nome: 'Partida do Sinai', chao: ['#e8d29a', '#c2a468'], marcos: [{ tipo: 'monte-sinai', onde: 'topo' }, { tipo: 'coluna-fogo' }, { tipo: 'camelo' }, { tipo: 'tenda' }], vegetacao: ['pedras', 'arbusto', 'palmeira'], densidade: 2.6 },
+    { fases: [17, 17], nome: 'Cades e os espias', chao: ['#dcd898', '#aeb468'], marcos: [{ tipo: 'tenda' }, { tipo: 'oliveira', escala: 1.1 }, { tipo: 'poco' }, { tipo: 'rocha-grande' }], vegetacao: ['oliveira', 'arbusto', 'flores'], densidade: 2.8 },
+    { fases: [18, 18], nome: 'A vara que floresceu', chao: ['#e2c98c', '#b99a62'], marcos: [{ tipo: 'tenda', escala: 1.2 }, { tipo: 'altar' }, { tipo: 'braseiro' }, { tipo: 'pedra-inscricao' }], vegetacao: ['pedras', 'arbusto'], densidade: 2.4 },
+    { fases: [19, 19], nome: 'Serpente de bronze', chao: ['#e6cf94', '#c9a868'], marcos: [{ tipo: 'rocha-grande', escala: 1.2 }, { tipo: 'tenda' }, { tipo: 'poco' }, { tipo: 'palmeira' }], vegetacao: ['pedras', 'palmeira', 'arbusto'], densidade: 2.6 },
+    { fases: [20, 20], nome: 'Planícies de Moabe', chao: ['#d8dc96', '#a4b45e'], marcos: [{ tipo: 'tenda' }, { tipo: 'tenda', escala: 0.9 }, { tipo: 'oliveira' }, { tipo: 'ovelhas' }], vegetacao: ['oliveira', 'flores', 'arbusto'], densidade: 3 },
+    { fases: [21, 21], nome: 'Nova geração', chao: ['#e2d8a0', '#b8ac6c'], marcos: [{ tipo: 'tenda', escala: 1.2 }, { tipo: 'pergaminhos' }, { tipo: 'ovelhas' }, { tipo: 'poco' }], vegetacao: ['arbusto', 'flores', 'pedras'], densidade: 2.8 },
+    { fases: [22, 22], nome: 'Diante do Jordão', chao: ['#cfe08e', '#9cbf5e'], marcos: [{ tipo: 'tenda' }, { tipo: 'oliveira', escala: 1.2 }, { tipo: 'camelo' }, { tipo: 'pedra-inscricao' }], agua: 'lago', vegetacao: ['oliveira', 'palmeira', 'flores'], densidade: 3 },
+    // Deuteronômio: os discursos de Moisés diante do Jordão
+    { fases: [23, 23], nome: 'Lembrar o caminho', chao: ['#e8d29a', '#c2a468'], marcos: [{ tipo: 'tenda' }, { tipo: 'pergaminhos' }, { tipo: 'pedra-inscricao' }, { tipo: 'camelo' }], vegetacao: ['pedras', 'arbusto', 'palmeira'], densidade: 2.6 },
+    { fases: [24, 24], nome: 'Amar ao Senhor', chao: ['#e2c98c', '#b99a62'], marcos: [{ tipo: 'tabuas' }, { tipo: 'tenda' }, { tipo: 'braseiro' }, { tipo: 'pergaminhos' }], vegetacao: ['pedras', 'arbusto'], densidade: 2.4 },
+    { fases: [25, 25], nome: 'Adoração e justiça', chao: ['#ecd496', '#c9a868'], marcos: [{ tipo: 'altar' }, { tipo: 'tenda' }, { tipo: 'trigo' }, { tipo: 'ovelhas' }], vegetacao: ['trigo', 'arbusto', 'palmeira'], densidade: 2.8 },
+    { fases: [26, 26], nome: 'Liderança sob a lei', chao: ['#e2d8a0', '#b8ac6c'], marcos: [{ tipo: 'pergaminhos' }, { tipo: 'pedra-inscricao' }, { tipo: 'tenda' }, { tipo: 'oliveira' }], vegetacao: ['oliveira', 'arbusto', 'pedras'], densidade: 2.6 },
+    { fases: [27, 27], nome: 'Vida em comunidade', chao: ['#dcd898', '#aeb468'], marcos: [{ tipo: 'trigo' }, { tipo: 'oliveira', escala: 1.1 }, { tipo: 'tenda' }, { tipo: 'ovelhas' }], vegetacao: ['trigo', 'oliveira', 'flores'], densidade: 3 },
+    { fases: [28, 28], nome: 'Gerizim e Ebal', chao: ['#d8dc96', '#a4b45e'], marcos: [{ tipo: 'rocha-grande', escala: 1.2 }, { tipo: 'pedra-inscricao' }, { tipo: 'altar' }, { tipo: 'oliveira' }], vegetacao: ['oliveira', 'flores', 'arbusto'], densidade: 2.8 },
+    { fases: [29, 29], nome: 'Monte Nebo', chao: ['#cfe08e', '#9cbf5e'], marcos: [{ tipo: 'rocha-grande', escala: 1.3 }, { tipo: 'tenda' }, { tipo: 'pergaminhos' }, { tipo: 'oliveira', escala: 1.2 }], agua: 'lago', vegetacao: ['oliveira', 'palmeira', 'flores'], densidade: 3 },
   ],
 }
 
@@ -51,25 +79,24 @@ export function cenarioGenerico(fases: number): ZonaPorFase[] {
  * identidade, ouro e terracota como complemento). Os nomes das regiões e a
  * ordem dos desafios não mudaram.
  */
-const VEG_ESCRIBAS = ['oliveira', 'pedras', 'arbusto', 'palmeira'] as Zona['vegetacao']
 
 export const CENARIO_QUIZ: Record<string, ZonaPorFase[]> = {
   vale: [
-    { fases: [1, 2], nome: 'Pátio dos pergaminhos', chao: ['#dcd8c4', '#a8b3ba'], marcos: [{ tipo: 'escola-escribas', onde: 'topo' }, { tipo: 'estandarte-azul' }, { tipo: 'mesa-escriba' }, { tipo: 'pergaminhos' }], agua: 'lago', vegetacao: VEG_ESCRIBAS, densidade: 2.8 },
-    { fases: [3, 4], nome: 'Jardim dos enigmas', chao: ['#d8ceb4', '#a89f8c'], marcos: [{ tipo: 'caverna-jarros', onde: 'topo' }, { tipo: 'jarros' }, { tipo: 'estandarte-azul' }, { tipo: 'pedra-inscricao' }], vegetacao: ['pedras', 'rocha-grande', 'oliveira', 'arbusto'], densidade: 2.6 },
-    { fases: [5, 6], nome: 'Biblioteca antiga', chao: ['#d3d6d6', '#97a3b3'], marcos: [{ tipo: 'torre-escribas', onde: 'topo' }, { tipo: 'estandarte-azul' }, { tipo: 'pergaminhos' }, { tipo: 'braseiro' }], agua: 'cachoeira', vegetacao: VEG_ESCRIBAS, densidade: 2.4 },
+    { fases: [1, 2], nome: 'Vale dos iniciantes', chao: ['#bfe67a', '#7fc451'], marcos: [{ tipo: 'arvore-fruto', escala: 1.15 }, { tipo: 'flores' }, { tipo: 'ovelhas', escala: 0.8 }], agua: 'lago', vegetacao: VEG_VERDE, densidade: 3.6 },
+    { fases: [3, 4], nome: 'Jardim dos enigmas', chao: ['#9fd862', '#4f9e3c'], marcos: [{ tipo: 'arvore-fruto', escala: 1.25 }, { tipo: 'oliveira' }], agua: 'cachoeira', vegetacao: ['arvore', 'arvore-fruto', 'arbusto', 'flores'], densidade: 4 },
+    { fases: [5, 6], nome: 'Colina das perguntas', chao: ['#b9df7e', '#79b553'], marcos: [{ tipo: 'poco' }, { tipo: 'tenda' }, { tipo: 'oliveira', escala: 1.2 }], agua: 'lago', vegetacao: VEG_VERDE, densidade: 3.4 },
   ],
   planicie: [
-    { fases: [1, 3], nome: 'Campos do saber', chao: ['#e3d7b0', '#b6ae90'], marcos: [{ tipo: 'pedra-inscricao' }, { tipo: 'estandarte-azul' }, { tipo: 'mesa-escriba' }, { tipo: 'trigo' }], vegetacao: ['trigo', 'oliveira', 'pedras'], densidade: 2.8 },
-    { fases: [4, 6], nome: 'Templo da planície', chao: ['#dcd4bc', '#a6aab0'], marcos: [{ tipo: 'escola-escribas', onde: 'topo' }, { tipo: 'obelisco' }, { tipo: 'estandarte-azul' }, { tipo: 'braseiro' }], agua: 'lago', vegetacao: ['palmeira', 'pedras', 'oliveira'], densidade: 2.4 },
+    { fases: [1, 3], nome: 'Campos do saber', chao: ['#d3d88e', '#a7b45e'], marcos: [{ tipo: 'tenda' }, { tipo: 'altar' }, { tipo: 'oliveira', escala: 1.2 }], vegetacao: ['oliveira', 'arbusto', 'flores', 'palmeira'], densidade: 3 },
+    { fases: [4, 6], nome: 'Planície das tendas', chao: ['#b9df7e', '#79b553'], marcos: [{ tipo: 'tenda', escala: 1.2 }, { tipo: 'poco' }, { tipo: 'ovelhas' }], agua: 'lago', vegetacao: VEG_VERDE, densidade: 3.4 },
   ],
   montanhas: [
-    { fases: [1, 3], nome: 'Trilha dos sábios', chao: ['#cfd0c4', '#949ca6'], marcos: [{ tipo: 'caverna-jarros', onde: 'topo' }, { tipo: 'jarros' }, { tipo: 'pergaminho-pedestal' }, { tipo: 'estandarte-azul' }], agua: 'cachoeira', vegetacao: ['pedras', 'rocha-grande', 'oliveira'], densidade: 2.6 },
-    { fases: [4, 6], nome: 'Biblioteca da montanha', chao: ['#cdd0d4', '#8e98a8'], marcos: [{ tipo: 'torre-escribas', onde: 'topo' }, { tipo: 'biblioteca' }, { tipo: 'pergaminhos' }, { tipo: 'estandarte-azul' }], vegetacao: ['pedras', 'rocha-grande', 'oliveira'], densidade: 2.2 },
+    { fases: [1, 3], nome: 'Trilha dos sábios', chao: ['#a6d98a', '#5c9f6e'], marcos: [{ tipo: 'rocha-grande', escala: 1.2 }, { tipo: 'oliveira' }, { tipo: 'tenda' }], agua: 'cachoeira', vegetacao: ['arvore', 'pedras', 'arbusto', 'oliveira'], densidade: 3 },
+    { fases: [4, 6], nome: 'Monte das respostas', chao: ['#9fd862', '#4f9e3c'], marcos: [{ tipo: 'arvore-fruto' }, { tipo: 'altar' }, { tipo: 'pergaminhos' }], vegetacao: ['arvore', 'arbusto', 'flores'], densidade: 3.4 },
   ],
   torre: [
-    { fases: [1, 3], nome: 'Escadaria', chao: ['#d9cdb4', '#a7a093'], marcos: [{ tipo: 'obelisco' }, { tipo: 'estandarte-azul' }, { tipo: 'braseiro' }, { tipo: 'pedra-inscricao' }], vegetacao: ['pedras', 'palmeira'], densidade: 2.2 },
-    { fases: [4, 6], nome: 'Torre dos especialistas', chao: ['#d2ccc0', '#8f96a4'], marcos: [{ tipo: 'torre-escribas', onde: 'topo', escala: 1.1 }, { tipo: 'templo' }, { tipo: 'estandarte-azul' }, { tipo: 'braseiro' }], agua: 'lago', vegetacao: ['pedras', 'palmeira'], densidade: 2 },
+    { fases: [1, 3], nome: 'Subida dos especialistas', chao: ['#d6df86', '#a9bf5a'], marcos: [{ tipo: 'pilar-betel' }, { tipo: 'oliveira' }, { tipo: 'tenda' }], vegetacao: ['oliveira', 'arbusto', 'flores'], densidade: 3 },
+    { fases: [4, 6], nome: 'Alto da torre', chao: ['#bfe67a', '#7fc451'], marcos: [{ tipo: 'arvore-fruto', escala: 1.2 }, { tipo: 'poco' }, { tipo: 'flores' }], agua: 'lago', vegetacao: VEG_VERDE, densidade: 3.6 },
   ],
 }
 
@@ -122,7 +149,7 @@ export function cenarioDaFaseNoMundo(mundoId: string, n: number, totalFases: num
 /** Região do mapa do Modo Quiz em que fica o desafio (n a partir de 1). */
 export function cenarioDoDesafio(regiaoId: string, n: number): CenarioPartida {
   const zonas = CENARIO_QUIZ[regiaoId] ?? CENARIO_QUIZ.vale
-  return { ...PARA_PARTIDA(zonas.find((z) => n >= z.fases[0] && n <= z.fases[1]) ?? zonas[0]), ceu: CEU_ESCRIBAS, identidade: 'escribas' }
+  return PARA_PARTIDA(zonas.find((z) => n >= z.fases[0] && n <= z.fases[1]) ?? zonas[0])
 }
 
 /** Paisagens das telas do jogo (moldura de aventura). */
@@ -146,4 +173,4 @@ export const CENARIO_PAGINAS: Record<PaginaComCenario, CenarioPartida> = {
 }
 
 /** Caminho dos Escribas (Modo Quiz): paisagem das telas e partidas do quiz fora do mapa (treino, diário, revisão). */
-export const CENARIO_ESCRIBAS: CenarioPartida = { ...PARA_PARTIDA(CENARIO_QUIZ.vale[2]), ceu: CEU_ESCRIBAS, identidade: 'escribas' }
+export const CENARIO_ESCRIBAS: CenarioPartida = PARA_PARTIDA(CENARIO_QUIZ.vale[2])

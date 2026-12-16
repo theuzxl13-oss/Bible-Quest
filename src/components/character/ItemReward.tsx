@@ -14,6 +14,10 @@ const SHOW_ON = [/^\/painel$/, /^\/resultado$/, /^\/historia$/, /^\/quiz$/, /^\/
  * Tela de recompensa de item: mostra cada item recém-desbloqueado (fila em
  * `progress.items.unseen`) com prévia no personagem, o motivo e as opções
  * Equipar ou Guardar para depois.
+ *
+ * DORMENTE nesta versão (15/12/2026): o personagem fica travado como está,
+ * sem troca de roupa, então o Layout não monta esta tela e nenhum item novo
+ * entra na fila. Volta junto com a troca de roupa, em atualização futura.
  */
 export function ItemReward() {
   const { profile, progress, equipNow, acknowledgeItems } = useGame()

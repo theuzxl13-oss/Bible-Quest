@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Internet: só para a conta Google opcional (login e sincronização do
+         progresso com o Supabase). Como convidado, o jogo não usa a rede. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -22,6 +26,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- Retorno do login com Google: o Supabase redireciona para
+                 com.kzanntech.biblequest://auth-callback?code=... e o Android
+                 entrega esse endereço ao aplicativo (appUrlOpen). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.kzanntech.biblequest" android:host="auth-callback" />
+            </intent-filter>
+
         </activity>
 
         <provider
@@ -35,7 +49,7 @@
         </provider>
     </application>
 
-    <!-- Sem permissões: o jogo vem inteiro dos arquivos do aplicativo e não usa a rede
-         (a permissão INTERNET do modelo do Capacitor foi removida na etapa 1). Os links
-         externos abrem no navegador do sistema, que usa a permissão dele. -->
+    <!-- Única permissão: INTERNET, para a conta Google opcional. O jogo vem
+         inteiro dos arquivos do aplicativo e, como convidado, não usa a rede.
+         Os links externos e a tela do Google abrem no navegador do sistema. -->
 </manifest>

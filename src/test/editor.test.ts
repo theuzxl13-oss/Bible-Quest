@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { newAppearance } from '../data/character/bases'
 import { appearanceKey, converterParaBasesAtuais, resolveLook } from '../data/character/look'
 import { equipItem, isEquipped, unequipItem } from '../services/game/items'
-import { REGIOES_COR, definirCor, definirExpressao, restaurarOriginal } from '../services/game/aparencia'
+import { REGIOES_COR, definirCor, definirExpressao, identidadeFixa, restaurarOriginal, trocarPersonagem } from '../services/game/aparencia'
 import { MemoryStore } from '../services/storage/keyValueStore'
 import { STORAGE_PREFIX } from '../services/storage/repositories'
 import { createLocalServices } from '../services'
@@ -70,7 +70,7 @@ describe('editor de personagem', () => {
     expect(salvo).not.toMatch(/glb|data:/)
     const de_novo = createLocalServices(store).auth.current()?.character
     // a aparência volta igual; a base antiga (viajante) é convertida para a atual do mesmo corpo
-    expect(de_novo).toEqual(converterParaBasesAtuais(look))
+    expect(de_novo).toEqual(identidadeFixa(converterParaBasesAtuais(look))) // identidade fixa ao carregar
   })
 
   it('valores corrompidos no armazenamento são descartados', () => {
@@ -80,7 +80,7 @@ describe('editor de personagem', () => {
     const bad = { ...newAppearance('viajante', 'Tobias'), cores: { cabelo: 'javascript:alert(1)', tunica: '#2f4766', xyz: '#000000' }, expressao: 'raiva' }
     store.set(`${STORAGE_PREFIX}profile`, JSON.stringify({ ...p, character: bad }))
     const c = createLocalServices(store).auth.current()?.character
-    expect(c?.cores).toEqual({ tunica: '#2f4766' })
+    expect(c?.cores).toBeUndefined() // visual travado: cores salvas são normalizadas para o padrão
     expect(c?.expressao).toBeUndefined()
   })
 
@@ -94,5 +94,41 @@ describe('editor de personagem', () => {
     expect({ ...r, id: '' }).toEqual({ ...original, id: '' })
     expect(r.cores).toBeUndefined()
     expect(r.expressao).toBeUndefined()
+  })
+
+  it('identidade fixa: combinação antiga volta ao visual padrão, mantendo só o nome (rosto travado)', () => {
+    const a = newAppearance('feminino', 'Lia')
+    const mexida = {
+      ...a, skin: 5, face: 'marcante' as const, hairStyle: 'coque' as const, hairColor: 4,
+      beard: 'cheia' as const, expressao: 'sorriso' as const, dyes: { tunica: 3 },
+      cores: { cabelo: '#d8b26a', olhos: '#2f4766', tunica: '#8b5e34' },
+      equipped: { tunica: 'tunica-terra', manto: 'manto-marrom', calcado: 'sandalias-claras', cinto: 'cinto-couro', acessorios: ['cajado'] },
+    }
+    const f = identidadeFixa(mexida)
+    expect(f).toMatchObject({
+      base: 'feminino', body: 'feminino', name: 'Lia', skin: a.skin, face: 'suave',
+      hairStyle: 'longo', hairColor: a.hairColor, beard: 'nenhuma',
+      equipped: { tunica: 'tunica-azul', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-corda', acessorios: ['bolsa'] },
+    })
+    expect(f.cores).toBeUndefined()
+    expect(f.dyes).toBeUndefined()
+    expect(f.expressao).toBeUndefined() // rosto travado: expressão antiga sai
+    // já no padrão: devolve a mesma aparência (idempotente)
+    expect(identidadeFixa(f)).toBe(f)
+    expect(REGIOES_COR.map((r) => r.id)).not.toContain('cabelo')
+    expect(REGIOES_COR.map((r) => r.id)).not.toContain('olhos')
+  })
+
+  it('trocar personagem: só entre os dois, mantendo o nome, com o visual padrão de cada um', () => {
+    const a = definirExpressao(equipItem(newAppearance('feminino', 'Lia'), 'tunica-terra'), 'sorriso')
+    const m = trocarPersonagem(a, 'masculino')
+    expect(m).toMatchObject({
+      base: 'masculino', body: 'masculino', name: 'Lia', hairStyle: 'curto',
+      beard: 'nenhuma',
+      equipped: { tunica: 'tunica-terra', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-couro', acessorios: [] },
+    })
+    const deVolta = trocarPersonagem(m, 'feminino')
+    expect(deVolta.hairStyle).toBe('longo')
+    expect(deVolta.equipped).toEqual({ tunica: 'tunica-azul', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-corda', acessorios: ['bolsa'] })
   })
 })

@@ -26,7 +26,7 @@ export default function CharacterBase() {
           <h1>Quem vai percorrer a jornada?</h1>
           <p className="page-header-lead">
             Escolha quem vai representar você no universo Bible Quest. Não é um personagem bíblico: é você, acompanhando as
-            histórias e aprendendo sobre as Escrituras. No próximo passo você escolhe cabelo, barba, rosto, roupas e acessórios.
+            histórias e aprendendo sobre as Escrituras. No próximo passo você escolhe o nome dele.
           </p>
         </header>
         <FaixaBordada style={{ justifySelf: 'center' }} />

@@ -3,6 +3,7 @@ import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import type { CharacterAppearance } from '../types'
 import { appearanceKey } from '../data/character/look'
 import { montar } from './runtime'
+import { usaModeloGerado } from '../data/character/modeloGerado'
 import { createRenderer } from './stage'
 import { soCores, type Pose3D, type Quality3D, type Rig } from './rig'
 
@@ -1592,6 +1593,20 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
   let personagemX = 0
   let personagemZ = 0
   let rig: Rig | null = null
+  // Girar o boneco na Central (pedido de Matheus, 15/12/2026): NUNCA gira
+  // sozinho — só arrastando o personagem para os lados (360°). Ao soltar,
+  // fica exatamente onde parou e, depois de alguns segundos
+  // parado, volta suave de frente pelo caminho mais curto. Girar é só a
+  // rotação da raiz: não deforma rosto nem manga. Com redução de
+  // movimento, o arrasto continua valendo (é o usuário quem gira), mas sem
+  // a volta automática.
+  let giro = 0
+  let arrastando = false
+  let ultimoArrasto = -Infinity
+  const aplicarGiro = () => {
+    if (rig) rig.root.rotation.y = giro
+    if (container) container.dataset.giro = giro.toFixed(3)
+  }
   let chave = ''
   let ultima: CharacterAppearance | null = null
   let pedido = 0
@@ -1602,7 +1617,7 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     const k = appearanceKey(a)
     if (k === chave) return
     chave = k
-    if (rig?.recolorir && ultima && soCores(ultima, a)) {
+    if (rig?.recolorir && ultima && soCores(ultima, a) && usaModeloGerado(ultima) === usaModeloGerado(a)) {
       ultima = a
       rig.recolorir(a)
       return
@@ -1620,6 +1635,7 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
       }
       rig = novo
       rig.root.position.set(personagemX, 0, personagemZ)
+      aplicarGiro()
       rig.root.traverse((o) => {
         if ((o as THREE.Mesh).isMesh) o.castShadow = quality === 'alta'
       })
@@ -1721,16 +1737,18 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     })
   }
 
-  // gestos: aceno ao chegar, depois espera com pequenos gestos de vez em quando
-  let pose: Pose3D = reduced ? 'idle' : 'wave'
-  let fimGesto = reduced ? 0 : 3.2
-  let proximoGesto = 14
+  // Corpo mexe leve, rosto travado (decisão de Matheus, 15/12/2026):
+  // na Central é só Idle suave/respiração — sem aceno ao chegar (estica a
+  // manga da peça única e entortava o cajado) e sem gestos automáticos.
+  // O gesto pedido é registrado, mas o modelo gerado não toca mais
+  // aceno/comemoração nesta versão (gerado.ts): tudo vira Idle leve.
+  let pose: Pose3D = 'idle'
+  let fimGesto = 0
   const gesto = (p: Pose3D, s = 3) => {
-    if (reduced) return
+    if (reduced || p !== 'celebrate') return
     pose = p
     fimGesto = t + s
   }
-  if (opts.bauPronto && !reduced) proximoGesto = 5
 
   // ---------- alvos clicáveis ----------
   const alvos: { id: AlvoAcampamento; obj: THREE.Object3D; ancora: () => THREE.Vector3 }[] = [
@@ -1770,20 +1788,69 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     return null
   }
   let inicio: { x: number; y: number } | null = null
-  const onDown = (ev: PointerEvent) => (inicio = { x: ev.clientX, y: ev.clientY })
+  // arrasto do boneco: só começa em cima do personagem e só vira giro com
+  // movimento horizontal claro (clique/toque curto continua selecionando;
+  // arrasto vertical continua rolando a página — touch-action: pan-y)
+  let arrasto: { id: number; x: number; y: number; ultimoX: number; ultimoT: number; ativo: boolean; personagem: boolean } | null = null
+  const onDown = (ev: PointerEvent) => {
+    inicio = { x: ev.clientX, y: ev.clientY }
+    const personagem = alvoEm(ev) === 'personagem'
+    arrasto = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, ultimoX: ev.clientX, ultimoT: ev.timeStamp, ativo: false, personagem }
+    if (personagem) {
+      ultimoArrasto = performance.now()
+    }
+  }
+  const onMove = (ev: PointerEvent) => {
+    if (arrasto && ev.pointerId === arrasto.id) {
+      const dx = ev.clientX - arrasto.x
+      const dy = ev.clientY - arrasto.y
+      if (!arrasto.ativo && arrasto.personagem && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+        arrasto.ativo = true
+        arrastando = true
+        canvas.style.cursor = 'grabbing'
+        try { canvas.setPointerCapture(ev.pointerId) } catch { /* sem captura: o giro segue pelos eventos normais */ }
+      }
+      if (arrasto.ativo) {
+        const passo = (ev.clientX - arrasto.ultimoX) * 0.012
+        giro += passo
+        ultimoArrasto = performance.now()
+        aplicarGiro()
+      }
+      arrasto.ultimoX = ev.clientX
+      arrasto.ultimoT = ev.timeStamp
+      if (arrasto.ativo) return
+    }
+    if (ev.pointerType !== 'mouse') return
+    const a = alvoEm(ev)
+    canvas.style.cursor = a === 'personagem' ? 'grab' : a ? 'pointer' : 'default'
+  }
   const onUp = (ev: PointerEvent) => {
+    if (arrasto?.ativo) {
+      // soltou girando: fica onde parou e o clique
+      // de seleção não dispara
+      arrastando = false
+      ultimoArrasto = performance.now()
+      canvas.style.cursor = 'grab'
+      inicio = null
+      arrasto = null
+      return
+    }
+    arrasto = null
     if (!inicio || Math.hypot(ev.clientX - inicio.x, ev.clientY - inicio.y) > 8) return
     inicio = null
     const a = alvoEm(ev)
     if (a) aoSelecionar(a)
   }
-  const onMove = (ev: PointerEvent) => {
-    if (ev.pointerType !== 'mouse') return
-    canvas.style.cursor = alvoEm(ev) ? 'pointer' : 'default'
+  const onCancel = () => {
+    arrastando = false
+    ultimoArrasto = performance.now()
+    inicio = null
+    arrasto = null
   }
   canvas.addEventListener('pointerdown', onDown)
   canvas.addEventListener('pointerup', onUp)
   canvas.addEventListener('pointermove', onMove)
+  canvas.addEventListener('pointercancel', onCancel)
 
   // áreas da interface que os rótulos não podem cobrir nem encostar (HUD, placa
   // "Missões"): atualizadas a cada segundo, em coordenadas do palco da cena
@@ -1960,10 +2027,17 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     if (fimGesto && t > fimGesto) {
       pose = 'idle'
       fimGesto = 0
-      proximoGesto = t + 12 + Math.random() * 8
     }
-    if (!reduced && !fimGesto && t > proximoGesto) gesto(opts.bauPronto && Math.random() < 0.5 ? 'celebrate' : 'react', 3)
     for (const f of animacoes) f(t)
+    // giro do boneco: sem arrasto, o ângulo fica exatamente onde o usuário
+    // deixou; só após 5 s parado fora da frente vem a volta suave pelo
+    // caminho mais curto.
+    if (!reduced && !arrastando && performance.now() - ultimoArrasto > 5000) {
+      const resto = Math.atan2(Math.sin(giro), Math.cos(giro))
+      if (Math.abs(resto) > 0.002) giro -= resto * Math.min(1, Math.min(passou, 0.25) * 2.4)
+      else giro -= resto
+    }
+    aplicarGiro()
     rig?.update(pose, t, dt, reduced)
     if (!reduced) {
       camera.position.set(posCamera.x + Math.sin(t * 0.15) * 0.07, posCamera.y + Math.sin(t * 0.21) * 0.03, posCamera.z)
@@ -1998,6 +2072,8 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
     evitar = []
     evitarBaixo = []
     inicio = null
+    arrasto = null
+    arrastando = false
   }
   const pararTudo = () => {
     renderer.setAnimationLoop(null)
@@ -2039,12 +2115,14 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
       resize()
       window.setTimeout(medirInterface, 0)
       ultimo = performance.now()
-      // chegada: o personagem acena, como quando a cena era montada a cada visita
-      if (!reduced) {
-        pose = 'wave'
-        fimGesto = t + 3.2
-        proximoGesto = t + (opts.bauPronto ? 5 : 14)
-      }
+      // chegada: só Idle suave, sem aceno (rosto travado, manga não estica)
+      // e o boneco de frente, sem giro herdado da visita anterior
+      pose = 'idle'
+      fimGesto = 0
+      giro = 0
+      arrastando = false
+      ultimoArrasto = -Infinity
+      aplicarGiro()
       laco()
       renderer.render(scene, camera)
       posicionarRotulos()
@@ -2058,6 +2136,7 @@ export function createCamp(container0: HTMLElement, appearance: CharacterAppeara
       canvas.removeEventListener('pointerdown', onDown)
       canvas.removeEventListener('pointerup', onUp)
       canvas.removeEventListener('pointermove', onMove)
+      canvas.removeEventListener('pointercancel', onCancel)
       if (rig) {
         scene.remove(rig.root)
         rig.dispose()

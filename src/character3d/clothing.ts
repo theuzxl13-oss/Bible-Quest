@@ -119,7 +119,7 @@ export function buildSleeves(mat: THREE.Material, trimMat?: THREE.Material, leve
     p.x *= k
     p.z *= k
   })
-  const lowerPts = [[0.084, -0.1], [0.076, -0.06], [0.066, -0.01], [0.06, 0.045]].map(([r, y]) => new THREE.Vector2(r, y))
+  const lowerPts = [[0.078, -0.1], [0.071, -0.06], [0.063, -0.01], [0.058, 0.045]].map(([r, y]) => new THREE.Vector2(r, y))
   const lower = new THREE.LatheGeometry(lowerPts, seg, Math.PI)
   deform(lower, (p) => {
     const phi = Math.atan2(p.x, p.z)
@@ -166,7 +166,7 @@ export function buildEmbroidery(female: boolean, mat: THREE.Material, leve = fal
     const y = lerp(0.2, 0.62, i / 14)
     stem.push(tunicPoint(Math.sin(i * 1.15) * 0.035, y, female, 0.005))
   }
-  g.add(new THREE.Mesh(taperedTube(stem, 0.0026, 0.0016, leve ? 18 : 30, 5), mat))
+  g.add(new THREE.Mesh(taperedTube(stem, 0.0034, 0.002, leve ? 18 : 30, 5), mat))
   const leafGeo = new THREE.SphereGeometry(1, leve ? 8 : 12, leve ? 6 : 8)
   leafGeo.scale(0.0085, 0.02, 0.0032)
   const rows = leve ? 6 : 8
@@ -180,12 +180,12 @@ export function buildEmbroidery(female: boolean, mat: THREE.Material, leve = fal
       const leaf = new THREE.Mesh(leafGeo, mat)
       leaf.position.copy(tunicPoint(side * 0.19 * k, y + 0.028, female, 0.004))
       leaf.rotation.set(-0.12, side * 0.28, side * -0.8)
-      leaf.scale.setScalar(0.62 + 0.42 * k)
+      leaf.scale.setScalar(0.72 + 0.46 * k)
       g.add(leaf)
       const leaf2 = new THREE.Mesh(leafGeo, mat)
       leaf2.position.copy(tunicPoint(side * 0.11 * k, y + 0.038, female, 0.004))
       leaf2.rotation.set(-0.12, side * 0.2, side * -0.45)
-      leaf2.scale.setScalar(0.45 + 0.3 * k)
+      leaf2.scale.setScalar(0.6 + 0.4 * k)
       g.add(leaf2)
     }
     const dot = new THREE.Mesh(leafGeo, mat)
@@ -218,7 +218,7 @@ export function buildVest(female: boolean, mat: THREE.Material, trimMat: THREE.M
   g.name = 'colete'
   const S = leve ? 36 : 56
   const T = leve ? 10 : 16
-  const abertura = 0.4 // meia-abertura frontal (rad): painéis largos sobre o peito
+  const abertura = 0.36 // meia-abertura frontal (rad): painéis largos sobre o peito
   const pos: number[] = []
   const uv: number[] = []
   const idx: number[] = []
@@ -228,7 +228,7 @@ export function buildVest(female: boolean, mat: THREE.Material, trimMat: THREE.M
       const phi = abertura + (i / S) * (Math.PI * 2 - abertura * 2)
       const frente = Math.min(1, Math.abs(Math.sin(phi)) + 0.25)
       const topo = lerp(0.915, 0.958, frente)
-      const y = lerp(topo, 0.645, t)
+      const y = lerp(topo, 0.675, t)
       const p = tunicPoint(phi, Math.min(y, 0.95), female, 0.023 + 0.012 * t)
       p.y = y
       pos.push(p.x, p.y, p.z)
@@ -255,15 +255,15 @@ export function buildVest(female: boolean, mat: THREE.Material, trimMat: THREE.M
   for (const side of [-1, 1]) {
     const pts: THREE.Vector3[] = []
     for (let i = 0; i <= 8; i++) {
-      const y = lerp(0.9, 0.65, i / 8)
+      const y = lerp(0.9, 0.68, i / 8)
       pts.push(tunicPoint(side * abertura, Math.min(y, 0.95), female, 0.027))
     }
-    pts.forEach((p, i) => (p.y = lerp(0.905, 0.65, i / 8)))
+    pts.forEach((p, i) => (p.y = lerp(0.905, 0.68, i / 8)))
     g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), leve ? 10 : 16, 0.0052, 5), trimMat))
     // segunda linha de pesponto dourado, paralela à borda
     const pts2: THREE.Vector3[] = []
     for (let i = 0; i <= 8; i++) {
-      const y = lerp(0.9, 0.655, i / 8)
+      const y = lerp(0.9, 0.685, i / 8)
       const p = tunicPoint(side * (abertura + 0.09), Math.min(y, 0.95), female, 0.027)
       p.y = y
       pts2.push(p)
@@ -273,8 +273,8 @@ export function buildVest(female: boolean, mat: THREE.Material, trimMat: THREE.M
   const barra: THREE.Vector3[] = []
   for (let i = 0; i <= 24; i++) {
     const phi = abertura + (i / 24) * (Math.PI * 2 - abertura * 2)
-    const p = tunicPoint(phi, 0.65, female, 0.036)
-    p.y = 0.645
+    const p = tunicPoint(phi, 0.68, female, 0.036)
+    p.y = 0.675
     barra.push(p)
   }
   g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(barra), leve ? 28 : 44, 0.0052, 5), trimMat))
@@ -434,7 +434,7 @@ export function buildBelt(item: BeltItem, female: boolean, mat: THREE.Material, 
 
 /** Calçado sobre o pé (espaço do tornozelo). */
 export function buildFootwear(item: FootwearItem, mat: THREE.Material, female: boolean, leve = false, metal?: THREE.Material) {
-  const k = (female ? 0.96 : 1.04) * 1.1
+  const k = (female ? 0.96 : 1.04) * 1.04
   const g = new THREE.Group()
   const shape = new THREE.Shape()
   const outline: [number, number][] = [[0, -0.06], [0.034, -0.05], [0.04, 0.02], [0.05, 0.12], [0.046, 0.175], [0.02, 0.2], [-0.012, 0.198], [-0.038, 0.17], [-0.042, 0.11], [-0.034, 0.02], [-0.032, -0.05]]
@@ -468,7 +468,7 @@ export function buildFootwear(item: FootwearItem, mat: THREE.Material, female: b
       seamPts.push(new THREE.Vector3(Math.sin(a) * 0.046 * k, -0.018 + Math.cos(a) * 0.026, 0.128 * k + Math.abs(Math.sin(a)) * 0.012))
     }
     g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(seamPts), leve ? 12 : 20, 0.0032, 5), mat))
-    const heel = new THREE.Mesh(new THREE.BoxGeometry(0.062 * k, 0.027, 0.05 * k), mat)
+    const heel = new THREE.Mesh(new THREE.BoxGeometry(0.058 * k, 0.018, 0.046 * k), mat)
     heel.position.set(0, -0.075, -0.028 * k)
     g.add(heel)
     // cano dobrado, tira e fivela, como as botas da referência

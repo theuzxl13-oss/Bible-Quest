@@ -2,11 +2,12 @@ import type { CharacterAppearance, CharacterConfig, Expressao, Profile, Progress
 import type { KeyValueStore } from './keyValueStore'
 import { BASES_ANTIGAS } from '../../data/character/bases'
 import { BASES_ATUAIS, converterParaBasesAtuais } from '../../data/character/look'
+import { identidadeFixa } from '../game/aparencia'
 
 /*
  * Repositórios: as telas nunca acessam o localStorage diretamente.
- * Para migrar para Supabase basta implementar estas interfaces com
- * chamadas ao Supabase Auth/PostgreSQL (ver docs/supabase/schema.sql).
+ * O jogo é local primeiro; a conta Google opcional sincroniza uma cópia
+ * deste save com o Supabase (src/services/cloud, docs/supabase/login-google.sql).
  */
 export interface ProfileRepository {
   load(): Profile | null
@@ -23,6 +24,7 @@ export interface ProgressRepository {
 export interface SettingsRepository {
   load(): Settings
   save(settings: Settings): void
+  clear(): void
 }
 
 // A prévia de desenvolvimento fica no mesmo domínio do site oficial (theuzxl13-oss.github.io),
@@ -215,7 +217,7 @@ function limparExtras(a: CharacterAppearance): CharacterAppearance {
 }
 
 export function migrateCharacter(c: CharacterAppearance | CharacterConfig): CharacterAppearance {
-  return converterParaBasesAtuais(migrarV2(c))
+  return identidadeFixa(converterParaBasesAtuais(migrarV2(c))) // identidade fixa: só os dois personagens
 }
 
 function migrarV2(c: CharacterAppearance | CharacterConfig): CharacterAppearance {
@@ -311,5 +313,8 @@ export class LocalSettingsRepository implements SettingsRepository {
   }
   save(settings: Settings) {
     this.store.set(KEYS.settings, JSON.stringify(settings))
+  }
+  clear() {
+    this.store.remove(KEYS.settings)
   }
 }

@@ -137,6 +137,19 @@ describe('Central do Jogador', () => {
     expect(elementosLiberados(cheio)).toHaveLength(13)
   })
 
+  it('5b. o boneco da Central só gira arrastando, nunca sozinho', () => {
+    const fonte = readFileSync(join(process.cwd(), 'src/character3d/acampamento.ts'), 'utf8')
+    // giro nasce do arrasto em cima do personagem...
+    expect(fonte).toContain("alvoEm(ev) === 'personagem'")
+    expect(fonte).toContain('giro += passo')
+    // ...e o laço não tem velocidade de rotação automática: só a volta
+    // suave à frente depois de parado
+    expect(fonte).not.toMatch(/autoRotate|giro \+= [0-9.]+ \* dt/)
+    expect(fonte).toContain('performance.now() - ultimoArrasto > 5000')
+    // redução de movimento: sem volta automática
+    expect(fonte).toContain('if (!reduced && !arrastando && performance.now() - ultimoArrasto > 5000)')
+  })
+
   it('6. os estilos novos não usam cores HEX fora de tokens.css', () => {
     const base = join(process.cwd(), 'src/styles')
     const arquivos = ['componentes', 'telas'].flatMap((d) => readdirSync(join(base, d)).filter((f) => f.endsWith('.css')).map((f) => join(base, d, f)))

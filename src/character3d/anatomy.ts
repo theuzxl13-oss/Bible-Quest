@@ -17,16 +17,22 @@ export const HEAD_H = 0.235
 /** Forma da cabeça a partir de uma direção da esfera unitária. */
 export function headShape(u: THREE.Vector3, female: boolean, out = new THREE.Vector3(), marcante = false) {
   const { x, y, z } = u
-  // crânio largo e redondo; queixo curto e suave (sem mandíbula adulta)
-  let X = x * (female ? 0.81 : 0.79)
-  const Y = y * (female ? 0.94 : 0.97)
+  // crânio oval e mais estreito que largo; queixo pequeno e arredondado
+  // (a versão anterior afinava desde os olhos e lia triangular/pontuda)
+  let X = x * ((female ? 0.795 : 0.78) + (marcante ? 0.02 : 0))
+  let Y = y * (female ? 0.95 : 0.965)
   let Z = z * 0.84
-  const jaw = smoothstep(0.02, -0.95, y)
-  // maxilar curto e macio: o rosto afina das bochechas para um queixo pequeno
-  X *= 1 - (marcante ? 0.14 : female ? 0.19 : 0.17) * jaw
-  if (z > 0) Z += 0.026 * jaw * smoothstep(0.3, 1, z)
+  // só o terço inferior afina, e pouco: a silhueta fica oval convexa,
+  // com bochechas cheias descendo até um queixo curto e redondo
+  const jaw = smoothstep(-0.25, -1, y)
+  X *= 1 - (marcante ? 0.14 : female ? 0.085 : 0.075) * jaw
+  if (z > 0) Z += 0.02 * jaw * smoothstep(0.3, 1, z)
   // bochechas cheias e redondas, o traço principal do rosto da referência
-  X *= 1 + 0.07 * gauss(x, y, 0, -0.28, 2, 0.38)
+  X *= 1 + 0.06 * gauss(x, y, 0, -0.32, 2, 0.36)
+  // testa um pouco mais estreita que as bochechas (oval, não retângulo)
+  X *= 1 - 0.032 * gauss(x, y, 0, 0.55, 2, 0.35)
+  // polo inferior levantado: queixo curto e rombudo, sem ponta
+  if (y < -0.6) Y += 0.04 * smoothstep(-0.6, -1, y)
   // testa ampla e lisa, sem saliência sobre as sobrancelhas
   if (z > 0) Z -= 0.012 * gauss(x, y, 0, 0.52, 0.55, 0.3) * smoothstep(0.2, 0.9, z)
   if (z < 0) Z *= 1 - 0.3 * smoothstep(-0.15, -0.95, y)
@@ -35,19 +41,19 @@ export function headShape(u: THREE.Vector3, female: boolean, out = new THREE.Vec
   if (f > 0) {
     let d = 0
     // órbitas rasas e largas para os olhos grandes e amendoados
-    d -= 0.018 * (gauss(x, y, 0.32, -0.02, 0.25, 0.2) + gauss(x, y, -0.32, -0.02, 0.25, 0.2))
+    d -= 0.010 * (gauss(x, y, 0.385, -0.06, 0.26, 0.2) + gauss(x, y, -0.385, -0.06, 0.26, 0.2))
     // arco da sobrancelha bem suave
-    d += (marcante ? 0.026 : 0.01) * (gauss(x, y, 0.31, 0.28, 0.22, 0.07) + gauss(x, y, -0.31, 0.28, 0.22, 0.07))
+    d += (marcante ? 0.026 : 0.01) * (gauss(x, y, 0.37, 0.2, 0.23, 0.07) + gauss(x, y, -0.37, 0.2, 0.23, 0.07))
     // nariz pequeno e arrebitado: ponte curta, ponta redonda, asas discretas
-    d += 0.045 * gauss(x, y, 0, -0.07, 0.05, 0.12)
-    d += 0.098 * gauss(x, y, 0, -0.195, 0.072, 0.058)
-    d += 0.042 * (gauss(x, y, 0.078, -0.225, 0.045, 0.04) + gauss(x, y, -0.078, -0.225, 0.045, 0.04))
+    d += 0.020 * gauss(x, y, 0, -0.08, 0.045, 0.11)
+    d += 0.052 * gauss(x, y, 0, -0.205, 0.062, 0.05)
+    d += 0.020 * (gauss(x, y, 0.068, -0.235, 0.04, 0.036) + gauss(x, y, -0.068, -0.235, 0.04, 0.036))
     d -= 0.014 * gauss(x, y, 0, -0.27, 0.09, 0.03)
     // maçãs do rosto salientes e macias
-    d += 0.068 * (gauss(x, y, 0.48, -0.18, 0.2, 0.16) + gauss(x, y, -0.48, -0.18, 0.2, 0.16))
+    d += 0.055 * (gauss(x, y, 0.48, -0.28, 0.21, 0.18) + gauss(x, y, -0.48, -0.28, 0.21, 0.18))
     // lábios pequenos e queixo curto e redondo
-    d += 0.028 * gauss(x, y, 0, -0.375, 0.15, 0.032)
-    d += (female ? 0.038 : 0.033) * gauss(x, y, 0, -0.45, 0.13, 0.038)
+    d += 0.012 * gauss(x, y, 0, -0.39, 0.13, 0.03)
+    d += (female ? 0.02 : 0.017) * gauss(x, y, 0, -0.455, 0.12, 0.034)
     d -= 0.014 * gauss(x, y, 0, -0.415, 0.15, 0.013)
     d += (marcante ? 0.04 : 0.024) * gauss(x, y, 0, -0.8, 0.22, 0.13)
     Z += d * f
@@ -75,179 +81,128 @@ export function buildHeadMesh(female: boolean, skin: THREE.Material, leve = fals
   return m
 }
 
+
 export interface FaceParts {
   group: THREE.Group
   lids: THREE.Object3D[]
   brows: THREE.Object3D[]
   mouths: { neutral: THREE.Object3D; smile: THREE.Object3D; open: THREE.Object3D }
+  /** Piscar: 0 = aberto, 1 = fechado (troca a linha do atlas do olho). */
+  blink(v: number): void
+}
+
+/** Retalho curvo que abraça o rosto (decalque de olho/sobrancelha/boca). */
+function facePatch(w: number, h: number, bulge: number, leve = false) {
+  const geo = new THREE.PlaneGeometry(w, h, leve ? 10 : 18, leve ? 8 : 14)
+  const pos = geo.attributes.position as THREE.BufferAttribute
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i)
+    const kx = x / (w / 2), ky = y / (h / 2)
+    // convexidade do globo + curvatura do rosto nas bordas
+    pos.setZ(i, bulge * Math.max(0, 1 - kx * kx * 0.72 - ky * ky * 0.5) - (x * x) / 0.42 - (y * y) / 0.9)
+  }
+  geo.computeVertexNormals()
+  return geo
+}
+
+/** Material de decalque espelhado para o lado esquerdo (canto externo à esquerda). */
+function mirrored(mat: THREE.Material, mirror: boolean) {
+  const m = mat.clone() as THREE.MeshStandardMaterial
+  if (m.map) {
+    m.map = m.map.clone()
+    m.map.wrapS = THREE.RepeatWrapping
+    if (mirror) {
+      m.map.repeat.x = -1
+      m.map.offset.x = 1
+    }
+    m.map.needsUpdate = true
+    // o brilho próprio usa o MESMO mapa clonado (senão o atlas inteiro vaza)
+    if ((m as THREE.MeshStandardMaterial).emissiveMap) m.emissiveMap = m.map
+  }
+  return m
 }
 
 export function buildFace(
   female: boolean,
-  mats: { skin: THREE.Material; eye: THREE.Material; brow: THREE.Material; lash: THREE.Material; mouth: THREE.Material; teeth: THREE.Material; lip: THREE.Material; crease: THREE.Material; blush?: THREE.Material; nose?: THREE.Material },
-  browWeight: number,
+  mats: { eye: THREE.Material; brow: THREE.Material; mouths: { neutral: THREE.Material; smile: THREE.Material; open: THREE.Material }; nose: THREE.Material },
   leve = false,
   marcante = false,
 ): FaceParts {
   const group = new THREE.Group()
-  const lids: THREE.Object3D[] = []
   const brows: THREE.Object3D[] = []
-  // olhos grandes, amendoados e vivos, como na referência: íris larga com
-  // brilho na textura, linha de cílios macia que afina nos cantos
-  const eyeR = female ? 0.052 : 0.050
-  const seg = leve ? 22 : 34
+  const eyeMaps: THREE.Texture[] = []
+  // olhos amendoados pintados (textura de alta resolução), proporcionais ao
+  // rosto da referência: largos, ovais, com branco nos cantos — sem esfera
+  const eyeW = female ? 0.112 : 0.108
+  const eyeH = female ? 0.092 : 0.088
   for (const s of [-1, 1]) {
-    const p = facePoint(0.335 * s, 0.01, female, marcante)
-    const eyeGroup = new THREE.Group()
-    eyeGroup.position.set(p.x, p.y, p.z - 0.006)
-    eyeGroup.rotation.y = s * 0.06
-    eyeGroup.rotation.z = s * 0.02
-    const ball = new THREE.Mesh(backSeamSphere(eyeR, seg, Math.round(seg * 0.72)), mats.eye)
-    ball.scale.set(1.0, 1.12, 0.60)
-    eyeGroup.add(ball)
-    // pálpebra superior (gira para piscar): cobre só o topo do olho aberto
-    const lidPivot = new THREE.Group()
-    const lid = new THREE.Mesh(new THREE.SphereGeometry(eyeR * 1.05, seg, leve ? 8 : 12, 0, Math.PI * 2, 0, 0.82), mats.skin)
-    lid.scale.copy(ball.scale)
-    lidPivot.add(lid)
-    // linha de cílios: arco afinado sobre a pálpebra, mais grossa no canto externo
-    const lashPts: THREE.Vector3[] = []
-    for (let i = 0; i <= 8; i++) {
-      const a = (i / 8 - 0.5) * 2.15
-      lashPts.push(new THREE.Vector3(
-        Math.sin(a) * eyeR * 0.94,
-        eyeR * 1.14 * Math.cos(a * 0.82) * 0.86 + eyeR * 0.1,
-        eyeR * 0.62 * Math.cos(a) + 0.004,
-      ))
+    const p = facePoint(0.385 * s, -0.045, female, marcante)
+    const mat = mirrored(mats.eye, s < 0)
+    if (mat.map) {
+      mat.map.wrapT = THREE.RepeatWrapping
+      mat.map.repeat.y = 1 / 3
+      mat.map.offset.y = 2 / 3
+      eyeMaps.push(mat.map)
     }
-    const lash = new THREE.Mesh(taperedTube(lashPts, female ? 0.0034 : 0.0026, female ? 0.0052 : 0.0038, leve ? 12 : 20, 5), mats.lash)
-    lidPivot.add(lash)
-    // cílios individuais curtos e curvados no canto externo (sem espetar)
-    const nLash = leve ? 3 : 5
-    for (let i = 0; i < nLash; i++) {
-      const a = s * (0.55 + i * 0.16)
-      const base = new THREE.Vector3(Math.sin(a) * eyeR * 0.94, eyeR * 0.78 - i * 0.004, eyeR * 0.5)
-      const tip = base.clone().add(new THREE.Vector3(s * 0.009, 0.007 - i * 0.0016, 0.004))
-      lidPivot.add(new THREE.Mesh(taperedTube([base, base.clone().lerp(tip, 0.55).add(new THREE.Vector3(0, 0.0025, 0.001)), tip], 0.0016, 0.0004, 5, 4), mats.lash))
-    }
-    lidPivot.rotation.x = -0.1
-    lidPivot.userData.open = -0.1
-    eyeGroup.add(lidPivot)
-    lids.push(lidPivot)
-    // pálpebra inferior e linha suave sob o olho
-    const lower = new THREE.Mesh(new THREE.SphereGeometry(eyeR * 1.03, seg, 8, 0, Math.PI * 2, Math.PI - 0.5, 0.5), mats.skin)
-    lower.scale.copy(ball.scale)
-    lower.rotation.x = -0.12
-    eyeGroup.add(lower)
-    const underPts: THREE.Vector3[] = []
-    for (let i = 0; i <= 6; i++) {
-      const a = (i / 6 - 0.5) * 1.9
-      underPts.push(new THREE.Vector3(Math.sin(a) * eyeR * 0.9, -eyeR * 1.02 + Math.abs(Math.sin(a)) * eyeR * 0.22, eyeR * 0.55 * Math.cos(a) + 0.002))
-    }
-    eyeGroup.add(new THREE.Mesh(taperedTube(underPts, 0.0009, 0.0009, leve ? 8 : 14, 4), mats.crease))
-    group.add(eyeGroup)
+    const eye = new THREE.Mesh(facePatch(eyeW, eyeH, 0.0075, leve), mat)
+    eye.position.set(p.x, p.y, p.z + 0.0045)
+    eye.rotation.y = s * 0.24
+    eye.rotation.z = s * 0.035
+    eye.name = 'olho'
+    group.add(eye)
 
-    // sobrancelha macia e arqueada: traço afinado nas pontas, achatado no rosto
-    const pts = [0.1, 0.21, 0.34, 0.47, 0.58].map((x, i) => {
-      const y = [0.235, 0.28, 0.3, 0.285, 0.24][i]
-      const q = facePoint(x * s, y, female, marcante)
-      q.z += 0.005
-      return q
-    })
-    const browGeo = taperedTube(pts, browWeight * 0.55, browWeight * 0.3, leve ? 12 : 22, 6)
-    // engrossa o meio do traço (sobrancelha natural, não um fio uniforme)
-    const bp = browGeo.attributes.position as THREE.BufferAttribute
-    const curve = new THREE.CatmullRomCurve3(pts)
-    const v = new THREE.Vector3()
-    for (let i = 0; i < bp.count; i++) {
-      const ring = Math.min(leve ? 12 : 22, Math.floor(i / 7))
-      const k = ring / (leve ? 12 : 22)
-      const c = curve.getPointAt(k)
-      v.fromBufferAttribute(bp, i).sub(c).multiplyScalar(0.75 + 0.85 * Math.sin(Math.PI * Math.min(1, k * 1.15))).add(c)
-      bp.setXYZ(i, v.x, v.y, c.z + (v.z - c.z) * 0.72)
-    }
-    browGeo.computeVertexNormals()
-    const brow = new THREE.Mesh(browGeo, mats.brow)
+    // sobrancelha pintada com fios, arqueada e macia
+    const bp = facePoint(0.395 * s, 0.21, female, marcante)
+    const brow = new THREE.Mesh(facePatch(female ? 0.112 : 0.114, 0.04, 0.002, leve), mirrored(mats.brow, s < 0))
+    brow.position.set(bp.x, bp.y, bp.z + 0.006)
+    brow.rotation.y = s * 0.24
+    brow.rotation.z = s * (marcante ? 0.02 : 0.07)
+    brow.name = 'sobrancelha'
+    brow.userData.baseY = brow.position.y
     brows.push(brow)
     group.add(brow)
-
-    // rubor difuso com volume leve (além do pintado na textura da pele)
-    if (mats.blush) {
-      const bp2 = facePoint(0.5 * s, -0.25, female, marcante)
-      const blush = new THREE.Mesh(new THREE.SphereGeometry(1, leve ? 12 : 18, leve ? 8 : 12), mats.blush)
-      blush.scale.set(0.052, 0.029, 0.01)
-      blush.position.set(bp2.x, bp2.y, bp2.z - 0.003)
-      blush.rotation.y = s * 0.55
-      group.add(blush)
-    }
   }
 
-  // nariz com volume próprio: ponte curta, ponta redonda e asas suaves
-  const noseMat = mats.nose ?? mats.crease
-  const bridge = new THREE.Mesh(new THREE.SphereGeometry(1, leve ? 14 : 22, leve ? 10 : 16), noseMat)
-  bridge.scale.set(0.015, 0.036, 0.018)
-  const bAt = facePoint(0, -0.11, female, marcante)
-  bridge.position.set(0, bAt.y, bAt.z - 0.008)
-  bridge.rotation.x = 0.28
-  const tip = new THREE.Mesh(new THREE.SphereGeometry(1, leve ? 16 : 24, leve ? 10 : 16), noseMat)
-  tip.scale.set(0.023, 0.017, 0.019)
-  const tAt = facePoint(0, -0.205, female, marcante)
-  tip.position.set(0, tAt.y, tAt.z - 0.004)
-  group.add(bridge, tip)
-  for (const s of [-1, 1]) {
-    const wing = new THREE.Mesh(new THREE.SphereGeometry(1, leve ? 10 : 16, leve ? 8 : 12), noseMat)
-    wing.scale.set(0.013, 0.0095, 0.011)
-    const wAt = facePoint(0.085 * s, -0.23, female, marcante)
-    wing.position.set(wAt.x, wAt.y, wAt.z - 0.003)
-    group.add(wing)
-  }
+  // nariz pequeno e modelado: só a pontinha redonda e asas discretas,
+  // o resto é sombreamento pintado na textura da pele
+  const tip = new THREE.Mesh(new THREE.SphereGeometry(1, leve ? 14 : 22, leve ? 10 : 16), mats.nose)
+  tip.scale.set(0.013, 0.0075, 0.006)
+  const tAt = facePoint(0, -0.245, female, marcante)
+  tip.position.set(0, tAt.y, tAt.z - 0.009)
+  group.add(tip)
+  // asas do nariz só no sombreamento pintado (bolinhas liam como palhaço)
 
-  // lábios macios e pequenos, proporcionais ao rosto
-  const lip = (y: number, w: number, h: number, d: number, upper: boolean) => {
-    const geo = new THREE.SphereGeometry(1, leve ? 18 : 28, leve ? 8 : 12)
-    deform(geo, (p) => {
-      const ax = Math.abs(p.x)
-      p.y *= 1 - 0.55 * ax * ax
-      if (upper && p.y > 0) p.y *= 1 + 0.3 * gauss(p.x, 0, 0.32, 0, 0.18, 1) + 0.3 * gauss(p.x, 0, -0.32, 0, 0.18, 1) - 0.2 * gauss(p.x, 0, 0, 0, 0.12, 1)
-      p.z *= 1 - 0.4 * ax * ax
-      p.set(p.x * w, p.y * h, p.z * d)
-    })
-    const m = new THREE.Mesh(geo, mats.lip)
-    const at = facePoint(0, y, female, marcante)
-    m.position.set(at.x, at.y, at.z - d * 0.55)
+  // boca pintada em três expressões (sorriso suave, sorriso, aberta)
+  const mp = facePoint(0, -0.445, female, marcante)
+  const mkMouth = (mat: THREE.Material) => {
+    const m = new THREE.Mesh(facePatch(female ? 0.116 : 0.11, female ? 0.066 : 0.062, 0.003, leve), mat)
+    m.position.set(mp.x, mp.y, mp.z + 0.005)
+    m.name = 'boca'
     return m
   }
-  group.add(lip(-0.385, female ? 0.034 : 0.03, female ? 0.006 : 0.005, 0.007, true))
-  group.add(lip(-0.442, female ? 0.031 : 0.027, female ? 0.0076 : 0.0062, 0.0076, false))
-
-  // boca: três expressões (sorriso suave, sorriso aberto, alegria/surpresa)
-  const line = (lift: number, w = 0.19) => {
-    const pts = [-1, -0.55, 0, 0.55, 1].map((k) => {
-      const x = k * w
-      const y = -0.415 + lift * k * k
-      const q = facePoint(x, y, female, marcante)
-      q.z += 0.0025
-      return q
-    })
-    return new THREE.Mesh(taperedTube(pts, 0.0016, 0.0016, leve ? 10 : 18, 5), mats.mouth)
-  }
-  const neutral = line(0.034)
-  const smile = line(0.07, 0.215)
-  const open = new THREE.Group()
-  const mp = facePoint(0, -0.43, female, marcante)
-  const cavity = new THREE.Mesh(new THREE.SphereGeometry(0.019, leve ? 14 : 20, leve ? 8 : 12), mats.mouth)
-  cavity.scale.set(1.25, 0.7, 0.45)
-  cavity.position.set(mp.x, mp.y, mp.z - 0.003)
-  const teeth = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.0065, 0.007), mats.teeth)
-  teeth.position.set(mp.x, mp.y + 0.0075, mp.z + 0.001)
-  const tongue = new THREE.Mesh(new THREE.SphereGeometry(0.011, 12, 8), mats.lip)
-  tongue.scale.set(1.2, 0.45, 0.5)
-  tongue.position.set(mp.x, mp.y - 0.0075, mp.z + 0.001)
-  open.add(cavity, teeth, tongue)
+  const neutral = mkMouth(mats.mouths.neutral)
+  const smile = mkMouth(mats.mouths.smile)
+  const open = mkMouth(mats.mouths.open)
   smile.visible = false
   open.visible = false
   group.add(neutral, smile, open)
-  return { group, lids, brows, mouths: { neutral, smile, open } }
+
+  let blinkRow = 0
+  const blink = (v: number) => {
+    const row = v > 0.72 ? 2 : v > 0.3 ? 1 : 0
+    if (row === blinkRow) return
+    blinkRow = row
+    // procura os mapas atuais (recolorir pode ter trocado as texturas)
+    group.traverse((o) => {
+      const mesh = o as THREE.Mesh
+      if (mesh.isMesh && mesh.name === 'olho') {
+        const m = mesh.material as THREE.MeshStandardMaterial
+        if (m.map) m.map.offset.y = (2 - row) / 3
+      }
+    })
+    void eyeMaps
+  }
+  return { group, lids: [], brows, mouths: { neutral, smile, open }, blink }
 }
 
 export function buildEars(female: boolean, skin: THREE.Material, inner?: THREE.Material, leve = false, marcante = false) {
@@ -266,7 +221,7 @@ export function buildEars(female: boolean, skin: THREE.Material, inner?: THREE.M
     ear.position.set(side.x + s * 0.004, side.y - 0.012, side.z - 0.004)
     ear.rotation.y = s * 0.32
     ear.rotation.x = -0.1
-    ear.scale.setScalar(female ? 0.88 : 0.98)
+    ear.scale.setScalar(female ? 0.8 : 0.9)
     ear.name = 'orelha'
     g.add(ear)
     if (inner) {

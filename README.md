@@ -34,7 +34,7 @@ O jogador cria o **próprio personagem** (que não representa ninguém da Bíbli
 ## Como jogar
 
 1. **Boas-vindas e cadastro:** apelido e faixa etária (até 12, 13 a 17, 18 ou mais). O jogo não pede data de nascimento, endereço nem telefone.
-2. **Personagem:** escolha um dos 8 personagens-base (Viajante, Pastora, Escriba, Exploradora, Mensageiro, Guardiã da lâmpada, Peregrino e Contadora de histórias) e personalize: pele, rosto, expressão, cabelo, cores livres, roupas, calçados e acessórios.
+2. **Personagem:** escolha entre o personagem masculino e o feminino e personalize o nome. Nesta versão o personagem fica exatamente como está, sem troca de roupa e com o rosto travado no original (fica para uma atualização futura); trocar entre os dois é nas Configurações, mantendo nome e progresso.
 3. **Acampamento (Central do Jogador):** a tela inicial, um acampamento de aventura ao entardecer. O seu personagem é o destaque da cena, que cresce conforme você joga. No topo ficam o nível, o XP, as estrelas e a sequência; a placa de missões abre o desafio diário, os baús, a revisão e o progresso. Embaixo, "Continuar" leva à próxima fase, e as placas dos dois modos levam aos mapas.
 4. **Modo História:** mapa de fases → tela da fase → cena narrativa → desafio de 5 a 10 perguntas → resultado com estrelas e recompensas.
 5. **Modo Quiz:** mapa de desafios em regiões, ou treino livre por modalidade, tema, personagem ou dificuldade.
@@ -57,14 +57,13 @@ O jogador cria o **próprio personagem** (que não representa ninguém da Bíbli
 - Cabeçalho com retrato, nível, XP, estrelas e sequência de dias. Só dados reais: não há moedas.
 - Painel de missões (placa "Missões"): desafio diário com contagem regressiva, próxima fase, baús prontos, revisão, próxima melhoria do acampamento e progresso geral.
 - **Acampamento evolutivo:** jarros, palmeiras, lamparinas, segunda tenda, estandarte, poço, rebanho e jardim são liberados por nível, fases, conquistas e baús. Nada é vendido.
-- Quatro objetos clicáveis, com rótulos discretos, levam às funções reais: guarda-roupa (tenda), Biblioteca (mesa), Desafio diário (quadro) e recompensas (baú). O Desafio diário também está no painel de missões.
+- Quatro objetos clicáveis, com rótulos discretos, levam às funções reais: Personalizar (tenda), Biblioteca (mesa), Desafio diário (quadro) e recompensas (baú). O Desafio diário também está no painel de missões.
 - Sem WebGL, um cenário ilustrado em 2D.
 
 **Personagem**
 
 - Modelo 3D (GLB) com esqueleto, animações (espera, caminhada, vitória, saudação, descoberta) e expressões.
-- Editor com troca de cores ao vivo (pele, cabelo, túnica, manto, faixa e couro), expressão de repouso, "Restaurar aparência original" e "Salvar personagem".
-- Guarda-roupa com 36 itens. 12 estão disponíveis desde o início e os demais são conquistados jogando, com tela de recompensa.
+- Personalizar só com o nome (rosto travado no original, sem morphs de expressão/piscar), "Restaurar aparência original" e "Salvar personagem"; o visual do personagem é fixo nesta versão (sem troca de roupa, cores ou acessórios — a maquinaria de itens/cores fica guardada para uma atualização futura, e os desbloqueios continuam registrados no progresso).
 - Giro de 360°, zoom, vistas de frente, lado e costas, e qualidade gráfica ajustável (automática, alta, leve ou 2D).
 - A mesma aparência aparece em todas as telas.
 
@@ -72,7 +71,7 @@ O jogador cria o **próprio personagem** (que não representa ninguém da Bíbli
 
 - Mapa de aventura em 2D com camadas: o caminho sobe da fase 1 por regiões ilustradas de Gênesis (criação, Éden, Caim e Abel, Noé, Babel, Abraão, Isaque e Jacó, José no Egito), com paredões, escadas, lagos, cachoeiras e marcos de cada história. Fases em medalhão com 3 estrelas, avatar na fase atual e baús.
 - Cabeçalho com a placa do mundo visível, o total de estrelas e o botão do baú. Ao tocar numa fase, abre a apresentação: objetivo, referência bíblica, dificuldade, recompensa e estrelas.
-- Gênesis (20 fases) e Êxodo (4 fases) têm conteúdo; os outros 64 livros aparecem como "em preparação".
+- O Pentateuco completo tem conteúdo em 49 fases: Gênesis (20), Êxodo (7), Levítico (7), Números (8) e Deuteronômio (7); os outros 61 livros aparecem como "em preparação".
 - Cada fase tem cena em quadros (introdução, narrativa dramatizada, trechos bíblicos e aprendizado) e desafio.
 
 **Modo Quiz**
@@ -282,7 +281,7 @@ O modo `site` (`npm run build:site`) gera em `dist/` a página pública de apres
 Versão 1.0.0, pronta para a Google Play e ainda não publicada. **Roteiro do lançamento:** [`docs/lancamento/COMO_LANCAR.md`](docs/lancamento/COMO_LANCAR.md). Relatório da primeira etapa: [`docs/relatorios/ANDROID_ETAPA_1.md`](docs/relatorios/ANDROID_ETAPA_1.md).
 
 - **Tecnologia:** Capacitor 8.6.2. Identificador permanente `com.kzanntech.biblequest`, nome "Bible Quest", Android mínimo API 24 (7.0), alvo API 36 (Android 16).
-- **Funciona sem internet:** o jogo inteiro vem dos arquivos locais de `dist`, copiados para dentro do aplicativo. Nada é carregado de um site remoto.
+- **Funciona sem internet como convidado:** o jogo inteiro vem dos arquivos locais de `dist`, copiados para dentro do aplicativo. A única permissão é `INTERNET`, para a conta Google opcional (login e sincronização).
 - **Sem permissões:** o aplicativo não pede nenhuma permissão, nem a de internet. Os links externos abrem no navegador do sistema.
 - **Build do aplicativo:** `vite build --mode android` define `__ANDROID__` como verdadeiro. No build do site essa constante é falsa e o código exclusivo do aplicativo sai do pacote: o site continua idêntico, byte a byte.
 - **Desativado no aplicativo, nesta primeira versão:**
@@ -308,19 +307,19 @@ Versão 1.0.0, pronta para a Google Play e ainda não publicada. **Roteiro do la
   - `src/plataforma.ts`: constante `ANDROID`;
   - `tools/android/`: ícones, verificação no emulador e perfil de teste.
 
-## O que depende de servidor
+## Conta Google opcional e servidor
 
-Esta é uma versão estática: o progresso fica salvo **só no navegador** (`localStorage`).
+O jogo é **local primeiro**: como convidado, perfil e progresso ficam só no aparelho (`localStorage`) e nada é enviado. **Entrar com Google é opcional** e sincroniza uma cópia do save (perfil, personagem, progresso e preferências) com o **Supabase**, para continuar em outro aparelho. Ao entrar, o save da nuvem é mesclado com o local sem perder progresso; sair mantém o jogo local; apagar a conta apaga nuvem, conta e dados do aparelho.
 
-| Recurso | Hoje | Com servidor (Supabase) |
+| Recurso | Hoje | Futuro |
 | --- | --- | --- |
-| Perfil e progresso | Salvo neste navegador | Conta, login e sincronização entre aparelhos |
+| Perfil e progresso | Local; com Google, sincronizado na nuvem | — |
 | Rankings | Seus recordes reais; nenhum jogador inventado | Comparação com outros jogadores |
 | Multiplayer | Demonstração local, identificada como tal | Salas por código em tempo real |
 | Desafio diário | Data do aparelho, com proteção contra relógio atrasado | Data e recompensa validadas no servidor |
 | Painel administrativo | Edição local com exportação em JSON | Publicação para todos, com permissões |
 
-O Supabase será ativado com valores públicos no build: `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`. O esquema proposto está em `docs/supabase/schema.sql`. Nunca coloque a chave `service_role`, senhas ou tokens no código.
+A conta liga com dois valores **públicos** de build, `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (ver `.env.example`); sem eles, o botão de Google aparece indisponível. Banco e regras em `docs/supabase/login-google.sql`; passo a passo gratuito de configuração em `docs/supabase/CONFIGURACAO_LOGIN_GOOGLE.md`. Nunca coloque a chave `service_role`, o segredo do cliente Google, senhas ou tokens no código.
 
 ## Conteúdo bíblico e licenças
 

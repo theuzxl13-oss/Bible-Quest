@@ -68,7 +68,7 @@ export default function Dashboard() {
   const minutos = useMinutosAteAmanha()
 
   const rotulos: RotuloAcampamento[] = [
-    { id: 'tenda', label: 'Personagem', detalhe: 'roupas e acessórios na tenda', icon: 'tunica' },
+    { id: 'tenda', label: 'Personagem', detalhe: 'nome do personagem na tenda', icon: 'tunica' },
     { id: 'mesa', label: 'Biblioteca', detalhe: 'mesa de estudos', icon: 'book' },
     { id: 'quadro', label: 'Desafio diário', detalhe: dailyDone ? 'concluído hoje' : `5 perguntas, +${DAILY_BONUS} XP, uma vez por dia`, icon: 'scroll', badge: dailyDone ? undefined : 1 },
     { id: 'bau', label: 'Recompensas', detalhe: baus ? `${baus} baú(s) pronto(s) para abrir no mapa` : 'conquistas e baús', icon: 'bau', badge: baus || undefined },
@@ -143,7 +143,7 @@ export default function Dashboard() {
           proxima={cont}
           historia={{ feitas: overall.story, total: STORY_SEQUENCE.length }}
           quiz={{ feitos: overall.quiz.done, total: overall.quiz.total }}
-          onGesto={(m) => cena.current?.gesto(m === 'historia' ? 'celebrate' : 'react', 2.4)}
+          onGesto={(m) => { if (m === 'historia') cena.current?.gesto('celebrate', 2.4) }}
         />
       </div>
     </div>

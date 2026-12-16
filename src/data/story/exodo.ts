@@ -1,7 +1,7 @@
 import type { Experience } from '../../types'
 import { experiences } from './helpers'
 
-/* ÊXODO — 4 experiências (capítulos 1–20). Mesmas regras de conteúdo de Gênesis. */
+/* ÊXODO — 7 experiências (capítulos 1–40). Mesmas regras de conteúdo de Gênesis. */
 export const EXODO: Experience[] = experiences('exodo', [
   {
     id: 'ex-salvo',
@@ -93,5 +93,76 @@ export const EXODO: Experience[] = experiences('exodo', [
     ],
     characters: ['moises', 'arao', 'miria'],
     places: ['mar-vermelho', 'horebe'],
+  },
+  {
+    id: 'ex-alianca-leis',
+    title: 'A aliança e as leis',
+    scope: 'Êxodo 21–24',
+    image: 'place-raheh',
+    intro: [
+      'Depois dos Dez Mandamentos, o povo recebe leis para a vida em comunidade: justiça, cuidado com os vulneráveis, descanso e festas. No fim, a aliança é confirmada ao pé do monte.',
+    ],
+    narrative: [
+      'As leis ensinam a proteger quem tem menos força: o estrangeiro, a viúva, o órfão e o pobre não devem ser oprimidos.',
+      'Moisés lê o livro da aliança diante do povo, e a aliança é selada com sacrifícios e uma refeição solene dos líderes diante de Deus.',
+    ],
+    passages: [
+      { reference: 'Êxodo 23:9', text: 'Também não oprimirás ao estrangeiro; pois vós conheceis o coração do estrangeiro.' },
+      { reference: 'Êxodo 24:7', text: 'Tudo o que o Senhor tem falado faremos, e obedeceremos.' },
+    ],
+    references: ['Êxodo 21:1–36', 'Êxodo 22:1–31', 'Êxodo 23:1–33', 'Êxodo 24:1–18'],
+    learning: [
+      'O descanso também alcança a terra e os animais: no sétimo ano, a terra descansa, e o sábado dá repouso a servos e estrangeiros (Êxodo 23:10–12).',
+      'Três festas anuais são lembradas nestes capítulos: Pães Asmos, Colheita e ajuntamento dos frutos no fim do ano (Êxodo 23:14–17).',
+    ],
+    characters: ['moises', 'arao'],
+    places: ['horebe'],
+  },
+  {
+    id: 'ex-bezerro',
+    title: 'O bezerro de ouro e a renovação',
+    scope: 'Êxodo 32–34',
+    image: 'moses-sinai',
+    intro: [
+      'Enquanto Moisés está no monte recebendo as tábuas, o povo perde a paciência com a demora. O episódio mostra a fragilidade da aliança recém-feita — e também a intercessão e a misericórdia.',
+    ],
+    narrative: [
+      'O povo pede um deus visível, e Arão faz um bezerro de ouro com os brincos recolhidos. Moisés desce, quebra as tábuas e confronta o pecado do povo.',
+      'Moisés intercede pelo povo, novas tábuas são preparadas e a aliança é renovada. Moisés desce do monte com o rosto resplandecente.',
+    ],
+    passages: [
+      { reference: 'Êxodo 34:6', text: 'Senhor, Senhor Deus misericordioso e piedoso, longânimo e grande em beneficência e verdade.' },
+    ],
+    references: ['Êxodo 32:1–35', 'Êxodo 33:1–23', 'Êxodo 34:1–35'],
+    learning: [
+      'O juízo sobre a idolatria é tratado no texto com seriedade; a fase resume o episódio sem detalhar a violência, destacando arrependimento e intercessão.',
+      'Na renovação, Deus se revela como misericordioso e justo ao mesmo tempo (Êxodo 34:6–7), e Moisés pede que a presença de Deus continue com o povo (Êxodo 33:15).',
+    ],
+    characters: ['moises', 'arao'],
+    places: ['horebe'],
+  },
+  {
+    id: 'ex-tabernaculo',
+    title: 'O tabernáculo levantado',
+    scope: 'Êxodo 25–31; 35–40',
+    image: 'place-catherine',
+    intro: [
+      'Deus dá as instruções de uma tenda sagrada no meio do acampamento: a arca, a mesa, o candelabro, o altar e as cortinas. Depois da renovação da aliança, o povo constrói tudo com ofertas voluntárias.',
+    ],
+    narrative: [
+      'Artesãos como Bezalel e Aoliabe trabalham ouro, tecidos e madeira de acácia. Arão e seus filhos são separados para o sacerdócio, com vestes próprias.',
+      'No primeiro dia do primeiro mês do segundo ano, o tabernáculo é levantado. A nuvem cobre a tenda e a glória do Senhor a enche.',
+    ],
+    passages: [
+      { reference: 'Êxodo 25:8', text: 'E me farão um santuário, e habitarei no meio deles.' },
+      { reference: 'Êxodo 40:34', text: 'Então a nuvem cobriu a tenda da congregação, e a glória do Senhor encheu o tabernáculo.' },
+    ],
+    references: ['Êxodo 25:1–40', 'Êxodo 26:1–37', 'Êxodo 27:1–21', 'Êxodo 28:1–43', 'Êxodo 31:1–18', 'Êxodo 35:1–35', 'Êxodo 40:1–38'],
+    learning: [
+      'As ofertas para a obra foram voluntárias e tão abundantes que Moisés precisou pedir que o povo parasse de trazer (Êxodo 36:5–7).',
+      'A nuvem sobre o tabernáculo passa a guiar as partidas do povo: quando ela se levantava, Israel partia; quando parava, o povo acampava (Êxodo 40:36–38). É aqui que Levítico vai começar.',
+    ],
+    characters: ['moises', 'arao'],
+    places: ['horebe'],
   },
 ])

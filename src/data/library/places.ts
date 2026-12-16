@@ -126,6 +126,24 @@ export const PLACES: BiblePlace[] = [
     events: ['O mar se abre e o povo passa em seco'],
     references: ['Êxodo 14', 'Êxodo 15:4'],
   },
+  {
+    id: 'cades', name: 'Cades-Barneia', image: 'place-raheh',
+    context: 'Oásis no deserto de Parã de onde os espias partiram e onde o povo ficou depois da sentença dos quarenta anos. Ali Miriã morreu e a água saiu da rocha em Meribá.',
+    events: ['Os espias partem e voltam', 'A água da rocha em Meribá', 'Morte de Miriã'],
+    references: ['Números 13:26', 'Números 20:1–13'],
+  },
+  {
+    id: 'moabe', name: 'Planícies de Moabe', image: 'moses-leaving',
+    context: 'Planície a leste do Jordão, diante de Jericó, onde Israel acampou no fim de Números. Ali Balaão abençoou o povo e Moisés fez seus últimos discursos.',
+    events: ['Balaão abençoa Israel', 'Segundo censo', 'Discursos finais de Moisés', 'Preparação para atravessar o Jordão'],
+    references: ['Números 22:1', 'Números 26:3', 'Números 36:13', 'Deuteronômio 1:1–5'],
+  },
+  {
+    id: 'nebo', name: 'Monte Nebo', image: 'place-petra',
+    context: 'Monte a leste do Jordão de onde Moisés viu a terra prometida inteira, de Gileade até Dã, antes de morrer. O Pentateuco termina ali, com Josué pronto para conduzir o povo.',
+    events: ['Moisés vê a terra prometida', 'Morte de Moisés'],
+    references: ['Deuteronômio 32:48–52', 'Deuteronômio 34:1–8'],
+  },
 ]
 
 export function getPlace(id: string | undefined): BiblePlace | undefined {

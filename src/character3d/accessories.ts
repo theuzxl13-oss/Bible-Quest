@@ -113,28 +113,28 @@ export function buildAccessories(items: AccessoryItem[], female: boolean, qualit
       }
       case 'bolsa':
       case 'odre': {
-        const leather = std({ map: leatherTexture(it.kind === 'bolsa' ? '#7d5230' : '#7a5232'), roughness: 0.62 })
-        const leatherDark = std({ map: leatherTexture('#5f3d22'), roughness: 0.66 })
+        const leather = std({ map: leatherTexture(it.kind === 'bolsa' ? '#8a5f36' : '#7a5232'), roughness: 0.62 })
+        const leatherDark = std({ map: leatherTexture('#75502e'), roughness: 0.66 })
         const g = new THREE.Group()
         // bolsa no quadril direito (lado esquerdo de quem olha), alça diagonal
         // do ombro esquerdo, como na referência
         const hy = 0.57
         const r = tunicRadius(hy, female)
-        const bagPos = new THREE.Vector3(-(r * TUNIC_X * 0.86), hy, r * TUNIC_Z * 0.55 + 0.04)
+        const bagPos = new THREE.Vector3(-(r * TUNIC_X * 0.78), hy, r * TUNIC_Z * 0.74 + 0.04)
         if (it.kind === 'bolsa') {
-          const corpo = new THREE.Mesh(roundedBox(0.062, 0.058, 0.024, leve ? 18 : 28, leve ? 12 : 20), leather)
+          const corpo = new THREE.Mesh(roundedBox(0.068, 0.062, 0.027, leve ? 18 : 28, leve ? 12 : 20), leather)
           corpo.position.copy(bagPos)
-          corpo.rotation.y = -0.55
+          corpo.rotation.y = -0.38
           corpo.rotation.z = 0.04
           g.add(corpo)
           // aba que fecha a bolsa, com fecho de metal
-          const flap = new THREE.Mesh(roundedBox(0.064, 0.027, 0.026, leve ? 16 : 24, leve ? 10 : 16), leatherDark)
+          const flap = new THREE.Mesh(roundedBox(0.07, 0.028, 0.029, leve ? 16 : 24, leve ? 10 : 16), leatherDark)
           flap.position.copy(bagPos).add(new THREE.Vector3(-0.002, 0.034, 0.002))
-          flap.rotation.y = -0.55
+          flap.rotation.y = -0.38
           g.add(flap)
           const clasp = new THREE.Mesh(roundedBox(0.011, 0.013, 0.006, 12, 10), std({ color: '#c9a24a', metalness: 0.7, roughness: 0.35 }))
           clasp.position.copy(bagPos).add(new THREE.Vector3(-0.011, 0.013, 0.017))
-          clasp.rotation.y = -0.55
+          clasp.rotation.y = -0.38
           g.add(clasp)
           // pesponto na borda inferior
           const stitchPts: THREE.Vector3[] = []

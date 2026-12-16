@@ -1,6 +1,11 @@
 # Bible Quest — Roadmap
 
 ## Redesign visual 1.0 (alteração completa + personagem procedural na prévia e site público em modo `site`, aguardando conferência final)
+- Em 12/12/2026, passe de limpeza visual/textura nos dois personagens gerados (riscos no rosto e detalhes apontados pelo proprietário): inpainting total do atlas, pele/emendas/respingos tratados, malha e normais suavizadas, anisotropia/clamp no runtime e GLBs/máscaras regenerados das fontes 2048 — capturas antes/depois em `conceitos-visuais/personagem-gerado-limpeza/`, aguardando conferência, sem aprovação final; resíduo fino de perto e lado/costas da projeção permanecem.
+- Em 12/12/2026, acessórios/barba/outros cabelos/cor dos olhos entraram no modelo gerado (objetos separados no rig + sobreposições + íris pintada; bolsa fundida encolhe sem bolsa/odre), eliminando a aparição do modelo antigo nas opções normais do Personalizar — caso da personagem salva do proprietário (feminina com cajado) corrigido e auditoria completa das opções/lugares feita, aguardando conferência, sem aprovação final.
+- Modelo gerado da print rigado e integrado de forma reversível em 11/12/2026 (feminino e masculino prontos: rig de 17 ossos + clipes, alta/leve; só o visual padrão exato usa o gerado, qualquer personalização cai no procedural, com aviso no guarda-roupa; masculino rigado e integrado em 11/12/2026 com o mesmo `tools/personagem/gerado/riggar.py`, sem ajuste de proporções; braço torto corrigido e aprovado pelo proprietário em 11/12/2026; expressões do guarda-roupa (Serena/Sorriso/Alegre/Curiosa), piscar, rosto (marcantes/sardas) e cura da emenda do rosto implementados no gerado em 11/12/2026; correções restantes sem custo em 11/12/2026 — personalização de cor/itens recoloríveis no próprio gerado por repintura de região (pele/cabelo/túnica/manto-colete/cinto/calçado/couro/bolsa; barba/outros cabelos/acessórios além da bolsa/cor dos olhos seguem no procedural), expressões ampliadas com boca pintada, manga/emenda com pesos e padding novos, textura nativa gratuita tentada de novo sem conta e barrada por tempo/cota — aguardando conferência), aguardando conferência do proprietário; sem aprovação final, sem publicação. Detalhes em `docs/planos/REDESIGN_VISUAL_1_0.md`.
+- Rodada extra de correção nos personagens em 11/12/2026 (rosto oval de queixo arredondado, faixa de cordões arqueada, olhos maiores/mais baixos/afastados, pele menos alaranjada; acampamento/UI/site intactos), aguardando conferência do proprietário; sem aprovação final. Detalhes em `docs/planos/REDESIGN_VISUAL_1_0.md`.
+- Novo passe visual só nos personagens em 11/12/2026 (rosto com decalques pintados em alta resolução, olhos ovais castanhos sem efeito boneca, pele quente modelada, cabelo com risca/mechas, faixa/colete/bolsa/bordado refinados; acampamento/UI/site intactos), aguardando conferência do proprietário; sem aprovação final. Detalhes em `docs/planos/REDESIGN_VISUAL_1_0.md`.
 - Personagem refeito no acabamento da print (feminino e masculino, geometria própria refinada; acampamento GLB mantido) em 09/12/2026, aguardando conferência do proprietário; sem aprovação final.
 - Passe de fidelidade com GLB reais (personagem modular transformado + props do acampamento) implementado localmente em 09/12/2026, aguardando conferência do proprietário; não é 100% igual à imagem-conceito nem aprovação final. Detalhes em `docs/planos/REDESIGN_VISUAL_1_0.md`.
 
@@ -51,9 +56,6 @@
 
 **Continuação do Modo História na ordem dos livros.** Cada livro novo entra em `src/data/story/<livro>.ts` e é liberado automaticamente depois do anterior. Próximos livros e temas sugeridos:
 
-- **Levítico:** o tabernáculo e os sacrifícios, o Dia da Expiação.
-- **Números:** os espias, a serpente de bronze.
-- **Deuteronômio:** a renovação da aliança, a morte de Moisés.
 - **Livros históricos:** Josué, Juízes, Rute, 1 e 2 Samuel, Reis.
 - **Livros poéticos:** Jó, Salmos, Provérbios, Eclesiastes.
 - **Profetas.**
@@ -86,23 +88,14 @@
 - Avaliar modelos GLB de artistas contratados (com licença de redistribuição) se for necessário um acabamento de nível profissional acima do modelo procedural.
 - PWA com funcionamento offline (service worker) e testes E2E com Playwright no CI.
 
-## Fase 3 — Integração com Supabase
+## Fase 3 — Conta Google + save na nuvem (implementado localmente em 12/12/2026, aguardando configuração)
 
-1. Criar o projeto e aplicar `docs/supabase/schema.sql` (tabelas e RLS).
-2. **Supabase Auth.**
-   - Login por e-mail com código (OTP), sem senha.
-   - Consentimento do responsável para menores de 13 anos (`guardian_consent_at`).
-3. **Implementar as interfaces existentes**, sem mudar as telas:
-   - `SupabaseAuthService` (`AuthService`);
-   - `SupabaseProgressRepository` (`ProgressRepository`);
-   - preferências continuam locais ou passam para a tabela.
-4. **Edge Function `claim-daily`:** obtém o dia no servidor e grava em `daily_claims`, cuja chave única impede duas recompensas no mesmo dia. Implementa o contrato `DailyService`.
-5. **Edge Function `submit-match`.**
-   - Valida as respostas e calcula XP e conquistas no servidor.
-   - Reutiliza as regras puras de `src/services/game`.
-   - Impede que o cliente forje XP.
-6. **Migração do progresso local** para a conta, mediante confirmação do jogador.
-7. **Ranking global** pela view `leaderboard`, que exclui menores de 13 e apelidos ocultos. Ranking semanal e por jornada.
+Decisão do proprietário (12/12/2026): lançar com personagens novos, login Google e Pentateuco, tudo gratuito — nesta ordem: personagens, login, Pentateuco, pacote/loja/teste fechado.
+
+- **Feito no código (sem conta real, sem publicação, sem aprovação final):** login com Google via Supabase Auth (OAuth + PKCE, `fetch` puro, sem dependência nova), retorno web estático e deep link Android, sessão com refresh, sair mantendo o jogo local; save único em jsonb com RLS só do dono e função de apagar a própria conta (`docs/supabase/login-google.sql`); mesclagem local × nuvem sem regredir progresso; sincronização com debounce e nova tentativa offline; telas Entrar/Perfil, página pública de exclusão de conta, privacidade/loja/declarações atualizadas (suporte questbible01@gmail.com).
+- **Falta o proprietário:** criar projeto Supabase gratuito e credencial no Google Cloud, rodar o SQL, ligar o provedor Google, cadastrar os endereços de retorno e preencher `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` nos builds — passo a passo em `docs/supabase/CONFIGURACAO_LOGIN_GOOGLE.md`. Depois, testar com conta real (entrar, sincronizar entre aparelhos, sair, apagar conta) e no Android físico.
+- **Risco do plano gratuito:** projeto Supabase Free pausa após 1 semana sem uso (login/sincronização param até reativar no painel; convidado e jogo local seguem). Limites conferidos em 12/12/2026 no guia.
+- **Fora desta fase (futuro):** ranking global, multiplayer real, validação de XP no servidor (Edge Functions), consentimento formal de responsável além dos avisos atuais. O esquema amplo antigo (`docs/supabase/schema.sql`) é só referência para isso.
 
 ## Fase 4 — Multiplayer real
 

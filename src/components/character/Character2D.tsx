@@ -89,7 +89,7 @@ export function Character2D({ appearance: a, size = 120, pose = 'idle', portrait
   const viewBox = closeup ? '26 10 68 68' : portrait ? '20 2 80 80' : '0 0 120 160'
   const height = portrait || closeup ? size : (size * 160) / 120
   const fio = tunic.trim ?? '#c9a24a'
-  const iris = look.eyes ?? '#3a2415'
+  const iris = look.eyes ?? '#4a2a14'
   const faixa = a.cores?.faixa ?? '#7e2f35'
   const couro = '#7a4a26'
   const couroEscuro = '#5b3b22'
@@ -368,9 +368,9 @@ export function Character2D({ appearance: a, size = 120, pose = 'idle', portrait
             <circle cx={cx} cy="49.2" r="4.7" fill={shade(iris, -0.18)} />
             <circle cx={cx} cy="49.2" r="4.15" fill={iris} />
             <circle cx={cx} cy="49.2" r="2.9" fill={shade(iris, 0.16)} opacity=".8" />
-            <circle cx={cx} cy="49.4" r="2.1" fill="#1a100a" />
-            <circle cx={cx + 1.7} cy="46.7" r="1.6" fill="#fff" />
-            <circle cx={cx - 1.9} cy="51.8" r=".85" fill="#fff" opacity=".9" />
+            <circle cx={cx} cy="49.4" r="1.75" fill="#1a100a" />
+            <circle cx={cx - 1.6} cy="46.6" r="1.5" fill="#fff" />
+            <circle cx={cx + 1.9} cy="51.9" r=".8" fill="#fff" opacity=".9" />
             <path d={`M${cx - 5.4} 43.6 Q${cx} 41.2 ${cx + 5.4} 43.6 L${cx + 5.4} 45.4 Q${cx} 43.2 ${cx - 5.4} 45.4 Z`} fill="rgba(36,22,16,.16)" />
             <path d={`M${cx - 6.2} 46.2 Q${cx} 40.6 ${cx + 6.2} 46.2`} stroke="#241610" strokeWidth={fem ? 2.7 : 2.3} fill="none" strokeLinecap="round" />
             <path d={`M${cx - 4.5} 54.4 Q${cx} 56.4 ${cx + 4.5} 54.4`} stroke={skinDark} strokeWidth="1" fill="none" opacity=".65" strokeLinecap="round" />

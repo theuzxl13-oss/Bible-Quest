@@ -2,6 +2,9 @@ import type { Experience } from '../../types'
 import { BOOKS, getBook } from '../bible/canon'
 import { GENESIS } from './genesis'
 import { EXODO } from './exodo'
+import { LEVITICO } from './levitico'
+import { NUMEROS } from './numeros'
+import { DEUTERONOMIO } from './deuteronomio'
 
 /*
  * Registro das experiências do Modo História por livro.
@@ -11,6 +14,9 @@ import { EXODO } from './exodo'
 const BY_BOOK: Record<string, Experience[]> = {
   genesis: GENESIS,
   exodo: EXODO,
+  levitico: LEVITICO,
+  numeros: NUMEROS,
+  deuteronomio: DEUTERONOMIO,
 }
 
 export function experiencesOf(bookId: string): Experience[] {

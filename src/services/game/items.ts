@@ -67,8 +67,11 @@ export function isItemUnlocked(item: CharacterItem, p: Progress): boolean {
 }
 
 /**
- * Registra no progresso os itens recém-desbloqueados (exceto os iniciais) e
- * os marca como "não vistos" para a tela de recompensa. Função pura.
+ * Registra no progresso os itens recém-desbloqueados (exceto os iniciais).
+ * Nesta versão o personagem fica travado como está, sem troca de roupa:
+ * nada entra na fila "não vistos" nem aparece tela de recompensa de item,
+ * mas o desbloqueio fica guardado para a atualização futura da roupa.
+ * Função pura.
  */
 export function syncUnlockedItems(p: Progress, now = new Date()): { progress: Progress; newItems: string[] } {
   const newItems = ITEMS.filter((i) => i.unlock.kind !== 'inicial' && !p.items.unlocked[i.id] && meetsRequirement(i.unlock, p)).map((i) => i.id)
@@ -79,7 +82,7 @@ export function syncUnlockedItems(p: Progress, now = new Date()): { progress: Pr
       ...p,
       items: {
         unlocked: { ...p.items.unlocked, ...Object.fromEntries(newItems.map((id) => [id, at])) },
-        unseen: [...p.items.unseen, ...newItems.filter((id) => !p.items.unseen.includes(id))],
+        unseen: p.items.unseen,
       },
     },
     newItems,

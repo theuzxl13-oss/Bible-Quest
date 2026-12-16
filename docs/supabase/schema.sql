@@ -1,7 +1,12 @@
--- Bible Quest — esquema proposto para Supabase (PostgreSQL)
--- STATUS: proposta para a próxima fase (atualizada na v0.2). Não está em uso na versão estática.
--- Toda a segurança depende das políticas RLS abaixo, nunca do frontend.
--- A chave service_role NUNCA deve ir para o cliente.
+-- Bible Quest — esquema AMPLO proposto para Supabase (PostgreSQL)
+-- STATUS: proposta antiga (v0.2) para fases futuras (ranking, multiplayer,
+-- conteúdo no servidor). NÃO é o SQL do login com Google e NÃO deve ser
+-- rodado para ligar a conta: o SQL em uso é docs/supabase/login-google.sql
+-- (save do jogador em jsonb + RLS + apagar a própria conta), com o passo a
+-- passo em docs/supabase/CONFIGURACAO_LOGIN_GOOGLE.md.
+-- Este arquivo fica como referência de desenho para o futuro; se um dia ele
+-- for aplicado, será revisado antes. A chave service_role NUNCA deve ir
+-- para o cliente.
 
 -- Perfis (1:1 com auth.users). Dados mínimos (LGPD).
 create table public.profiles (

@@ -12,3 +12,8 @@ __pycache__/
 *.jks
 *.keystore
 keystore.properties
+
+# variáveis locais (chaves do Supabase): nunca no repositório
+.env
+.env.*
+!.env.example

@@ -87,11 +87,6 @@ export default function PhaseScene() {
 
       <div className="scene-stage container" key={i}>
         <p className="av-cena-regiao"><Icon name="map" size={15} /> {cenario.nome}</p>
-        {s.kind === 'intro' && (
-          <figure className="av-cena-quadro">
-            <ArtImage art={exp.image} className="av-cena-quadro-img" priority sizes="(min-width: 700px) 560px, 88vw" decorative />
-          </figure>
-        )}
         <div className="av-cena-palco">
           {profile?.character && (s.kind === 'intro' || s.kind === 'narrativa') && (
             <div className="scene-player" aria-hidden="true">

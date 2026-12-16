@@ -17,6 +17,7 @@ import { PlayerCharacter } from '../components/character/PlayerCharacter'
 import { PaginaAventura } from '../components/map/aventura/PaginaAventura'
 import { CENARIO_PAGINAS } from '../data/mapas/cenarios'
 import { ANDROID } from '../plataforma'
+import { PainelContaGoogle } from '../components/ContaGoogle'
 
 const AGE_LABEL = { ate12: 'Até 12 anos', '13a17': '13 a 17 anos', '18mais': '18 anos ou mais' }
 
@@ -31,7 +32,7 @@ export function downloadText(filename: string, text: string) {
 }
 
 export default function ProfilePage() {
-  const { profile, progress, updateProfile, exportData, deleteAllData } = useGame()
+  const { profile, progress, updateProfile, exportData, deleteAllData, cloud } = useGame()
   const navigate = useNavigate()
   const [editing, setEditing] = useState(false)
   const [nick, setNick] = useState(profile!.nickname)
@@ -63,7 +64,7 @@ export default function ProfilePage() {
       <header className="profile-head panel">
         {p.character ? <PlayerCharacter size={84} /> : <Avatar id={p.avatar} size={84} />}
         <div className="profile-id">
-          <p className="eyebrow">Perfil local · {AGE_LABEL[p.ageRange]}</p>
+          <p className="eyebrow">{cloud.user ? 'Conta Google' : 'Perfil local'} · {AGE_LABEL[p.ageRange]}</p>
           <h1>{p.character?.name ?? p.nickname}</h1>
           <p className="small muted">Jogador: {p.nickname} · <Link to="/guarda-roupa">Personalizar personagem</Link></p>
           <p>Nível {lp.level} · {levelTitle(lp.level)} · {progress.xp} XP</p>
@@ -103,7 +104,11 @@ export default function ProfilePage() {
         </section>
       )}
 
-      <LocalProfileNotice />
+      <section className="panel stack" aria-label="Conta Google">
+        <PainelContaGoogle variante="perfil" onDeleted={() => navigate('/')} />
+      </section>
+
+      {!cloud.user && <LocalProfileNotice />}
 
       <section aria-labelledby="st">
         <h2 id="st" className="section-title">Estatísticas</h2>
@@ -200,7 +205,7 @@ export default function ProfilePage() {
 
       <section className="panel stack" aria-labelledby="dados">
         <h2 id="dados">Seus dados</h2>
-        <p className="muted">De acordo com a LGPD, você pode acessar, exportar e apagar seus dados. Nesta versão eles existem apenas {ANDROID ? 'neste aparelho' : 'neste navegador'}.</p>
+        <p className="muted">De acordo com a LGPD, você pode acessar, exportar e apagar seus dados. {cloud.user ? 'Com a conta Google, uma cópia do seu progresso fica guardada na nuvem para sincronizar entre aparelhos; apagar a conta (acima) apaga a nuvem e este aparelho.' : `Como convidado, eles existem apenas ${ANDROID ? 'neste aparelho' : 'neste navegador'}.`}</p>
         <div className="row-actions">
           <button type="button" className="btn btn-outline" onClick={() => (ANDROID ? exportarNoAplicativo() : downloadText('bible-quest-dados.json', exportData()))}>
             <Icon name="download" size={18} /> Exportar meus dados
@@ -217,7 +222,7 @@ export default function ProfilePage() {
         )}
         {confirmDelete && (
           <div className="notice notice-warn confirm" role="alertdialog" aria-labelledby="del-t">
-            <p id="del-t"><strong>Apagar tudo?</strong> Perfil, XP, histórico e conquistas serão removidos deste dispositivo. Não é possível desfazer.</p>
+            <p id="del-t"><strong>Apagar tudo deste aparelho?</strong> Perfil, XP, histórico e conquistas serão removidos deste dispositivo{cloud.user ? ' e você sairá da conta Google aqui; a cópia guardada na nuvem continua e volta se você entrar de novo (para apagar também a nuvem, use "Apagar minha conta e meus dados" acima)' : ''}. Não é possível desfazer.</p>
             <div className="row-actions">
               <button type="button" className="btn btn-outline btn-sm" onClick={() => setConfirmDelete(false)} autoFocus>Cancelar</button>
               <button type="button" className="btn btn-danger btn-sm" onClick={() => { deleteAllData(); navigate('/') }}>Apagar definitivamente</button>

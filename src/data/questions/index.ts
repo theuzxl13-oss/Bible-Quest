@@ -3,6 +3,10 @@ import { ABRAAO_QUESTIONS } from './abraao'
 import { CRIACAO_QUESTIONS } from './criacao'
 import { GENESIS_EXTRA_QUESTIONS } from './genesis-extra'
 import { GENESIS_FASES_QUESTIONS } from './genesis-fases'
+import { EXODO_FINAL_QUESTIONS } from './exodo-final'
+import { LEVITICO_QUESTIONS } from './levitico'
+import { NUMEROS_QUESTIONS } from './numeros'
+import { DEUTERONOMIO_QUESTIONS } from './deuteronomio'
 import { GERAL_QUESTIONS } from './geral'
 import { JOSE_QUESTIONS } from './jose'
 import { MOISES_QUESTIONS } from './moises'
@@ -17,6 +21,10 @@ export const QUESTIONS: Question[] = [
   ...ABRAAO_QUESTIONS,
   ...JOSE_QUESTIONS,
   ...MOISES_QUESTIONS,
+  ...EXODO_FINAL_QUESTIONS,
+  ...LEVITICO_QUESTIONS,
+  ...NUMEROS_QUESTIONS,
+  ...DEUTERONOMIO_QUESTIONS,
   ...GERAL_QUESTIONS,
 ]
 
