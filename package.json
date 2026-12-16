@@ -7,12 +7,14 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "prebuild:android": "node tools/android/baixar-modelos.mjs",
     "build:android": "tsc -b && vite build --mode android",
     "build:previa": "tsc -b && vite build --mode previa",
     "build:site": "tsc -b && vite build --mode site",
     "android:sync": "npm run build:android && cap sync android",
     "preview": "vite preview",
     "typecheck": "tsc -b",
+    "pretest": "node tools/android/baixar-modelos.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },

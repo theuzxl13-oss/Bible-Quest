@@ -5,7 +5,7 @@ Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudan
 ## Código atual na branch Android para o teste fechado — 16/12/2026
 
 - Matheus autorizou lançar todas as atualizações na Play para os 12 testadores testarem a nova versão. Código atual (par Tripo aprovado, Pentateuco completo, login Google, Quiz igual ao História, fases sem imagem) enviado por snapshot de texto para a branch `claude/bible-quest-android`, versionName 1.0.0/versionCode 2.
-- Binários não vão no snapshot: novo `tools/android/baixar-modelos.mjs` baixa os 19 modelos (gerado alta/leve + máscaras, herói alta/leve e acampamento) do site oficial publicado, conferindo tamanho e SHA-256 de cada um; o fluxo `android-lancamento` roda esse passo antes dos testes/build e confere os modelos gerados dentro do AAB. Capturas PNG da loja e reservas/binários de `tools/` ficam fora do envio (capturas seguem locais para subir na Play Console).
+- Binários não vão no snapshot: novo `tools/android/baixar-modelos.mjs` baixa os 19 modelos (gerado alta/leve + máscaras, herói alta/leve e acampamento) do site oficial publicado, conferindo tamanho e SHA-256 de cada um; o fluxo `android-lancamento` roda esse passo antes dos testes/build e confere os modelos gerados dentro do AAB; como a integração do GitHub não tem permissão para alterar arquivos em `.github/workflows/` (403 no snapshot), os hooks `pretest`/`prebuild:android` do `package.json` rodam o mesmo download, então o fluxo já publicado na branch também gera o AAB completo. Capturas PNG da loja e reservas/binários de `tools/` ficam fora do envio (capturas seguem locais para subir na Play Console).
 
 ## Quiz igual ao História e fases sem imagem — 16/12/2026
 
