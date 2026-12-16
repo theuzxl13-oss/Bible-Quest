@@ -8,9 +8,10 @@ import groovy.json.JsonSlurper
 //   Regra: some 1 a cada AAB enviado à Play Console (teste interno, fechado ou produção).
 def versaoDoJogo = new JsonSlurper().parse(file('../../package.json')).version
 // Histórico: versionCode 1 já foi enviado à Play Console (rascunho do teste fechado,
-// 07/12/2026, visual antigo). O próximo AAB (teste fechado 2026, personagem original da
-// print + login Google + Pentateuco) usa versionCode 2, etiqueta android-v1.0.0-2.
-def codigoDaVersao = 2
+// 07/12/2026, visual antigo). A etiqueta android-v1.0.0-2 foi consumida numa tentativa
+// de AAB que falhou na conferência antiga de permissões (rejeitava INTERNET, necessária
+// ao login Google opcional). O próximo AAB usa versionCode 3, etiqueta android-v1.0.0-3.
+def codigoDaVersao = 3
 
 // Assinatura de lançamento (chave de UPLOAD da Play App Signing). Nada fica no repositório:
 // os dados vêm de variáveis de ambiente (fluxo android-lancamento.yml, com os segredos do GitHub)

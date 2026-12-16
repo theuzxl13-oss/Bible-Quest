@@ -2,6 +2,11 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
+## versionCode 3 para o AAB do teste fechado — 16/12/2026
+
+- A tentativa com a etiqueta `android-v1.0.0-2` falhou porque a conferência antiga do workflow rejeitava qualquer permissão do sistema, incluindo `android.permission.INTERNET`, necessária ao login Google opcional e à sincronização. A permissão foi mantida (é a única do manifesto) e a conferência local do workflow passou a aceitar somente INTERNET, além da permissão interna do AndroidX.
+- Como a etiqueta do versionCode 2 já foi consumida, o próximo AAB usa versionName 1.0.0/versionCode 3, etiqueta `android-v1.0.0-3`. Snapshot de texto enviado à branch `claude/bible-quest-android`; arquivos em `.github/workflows/` não sobem pela integração do GitHub.
+
 ## Código atual na branch Android para o teste fechado — 16/12/2026
 
 - Matheus autorizou lançar todas as atualizações na Play para os 12 testadores testarem a nova versão. Código atual (par Tripo aprovado, Pentateuco completo, login Google, Quiz igual ao História, fases sem imagem) enviado por snapshot de texto para a branch `claude/bible-quest-android`, versionName 1.0.0/versionCode 2.
