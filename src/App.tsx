@@ -37,7 +37,7 @@ import { ANDROID } from './plataforma'
 
 // No aplicativo Android o painel administrativo (protótipo sem autenticação) não existe:
 // nem a rota nem o módulo entram no pacote.
-const Admin = __ANDROID__ ? () => null : lazy(() => import('./admin/AdminApp'))
+const Admin = __ANDROID__ || !import.meta.env.DEV ? () => null : lazy(() => import('./admin/AdminApp'))
 // Site público de apresentação: só entra no build `site` (Cloudflare Pages).
 // Na prévia, no Android e no build padrão, a raiz continua sendo o jogo.
 const SiteHome = __SITE__ ? lazy(() => import('./pages/SiteHome')) : () => null
@@ -139,7 +139,7 @@ export default function App() {
           <Route path="multiplayer" element={<Navigate to="/livre/multiplayer" replace />} />
           <Route path="configuracoes" element={<SettingsPage />} />
           <Route path="sobre" element={<About />} />
-          {!ANDROID && (
+          {!ANDROID && import.meta.env.DEV && (
             <Route
               path="admin/*"
               element={

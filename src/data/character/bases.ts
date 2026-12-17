@@ -23,7 +23,7 @@ export const HAIR_COLORS = ['#2b1d14', '#5a3a22', '#8a5a2b', '#b9772f', '#d9cdb8
 export const HAIR_COLOR_LABEL = ['Castanho-escuro', 'Castanho', 'Castanho-claro', 'Ruivo', 'Grisalho', 'Preto']
 
 export const BASES: CharacterBase[] = [
-  { id: 'masculino', label: 'Masculino', description: 'Aventureiro de túnica e cajado.', preset: { body: 'masculino', beard: 'nenhuma', skin: 1, face: 'suave', hairStyle: 'curto', hairColor: 1, equipped: { tunica: 'tunica-terra', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-couro', acessorios: [] } } },
+  { id: 'masculino', label: 'Masculino', description: 'Aventureiro de túnica e bolsa.', preset: { body: 'masculino', beard: 'nenhuma', skin: 1, face: 'suave', hairStyle: 'curto', hairColor: 1, equipped: { tunica: 'tunica-terra', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-couro', acessorios: [] } } },
   { id: 'feminino', label: 'Feminino', description: 'Aventureira de túnica e bolsa de couro.', preset: { body: 'feminino', beard: 'nenhuma', skin: 2, face: 'suave', hairStyle: 'longo', hairColor: 1, equipped: { tunica: 'tunica-azul', manto: null, calcado: 'sandalias-simples', cinto: 'cinto-corda', acessorios: ['bolsa'] } } },
 ]
 

@@ -13,7 +13,7 @@ import { useGame } from '../state/GameContext'
 import { CENARIO_PAGINAS } from '../data/mapas/cenarios'
 
 /** Política de Privacidade publicada (public/privacidade/index.html, no GitHub Pages). */
-export const URL_POLITICA_PRIVACIDADE = 'https://theuzxl13-oss.github.io/Bible-Quest/privacidade/'
+export const URL_POLITICA_PRIVACIDADE = 'https://bible-quest-8ja.pages.dev/privacidade/'
 
 export default function About() {
   const { cloud } = useGame()
