@@ -119,7 +119,7 @@ describe('a política confere com o aplicativo Android', () => {
 
 describe('link da política dentro do jogo e publicação oficial', () => {
   it('a tela Sobre aponta para o endereço publicado da política', () => {
-    expect(ler('src/pages/About.tsx')).toContain("export const URL_POLITICA_PRIVACIDADE = 'https://theuzxl13-oss.github.io/Bible-Quest/privacidade/'")
+    expect(ler('src/pages/About.tsx')).toContain("export const URL_POLITICA_PRIVACIDADE = 'https://bible-quest-8ja.pages.dev/privacidade/'")
   })
 
   it('a página fica em public/, então todo build do site (inclusive o do main) a publica em /privacidade/', () => {

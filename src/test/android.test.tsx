@@ -96,7 +96,7 @@ describe('aplicativo Android: recursos desativados nesta primeira versão', () =
     setup('/sobre')
     const link = await screen.findByRole('link', { name: 'Política de Privacidade completa' })
     expect(link).toBeVisible()
-    expect(link).toHaveAttribute('href', 'https://theuzxl13-oss.github.io/Bible-Quest/privacidade/')
+    expect(link).toHaveAttribute('href', 'https://bible-quest-8ja.pages.dev/privacidade/')
     expect(link.closest('section')).toHaveAttribute('id', 'privacidade')
     expect(screen.getByText(/abre no navegador do aparelho/)).toBeInTheDocument()
   })
@@ -163,7 +163,7 @@ describe('aplicativo Android: integração nativa', () => {
     const link = await screen.findByRole('link', { name: 'Política de Privacidade completa' })
     link.click()
     expect(capacitor.open).toHaveBeenCalledTimes(1)
-    expect(capacitor.open).toHaveBeenCalledWith({ url: 'https://theuzxl13-oss.github.io/Bible-Quest/privacidade/' })
+    expect(capacitor.open).toHaveBeenCalledWith({ url: 'https://bible-quest-8ja.pages.dev/privacidade/' })
   })
 })
 

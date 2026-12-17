@@ -46,7 +46,7 @@ export default function ExperiencePage() {
 
   return (
     <PaginaAventura titulo={`Fase ${n}`} subtitulo={book.name} icone="map" cenario={cenarioDaPartida({ experienceId: exp.id })} voltar={{ para: '/historia', rotulo: 'Voltar ao mapa da jornada' }}>
-      <QuadroArte art={exp.image}>
+      <QuadroArte>
         <p className="eyebrow">{world ? `Mundo ${world.number} · ` : ''}{book.name} · Fase {n}</p>
         <h1>{exp.title}</h1>
         <div className="phase-badges">

@@ -1986,9 +1986,9 @@ a:hover { color: var(--continuar-borda); }
 .tag-demo { color: var(--tinta); background: var(--superficie-continuar); border-color: var(--continuar-borda); }
 .tag-narrative { color: var(--roxo-profundo); background: var(--pergaminho-inset); border-color: var(--roxo-vivo); }
 .tag-scripture { color: var(--historia-borda); border-color: var(--historia-viva); }
-.tag-diff-1 { color: var(--historia-borda); border-color: var(--historia-viva); }
-.tag-diff-2 { color: var(--continuar-borda); border-color: var(--continuar); }
-.tag-diff-3 { color: var(--vermelho-profundo); border-color: var(--vermelho-vivo); }
+.tag-diff-1 { background: #dff2d0; border-color: #5f9a3a; color: #2f5a1a; }
+.tag-diff-2 { background: #fdeac0; border-color: #c9923a; color: #6b4206; }
+.tag-diff-3 { background: #f8d6cc; border-color: #b5452f; color: #7a2010; }
 .tag-locked { color: var(--tinta-suave); border-color: var(--bloqueado); }
 .chip {
   min-height: 48px; padding: 10px 20px; border-radius: var(--raio-pilula);
@@ -2918,7 +2918,7 @@ a.book-tile:hover { transform: translateY(-3px); filter: brightness(1.04); borde
 .av-atalho:nth-child(1) { background: var(--superficie-quiz-viva); border-color: var(--quiz-borda); box-shadow: var(--brilho-topo), 0 4px 0 var(--quiz-borda); }
 .av-atalho:nth-child(2) { background: var(--superficie-historia-viva); border-color: var(--historia-borda); box-shadow: var(--brilho-topo), 0 4px 0 var(--historia-borda); }
 .av-atalho:nth-child(3) { background: var(--superficie-madeira-tatil); }
-.av-atalho:nth-child(4) { background: linear-gradient(180deg, var(--roxo-vivo), var(--roxo-profundo)); border-color: var(--roxo-profundo); box-shadow: var(--brilho-topo), 0 4px 0 var(--roxo-profundo); }
+.av-atalho:nth-child(4) { background: linear-gradient(180deg, var(--roxo-vivo), var(--roxo-profundo)); border-color: var(--roxo-profundo); box-shadow: var(--brilho-topo), 0 4px 0 var(--roxo-profundo); color: #fff; }
 .av-atalho:active { transform: translateY(3px); }
 .map-toast span {
   padding: 12px 22px; border-radius: var(--raio-placa); color: var(--tinta); font-weight: var(--peso-forte);
