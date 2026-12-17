@@ -1775,6 +1775,9 @@ def main():
                     help="textura nativa já fiel (Tripo): pesos do modo nativo, sem ajuste de cor")
     ap.add_argument("--referencia", default=None,
                     help="imagem-conceito limpa (frente, fundo branco) p/ repintura v2")
+    ap.add_argument("--sem-limpeza-rosto", action="store_true",
+                    help="não repintar resíduos do rosto no modo Tripo "
+                         "(a limpeza lavou o olho/sobrancelha do masculino 17/12/2026)")
     ap.add_argument("--sem-girar", action="store_true",
                     help="não girar 180°: a entrada já está de frente para +Z "
                          "(detecção pela ponta das botas errou)")
@@ -1795,7 +1798,8 @@ def main():
         # precisa rasterizar o atlas 4096 do Tripo.
         if args.textura and img.size[0] != args.textura:
             img = img.resize((args.textura, args.textura), Image.LANCZOS)
-        img = limpar_rosto_tripo(pos / args.altura, uv, idx, img)
+        if not args.sem_limpeza_rosto:
+            img = limpar_rosto_tripo(pos / args.altura, uv, idx, img)
     elif args.nativo:
         img = ajustar_textura_nativa(pos / args.altura, uv, idx, img)
     else:

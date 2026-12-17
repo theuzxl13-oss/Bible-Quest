@@ -243,10 +243,9 @@ describe('GLBs gerados rigados e máscaras', () => {
         expect(existsSync(mascara), mascara).toBe(true)
         const png = readFileSync(mascara)
         expect(png.subarray(1, 4).toString()).toBe('PNG')
-        // masculino tem faixa extra do rosto corrigido à direita da textura
-        const largura = corpo === 'masculino'
-          ? (quality === 'leve' ? 1536 : 3072)
-          : (quality === 'leve' ? 1024 : 2048)
+        // máscara do mesmo lado da textura (2048 alta / 1024 leve); a faixa
+        // extra do rosto corrigido era do masculino anterior (15/12/2026)
+        const largura = quality === 'leve' ? 1024 : 2048
         expect(png.readUInt32BE(16)).toBe(largura)
         expect(png.readUInt32BE(20)).toBe(quality === 'leve' ? 1024 : 2048)
       })

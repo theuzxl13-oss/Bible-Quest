@@ -79,13 +79,13 @@ const MEDIANAS: Record<CorpoGerado, Record<RegiaoGerado, [string, number]>> = {
     faixa: ['#1a0e12', 26], botas: ['#33160a', 42], colete: ['#875538', 118],
     barra: ['#76432b', 85], bolsa: ['#582d1e', 67],
   },
-  // masculino: idem, novo modelo gerado no Tripo por Matheus a partir da
-  // referência perfeita (15/12/2026); anterior em
-  // reserva/masculino-tripo-anterior-2026-12-15/
+  // masculino: idem, modelo gerado no Tripo por Matheus a partir da
+  // referência no padrão da feminina (17/12/2026); anterior em
+  // reserva/masculino-tripo-2026-12-16/
   masculino: {
-    pele: ['#a36f4a', 147], tunica: ['#164553', 62], cabelo: ['#3f2215', 50],
-    faixa: ['#7c5537', 109], botas: ['#492611', 53], colete: ['#987e5e', 136],
-    barra: ['#6e4725', 90], bolsa: ['#5b3018', 65],
+    pele: ['#a36d46', 145], tunica: ['#184b5b', 66], cabelo: ['#482617', 58],
+    faixa: ['#734f36', 106], botas: ['#532a12', 56], colete: ['#967453', 132],
+    barra: ['#935b33', 108], bolsa: ['#693e24', 111],
   },
 }
 
@@ -358,6 +358,9 @@ export async function montarGerado(a: CharacterAppearance, quality: Quality3D): 
   const gltf = await carregar(corpo, quality)
   const root = cloneSkinned(gltf.scene) as THREE.Group
   root.name = 'personagem'
+  // Proporção do par: o masculino novo do Tripo (17/12/2026, referência no
+  // padrão dela) já vem fino — profundidade igual à dela (0,449 × 0,452 m)
+  // na mesma altura (1,70) — então a afinação 0,88 do modelo anterior saiu.
   // recursos próprios por personagem (mesmos dados do cache; ver heroi.ts)
   const texturas = new Map<THREE.Texture, THREE.Texture>()
   root.traverse((o) => {

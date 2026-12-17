@@ -1,3 +1,4 @@
+import type { MouseEvent, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Character } from '../components/character/Character'
 import { GameIcon } from '../components/GameIcon'
@@ -33,6 +34,17 @@ const GALERIA = [
   },
 ]
 
+
+/** Âncora interna da vitrine: o jogo usa HashRouter, então href="#modos"
+ * viraria uma rota inexistente. Rola até a seção sem trocar o hash. */
+function AncoraSecao({ secao, className, children, ariaLabel }: { secao: string; className?: string; children: ReactNode; ariaLabel?: string }) {
+  const ir = (e: MouseEvent) => {
+    e.preventDefault()
+    document.getElementById(secao)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+  return <a href={`#${secao}`} className={className} aria-label={ariaLabel} onClick={ir}>{children}</a>
+}
+
 /**
  * Página pública de apresentação (build `site`, hospedado na Cloudflare Pages).
  * A raiz apresenta o jogo e o botão principal entra no fluxo atual, respeitando
@@ -59,7 +71,7 @@ export default function SiteHome() {
 
       <header className="site-topo">
         <div className="container site-topo-inner">
-          <a className="site-marca" href="#inicio" aria-label="Bible Quest — início">
+          <AncoraSecao secao="inicio" className="site-marca" ariaLabel="Bible Quest — início">
             <span className="site-marca-selo" aria-hidden="true">
               <svg viewBox="0 0 32 32" width="28" height="28">
                 <path d="M16 4v24M9 11h14" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
@@ -67,11 +79,11 @@ export default function SiteHome() {
               </svg>
             </span>
             <span>Bible Quest</span>
-          </a>
+          </AncoraSecao>
           <nav className="site-nav" aria-label="Seções do site">
-            <a href="#modos">Modos</a>
-            <a href="#como-funciona">Como funciona</a>
-            <a href="#galeria">Galeria</a>
+            <AncoraSecao secao="modos">Modos</AncoraSecao>
+            <AncoraSecao secao="como-funciona">Como funciona</AncoraSecao>
+            <AncoraSecao secao="galeria">Galeria</AncoraSecao>
           </nav>
           <Link to={destino} className="btn btn-gold site-topo-jogar">
             Jogar agora <Icon name="arrowRight" />
@@ -95,9 +107,9 @@ export default function SiteHome() {
                 <Link to={destino} className="btn btn-gold btn-lg site-cta">
                   Jogar agora <Icon name="arrowRight" />
                 </Link>
-                <a href="#modos" className="btn site-btn-claro btn-lg">
+                <AncoraSecao secao="modos" className="btn site-btn-claro btn-lg">
                   Conhecer os modos
-                </a>
+                </AncoraSecao>
               </div>
               <ul className="site-selos" aria-label="Características do jogo">
                 <li>Conta Google opcional</li>
@@ -244,8 +256,8 @@ export default function SiteHome() {
             <p>Uma jornada pelas Escrituras. Um produto Kzann Tech.</p>
           </div>
           <nav aria-label="Links do rodapé">
-            <a href="#modos">Modos</a>
-            <a href="#como-funciona">Como funciona</a>
+            <AncoraSecao secao="modos">Modos</AncoraSecao>
+            <AncoraSecao secao="como-funciona">Como funciona</AncoraSecao>
             <a href={`${BASE}privacidade/`}>Política de Privacidade</a>
             <a href={`mailto:${CONTATO}`}>{CONTATO}</a>
           </nav>

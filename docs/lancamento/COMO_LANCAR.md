@@ -51,7 +51,7 @@ Depois preencha, copiando dos documentos prontos:
 |---|---|
 | Página principal da loja (nome, descrições, categoria, contato) | [`PAGINA_DA_LOJA.md`](PAGINA_DA_LOJA.md) |
 | Ícone, imagem de destaque e capturas | Pasta [`google-play/`](google-play/): `icone/`, `destaque/` e `capturas/` (**não** envie a pasta `previa/`). Relatório: [`../relatorios/RECURSOS_GOOGLE_PLAY.md`](../relatorios/RECURSOS_GOOGLE_PLAY.md) |
-| Política de privacidade | `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/` |
+| Política de privacidade | `https://bible-quest-8ja.pages.dev/privacidade/` |
 | Segurança dos dados, anúncios, acesso ao app, classificação de conteúdo, público-alvo | [`PLAY_CONSOLE_DECLARACOES.md`](PLAY_CONSOLE_DECLARACOES.md) |
 
 **Decisão do proprietário — público-alvo.** O jogo tem a faixa "até 12 anos", então o público inclui crianças e valem as **Políticas para Famílias**. O Bible Quest já as cumpre: não tem anúncios, não coleta dados e não pede permissões. Declare as faixas de idade com honestidade.

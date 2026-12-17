@@ -28,10 +28,10 @@ import sys
 import numpy as np
 from PIL import Image
 
-# Eixo do cajado medido no masculino Tripo novo (metros, altura 1,70):
-# base perto do pé direito, topo à frente, levemente inclinado.
-EIXO_A = np.array([-0.286, 0.0, 0.005])
-EIXO_B = np.array([-0.368, 1.37, 0.285])
+# Eixo do cajado medido no masculino Tripo de 17/12/2026 (metros, altura
+# 1,70): base perto do pé direito, topo à frente, levemente inclinado.
+EIXO_A = np.array([-0.250, 0.0, 0.100])
+EIXO_B = np.array([-0.360, 1.35, 0.200])
 
 
 def suave(v, a, b):

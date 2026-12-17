@@ -10,8 +10,10 @@ def versaoDoJogo = new JsonSlurper().parse(file('../../package.json')).version
 // Histórico: versionCode 1 já foi enviado à Play Console (rascunho do teste fechado,
 // 07/12/2026, visual antigo). A etiqueta android-v1.0.0-2 foi consumida numa tentativa
 // de AAB que falhou na conferência antiga de permissões (rejeitava INTERNET, necessária
-// ao login Google opcional). O próximo AAB usa versionCode 3, etiqueta android-v1.0.0-3.
-def codigoDaVersao = 3
+// ao login Google opcional). O AAB versionCode 3 (16/12/2026) ficou salvo na Play Console
+// com o masculino anterior, com cajado. O próximo AAB usa versionCode 4, etiqueta
+// android-v1.0.0-4, com o masculino novo sem cajado e as correções dos testes gerais.
+def codigoDaVersao = 4
 
 // Assinatura de lançamento (chave de UPLOAD da Play App Signing). Nada fica no repositório:
 // os dados vêm de variáveis de ambiente (fluxo android-lancamento.yml, com os segredos do GitHub)

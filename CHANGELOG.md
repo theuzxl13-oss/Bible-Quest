@@ -2,6 +2,39 @@
 
 Todas as versões do Bible Quest, da mais recente para a mais antiga. Cada mudança no projeto ganha uma entrada no topo deste arquivo.
 
+## Preparação do AAB versionCode 4 para o teste fechado — 17/12/2026
+
+- Matheus autorizou fazer tudo o que fosse possível para o lançamento da fase de teste. `versionCode` subiu de 3 para 4 (`android/app/build.gradle`), etiqueta `android-v1.0.0-4`: o AAB versionCode 3 salvo na Play Console tem o masculino anterior, com cajado, e deve ser substituído pelo novo (masculino novo sem cajado + correções dos testes gerais). Declarações da Play Console atualizadas.
+- Hashes dos 19 modelos em `tools/android/baixar-modelos.mjs` conferidos contra o site oficial publicado: tamanho e SHA-256 batem local e no site, incluindo o masculino novo sem cajado.
+- Capturas da loja refeitas (7, 1080×1920) com o masculino sem cajado e as correções; prancha para conferência.
+- Sem aprovação do deployment de assinatura e sem envio para revisão da Play nesta etapa: faltam os 12 e-mails dos testadores e o ok do Matheus na aprovação do deployment.
+
+## Correções dos testes gerais (Marcelino + Claude) — 17/12/2026
+
+- Link da Política de Privacidade dentro do jogo (Sobre) agora aponta para https://bible-quest-8ja.pages.dev/privacidade/ (antes: GitHub Pages antigo, que dizia sem internet/sem permissão). Docs de lançamento/Supabase alinhados.
+- Links da vitrine (Modos, Como funciona, Galeria, Conhecer os modos e logotipo) rolam até a seção sem trocar o hash do HashRouter — não abrem mais "Este caminho não está no mapa".
+- Texto do masculino atualizado: "Aventureiro de túnica e bolsa" (cajado retirado).
+- Rótulos da Central (Biblioteca/Desafio diário/Recompensas): texto HTML só para leitor de tela, pois a placa 3D já nomeia o objeto — sem duplicar nem cortar no celular; selo encostado na etiqueta.
+- Pintura retirada também da página de detalhe da fase (`ExperiencePage`); `QuadroArte` aceita ficar sem arte.
+- Contraste: etiquetas de dificuldade com fundo claro e texto escuro; atalho roxo do Quiz com texto branco.
+- Painel administrativo (protótipo sem autenticação) só existe em desenvolvimento; fora do site público e do Android.
+- Docs contraditórias corrigidas (README/CONTEXTO: única permissão INTERNET para login Google opcional).
+- Validação: typecheck verde; suíte completa 434 aprovados, 2 ignorados; `build:site` verde com variáveis públicas do Supabase. Sem deploy nesta etapa.
+
+## Cajado do masculino novo removido — 17/12/2026
+
+- Matheus viu o cajado do masculino novo "no ar sozinho" (longe da mão) e decidiu tirar o cajado de vez. Novo `tools/personagem/gerado/remover_cajado.py` degenera os triângulos do cajado (máscara de madeira/eixo + tubo geométrico em volta do eixo) nos GLBs alta/leve, sem tocar nos vértices da mão/roupa — sem buraco nem deformação. Hashes em `tools/android/baixar-modelos.mjs` atualizados; versão com cajado em `tools/personagem/gerado/reserva/masculino-com-cajado-2026-12-17/`. Feminina intacta.
+
+## Masculino Tripo novo no padrão da feminina — 17/12/2026 (aguardando conferência)
+
+- Matheus gerou um masculino novo no Tripo a partir da referência preparada no padrão dela (corpo fino, rosto oval estreito) e pediu integrar. Mesmo pipeline pesado: gltfpack `-si 0.010 -noq` (alta, 49.614 triângulos) / `-si 0.006 -se 0.02 -noq` (leve, 32.278) + `riggar.py --textura-intacta --suavizar 0 --textura 2048/1024 --sem-girar`, máscaras 2048/1024 refeitas e MEDIANAS masculinas remedidas. Arquivos: alta 2.752.900 bytes, leve 1.595.536. Feminina intacta; masculino anterior em `tools/personagem/gerado/reserva/masculino-tripo-2026-12-16/` com as MEDIANAS dele.
+- A limpeza de rosto do riggar lavava o olho direito e quebrava a sobrancelha deste modelo (o original é limpo): novo `--sem-limpeza-rosto` no `riggar.py`, usado aqui. Cajado único rígido reaplicado com eixo remedido (99% quadril alta/leve); rosto travado, Idle leve e sem gesto de braço preservados.
+- Proporção medida: mesma altura (1,70) e profundidade igual à dela (0,449 × 0,452 m), então a afinação 0,88 do modelo anterior foi removida do runtime. Julgamento honesto: silhueta e rosto agora no padrão dela (olhos limpos dos dois lados, sem brincos); resíduos em zoom: queixo mais pontudo, nariz mais rosado e cabelo mais volumoso que o dela. Comparativo em `conceitos-visuais/personagem-masculino-novo-2026-12-17/` fora do repositório. O AAB versionCode 3 na Play Console ainda tem o masculino anterior; aprovar este pede versionCode 4 antes dos testadores.
+
+## Proporção do masculino aproximada da feminina — 17/12/2026
+
+- Matheus achou o masculino muito diferente da feminina, "esticado/meio bugado". Medição dos GLBs: mesma altura (1,70), mas ele é ~18% mais largo (0,81 × 0,69) e bem mais profundo (0,65 × 0,45), com rosto largo/achatado. Correção em `src/character3d/gerado.ts`: escala só de largura/profundidade dele em 0,88 (altura intacta), aproximando a silhueta da dela sem mexer nela, no rosto travado nem no cajado. Limite honesto: o formato do rosto/cabelo dele continua o do modelo Tripo; igualar de verdade o padrão dela exigiria gerar um masculino novo no Tripo a partir de referência mais parecida com ela.
+
 ## versionCode 3 para o AAB do teste fechado — 16/12/2026
 
 - A tentativa com a etiqueta `android-v1.0.0-2` falhou porque a conferência antiga do workflow rejeitava qualquer permissão do sistema, incluindo `android.permission.INTERNET`, necessária ao login Google opcional e à sincronização. A permissão foi mantida (é a única do manifesto) e a conferência local do workflow passou a aceitar somente INTERNET, além da permissão interna do AndroidX.

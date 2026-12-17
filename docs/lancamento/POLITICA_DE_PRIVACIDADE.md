@@ -1,4 +1,4 @@
-> **Texto oficial publicado em:** https://theuzxl13-oss.github.io/Bible-Quest/privacidade/
+> **Texto oficial publicado em:** https://bible-quest-8ja.pages.dev/privacidade/
 > Fonte da página: `public/privacidade/index.html`. Esta é a versão em texto, com o mesmo conteúdo. Ao mudar a política, altere os dois.
 
 # Política de Privacidade do Bible Quest para Android

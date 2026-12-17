@@ -147,7 +147,7 @@ Todas usam `#/` (HashRouter). Rotas com `p(...)` exigem perfil criado.
 - Tudo fica no **localStorage** do navegador ou do WebView, com o prefixo `bible-quest:v1:` (na prévia, `bible-quest-previa:v1:`). As chaves são `profile`, `progress`, `settings` e `custom-content`.
 - O acesso passa **sempre** pelos repositórios de `src/services/storage/repositories.ts`. Para ligar um servidor no futuro, basta implementar as mesmas interfaces.
 - O jogador pode **exportar** os dados (JSON) e **apagar perfil e progresso** em Perfil.
-- O app **não pede nenhuma permissão**, nem a de internet. Não há anúncios, análise de uso nem coleta de dados. Isso está declarado na política de privacidade e na Play Console. **Qualquer mudança nisso exige atualizar a política e as declarações.**
+- O app pede só a permissão `INTERNET`, para o login Google opcional e a sincronização. Sem anúncios nem análise de uso; coleta só de quem entra com Google (nome, e-mail e progresso). Isso está declarado na política de privacidade e na Play Console. **Qualquer mudança nisso exige atualizar a política e as declarações.**
 
 ---
 
@@ -230,7 +230,7 @@ O roteiro completo está em **`docs/lancamento/COMO_LANCAR.md`**.
 |---|---|---|---|
 | 1 | Conta de desenvolvedor | Dono | ✅ Pessoal, criada há menos de 1 mês, identidade verificada |
 | 2 | Versão 1.0.0 na `main` e no site | — | ✅ Feito (PR #4, 04/12/2026) |
-| 3 | Política de privacidade no ar | — | ✅ https://theuzxl13-oss.github.io/Bible-Quest/privacidade/ |
+| 3 | Política de privacidade no ar | — | ✅ https://bible-quest-8ja.pages.dev/privacidade/ |
 | 4 | Ícone, imagem de destaque e 7 capturas | — | ✅ `docs/lancamento/google-play/` |
 | 5 | Textos da loja e respostas dos formulários | — | ✅ `docs/lancamento/PAGINA_DA_LOJA.md` e `PLAY_CONSOLE_DECLARACOES.md` |
 | 6 | Apagar as branches antigas no GitHub | Dono | ⏳ Pendente (a ferramenta de IA não tem permissão para apagar) |

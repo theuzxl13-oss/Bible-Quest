@@ -1,1 +1,63 @@
-{"aparelho": {"modelo": "captura web do build android (dist servido localmente; Chromium headless próprio via puppeteer-core, viewport 540x960 @2x) — não é emulador nem aparelho", "tela": "1080x1920"}, "app": {"versionCode": "3", "versionName": "1.0.0"}, "capturas": [{"arquivo": "01-central.png", "descricao": "Central do Jogador (acampamento) com a personagem feminina do par Tripo aprovado", "hash": "#/painel"}, {"arquivo": "02-historia-mapa.png", "descricao": "Modo História: mapa do Pentateuco completo (49 fases), trecho de Gênesis, personagem Tripo na fase 1", "hash": "#/historia"}, {"arquivo": "03-fase.png", "descricao": "Fase 1, A criação do mundo: tela de Introdução da fase, sem imagem da fase, com a personagem Tripo", "hash": "#/historia/genesis/gn-criacao/historia"}, {"arquivo": "04-quiz.png", "descricao": "Desafio da fase 1: primeira pergunta (verdadeiro ou falso), com a personagem Tripo", "hash": "#/historia/genesis/gn-criacao/desafio"}, {"arquivo": "05-personagem.png", "descricao": "Personalizar: só o nome do personagem (boneca Tripo travada, sem troca de roupa)", "hash": "#/guarda-roupa"}, {"arquivo": "06-biblioteca.png", "descricao": "Biblioteca bíblica: ficha do Éden liberada ao abrir a fase 1 (Lugares 1/22)", "hash": "#/biblioteca"}, {"arquivo": "07-quiz-mapa.png", "descricao": "Caminho dos Escribas: mapa do Modo Quiz com o mesmo gráfico verde do Modo História, personagem Tripo no Vale dos Iniciantes", "hash": "#/quiz"}], "perfil": {"apelido": "Lia", "faixa": "18mais", "personagem": {"base": "feminino", "equipado": {"acessorios": ["bolsa"], "calcado": "sandalias-simples", "cinto": "cinto-corda", "manto": null, "tunica": "tunica-azul"}, "nome": "Lia"}}, "problemas": []}
+{
+ "aparelho": {
+  "modelo": "captura web do build android (dist servido localmente; Chromium headless próprio via puppeteer-core, viewport 540x960 @2x) — não é emulador nem aparelho",
+  "tela": "1080x1920"
+ },
+ "app": {
+  "versionCode": "4",
+  "versionName": "1.0.0"
+ },
+ "capturas": [
+  {
+   "arquivo": "01-central.png",
+   "descricao": "Central do Jogador (acampamento) com o masculino novo Tripo, sem cajado",
+   "hash": "#/painel"
+  },
+  {
+   "arquivo": "02-historia-mapa.png",
+   "descricao": "Modo História: mapa do Pentateuco completo (49 fases), trecho de Gênesis, personagem na fase 1",
+   "hash": "#/historia"
+  },
+  {
+   "arquivo": "03-fase.png",
+   "descricao": "Fase 1, A criação do mundo: tela de Introdução da fase, sem imagem da fase, com o personagem",
+   "hash": "#/historia/genesis/gn-criacao/historia"
+  },
+  {
+   "arquivo": "04-quiz.png",
+   "descricao": "Desafio da fase 1: primeira pergunta (múltipla escolha), com o personagem",
+   "hash": "#/historia/genesis/gn-criacao/desafio"
+  },
+  {
+   "arquivo": "05-personagem.png",
+   "descricao": "Personalizar: só o nome do personagem (masculino novo sem cajado, boneco travado)",
+   "hash": "#/guarda-roupa"
+  },
+  {
+   "arquivo": "06-biblioteca.png",
+   "descricao": "Biblioteca bíblica: ficha do Éden liberada (Lugares 1/22)",
+   "hash": "#/biblioteca"
+  },
+  {
+   "arquivo": "07-quiz-mapa.png",
+   "descricao": "Caminho dos Escribas: mapa do Modo Quiz com o mesmo gráfico verde do Modo História, personagem no Vale dos Iniciantes",
+   "hash": "#/quiz"
+  }
+ ],
+ "perfil": {
+  "apelido": "Levi",
+  "faixa": "18mais",
+  "personagem": {
+   "base": "masculino",
+   "equipado": {
+    "acessorios": [],
+    "calcado": "sandalias-simples",
+    "cinto": "cinto-couro",
+    "manto": null,
+    "tunica": "tunica-terra"
+   },
+   "nome": "Levi"
+  }
+ },
+ "problemas": []
+}

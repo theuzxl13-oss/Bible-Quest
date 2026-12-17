@@ -282,7 +282,7 @@ Versão 1.0.0, pronta para a Google Play e ainda não publicada. **Roteiro do la
 
 - **Tecnologia:** Capacitor 8.6.2. Identificador permanente `com.kzanntech.biblequest`, nome "Bible Quest", Android mínimo API 24 (7.0), alvo API 36 (Android 16).
 - **Funciona sem internet como convidado:** o jogo inteiro vem dos arquivos locais de `dist`, copiados para dentro do aplicativo. A única permissão é `INTERNET`, para a conta Google opcional (login e sincronização).
-- **Sem permissões:** o aplicativo não pede nenhuma permissão, nem a de internet. Os links externos abrem no navegador do sistema.
+- **Links externos** abrem no navegador do sistema.
 - **Build do aplicativo:** `vite build --mode android` define `__ANDROID__` como verdadeiro. No build do site essa constante é falsa e o código exclusivo do aplicativo sai do pacote: o site continua idêntico, byte a byte.
 - **Desativado no aplicativo, nesta primeira versão:**
   - painel administrativo (rota e módulo fora do pacote);

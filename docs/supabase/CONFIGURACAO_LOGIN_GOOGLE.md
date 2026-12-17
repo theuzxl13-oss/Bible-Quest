@@ -59,7 +59,7 @@ Esse SQL cria a tabela do save, as regras de segurança (cada jogador só acessa
 2. No topo, clique no seletor de projeto e depois em **Novo projeto** / **New project**.
 3. Nome do projeto: `Bible Quest`. Clique em **Criar** e espere, depois selecione esse projeto no seletor do topo.
 4. No menu, procure **Google Auth Platform** (antes chamava "APIs e serviços → Tela de consentimento OAuth").
-5. Em **Branding** (marca): nome do app `Bible Quest`, e-mail de suporte **questbible01@gmail.com** e, se pedir, o link da política de privacidade `https://theuzxl13-oss.github.io/Bible-Quest/privacidade/`. Salve.
+5. Em **Branding** (marca): nome do app `Bible Quest`, e-mail de suporte **questbible01@gmail.com** e, se pedir, o link da política de privacidade `https://bible-quest-8ja.pages.dev/privacidade/`. Salve.
 6. Em **Audience** (público): escolha **External** (externo). Enquanto o app estiver em **Testing**, só e-mails cadastrados como testadores conseguem entrar — cadastre o seu para testar. Para liberar para todo mundo, depois clique em **Publish app**; como só pedimos nome, e-mail e foto de perfil, não deve exigir verificação longa, mas confira o que a tela mostrar.
 7. Em **Data Access** (acesso a dados / escopos): confira se estão estes três e adicione o que faltar: `openid`, `.../auth/userinfo.email` e `.../auth/userinfo.profile`. **Não** adicione nenhum outro escopo.
 8. Em **Clients** (clientes), clique em **Create client** / **Criar cliente**.
